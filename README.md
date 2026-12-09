@@ -1,2 +1,4 @@
 # Glimstack
 Glimstack
+
+Stack Analyzer
