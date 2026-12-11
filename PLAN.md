@@ -2,6 +2,8 @@
 
 > **Name update (2026-12-12):** the product is now called **Glimstack**. Wherever this file says "Stacktective", read Glimstack (see REARCHITECT-PLAN.md D-001). The work is split into PRs in `see-this-file-before-start-any-work.md`.
 
+> **Distribution update (2026-12-12):** the extension is **not** published to the Chrome Web Store for now. It ships as a zip on GitHub Releases that people install with **Load unpacked** (§7 "Distribution", REARCHITECT-PLAN.md D-015). Store publishing is a future plan (§19).
+
 > **Name: Stacktective** (stack + detective). Tagline idea: *"Every website has secrets."*
 > On 2026-12-10, stacktective.com, .io, .dev and .app were unregistered, the npm and GitHub names were free, and a web search found no exact match.
 > Still to do: a trademark search (USPTO and WIPO), and register the domain soon, because it can be taken at any time.
@@ -239,13 +241,13 @@ export function detect(signals: Signals, db: FingerprintDb): Detection[];
 
 ## 7. Chrome extension (Manifest V3)
 
-**Tooling:** [WXT](https://wxt.dev). It's built on Vite, handles the MV3 manifest, hot reload and store zips, and gives you a Firefox build later almost for free. The UI is React.
+**Tooling:** [WXT](https://wxt.dev). It's built on Vite, handles the MV3 manifest, hot reload and release zips, and gives you a Firefox build later almost for free. The UI is React.
 
 ### The big decision: permissions
 
 | Mode | Permissions | Pros | Cons |
 |---|---|---|---|
-| **On click** (default, v1) | `activeTab`, `scripting`, `storage` | No scary warning at install; faster store review; runs only when asked | No automatic badge count; HttpOnly cookies and headers need fallbacks |
+| **On click** (default, v1) | `activeTab`, `scripting`, `storage` | No scary warning at install; runs only when asked | No automatic badge count; HttpOnly cookies and headers need fallbacks |
 | **Auto-detect** (opt-in, Phase 4) | optional: `<all_urls>` host access, `webRequest`, `cookies` | Badge with tech count on every page; real response headers; all cookies | Chrome shows "Read and change all your data on all websites" |
 
 **Plan:** ship on-click as the default. Later, a Settings toggle, "Detect automatically on every site", calls `chrome.permissions.request()` for the optional permissions.
@@ -268,7 +270,7 @@ export function detect(signals: Signals, db: FingerprintDb): Detection[];
 
 ### MV3 gotchas
 - **The service worker dies after about 30 seconds idle.** Keep no global state, and register listeners synchronously at the top level.
-- **No remotely hosted code.** Bundle everything, including the fingerprints, and update them through store releases.
+- **No remotely hosted code.** Bundle everything, including the fingerprints, and update them through new releases.
 - **Everything from the page is untrusted** (titles, versions, header values). Render it as text and never use `innerHTML`.
 - **A page can fake its own globals.** Treat detections as hints, never as security decisions.
 
@@ -278,13 +280,13 @@ export function detect(signals: Signals, db: FingerprintDb): Detection[];
 - **Actions:** Copy as text, Export JSON.
 - **Settings:** the auto-detect toggle (Phase 4).
 
-### Publishing to the Chrome Web Store
-- [ ] Pay the $5 one-time developer registration.
-- [ ] Single-purpose description: "Identify the technologies used on websites."
-- [ ] Justification text for each permission.
-- [ ] Privacy policy URL, even though the extension collects nothing. Say so plainly in the policy and in the dashboard disclosures.
-- [ ] Icon (128 px), 1280×800 screenshots, promo tile.
-- [ ] Expect review to take days. Broad host permissions slow it down, which is one more reason on-click is the default.
+### Distribution: zip + Load unpacked
+The extension is **not** in the Chrome Web Store (D-015). Each release is a zip on GitHub Releases.
+- **Install:** download the zip and unzip it. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the unzipped folder. Pin the icon.
+- **Update:** there are no automatic updates. Download the new zip, replace the folder's files, and click **Reload** on the extension's card. Keep the same folder so Chrome keeps the same extension ID.
+- **Release:** pushing a `v*` tag runs a workflow that builds the zip and attaches it to the GitHub release.
+- Chrome may show a reminder about developer-mode extensions. That's expected for any extension installed this way.
+- The README and the website's `/extension` page carry the same install steps.
 
 ---
 
@@ -320,7 +322,7 @@ export function detect(signals: Signals, db: FingerprintDb): Detection[];
 | `/site/[domain]` | The report: latest scan, timestamp, **Rescan**, stack history. Indexed by search engines. |
 | `/technology/[slug]`, `/category/[slug]` | What the tech is, plus sites using it from your scans (Phase 4). Indexed by search engines. |
 | `/extension` | Install link and what the extension does |
-| `/privacy`, `/terms` | Required by the Chrome Web Store |
+| `/privacy`, `/terms` | Say plainly what the website stores (salted IP hashes only) |
 
 **SEO:** pages per site and per technology are how sites like this get most of their traffic. Let search engines index only pages with real content (mark failed or empty scans `noindex`), and publish a sitemap.
 
@@ -484,9 +486,9 @@ There's no public API for now (see §20).
 
 ---
 
-## 14. Privacy, legal, store policy
+## 14. Privacy and legal
 
-- **Extension:** detection runs on the user's computer and the extension sends nothing anywhere. Say this in the store listing, because it's a real selling point.
+- **Extension:** detection runs on the user's computer and the extension sends nothing anywhere. Say this in the README and on the `/extension` page, because it's a real selling point.
 - **Website:** no accounts and no cookies needed. IPs are stored only as salted hashes for the daily limit. If you want visitor stats, use cookieless analytics (Plausible, Umami), which avoids a cookie banner. Check what your jurisdiction requires.
 - **Data:** company-level only. **Don't build a database of people** (personal emails, phones, names). Business contact details printed on a site's own page (like `info@`) can be shown, labelled "found on page".
 - **GPL-3.0:** the extension and engine source must be public (§3).
@@ -540,13 +542,12 @@ stacktective/
 
 | Item | Cost |
 |---|---|
-| Chrome Web Store developer account | $5 one-time |
 | Domain | ~$10–15/yr |
 | Vercel Hobby | $0 (non-commercial, §12) |
 | Supabase free | $0 |
 | Scanner VPS (4 GB) | ~$5–15/mo, **the only monthly bill** |
 | Turnstile, Sentry | $0 |
-| **Total** | **~$5–15/mo**, plus $5 once and the domain |
+| **Total** | **~$5–15/mo**, plus the domain |
 
 ---
 
@@ -556,7 +557,6 @@ Time estimates are guesses for part-time solo work.
 
 ### Phase 0: Setup (2–3 days)
 - Run the trademark search for "Stacktective" and register stacktective.com (add .dev if you want it).
-- Search the Chrome Web Store to confirm no extension uses the name.
 - `git init`, push to a GitHub repo, and protect `main` (§27).
 - Set up the monorepo, CI and the Supabase project.
 
@@ -573,10 +573,10 @@ Time estimates are guesses for part-time solo work.
 
 ### Phase 2: Extension (1–2 weeks)
 - Isolated and main collectors, grouped popup, evidence view, copy and export, session cache, header fallback.
-- Static privacy policy page; **publish to the Chrome Web Store**.
+- Release zip on GitHub Releases, with Load unpacked install steps in the README.
 
 **Done when:**
-- The extension is live in the store.
+- The extension installs from the release zip with Load unpacked.
 - It's correct on the 20 fixture sites.
 - Install asks only for `activeTab`, `scripting` and `storage`.
 
@@ -637,13 +637,13 @@ Time estimates are guesses for part-time solo work.
 | Scan success rate (full or partial report) | ≥ 95% |
 | p95 scan time | < 20 s |
 | Monthly running cost | ≤ $15 |
-| Extension installs and website visits | Count them. Track clicks on "Full report →". |
+| Extension downloads and website visits | Count release zip downloads (GitHub shows them) and site visits. Track clicks on "Full report →". |
 | Vibe score accuracy (labelled test set) | ≥ 80% correct label |
 | Security check false alarms | 0 wrong "Critical" findings on the test set |
 
 ---
 
-## 19. Ideas for later (only if you want them)
+## 19. Future plans and ideas for later
 
 None of these are planned. Each would add work, and most would need accounts.
 
@@ -653,7 +653,8 @@ None of these are planned. Each would add work, and most would need accounts.
 | Public API | API keys, so accounts |
 | Monitoring and email alerts when a site's stack changes | Accounts, scheduled rescans, an email service |
 | Lead lists ("all Shopify sites in Germany") with export | A big dataset: background scanning of a top-sites list such as Tranco, or HTTP Archive's public BigQuery dataset (check its terms and cost) |
-| Firefox build | A WXT build flag. Edge already installs from the Chrome Web Store. |
+| Publish to the Chrome Web Store | The $5 developer account; a name-clash search in the store; a listing with a single-purpose description and a reason for each permission; a privacy policy URL; a 128 px icon, 1280×800 screenshots and a promo tile. Review takes days. Users would then get automatic updates. |
+| Firefox build | A WXT build flag. Edge can load the same unpacked build. |
 | Donations (GitHub Sponsors, Buy Me a Coffee) | A link. Note that this may count as commercial use for Vercel Hobby. |
 
 ---
@@ -828,7 +829,7 @@ Doing any of that to sites you don't own is illegal in many countries, and it wo
 ## 27. Working in branches (git workflow)
 
 **The rules**
-1. **`main` always works.** The extension is published and the website deployed **only from `main`**.
+1. **`main` always works.** Extension releases are tagged and the website deployed **only from `main`**.
 2. **Nobody commits directly to `main`.** On GitHub, turn on branch protection: merging requires a pull request with passing CI.
 3. **Every feature gets its own branch from the latest `main`:**
    ```bash
@@ -839,7 +840,7 @@ Doing any of that to sites you don't own is illegal in many countries, and it wo
 5. **Open a draft pull request early.** Vercel builds a **preview URL for every pull request**, so you can show a feature to people before it's merged.
 6. **Merge when CI is green and you've tried the preview.** Squash-merge, then delete the branch.
 7. **Keep branches short-lived** (days, not weeks). Split big features into several branches.
-8. **Tag releases:** `v0.1.0` for the first store release, bumped on every release after that.
+8. **Tag releases:** `v0.1.0` for the first extension zip release, bumped on every release after that.
 9. **Bug fixes** use a `fix/<what>` branch from `main`, with the same flow.
 
 **Branch map**
@@ -862,7 +863,8 @@ Doing any of that to sites you don't own is illegal in many countries, and it wo
 
 - Chrome extensions (MV3): https://developer.chrome.com/docs/extensions
 - `chrome.scripting` (ISOLATED vs MAIN world): https://developer.chrome.com/docs/extensions/reference/api/scripting
-- Chrome Web Store policies: https://developer.chrome.com/docs/webstore/program-policies
+- Load an unpacked extension: https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked
+- Chrome Web Store policies (for the future store release, §19): https://developer.chrome.com/docs/webstore/program-policies
 - WXT: https://wxt.dev
 - Fingerprint format: https://github.com/enthec/webappanalyzer
 - Playwright: https://playwright.dev

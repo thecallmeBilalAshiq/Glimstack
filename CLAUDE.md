@@ -25,7 +25,7 @@ Glimstack is two free products with no accounts: a Chrome extension that detects
    - Add one Changelog row.
 6. **Update `README.md`** when setup, commands, or user-facing behavior change.
 7. **Update the card.** Tick its tasks, set status `in review`, and link the PR. The PR description says `Closes #<issue>`, using the card's ticket from the Issue column. Status becomes `done` after merge.
-8. **Hand over 👤 tasks.** Accounts, payments, DNS, and store submissions belong to the human. List them clearly and stop.
+8. **Hand over 👤 tasks.** Accounts, payments, DNS, decisions, and release tags belong to the human. List them clearly and stop.
 
 **Done** means every Done-when item on the card is checked **and verified**: you ran the command, saw the test pass, or checked the page. Write down how you verified each one in the PR description.
 
@@ -45,6 +45,7 @@ Glimstack is two free products with no accounts: a Chrome extension that detects
 
 - TypeScript strict, pnpm workspaces, Vitest, Biome.
 - WXT + React for the extension, Next.js for web, Node + Playwright for the scanner, Supabase Postgres (which is also the job queue).
+- **Extension distribution:** a zip on GitHub Releases that users install with Load unpacked (D-015). The Chrome Web Store is a future plan (PLAN §19), so build no store listing or store assets.
 - Commands live in the root `package.json` scripts. That file is the source of truth.
 - Add a dependency only when the card or PLAN.md names it. Otherwise, record why in REARCHITECT-PLAN.md Decisions.
 - Commit messages: `feat:`, `fix:`, `test:`, `docs:`, `chore:`. Squash-merge into `main`. `main` changes only through a PR with green CI.
