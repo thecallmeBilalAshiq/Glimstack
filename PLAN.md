@@ -1,5 +1,7 @@
 # Stacktective: Build Plan
 
+> **Name update (2026-12-12):** the product is now called **Glimstack**. Wherever this file says "Stacktective", read Glimstack (see REARCHITECT-PLAN.md D-001). The work is split into PRs in `see-this-file-before-start-any-work.md`.
+
 > **Name: Stacktective** (stack + detective). Tagline idea: *"Every website has secrets."*
 > On 2026-12-10, stacktective.com, .io, .dev and .app were unregistered, the npm and GitHub names were free, and a web search found no exact match.
 > Still to do: a trademark search (USPTO and WIPO), and register the domain soon, because it can be taken at any time.

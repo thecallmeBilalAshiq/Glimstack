@@ -1,0 +1,669 @@
+# Work queue: read this before starting any work
+
+This file lists all Glimstack work as small PRs, in build order. **One card = one branch = one PR.**
+- The rules for doing a card are in `CLAUDE.md` (Workflow).
+- Spec details are in `PLAN.md`. Each card cites the sections it needs as §N.
+- What is already built is recorded in `REARCHITECT-PLAN.md`.
+
+## How to use it
+
+Tell your agent (Claude Code, Codex, Cursor and others):
+
+> Read CLAUDE.md, then do **PR-04** from see-this-file-before-start-any-work.md.
+
+or just: **"do the next PR"**.
+
+- **Next PR:** the first `todo` card whose `Depends on` cards are all `done`.
+- **Parallel work:** cards that don't depend on each other can run at the same time in separate branches. For example, once PR-01 is done, PR-03, PR-08, PR-12, PR-13 and PR-20 can all start.
+- **Status:** `todo` → `in progress` → `in review` → `done`. The agent updates the status in its own PR.
+- **New work found mid-PR:** add a new card (for example PR-05a) instead of making the current PR bigger.
+- **👤 = human task:** accounts, payments, DNS, store submissions. Agents list these and stop.
+
+---
+
+## Status board
+
+| PR | Title | Branch | Depends on | Status |
+|---|---|---|---|---|
+| **Phase 0: Setup** | | | | |
+| PR-00 | Docs and agent setup | `docs/agent-setup` | — | in review |
+| PR-01 | Monorepo skeleton | `chore/monorepo` | PR-00 | todo |
+| PR-02 | CI and repo guardrails | `chore/ci` | PR-01 | todo |
+| **Phase 1: Detection engine** | | | | |
+| PR-03 | Fingerprint updater | `feat/fingerprints` | PR-01 | todo |
+| PR-04 | Engine types and pattern parser | `feat/engine-patterns` | PR-03 | todo |
+| PR-05 | Matchers and `getProbes` | `feat/engine-match` | PR-04 | todo |
+| PR-06 | Resolver and `detect()` | `feat/engine-resolve` | PR-05 | todo |
+| PR-07 | Fixture recorder and golden tests | `test/engine-fixtures` | PR-06 | todo |
+| **Phase 2: Extension** | | | | |
+| PR-08 | Extension scaffold | `feat/extension-scaffold` | PR-01 | todo |
+| PR-09 | Extension collectors and detection | `feat/extension-collect` | PR-06, PR-08 | todo |
+| PR-10 | Popup UI | `feat/extension-popup` | PR-09 | todo |
+| PR-11 | Store release v0.1.0 | `chore/extension-release` | PR-10 | todo |
+| **Phase 3: Website** | | | | |
+| PR-12 | Database schema | `feat/db-schema` | PR-01 | todo |
+| PR-13 | URL safety (SSRF guard) | `feat/url-safety` | PR-01 | todo |
+| PR-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | PR-12 | todo |
+| PR-15 | Page collector (Playwright) | `feat/scanner-page` | PR-07, PR-13, PR-14 | todo |
+| PR-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | PR-13, PR-14 | todo |
+| PR-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | PR-16 | todo |
+| PR-18 | Report sections H, I, J, K | `feat/report-sections` | PR-15, PR-17 | todo |
+| PR-19 | Save report and stack history | `feat/scanner-save` | PR-15 | todo |
+| PR-20 | Web app scaffold | `feat/web-scaffold` | PR-01 | todo |
+| PR-21 | Scan API | `feat/scan-api` | PR-12, PR-13, PR-20 | todo |
+| PR-22 | Report page `/site/[domain]` | `feat/report-page` | PR-18, PR-19, PR-21 | todo |
+| PR-23 | Scanner deploy and ops | `chore/scanner-deploy` | PR-18, PR-19 | todo |
+| **Phase 4: Growth** | | | | |
+| PR-24 | Extension auto-detect mode | `feat/auto-detect` | PR-10 | todo |
+| PR-25 | Technology and category pages, sitemap | `feat/tech-pages` | PR-22 | todo |
+| PR-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | PR-22 | todo |
+| **Phase 5: Vibe score** | | | | |
+| PR-27 | Vibe scorer and labelled test set | `feat/vibe-score` | PR-07 | todo |
+| PR-28 | Vibe score in popup and report | `feat/vibe-ui` | PR-27, PR-10, PR-22 | todo |
+| **Phase 6: Security check** | | | | |
+| PR-29 | Passive security checks and secret masking | `feat/security-secrets` | PR-18, PR-19, PR-22 | todo |
+| PR-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | PR-29 | todo |
+| PR-31 | Owner verification by DNS TXT | `feat/owner-verify` | PR-29 | todo |
+| **Phase 7: Common errors** | | | | |
+| PR-32 | Common errors and fix tips | `feat/common-errors` | PR-15, PR-22 | todo |
+| **Phase 8: Demo kit** | | | | |
+| PR-33 | Overall grade and case-file look | `feat/demo-grade` | PR-22, PR-29 | todo |
+| PR-34 | Compare mode and share card | `feat/demo-compare` | PR-33 | todo |
+| PR-35 | Demo prep | `chore/demo` | PR-34 | todo |
+
+## 👤 Human tasks
+
+| ID | Task | Needed before |
+|---|---|---|
+| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | PR-11, PR-20 |
+| H-2 | Search the Chrome Web Store for a name clash | PR-11 |
+| H-3 | GitHub: protect `main` (require a PR, require green CI, squash merge only) | right after PR-02 |
+| H-4 | Create a Supabase project and add the DB URL and service key as secrets | PR-21 |
+| H-5 | Create a Vercel project linked to this repo | PR-20 |
+| H-6 | Create Cloudflare Turnstile site and secret keys | PR-21 |
+| H-7 | Chrome Web Store developer account ($5 once) | PR-11 |
+| H-8 | Rent a 4 GB VPS | PR-23 |
+| H-9 | Create a Sentry project (free tier) | PR-23 |
+| H-10 | Decide PLAN §22 items. #2 open source and #3 repo visibility: before PR-01. #4 extension mode: before PR-08. #5 vibe wording: before PR-28. #6 who sees critical details: before PR-31. | see each item |
+
+---
+
+# Phase 0: Setup
+
+### PR-00 · Docs and agent setup
+`docs/agent-setup` · Depends on: none · Status: in review
+
+**Goal:** give any agent the rules, the architecture record and this work queue.
+- [x] `CLAUDE.md` (agent rules), `AGENTS.md` (points other agents to it)
+- [x] `REARCHITECT-PLAN.md` (living architecture)
+- [x] This work queue
+- [x] README rewritten; name banner added to PLAN.md
+
+**Done when:** merged to `main`.
+
+### PR-01 · Monorepo skeleton
+`chore/monorepo` · Depends on: PR-00 · PLAN §15 · needs H-10 #2, #3
+
+**Goal:** an empty monorepo where `pnpm test` runs green.
+- [ ] Root `package.json`: `private`, pinned `packageManager` (pnpm), `engines.node` set to the current Node LTS.
+  - Scripts: `build`, `test`, `typecheck`, `lint`, `format`, each running across the workspace.
+- [ ] `pnpm-workspace.yaml` with `packages/*` and `apps/*`.
+- [ ] `tsconfig.base.json` with `strict` and `noUncheckedIndexedAccess`.
+- [ ] `biome.json`, Vitest config, `.gitignore`, `.nvmrc`.
+- [ ] `packages/engine` stub: `@glimstack/engine` exporting `ENGINE_VERSION`, plus one test.
+- [ ] License files, per H-10:
+  - If everything is public: GPL-3.0 at the root.
+  - Otherwise: GPL-3.0 in `packages/engine` and `apps/extension`.
+
+**Done when**
+- [ ] On a fresh clone, `pnpm install && pnpm typecheck && pnpm lint && pnpm test` all pass.
+- [ ] README "Develop" section lists the real commands.
+
+### PR-02 · CI and repo guardrails
+`chore/ci` · Depends on: PR-01 · PLAN §13, §27
+
+**Goal:** every PR is checked automatically, including the rule that the architecture doc is always updated.
+- [ ] `.github/workflows/ci.yml` runs on every PR and on push to `main`:
+  - frozen-lockfile install with pnpm cache
+  - `typecheck`, `lint`, `test`
+  - `pnpm audit --audit-level high`
+- [ ] **Doc gate** (PRs only): fail when `git diff --name-only origin/main...HEAD` doesn't include `REARCHITECT-PLAN.md`.
+- [ ] `.github/pull_request_template.md` with these sections:
+  - card ID
+  - what changed
+  - how each Done-when item was verified
+  - checklist: card updated, REARCHITECT updated, README updated if needed
+- [ ] `.github/dependabot.yml` for npm and github-actions, weekly.
+- [ ] 👤 H-3 branch protection.
+
+**Done when**
+- [ ] A test PR without a REARCHITECT change fails the doc gate, and one with the change passes.
+- [ ] CI is green on `main`.
+
+---
+
+# Phase 1: Detection engine
+
+### PR-03 · Fingerprint updater
+`feat/fingerprints` · Depends on: PR-01 · PLAN §3, §6 "Keeping fingerprints up to date"
+
+**Goal:** a reproducible, pinned copy of the community fingerprints.
+- [ ] `scripts/update-fingerprints.ts <commit-sha>` downloads that commit of `enthec/webappanalyzer` and copies these into `packages/engine/fingerprints/upstream/`:
+  - `src/technologies/*.json`
+  - `categories.json`
+  - `groups.json`
+  - icons
+- [ ] Write `fingerprints/SOURCE.md` (repo, commit, date, GPL-3.0) and copy the upstream LICENSE.
+- [ ] Add a `fingerprints/custom/` folder with a short README on the format. Custom entries override upstream by slug.
+- [ ] Root script `pnpm fingerprints:update <sha>`. Commit the downloaded data.
+- [ ] Record the icon bundle size in REARCHITECT (the extension ships the icons).
+
+**Done when**
+- [ ] Running the script twice with the same SHA leaves no git diff.
+- [ ] `SOURCE.md` names the SHA.
+
+### PR-04 · Engine types and pattern parser
+`feat/engine-patterns` · Depends on: PR-03 · PLAN §3, §6 step 1
+
+**Goal:** turn upstream pattern strings into compiled matchers.
+- [ ] `src/types.ts`: `Signals`, `Detection`, `FingerprintDb`, `Technology`, `Pattern` (shapes from PLAN §6).
+- [ ] `src/patterns.ts` parses `regex\;version:\1\;confidence:50` into `{ re, version, confidence }`.
+  - Case-insensitive.
+  - Compiled on first use and cached.
+  - Confidence defaults to 100.
+- [ ] An invalid upstream regex is skipped and logged in a warnings list. The loader keeps going.
+- [ ] DB loader merges upstream with `custom/`; custom wins.
+
+**Done when**
+- [ ] Unit tests cover every version form: `\1`, `\1?a:b`, `\1?:b`, `foo\1`, and no version.
+- [ ] Every upstream pattern compiles or appears in the warnings snapshot.
+- [ ] REARCHITECT "Key interfaces" points to the real types.
+
+### PR-05 · Matchers and `getProbes`
+`feat/engine-match` · Depends on: PR-04 · PLAN §3, §6 step 2 and Safety
+
+**Goal:** match each signal field against every technology, and record evidence for every hit.
+- [ ] `src/match.ts` has one matcher per field: `url, html, text, css, scripts, scriptSrc, meta, headers, cookies, js, dom, xhr, dns, certIssuer, robots`.
+  - Skip `probe` (server-only, later).
+  - An empty pattern means "exists".
+  - Header, cookie and meta names match case-insensitively.
+  - `dom` handles both forms: a plain selector string, and the object form (`exists`, `text`, `attributes`, `properties`).
+- [ ] Every hit returns evidence text, for example `header x-powered-by: "Express"`. Truncate values to about 100 characters.
+- [ ] Input caps: HTML 1 MB, each script 100 KB, CSS and text capped too.
+- [ ] `getProbes(db)` returns deduplicated `{ jsPaths, domSelectors }`.
+
+**Done when**
+- [ ] At least one unit test per matcher type.
+- [ ] A test proves oversized input is capped.
+
+### PR-06 · Resolver and `detect()`
+`feat/engine-resolve` · Depends on: PR-05 · PLAN §6 steps 3–4
+
+**Goal:** the engine's public API works end to end.
+- [ ] Add up confidence per technology, capped at 100.
+- [ ] `implies` expands recursively, with a cycle guard. Evidence reads `implied by <name>`.
+- [ ] Apply `excludes`, then drop anything whose `requires` or `requiresCategory` isn't met.
+- [ ] Keep the most specific version (for example `6.6.1` over `6`).
+- [ ] Group results by category name.
+- [ ] Export `detect`, `getProbes`, `ENGINE_VERSION`, `FINGERPRINTS_VERSION` (the pinned SHA).
+
+**Done when**
+- [ ] Tests cover implies chains, cycles, excludes, requires, requiresCategory and version choice.
+- [ ] `detect()` returns `[]` for empty or partial `Signals`. A test feeds every subset shape.
+
+### PR-07 · Fixture recorder and golden tests
+`test/engine-fixtures` · Depends on: PR-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007
+
+**Goal:** prove the engine on real sites, so any fingerprint update shows an exact diff.
+- [ ] `scripts/record-fixture.ts <url> <name>` (local only, Playwright) saves `packages/engine/test/fixtures/<name>.signals.json`.
+  - Put the collection logic in `scripts/lib/collect-page.ts`. PR-15 moves it into the scanner.
+- [ ] Golden test: for each fixture, `detect()` output (slug, version, categories) must equal `<name>.expected.json`.
+  - `pnpm test:fixtures --update` rewrites the expected files. A human reviews that diff.
+- [ ] Record 20 sites: WordPress, WooCommerce, Shopify, Next.js, Nuxt, Webflow, Wix, Squarespace, Laravel, Django, Rails, Ghost, a plain static site, a big SPA, and 6 more.
+- [ ] Check every `expected.json` by hand for false positives.
+
+**Done when**
+- [ ] All 20 fixtures pass.
+- [ ] Every detection has at least one evidence item.
+- [ ] Median `detect()` time is under 50 ms per fixture (asserted in a test).
+
+---
+
+# Phase 2: Extension
+
+### PR-08 · Extension scaffold
+`feat/extension-scaffold` · Depends on: PR-01 · PLAN §7 · needs H-10 #4
+
+**Goal:** an installable MV3 extension with the minimum permissions.
+- [ ] WXT + React in `apps/extension`, named Glimstack, with placeholder icons.
+- [ ] Manifest permissions: `activeTab`, `scripting`, `storage`, and nothing else.
+- [ ] The popup shows the active tab's hostname.
+- [ ] Scripts: `dev`, `build`, `zip`.
+
+**Done when**
+- [ ] `build` produces a zip.
+- [ ] Loaded unpacked, the popup shows the hostname.
+- [ ] Install shows no host-permission warning.
+
+### PR-09 · Extension collectors and detection
+`feat/extension-collect` · Depends on: PR-06, PR-08 · PLAN §7 "Flow when the user clicks", "MV3 gotchas"
+
+**Goal:** a click on the icon produces real detections, entirely inside the browser.
+- [ ] ISOLATED-world collector:
+  - capped HTML, meta tags, script `src`s, capped inline scripts
+  - DOM probes
+  - `document.cookie`
+  - third-party hostnames from `performance.getEntriesByType('resource')`
+- [ ] MAIN-world collector: JS probes from `getProbes`. Return `{ path: String(value) }` only for paths that exist, and catch getters that throw.
+- [ ] Headers: one same-origin `fetch(location.href)`. On failure, skip header detections and show a note.
+- [ ] Run both collectors with `chrome.scripting.executeScript` in parallel, build `Signals`, and run `detect()` in the popup.
+- [ ] Restricted pages (`chrome://`, the Web Store) show a friendly message.
+
+**Done when**
+- [ ] On 5 fixture sites, the popup matches the golden expected files. Header-only or HttpOnly-cookie gaps are listed in the PR.
+- [ ] A restricted page shows the message, not an error.
+
+### PR-10 · Popup UI
+`feat/extension-popup` · Depends on: PR-09 · PLAN §7 "Popup UI", §13
+
+**Goal:** a popup you could demo.
+- [ ] Results grouped by category: icon, name, version, and confidence when it's under 100. Clicking a tech shows its evidence.
+- [ ] Header: domain, favicon, and a **Full report →** link. The link's base URL is one constant until H-1 is done.
+- [ ] Copy as text. Export JSON (Blob download).
+- [ ] Results cached in `chrome.storage.session`, keyed by tab and URL.
+- [ ] Page-derived strings rendered as text. Icons come only from bundled files.
+- [ ] Keyboard navigation and accessible labels.
+
+**Done when**
+- [ ] Component tests cover grouping and the evidence toggle.
+- [ ] Checked by hand on 3 sites.
+- [ ] `grep -r "innerHTML" apps/extension/src` finds nothing.
+
+### PR-11 · Store release v0.1.0
+`chore/extension-release` · Depends on: PR-10 · PLAN §7 "Publishing", §14 · needs 👤 H-1, H-2, H-7
+
+**Goal:** the extension is live in the Chrome Web Store.
+- [ ] Privacy policy page saying the extension collects and sends nothing. Host it on GitHub Pages until `/privacy` exists on the website.
+- [ ] `apps/extension/store/listing.md`: single-purpose description and a justification for each permission.
+- [ ] Assets: 128 px icon, 1280×800 screenshots, promo tile.
+- [ ] Tag `v0.1.0` and attach the zip to a GitHub release.
+- [ ] 👤 Submit to the store.
+
+**Done when**
+- [ ] The zip passes store upload validation.
+- [ ] The human has submitted it. The status becomes `done` when the listing is live.
+
+---
+
+# Phase 3: Website
+
+### PR-12 · Database schema
+`feat/db-schema` · Depends on: PR-01 · PLAN §10
+
+**Goal:** the three tables, locked down.
+- [ ] `supabase/migrations/0001_init.sql`: `domains`, `scans`, `domain_technologies`, and the indexes from §10.
+- [ ] RLS enabled on all tables, with no policies.
+- [ ] A local Postgres (`compose.yaml`) for tests, with migrations applied by a script.
+
+**Done when**
+- [ ] The migration applies to a clean Postgres.
+- [ ] A test asserts RLS is on and no policies exist on every table.
+
+### PR-13 · URL safety (SSRF guard)
+`feat/url-safety` · Depends on: PR-01 · PLAN §9 "SSRF" · Decision D-006
+
+**Goal:** the server never fetches a private or internal address. This is the project's #1 security risk.
+- [ ] New package `packages/url-safety`.
+- [ ] `normalizeTarget(input)`:
+  - Add `https://` when no scheme is given.
+  - Allow only `http`/`https`, on ports 80 and 443.
+  - Strip `user:pass@`.
+  - Lowercase the hostname and convert it to punycode.
+  - Reject raw IPs, `localhost`, `*.local`, `*.internal` and single-label hosts.
+  - Return a typed result or error.
+- [ ] `resolvePublic(hostname)`: resolve A and AAAA records, and reject if **any** address isn't public unicast.
+  - Use `ipaddr.js` (`process()` handles IPv4-mapped IPv6). Never hand-parse IPs.
+  - Return the addresses to pin.
+- [ ] `safeFetch(url)`:
+  - Connect to the pinned IP (undici Agent with a custom `lookup`).
+  - Re-check every redirect hop, up to 5.
+  - Cap response size and total time.
+
+**Done when**
+- [ ] A table test rejects every bad URL from §9:
+  - `127.1`, `2130706433`, `[::ffff:127.0.0.1]`, `169.254.169.254`
+  - `localtest.me` (mocked DNS to 127.0.0.1)
+  - a redirect into `10.0.0.1` (local test server)
+- [ ] Normal sites pass.
+
+### PR-14 · Scanner core: queue, reaper, partial reports
+`feat/scanner-core` · Depends on: PR-12 · PLAN §9 "The loop" · Decision D-008
+
+**Goal:** a worker that claims jobs safely and never crashes on a bad scan. No real collectors yet.
+- [ ] Node app in `apps/scanner`, configured with `DATABASE_URL` and `SCAN_CONCURRENCY` (default 3).
+- [ ] Claim loop using the §9 SQL, with backoff when the queue is idle.
+- [ ] Reaper, every minute: scans `running` for over 2 minutes go back to `queued` when `attempts < 3`, otherwise to `failed`.
+- [ ] Runner: collectors run in parallel, each with its own timeout, and the whole scan gets 45 s.
+  - A collector that fails or hangs becomes a section with `{ status: 'unavailable', reason }`.
+- [ ] `Report` type in `packages/engine/src/report.ts`:
+  - `reportVersion: 1`
+  - per section: `{ status: 'ok' | 'unavailable' | 'blocked', data }`
+- [ ] Graceful shutdown on SIGTERM: stop claiming new jobs and finish running ones.
+- [ ] Dockerfile: pinned Playwright base image, non-root user.
+
+**Done when** (tests against real Postgres)
+- [ ] Two workers never claim the same job.
+- [ ] The reaper transitions are tested.
+- [ ] A throwing or hanging collector gives a partial report.
+- [ ] `docker build` passes.
+
+### PR-15 · Page collector (Playwright)
+`feat/scanner-page` · Depends on: PR-07, PR-13, PR-14 · PLAN §9, §6 Safety · Decision D-009
+
+**Goal:** the rendered page becomes `Signals` and section A (technologies) and O (screenshot).
+- [ ] Move `scripts/lib/collect-page.ts` into the scanner. `record-fixture` now calls the scanner's code.
+- [ ] One Chromium process, a fresh context per scan, downloads off.
+  - User-Agent: `GlimstackBot/1.0 (+https://<domain>/bot)`.
+- [ ] Navigate only after `normalizeTarget` and `resolvePublic` pass.
+  - `page.route()` also blocks private hosts. The firewall in PR-23 is the real guarantee.
+- [ ] Collect:
+  - main response headers
+  - all cookies (including HttpOnly)
+  - HTML and scripts
+  - JS and DOM probes
+  - network hostnames
+  - an above-the-fold JPEG screenshot, uploaded to a Supabase Storage bucket
+- [ ] Bot challenge (for example a Cloudflare challenge): the section becomes `blocked`. Keep the other sections and never try to get past it.
+- [ ] Run `detect()` in `worker_threads` with a 3 s limit, and terminate the thread on timeout.
+
+**Done when**
+- [ ] Scanning the 20 fixture sites matches the golden detections.
+- [ ] A site that hangs is cut at the time budget.
+- [ ] A test proves the detect timeout kills the thread.
+
+### PR-16 · DNS, email and TLS collectors
+`feat/scanner-dns-tls` · Depends on: PR-13, PR-14 · PLAN §8 rows D, E, G
+
+**Goal:** report sections D (DNS), E (email setup) and G (SSL/TLS).
+- [ ] DNS: A, AAAA, CNAME, MX, NS, TXT, CAA and `_dmarc` TXT, using `node:dns/promises` with timeouts. Also feed them into `Signals.dns`.
+- [ ] Email: provider from MX, SPF includes mapped to sending services, DMARC policy.
+- [ ] TLS: connect to the pinned IP with `servername`. Read issuer, valid from/to, days left and protocol. Feed the issuer into `Signals.certIssuer`.
+
+**Done when**
+- [ ] Unit tests use recorded DNS and TLS answers.
+- [ ] A live smoke test exists, skipped in CI.
+
+### PR-17 · RDAP, hosting, CDN, robots and sitemap
+`feat/scanner-domain-hosting` · Depends on: PR-16 · PLAN §8 rows B, C, I (robots/sitemap), M
+
+**Goal:** report sections B (hosting), C (CDN/WAF) and M (domain), plus the raw robots and sitemap data.
+- [ ] RDAP: registrar, created and expiry dates, age. Fetch through `safeFetch`.
+- [ ] Hosting: IP → ASN, provider and country from a local copy of the iptoasn.com dataset, refreshed weekly.
+- [ ] CDN/WAF from headers, CNAME and engine categories.
+- [ ] `robots.txt` and `sitemap.xml` through `safeFetch` with size caps. Feed robots into `Signals.robots`.
+
+**Done when**
+- [ ] Unit tests use recorded responses.
+- [ ] The ASN lookup is tested on known IPs.
+
+### PR-18 · Report sections H, I, J, K
+`feat/report-sections` · Depends on: PR-15, PR-17 · PLAN §8 rows H–K · Decision D-008
+
+**Goal:** sections for security headers, SEO, performance and privacy/trackers, as pure builders in `packages/engine/src/sections/`.
+- [ ] H: graded A–F. The grading rubric is written in a code comment and tested at every letter.
+- [ ] I: title, description, canonical, H1s, hreflang, robots meta, Open Graph and Twitter cards, JSON-LD types, robots.txt, sitemap.
+- [ ] J: load time, page weight, request count, third-party share. The page collector adds the timings it needs.
+- [ ] K: trackers from engine categories, cookies set before consent, whether a consent banner (CMP) is present.
+
+**Done when**
+- [ ] Each builder has unit tests driven by fixtures.
+
+### PR-19 · Save report and stack history
+`feat/scanner-save` · Depends on: PR-15 · PLAN §9 step 4, §8 row P
+
+**Goal:** finished scans are stored, and the stack history is correct.
+- [ ] Save `report`, `engine_version`, `fingerprints_version`, `finished_at`, `status = 'done'`.
+- [ ] Upsert `domain_technologies`:
+  - a new technology gets `first_seen`
+  - one that's still present gets `last_seen` updated and `removed_at` cleared
+  - one that's gone gets `removed_at = now()`
+- [ ] A blocked or partial page section **must not** mark technologies as removed.
+
+**Done when**
+- [ ] Tests cover add, keep and remove.
+- [ ] A test proves a blocked scan leaves the stack unchanged.
+
+### PR-20 · Web app scaffold
+`feat/web-scaffold` · Depends on: PR-01 · PLAN §8 "Pages" · needs 👤 H-5
+
+**Goal:** the public site shell, deployed with a preview build per PR.
+- [ ] Next.js (App Router) in `apps/web`.
+- [ ] Pages:
+  - `/`: URL box, example sites, "Get the extension"
+  - `/extension`
+  - `/privacy` and `/terms`
+  - `/bot`, which explains the scanner User-Agent
+- [ ] Strong security headers on our own site (CSP, HSTS and others). We grade other sites, so ours should score an A.
+
+**Done when**
+- [ ] The Vercel preview URL loads every page.
+
+### PR-21 · Scan API
+`feat/scan-api` · Depends on: PR-12, PR-13, PR-20 · PLAN §11, §12 · needs 👤 H-4, H-6
+
+**Goal:** `POST /api/scans` and `GET /api/scans/:id` with fair-use limits.
+- [ ] `POST`, in this order:
+  1. `normalizeTarget`
+  2. Turnstile check
+  3. If a finished scan is under 24 h old, return `{ report }`
+  4. Daily limit: `count(*)` of scans for this `ip_hash` in the last 24 h must be under 20
+  5. Upsert the domain, insert a queued scan, return `{ scanId }`
+- [ ] `ip_hash = sha256(IP_HASH_SALT + ip)`. Read the IP from Vercel's forwarded headers.
+- [ ] `GET` returns `{ status, report?, queuePosition? }`.
+- [ ] Errors are always `{ error: { code, message } }`. Over the limit returns `429` with `Retry-After`.
+- [ ] DB access is server-only, using the service key.
+
+**Done when**
+- [ ] Route tests cover:
+  - invalid URL → 400
+  - failed Turnstile → 403
+  - cache hit
+  - over the limit → 429 with `Retry-After`
+  - successful enqueue
+- [ ] Grepping the client bundle finds no DB key.
+
+### PR-22 · Report page `/site/[domain]`
+`feat/report-page` · Depends on: PR-18, PR-19, PR-21 · PLAN §8, §13
+
+**Goal:** the A–Z report people share.
+- [ ] Server-rendered from the latest finished scan. With no scan yet, show a "Scan now" button.
+- [ ] While a scan runs, poll every 1.5 s and show "you're #N in line".
+- [ ] Sections A–E, G–K, M, O and P. Unavailable or blocked sections show the reason.
+- [ ] Rescan button (Turnstile). Export JSON and CSV in the browser.
+- [ ] Treat page-derived data as hostile: React escaping only, and links only when they're `http(s):`.
+- [ ] Per-domain metadata. Failed or empty scans get `noindex`.
+
+**Done when**
+- [ ] The 20 fixture-site reports render.
+- [ ] XSS test: a report with `<script>` in the title and a `javascript:` link renders inert.
+
+### PR-23 · Scanner deploy and ops
+`chore/scanner-deploy` · Depends on: PR-18, PR-19 · PLAN §9 "Lock down the network", §10 notes, §12 · needs 👤 H-8, H-9
+
+**Goal:** the scanner running safely in production.
+- [ ] `apps/scanner/deploy/`: Docker Compose for the VPS, with a restart policy and memory and CPU limits.
+- [ ] Egress firewall (nftables or ufw) that drops private ranges and `169.254.169.254`, plus a doc on how to check it.
+- [ ] Sentry in the scanner and the web app.
+- [ ] Retention: keep the latest N scans per domain, enforced by an hourly job.
+
+**Done when**
+- [ ] Inside the production container, a request to `169.254.169.254` fails.
+- [ ] The SSRF table passes in production.
+- [ ] A typical site scans in under 20 s.
+- [ ] A blocked site gives a partial report.
+- [ ] A failed scan never crashes the worker.
+
+---
+
+# Phase 4: Growth
+
+### PR-24 · Extension auto-detect mode
+`feat/auto-detect` · Depends on: PR-10 · PLAN §7 "The big decision: permissions"
+
+**Goal:** an opt-in badge count on every page.
+- [ ] A Settings toggle calls `chrome.permissions.request` for the optional `<all_urls>`, `webRequest` and `cookies` permissions.
+- [ ] Register service-worker listeners at the top level. Store main-frame headers in `chrome.storage.session`.
+- [ ] Show a badge with the tech count. Turning the toggle off removes the permissions.
+
+**Done when**
+- [ ] The mode is off by default.
+- [ ] Turning it on and off adds and removes the permissions.
+- [ ] A service-worker restart doesn't lose headers for open tabs.
+
+### PR-25 · Technology and category pages, sitemap
+`feat/tech-pages` · Depends on: PR-22 · PLAN §8 "Pages", "SEO"
+
+**Goal:** pages that search engines index.
+- [ ] `/technology/[slug]` and `/category/[slug]`: what the tech is, plus "sites using X" from `domain_technologies`.
+- [ ] `sitemap.xml` that lists only pages with real content.
+
+**Done when**
+- [ ] Pages list real scanned sites.
+- [ ] The sitemap validates.
+
+### PR-26 · Report sections F, L, N and Core Web Vitals
+`feat/report-extras` · Depends on: PR-22 · PLAN §8 rows F, J, L, N
+
+**Goal:** the remaining report sections.
+- [ ] F: services proven by DNS TXT verification tokens.
+- [ ] L: third parties grouped by owner.
+- [ ] N: social links, plus company email and phone **found on the page** only.
+- [ ] J: Core Web Vitals from the PageSpeed Insights API (key in env, respect the quota).
+
+**Done when**
+- [ ] Each section has tests and renders.
+
+---
+
+# Phase 5: Vibe score
+
+### PR-27 · Vibe scorer and labelled test set
+`feat/vibe-score` · Depends on: PR-07 · PLAN §24
+
+**Goal:** `scoreVibe(signals, detections) → { score, label, builder?, clues[] }`, calibrated on real sites.
+- [ ] `vibe-signals.json`: builder fingerprints, template leftovers, the "AI default stack", phrase lists and weights. All of these are data, not code.
+- [ ] `src/analyzers/vibe.ts`: a builder fingerprint alone sets the score to at least 80.
+- [ ] Check every builder fingerprint against real sites, and list those sites in `vibe-sources.md`.
+- [ ] Labelled set: 30 AI-built sites (from builder showcase galleries) and 30 hand-built sites, stored as signal fixtures.
+
+**Done when**
+- [ ] At least 80% of the labelled set is classified correctly (asserted in a test).
+- [ ] Every score lists its clues.
+
+### PR-28 · Vibe score in popup and report
+`feat/vibe-ui` · Depends on: PR-27, PR-10, PR-22 · PLAN §24 "Fairness" · needs H-10 #5
+
+**Goal:** show the score fairly.
+- [ ] Popup and report section Q, using the wording decided in H-10.
+- [ ] Clues always visible. Neutral tone.
+- [ ] A "report a wrong score" link.
+
+**Done when**
+- [ ] The score shows in both places, and its clues match the engine output.
+
+---
+
+# Phase 6: Security check
+
+### PR-29 · Passive security checks and secret masking
+`feat/security-secrets` · Depends on: PR-18, PR-19, PR-22 · PLAN §25
+
+**Goal:** report section R, passive only.
+- [ ] `src/analyzers/security.ts` covers every check in the §25 table except OSV.
+- [ ] The scanner fetches same-site JS files only, with caps on count and size.
+- [ ] Mask secrets like `sk_live_••••1a2b`. Store only the masked value and a hash.
+- [ ] Keys that are public by design are shown as Info.
+- [ ] For now, critical findings show only as a count. PR-31 adds the details.
+
+**Done when**
+- [ ] A test page with planted fake keys and an old jQuery gets every issue found.
+- [ ] A test proves no raw secret is ever written to the DB.
+
+### PR-30 · Vulnerable libraries via OSV.dev
+`feat/security-vulns` · Depends on: PR-29 · PLAN §25
+
+**Goal:** detected library + version → known vulnerabilities.
+- [ ] Query the OSV.dev API through `safeFetch`, batched, and cache results per (package, version).
+- [ ] Severity comes from the vulnerability's own rating.
+
+**Done when**
+- [ ] A recorded OSV response gives the expected findings.
+- [ ] An OSV outage marks the section `unavailable`.
+
+### PR-31 · Owner verification by DNS TXT
+`feat/owner-verify` · Depends on: PR-29 · PLAN §25 · needs H-10 #6
+
+**Goal:** critical details visible only to the domain's owner, with no account.
+- [ ] Migration: `domain_verifications (domain_id, token_hash, created_at, verified_at)`.
+- [ ] Issue a token: show it once and store only its hash.
+- [ ] Check DNS for `glimstack-verify=<token>`.
+- [ ] Unlock details for whoever holds the token, while the record exists.
+- [ ] Show the site's `security.txt` contact to everyone else.
+
+**Done when**
+- [ ] A test proves critical details never appear in public HTML or API output without a valid token.
+- [ ] Removing the TXT record locks the details again.
+
+---
+
+# Phase 7: Common errors
+
+### PR-32 · Common errors and fix tips
+`feat/common-errors` · Depends on: PR-15, PR-22 · PLAN §26
+
+**Goal:** report section S: what's broken on the site, and how to fix it.
+- [ ] Add `consoleErrors`, `failedRequests` and `links` to `Signals`, and collect them in the scanner.
+- [ ] Broken links: check up to 50, slowly, using HEAD and falling back to GET, through `safeFetch`.
+- [ ] Run axe-core in the scanner's browser.
+- [ ] `src/analyzers/errors.ts` classifies errors. `fix-tips.json` holds tips keyed by error type and framework.
+
+**Done when**
+- [ ] A test page with planted errors gets every error found, each with a fix tip.
+
+---
+
+# Phase 8: Demo kit
+
+### PR-33 · Overall grade and case-file look
+`feat/demo-grade` · Depends on: PR-22, PR-29 · PLAN §23
+
+**Goal:** one letter a CEO reads, plus the detective style.
+- [ ] Overall A–F grade from 5 sub-scores. The weights live in config (Security 30, Performance 20, SEO 20, Privacy 15, Freshness 15).
+- [ ] Case-file styling: "Case #000123", evidence shown as clues, a verdict card per section.
+- [ ] Stack anatomy diagram: Hosting → CDN → Server → Framework → Frontend → Analytics → Payments.
+
+**Done when**
+- [ ] The grade has unit tests.
+- [ ] The report renders the new look on all fixture sites.
+
+### PR-34 · Compare mode and share card
+`feat/demo-compare` · Depends on: PR-33 · PLAN §23
+
+**Goal:** your site vs a competitor, and a link preview worth sharing.
+- [ ] `/compare/[a]/[b]`: side by side, with differences highlighted.
+- [ ] An Open Graph image route that renders the grade card.
+
+**Done when**
+- [ ] The compare page works for any two scanned domains.
+- [ ] A shared link shows the card (checked with a link-preview debugger).
+
+### PR-35 · Demo prep
+`chore/demo` · Depends on: PR-34 · PLAN §23 "5-minute demo script", "Demo-day safety"
+
+**Goal:** a demo that can't fail on the day.
+- [ ] A script that pre-scans the demo sites.
+- [ ] `docs/demo.md` with the 5-minute script.
+- [ ] 👤 Record a backup screen recording.
+
+**Done when**
+- [ ] The demo runs end to end twice in a row without a hiccup.

@@ -1,0 +1,121 @@
+# Glimstack Architecture (living document)
+
+> This file describes **what is built today** and why it differs from the plan. `PLAN.md` is the target design.
+> **Every PR updates this file** (see "How to update"). If this file and the code disagree, the code is right, so fix this file.
+
+**Last updated:** 2026-12-12 by PR-00
+
+---
+
+## How to update (every PR)
+
+1. **Components:** update the status and notes for every component you touched.
+2. **Interfaces, environment and services:** add any new public type, API route, table, env var or external service to its section.
+3. **Decisions:** add a row for any choice PLAN.md doesn't settle, and for any departure from PLAN.md.
+4. **Changelog:** add one row at the top. This is required even for docs-only PRs.
+5. Change **Last updated** above.
+
+Status values: `not started` → `in progress` → `working` (merged and tested) → `live` (deployed or published).
+
+---
+
+## Current state
+
+Docs only. No code, no infrastructure, no accounts yet.
+
+## Components
+
+| Component | Path | Status | Built by | Notes |
+|---|---|---|---|---|
+| Detection engine | `packages/engine` | not started | PR-03 → PR-07 | Pure TS. Fingerprints + matcher + resolver (PLAN §6) |
+| Fingerprint data | `packages/engine/fingerprints` | not started | PR-03 | Pinned copy of enthec/webappanalyzer, GPL-3.0 |
+| URL safety (SSRF guard) | `packages/url-safety` | not started | PR-13 | Shared by web and scanner (D-006) |
+| Chrome extension | `apps/extension` | not started | PR-08 → PR-11 | WXT + React, MV3, on-click mode (PLAN §7) |
+| Database | `supabase/migrations` | not started | PR-12 | 3 tables; `scans` is also the job queue (PLAN §10) |
+| Scanner worker | `apps/scanner` | not started | PR-14 → PR-19, PR-23 | Node + Playwright in Docker on a VPS (PLAN §9) |
+| Web app + API | `apps/web` | not started | PR-20 → PR-22 | Next.js on Vercel (PLAN §8, §11) |
+| CI | `.github/workflows` | not started | PR-02 | typecheck, lint, test, doc gate |
+
+## System diagram
+
+Target shape. Each box shows its status. Change a box when its status changes.
+
+```
+                 ┌─────────────────────────────────┐
+                 │ packages/engine   [not started] │  fingerprints + matcher
+                 │ pure functions, no I/O          │  ONE engine, used twice
+                 └───────┬─────────────────┬───────┘
+                         │                 │
+   ┌─────────────────────▼──┐   ┌──────────▼───────────────────────────┐
+   │ apps/extension         │   │ apps/scanner          [not started]  │
+   │ [not started]          │   │ Node + Playwright, Docker, VPS       │
+   │ runs in user's browser │   │ page, headers, DNS, TLS, RDAP, ...   │
+   │ no server calls        │   │ uses packages/url-safety             │
+   └────────────────────────┘   └──────▲───────────────────┬───────────┘
+                                       │ claim job          │ save report
+   ┌───────────────────────────────────┴───────────────────▼───────────┐
+   │ apps/web: Next.js on Vercel (pages + /api)        [not started]   │
+   │ report pages, scan requests, fair-use limits, Turnstile           │
+   └───────────────────────────────┬───────────────────────────────────┘
+                                   │
+                         ┌─────────▼──────────┐
+                         │ Postgres (Supabase)│  [not started]
+                         │ scans = job queue  │
+                         └────────────────────┘
+```
+
+## Data flow
+
+1. **Extension (no server).** The user clicks the icon. Collectors run in the ISOLATED world and the MAIN world, then build `Signals`. The popup runs `detect(signals, db)` and renders the result.
+2. **Website scan.**
+   - `POST /api/scans` inserts a `queued` row into `scans`.
+   - The scanner claims the row with `FOR UPDATE SKIP LOCKED` and runs the collectors in parallel.
+   - It runs `detect()` and the section builders, then saves the report (JSONB) and updates `domain_technologies`.
+   - `/site/[domain]` polls `GET /api/scans/:id` until the scan is done.
+
+## Key interfaces
+
+Until code exists, PLAN.md is the source for these. Once code exists, replace each pointer with the real signature and its file path.
+
+| Interface | Defined in | Source today |
+|---|---|---|
+| `Signals`, `Detection`, `detect()`, `getProbes()` | `packages/engine/src/types.ts` (PR-04) | PLAN §6 |
+| `Report` (versioned, one entry per section) | `packages/engine/src/report.ts` (PR-14) | PLAN §8 |
+| `normalizeTarget()`, `resolvePublic()`, `safeFetch()` | `packages/url-safety` (PR-13) | PLAN §9 |
+| HTTP API | `apps/web/app/api` (PR-21) | PLAN §11 |
+| Database tables | `supabase/migrations` (PR-12) | PLAN §10 |
+
+## Environment variables and external services
+
+| Name | Used by | Purpose | Added in |
+|---|---|---|---|
+| _none yet_ | | | |
+
+## Decisions
+
+Proposed decisions become Decided when their PR merges. Open decisions need the human (H-10 in the work queue).
+
+| ID | Date | Decision | Why | Status |
+|---|---|---|---|---|
+| D-001 | 2026-12-12 | Product name is **Glimstack**. PLAN.md says "Stacktective". | The repo and README were renamed | Decided. Trademark and domain check still open (H-1) |
+| D-002 | 2026-12-10 | One pure engine, used by both the extension and the scanner | Fix a detection once and it's fixed everywhere (PLAN §5) | Decided |
+| D-003 | 2026-12-10 | No accounts | Removes auth and personal data (PLAN §1) | Decided |
+| D-004 | 2026-12-10 | A Postgres table is the job queue (`SKIP LOCKED`) | No Redis to run (PLAN §5) | Decided |
+| D-005 | 2026-12-12 | One branch and one PR per work-queue card, not one per phase | Smaller PRs that an agent can finish. Departs from PLAN §27 branch map | Decided |
+| D-006 | 2026-12-12 | The SSRF guard lives in a new `packages/url-safety`, shared by web and scanner | Both need URL checks, and PLAN §15 has no place for shared server code | Proposed (PR-13) |
+| D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in PR-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Proposed (PR-07) |
+| D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Proposed (PR-14, PR-18) |
+| D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Proposed (PR-15) |
+| D-010 | — | Engine and extension are open source under GPL-3.0 | Required by the fingerprint license (PLAN §3) | Open: PLAN §22.2 (recommended yes) |
+| D-011 | — | Repo visibility | | Open: PLAN §22.3 (recommended all public) |
+| D-012 | — | The extension's default mode is on-click | No scary install warning (PLAN §7) | Open: PLAN §22.4 (recommended on-click) |
+| D-013 | — | Vibe score wording | | Open: PLAN §22.5 |
+| D-014 | — | Critical security details are shown only to verified owners | Responsible disclosure (PLAN §25) | Open: PLAN §22.6 (recommended owners only) |
+
+## Changelog
+
+Newest first. One row per PR.
+
+| Date | PR | Change |
+|---|---|---|
+| 2026-12-12 | PR-00 | Added CLAUDE.md, AGENTS.md, this file and the work queue. Rewrote README. Added a name banner to PLAN.md. No code. |
