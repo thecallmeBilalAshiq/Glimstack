@@ -17,7 +17,7 @@ or just: **"do the next PR"**.
 - **Parallel work:** cards that don't depend on each other can run at the same time in separate branches. For example, once PR-01 is done, PR-03, PR-08, PR-12, PR-13 and PR-20 can all start.
 - **Status:** `todo` → `in progress` → `in review` → `done`. The agent updates the status in its own PR.
 - **New work found mid-PR:** add a new card (for example PR-05a) instead of making the current PR bigger.
-- **👤 = human task:** accounts, payments, DNS, store submissions. Agents list these and stop.
+- **👤 = human task:** accounts, payments, DNS, decisions and release tags. Agents list these and stop.
 - **Tickets:** every card and 👤 task is a GitHub issue titled `[PR-NN] …` or `[H-N] …`, tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7) with milestones Day 1 and Day 2. A card's PR description says `Closes #<issue>`.
 
 ---
@@ -40,7 +40,7 @@ or just: **"do the next PR"**.
 | PR-08 | Extension scaffold | `feat/extension-scaffold` | PR-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
 | PR-09 | Extension collectors and detection | `feat/extension-collect` | PR-06, PR-08 | todo | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
 | PR-10 | Popup UI | `feat/extension-popup` | PR-09 | todo | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
-| PR-11 | Store release v0.1.0 | `chore/extension-release` | PR-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
+| PR-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | PR-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
 | **Phase 3: Website** | | | | | |
 | PR-12 | Database schema | `feat/db-schema` | PR-01 | todo | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
 | PR-13 | URL safety (SSRF guard) | `feat/url-safety` | PR-01 | todo | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
@@ -76,16 +76,16 @@ or just: **"do the next PR"**.
 
 | ID | Task | Needed before | Issue |
 |---|---|---|---|
-| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | PR-11, PR-20 | [#2](https://github.com/thecallmeBilalAshiq/Glimstack/issues/2) |
-| H-2 | Search the Chrome Web Store for a name clash | PR-11 | [#3](https://github.com/thecallmeBilalAshiq/Glimstack/issues/3) |
+| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | PR-20 | [#2](https://github.com/thecallmeBilalAshiq/Glimstack/issues/2) |
 | H-3 | GitHub: protect `main` (require a PR, require green CI, squash merge only) | right after PR-02 | [#4](https://github.com/thecallmeBilalAshiq/Glimstack/issues/4) |
 | H-4 | Create a Supabase project and add the DB URL and service key as secrets | PR-21 | [#5](https://github.com/thecallmeBilalAshiq/Glimstack/issues/5) |
 | H-5 | Create a Vercel project linked to this repo | PR-20 | [#6](https://github.com/thecallmeBilalAshiq/Glimstack/issues/6) |
 | H-6 | Create Cloudflare Turnstile site and secret keys | PR-21 | [#7](https://github.com/thecallmeBilalAshiq/Glimstack/issues/7) |
-| H-7 | Chrome Web Store developer account ($5 once) | PR-11 | [#8](https://github.com/thecallmeBilalAshiq/Glimstack/issues/8) |
 | H-8 | Rent a 4 GB VPS | PR-23 | [#9](https://github.com/thecallmeBilalAshiq/Glimstack/issues/9) |
 | H-9 | Create a Sentry project (free tier) | PR-23 | [#10](https://github.com/thecallmeBilalAshiq/Glimstack/issues/10) |
 | H-10 | Decide PLAN §22 items. #2 open source and #3 repo visibility: before PR-01. #4 extension mode: before PR-08. #5 vibe wording: before PR-28. #6 who sees critical details: before PR-31. | see each item | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
+
+H-2 (store name search) and H-7 (store developer account) were dropped: the extension ships as a zip, not through the Chrome Web Store (D-015).
 
 ---
 
@@ -280,19 +280,19 @@ or just: **"do the next PR"**.
 - [ ] Checked by hand on 3 sites.
 - [ ] `grep -r "innerHTML" apps/extension/src` finds nothing.
 
-### PR-11 · Store release v0.1.0
-`chore/extension-release` · Depends on: PR-10 · PLAN §7 "Publishing", §14 · needs 👤 H-1, H-2, H-7
+### PR-11 · Release v0.1.0 (zip for manual install)
+`chore/extension-release` · Depends on: PR-10 · PLAN §7 "Distribution" · Decision D-015
 
-**Goal:** the extension is live in the Chrome Web Store.
-- [ ] Privacy policy page saying the extension collects and sends nothing. Host it on GitHub Pages until `/privacy` exists on the website.
-- [ ] `apps/extension/store/listing.md`: single-purpose description and a justification for each permission.
-- [ ] Assets: 128 px icon, 1280×800 screenshots, promo tile.
-- [ ] Tag `v0.1.0` and attach the zip to a GitHub release.
-- [ ] 👤 Submit to the store.
+**Goal:** anyone can download the extension as a zip and install it in Chrome with **Load unpacked**. There is no Chrome Web Store release (future plan, PLAN §19).
+- [ ] `pnpm --filter @glimstack/extension zip` builds `glimstack-<version>.zip`. The version comes from `apps/extension/package.json`.
+- [ ] `.github/workflows/release.yml`: on a `v*` tag, build the zip and attach it to a GitHub release with short release notes.
+- [ ] Check the README "Install the extension" steps (install, update, remove) against the real zip, and fix any difference. Remove the "nothing to download" note.
+- [ ] 👤 Push the tag `v0.1.0` when you're ready to release.
 
 **Done when**
-- [ ] The zip passes store upload validation.
-- [ ] The human has submitted it. The status becomes `done` when the listing is live.
+- [ ] On a fresh Chrome profile, following only the README steps installs the extension, and the popup works on 3 sites.
+- [ ] Install shows no host-permission warning.
+- [ ] The `v0.1.0` GitHub release has the zip attached.
 
 ---
 
@@ -441,7 +441,7 @@ or just: **"do the next PR"**.
 - [ ] Next.js (App Router) in `apps/web`.
 - [ ] Pages:
   - `/`: URL box, example sites, "Get the extension"
-  - `/extension`
+  - `/extension`: download link to the latest release zip, plus the Load unpacked steps from the README
   - `/privacy` and `/terms`
   - `/bot`, which explains the scanner User-Agent
 - [ ] Strong security headers on our own site (CSP, HSTS and others). We grade other sites, so ours should score an A.

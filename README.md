@@ -1,33 +1,48 @@
+<div align="center">
+
 # Glimstack
 
-**Glimstack** is two free tools with no accounts, sign-up, or paid plans:
-- a Chrome extension that shows which technologies any website uses
-- a website that gives a full A–Z report for any URL
+**See what any website is built with.**
 
-> **Status: planning.** No code yet. The build starts with PR-01 in the [work queue](see-this-file-before-start-any-work.md).
+A free Chrome extension and website that detect a site's technology stack and give a full A–Z report.<br>
+No accounts, no sign-up, no paid plans.
 
-## What it will do
+[![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)](see-this-file-before-start-any-work.md)
+[![Chrome: Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](PLAN.md#7-chrome-extension-manifest-v3)
+[![License: GPL-3.0 (planned)](https://img.shields.io/badge/license-GPL--3.0%20%28planned%29-blue)](#license)
 
-- **Chrome extension.** Click the icon on any site to see its stack: CMS, framework, analytics, CDN, payments and more. Each technology shows its version and the **evidence** for the detection. The extension runs entirely in your browser and sends nothing anywhere.
-- **Website.** Paste a URL and get an A–Z report covering:
-  - technologies
-  - hosting and CDN
-  - DNS and email setup
-  - SSL
-  - security headers
-  - SEO
-  - trackers
-  - domain age
-  - a screenshot
-  - stack history
-- **Next round:**
-  - **Vibe score:** how strongly a site looks AI-built
-  - a passive **security check**
-  - **common errors**, each with a fix tip
-  - an overall **A–F grade**
-  - **compare mode**
+</div>
 
-## How it fits together
+> [!NOTE]
+> **Pre-alpha.** The design and the work plan are done. Code starts with PR-01. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
+
+## Features
+
+| | What you get |
+|---|---|
+| **Chrome extension** | Click the icon on any site to see its stack: CMS, framework, analytics, CDN, payments and more. Each technology shows its version and the **evidence** for the detection. Detection runs entirely in your browser and sends nothing anywhere. |
+| **Website report** | Paste a URL for an A–Z report: technologies, hosting and CDN, DNS and email setup, SSL, security headers, SEO, trackers, domain age, a screenshot, and stack history. |
+| **Next round** | **Vibe score** (how strongly a site looks AI-built), a passive **security check**, **common errors** with fix tips, an overall **A–F grade**, and **compare mode**. |
+
+## Install the extension
+
+Glimstack is not in the Chrome Web Store. Each release is a zip you load into Chrome yourself.
+
+> [!IMPORTANT]
+> The first release, `v0.1.0`, ships with PR-11. Until then there is nothing to download.
+
+1. Download `glimstack-<version>.zip` from the [latest release](https://github.com/thecallmeBilalAshiq/Glimstack/releases/latest).
+2. Unzip it into a folder you'll keep. Chrome loads the extension from that folder, and it can't install a `.zip` directly.
+3. Open `chrome://extensions` and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select the unzipped folder.
+5. Pin Glimstack from the puzzle-piece menu, then click its icon on any website.
+
+**Update:** download the new zip, replace the files in the same folder, then click **Reload** on the Glimstack card in `chrome://extensions`. There are no automatic updates.<br>
+**Remove:** click **Remove** on the same card.
+
+Edge, Brave and other Chromium browsers have the same **Load unpacked** option.
+
+## How it works
 
 ```
 packages/engine  ── one pure detection engine, used in two places
@@ -37,62 +52,76 @@ packages/engine  ── one pure detection engine, used in two places
 apps/web (Next.js on Vercel) ──── Postgres (Supabase, also the job queue)
 ```
 
-[REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) has the details and what is actually built today.
+- **One engine.** The extension and the scanner share the same detection code, so a fix lands everywhere at once. It matches pages against the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer).
+- **Extension.** It reads the page you're on, runs the engine locally, and shows the result. Its only network request is the current page's own headers.
+- **Website.** A scan request goes into a Postgres queue. A worker opens the site in a real browser, collects DNS, TLS, domain and page data, and saves the report.
+- **Security first.** Every URL the server fetches passes an SSRF guard, and everything taken from scanned pages is rendered as plain text.
 
-## Docs map
+[REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) records what is built today and every design decision.
 
-| File | What it's for |
-|---|---|
-| [PLAN.md](PLAN.md) | Full product spec and roadmap. It was written under the old name "Stacktective". |
-| [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) | Living architecture: what is built, the decisions made, and a changelog. **Updated in every PR.** |
-| [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | Work queue: all the work split into small PRs, with status and "done when" checks |
-| [CLAUDE.md](CLAUDE.md) / [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
-| [Project board](https://github.com/users/thecallmeBilalAshiq/projects/7) | One GitHub issue per card and 👤 task, with priority, size, phase and the Day 1 / Day 2 milestones |
-
-## Building with an AI agent
-
-Open the repo in Claude Code (or Codex, Cursor and others) and say:
-
-> Read CLAUDE.md, then do **PR-01** from see-this-file-before-start-any-work.md.
-
-After that, say **"do the next PR"**. For each PR, the agent:
-- creates the branch
-- builds only that card's scope and tests it
-- updates `REARCHITECT-PLAN.md` and the card's status
-
-Review and merge each PR before starting the next one that depends on it. Steps marked 👤 (accounts, payments, DNS) are yours to do.
-
-## Tech stack (planned)
+## Tech stack
 
 | Part | Choice |
 |---|---|
-| Language | TypeScript (strict) everywhere |
+| Language | TypeScript (strict) |
 | Monorepo | pnpm workspaces |
 | Extension | WXT + React, Manifest V3 |
-| Web + API | Next.js on Vercel |
+| Web and API | Next.js on Vercel |
 | Database and queue | Supabase Postgres |
-| Scanner | Node + Playwright in Docker on a small VPS |
-| Tests, lint | Vitest, Biome |
-| Bot check, errors | Cloudflare Turnstile, Sentry |
+| Scanner | Node + Playwright in Docker on a VPS |
+| Tests and lint | Vitest, Biome |
+| Bot check and errors | Cloudflare Turnstile, Sentry |
 
-## Develop
+## Roadmap
 
-Commands arrive with PR-01 (monorepo skeleton). Until then there is nothing to install.
+| Phase | Scope |
+|---|---|
+| 0 · Setup | Monorepo, CI, repo guardrails |
+| 1 · Detection engine | Fingerprints, pattern parser, matchers, golden tests on 20 real sites |
+| 2 · Extension | Page collectors, popup, `v0.1.0` zip release |
+| 3 · Website | Scanner worker, SSRF guard, scan API, A–Z report page |
+| 4 · Growth | Opt-in auto-detect mode, technology pages, extra report sections |
+| 5 · Vibe score | How strongly a site looks AI-built, with the clues shown |
+| 6 · Security check | Passive checks, vulnerable libraries, owner verification |
+| 7 · Common errors | Broken links, console errors, accessibility, fix tips |
+| 8 · Demo kit | Overall A–F grade, compare mode, share card |
+
+**Future plans:** publishing to the Chrome Web Store (which adds automatic updates) and a Firefox build. See [PLAN.md §19](PLAN.md#19-future-plans-and-ideas-for-later).
+
+## Documentation
+
+| File | Purpose |
+|---|---|
+| [PLAN.md](PLAN.md) | Full product spec. Written under the old name "Stacktective". |
+| [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) | Living architecture: what is built, decisions, changelog. Updated in every PR. |
+| [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | Work queue: every PR as a card with tasks and "done when" checks |
+| [CLAUDE.md](CLAUDE.md) · [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
+
+## Development
+
+Setup commands arrive with PR-01 (monorepo skeleton). Until then there is nothing to install.
+
+The work is split into small PRs that an AI coding agent (Claude Code, Codex, Cursor) can build one at a time:
+
+> Read CLAUDE.md, then do **PR-01** from see-this-file-before-start-any-work.md.
+
+After that, ask for **"the next PR"**. Review and merge each PR before starting one that depends on it. Steps marked 👤 (accounts, DNS, decisions, release tags) are done by a person.
 
 ## Contributing
 
-- `main` always works.
-- Every change goes on its own branch through a PR with green CI, then gets squash-merged.
+- `main` always works. Every change goes on its own branch and merges through a PR with green CI.
+- One work-queue card per PR. The PR description says `Closes #<issue>`.
 - Commit messages: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
+- Questions and ideas go in [Discussions](https://github.com/thecallmeBilalAshiq/Glimstack/discussions).
 
 ## Privacy
 
-- **Extension:** detection runs on your computer and nothing is sent anywhere.
+- **Extension:** detection runs on your computer, and nothing is sent anywhere.
 - **Website:** no accounts and no cookies needed. IP addresses are stored only as salted hashes, and only to enforce the daily scan limit.
-- No data about people is collected.
+- Glimstack collects company-level data only, never data about people.
 
 ## License
 
-The plan is GPL-3.0 for the engine and extension, because they bundle the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer). This is not final until decided (PLAN.md §22).
+The engine and extension are planned as **GPL-3.0**, because they bundle the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer). This becomes final once [PLAN.md §22](PLAN.md#22-decisions-you-need-to-make) is decided.
 
-Glimstack is not affiliated with Wappalyzer.
+Glimstack is an independent project and is not affiliated with Wappalyzer.

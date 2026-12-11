@@ -3,7 +3,7 @@
 > This file describes **what is built today** and why it differs from the plan. `PLAN.md` is the target design.
 > **Every PR updates this file** (see "How to update"). If this file and the code disagree, the code is right, so fix this file.
 
-**Last updated:** 2026-12-12 by PR-00 follow-up (ticket links)
+**Last updated:** 2026-12-12 by docs: zip-only extension distribution
 
 ---
 
@@ -30,7 +30,7 @@ Docs only. No code, no infrastructure, no accounts yet.
 | Detection engine | `packages/engine` | not started | PR-03 → PR-07 | Pure TS. Fingerprints + matcher + resolver (PLAN §6) |
 | Fingerprint data | `packages/engine/fingerprints` | not started | PR-03 | Pinned copy of enthec/webappanalyzer, GPL-3.0 |
 | URL safety (SSRF guard) | `packages/url-safety` | not started | PR-13 | Shared by web and scanner (D-006) |
-| Chrome extension | `apps/extension` | not started | PR-08 → PR-11 | WXT + React, MV3, on-click mode (PLAN §7) |
+| Chrome extension | `apps/extension` | not started | PR-08 → PR-11 | WXT + React, MV3, on-click mode (PLAN §7). Ships as a release zip for Load unpacked (D-015) |
 | Database | `supabase/migrations` | not started | PR-12 | 3 tables; `scans` is also the job queue (PLAN §10) |
 | Scanner worker | `apps/scanner` | not started | PR-14 → PR-19, PR-23 | Node + Playwright in Docker on a VPS (PLAN §9) |
 | Web app + API | `apps/web` | not started | PR-20 → PR-22 | Next.js on Vercel (PLAN §8, §11) |
@@ -106,6 +106,7 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in PR-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Proposed (PR-07) |
 | D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Proposed (PR-14, PR-18) |
 | D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Proposed (PR-15) |
+| D-015 | 2026-12-12 | The extension ships as a zip on GitHub Releases, installed with **Load unpacked**. No Chrome Web Store for now. | Owner's choice: no store account or review wait, and releases go out right away. Departs from PLAN §7 "Publishing". Store publishing moved to PLAN §19. | Decided |
 | D-010 | — | Engine and extension are open source under GPL-3.0 | Required by the fingerprint license (PLAN §3) | Open: PLAN §22.2 (recommended yes) |
 | D-011 | — | Repo visibility | | Open: PLAN §22.3 (recommended all public) |
 | D-012 | — | The extension's default mode is on-click | No scary install warning (PLAN §7) | Open: PLAN §22.4 (recommended on-click) |
@@ -118,5 +119,6 @@ Newest first. One row per PR.
 
 | Date | PR | Change |
 |---|---|---|
+| 2026-12-12 | docs: zip distribution | Dropped the Chrome Web Store release (D-015). PR-11 is now a zip release with install steps. Removed H-2 and H-7 (issues #3 and #8 closed as not planned). Store publishing listed under future plans (PLAN §19). README rewritten. |
 | 2026-12-12 | PR-00 follow-up | Created 45 GitHub issues (35 PR cards #12–#46, 10 👤 tasks #2–#11) with milestones Day 1 and Day 2 and native blocked-by links. Added the Issue column to the work queue. Project board linked in README. |
 | 2026-12-12 | PR-00 | Added CLAUDE.md, AGENTS.md, this file and the work queue. Rewrote README. Added a name banner to PLAN.md. No code. |
