@@ -47,6 +47,7 @@ apps/web (Next.js on Vercel) ──── Postgres (Supabase, also the job queue
 | [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) | Living architecture: what is built, the decisions made, and a changelog. **Updated in every PR.** |
 | [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | Work queue: all the work split into small PRs, with status and "done when" checks |
 | [CLAUDE.md](CLAUDE.md) / [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
+| [Project board](https://github.com/users/thecallmeBilalAshiq/projects/7) | One GitHub issue per card and 👤 task, with priority, size, phase and the Day 1 / Day 2 milestones |
 
 ## Building with an AI agent
 

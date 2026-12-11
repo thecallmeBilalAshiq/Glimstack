@@ -24,7 +24,7 @@ Glimstack is two free products with no accounts: a Chrome extension that detects
    - Any choice that PLAN.md doesn't settle, or any departure from PLAN.md: add a row to Decisions.
    - Add one Changelog row.
 6. **Update `README.md`** when setup, commands, or user-facing behavior change.
-7. **Update the card.** Tick its tasks, set status `in review`, and link the PR. Status becomes `done` after merge.
+7. **Update the card.** Tick its tasks, set status `in review`, and link the PR. The PR description says `Closes #<issue>`, using the card's ticket from the Issue column. Status becomes `done` after merge.
 8. **Hand over 👤 tasks.** Accounts, payments, DNS, and store submissions belong to the human. List them clearly and stop.
 
 **Done** means every Done-when item on the card is checked **and verified**: you ran the command, saw the test pass, or checked the page. Write down how you verified each one in the PR description.

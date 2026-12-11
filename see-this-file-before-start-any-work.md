@@ -18,80 +18,81 @@ or just: **"do the next PR"**.
 - **Status:** `todo` → `in progress` → `in review` → `done`. The agent updates the status in its own PR.
 - **New work found mid-PR:** add a new card (for example PR-05a) instead of making the current PR bigger.
 - **👤 = human task:** accounts, payments, DNS, store submissions. Agents list these and stop.
+- **Tickets:** every card and 👤 task is a GitHub issue titled `[PR-NN] …` or `[H-N] …`, tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7) with milestones Day 1 and Day 2. A card's PR description says `Closes #<issue>`.
 
 ---
 
 ## Status board
 
-| PR | Title | Branch | Depends on | Status |
-|---|---|---|---|---|
-| **Phase 0: Setup** | | | | |
-| PR-00 | Docs and agent setup | `docs/agent-setup` | — | in review |
-| PR-01 | Monorepo skeleton | `chore/monorepo` | PR-00 | todo |
-| PR-02 | CI and repo guardrails | `chore/ci` | PR-01 | todo |
-| **Phase 1: Detection engine** | | | | |
-| PR-03 | Fingerprint updater | `feat/fingerprints` | PR-01 | todo |
-| PR-04 | Engine types and pattern parser | `feat/engine-patterns` | PR-03 | todo |
-| PR-05 | Matchers and `getProbes` | `feat/engine-match` | PR-04 | todo |
-| PR-06 | Resolver and `detect()` | `feat/engine-resolve` | PR-05 | todo |
-| PR-07 | Fixture recorder and golden tests | `test/engine-fixtures` | PR-06 | todo |
-| **Phase 2: Extension** | | | | |
-| PR-08 | Extension scaffold | `feat/extension-scaffold` | PR-01 | todo |
-| PR-09 | Extension collectors and detection | `feat/extension-collect` | PR-06, PR-08 | todo |
-| PR-10 | Popup UI | `feat/extension-popup` | PR-09 | todo |
-| PR-11 | Store release v0.1.0 | `chore/extension-release` | PR-10 | todo |
-| **Phase 3: Website** | | | | |
-| PR-12 | Database schema | `feat/db-schema` | PR-01 | todo |
-| PR-13 | URL safety (SSRF guard) | `feat/url-safety` | PR-01 | todo |
-| PR-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | PR-12 | todo |
-| PR-15 | Page collector (Playwright) | `feat/scanner-page` | PR-07, PR-13, PR-14 | todo |
-| PR-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | PR-13, PR-14 | todo |
-| PR-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | PR-16 | todo |
-| PR-18 | Report sections H, I, J, K | `feat/report-sections` | PR-15, PR-17 | todo |
-| PR-19 | Save report and stack history | `feat/scanner-save` | PR-15 | todo |
-| PR-20 | Web app scaffold | `feat/web-scaffold` | PR-01 | todo |
-| PR-21 | Scan API | `feat/scan-api` | PR-12, PR-13, PR-20 | todo |
-| PR-22 | Report page `/site/[domain]` | `feat/report-page` | PR-18, PR-19, PR-21 | todo |
-| PR-23 | Scanner deploy and ops | `chore/scanner-deploy` | PR-18, PR-19 | todo |
-| **Phase 4: Growth** | | | | |
-| PR-24 | Extension auto-detect mode | `feat/auto-detect` | PR-10 | todo |
-| PR-25 | Technology and category pages, sitemap | `feat/tech-pages` | PR-22 | todo |
-| PR-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | PR-22 | todo |
-| **Phase 5: Vibe score** | | | | |
-| PR-27 | Vibe scorer and labelled test set | `feat/vibe-score` | PR-07 | todo |
-| PR-28 | Vibe score in popup and report | `feat/vibe-ui` | PR-27, PR-10, PR-22 | todo |
-| **Phase 6: Security check** | | | | |
-| PR-29 | Passive security checks and secret masking | `feat/security-secrets` | PR-18, PR-19, PR-22 | todo |
-| PR-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | PR-29 | todo |
-| PR-31 | Owner verification by DNS TXT | `feat/owner-verify` | PR-29 | todo |
-| **Phase 7: Common errors** | | | | |
-| PR-32 | Common errors and fix tips | `feat/common-errors` | PR-15, PR-22 | todo |
-| **Phase 8: Demo kit** | | | | |
-| PR-33 | Overall grade and case-file look | `feat/demo-grade` | PR-22, PR-29 | todo |
-| PR-34 | Compare mode and share card | `feat/demo-compare` | PR-33 | todo |
-| PR-35 | Demo prep | `chore/demo` | PR-34 | todo |
+| PR | Title | Branch | Depends on | Status | Issue |
+|---|---|---|---|---|---|
+| **Phase 0: Setup** | | | | | |
+| PR-00 | Docs and agent setup | `docs/agent-setup` | — | done | [PR #1](https://github.com/thecallmeBilalAshiq/Glimstack/pull/1) |
+| PR-01 | Monorepo skeleton | `chore/monorepo` | PR-00 | todo | [#12](https://github.com/thecallmeBilalAshiq/Glimstack/issues/12) |
+| PR-02 | CI and repo guardrails | `chore/ci` | PR-01 | todo | [#13](https://github.com/thecallmeBilalAshiq/Glimstack/issues/13) |
+| **Phase 1: Detection engine** | | | | | |
+| PR-03 | Fingerprint updater | `feat/fingerprints` | PR-01 | todo | [#14](https://github.com/thecallmeBilalAshiq/Glimstack/issues/14) |
+| PR-04 | Engine types and pattern parser | `feat/engine-patterns` | PR-03 | todo | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
+| PR-05 | Matchers and `getProbes` | `feat/engine-match` | PR-04 | todo | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
+| PR-06 | Resolver and `detect()` | `feat/engine-resolve` | PR-05 | todo | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
+| PR-07 | Fixture recorder and golden tests | `test/engine-fixtures` | PR-06 | todo | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
+| **Phase 2: Extension** | | | | | |
+| PR-08 | Extension scaffold | `feat/extension-scaffold` | PR-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
+| PR-09 | Extension collectors and detection | `feat/extension-collect` | PR-06, PR-08 | todo | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
+| PR-10 | Popup UI | `feat/extension-popup` | PR-09 | todo | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
+| PR-11 | Store release v0.1.0 | `chore/extension-release` | PR-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
+| **Phase 3: Website** | | | | | |
+| PR-12 | Database schema | `feat/db-schema` | PR-01 | todo | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
+| PR-13 | URL safety (SSRF guard) | `feat/url-safety` | PR-01 | todo | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
+| PR-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | PR-12 | todo | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
+| PR-15 | Page collector (Playwright) | `feat/scanner-page` | PR-07, PR-13, PR-14 | todo | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
+| PR-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | PR-13, PR-14 | todo | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
+| PR-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | PR-16 | todo | [#28](https://github.com/thecallmeBilalAshiq/Glimstack/issues/28) |
+| PR-18 | Report sections H, I, J, K | `feat/report-sections` | PR-15, PR-17 | todo | [#29](https://github.com/thecallmeBilalAshiq/Glimstack/issues/29) |
+| PR-19 | Save report and stack history | `feat/scanner-save` | PR-15 | todo | [#30](https://github.com/thecallmeBilalAshiq/Glimstack/issues/30) |
+| PR-20 | Web app scaffold | `feat/web-scaffold` | PR-01 | todo | [#31](https://github.com/thecallmeBilalAshiq/Glimstack/issues/31) |
+| PR-21 | Scan API | `feat/scan-api` | PR-12, PR-13, PR-20 | todo | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
+| PR-22 | Report page `/site/[domain]` | `feat/report-page` | PR-18, PR-19, PR-21 | todo | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
+| PR-23 | Scanner deploy and ops | `chore/scanner-deploy` | PR-18, PR-19 | todo | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
+| **Phase 4: Growth** | | | | | |
+| PR-24 | Extension auto-detect mode | `feat/auto-detect` | PR-10 | todo | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
+| PR-25 | Technology and category pages, sitemap | `feat/tech-pages` | PR-22 | todo | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
+| PR-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | PR-22 | todo | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
+| **Phase 5: Vibe score** | | | | | |
+| PR-27 | Vibe scorer and labelled test set | `feat/vibe-score` | PR-07 | todo | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
+| PR-28 | Vibe score in popup and report | `feat/vibe-ui` | PR-27, PR-10, PR-22 | todo | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
+| **Phase 6: Security check** | | | | | |
+| PR-29 | Passive security checks and secret masking | `feat/security-secrets` | PR-18, PR-19, PR-22 | todo | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
+| PR-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | PR-29 | todo | [#41](https://github.com/thecallmeBilalAshiq/Glimstack/issues/41) |
+| PR-31 | Owner verification by DNS TXT | `feat/owner-verify` | PR-29 | todo | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
+| **Phase 7: Common errors** | | | | | |
+| PR-32 | Common errors and fix tips | `feat/common-errors` | PR-15, PR-22 | todo | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
+| **Phase 8: Demo kit** | | | | | |
+| PR-33 | Overall grade and case-file look | `feat/demo-grade` | PR-22, PR-29 | todo | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
+| PR-34 | Compare mode and share card | `feat/demo-compare` | PR-33 | todo | [#45](https://github.com/thecallmeBilalAshiq/Glimstack/issues/45) |
+| PR-35 | Demo prep | `chore/demo` | PR-34 | todo | [#46](https://github.com/thecallmeBilalAshiq/Glimstack/issues/46) |
 
 ## 👤 Human tasks
 
-| ID | Task | Needed before |
-|---|---|---|
-| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | PR-11, PR-20 |
-| H-2 | Search the Chrome Web Store for a name clash | PR-11 |
-| H-3 | GitHub: protect `main` (require a PR, require green CI, squash merge only) | right after PR-02 |
-| H-4 | Create a Supabase project and add the DB URL and service key as secrets | PR-21 |
-| H-5 | Create a Vercel project linked to this repo | PR-20 |
-| H-6 | Create Cloudflare Turnstile site and secret keys | PR-21 |
-| H-7 | Chrome Web Store developer account ($5 once) | PR-11 |
-| H-8 | Rent a 4 GB VPS | PR-23 |
-| H-9 | Create a Sentry project (free tier) | PR-23 |
-| H-10 | Decide PLAN §22 items. #2 open source and #3 repo visibility: before PR-01. #4 extension mode: before PR-08. #5 vibe wording: before PR-28. #6 who sees critical details: before PR-31. | see each item |
+| ID | Task | Needed before | Issue |
+|---|---|---|---|
+| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | PR-11, PR-20 | [#2](https://github.com/thecallmeBilalAshiq/Glimstack/issues/2) |
+| H-2 | Search the Chrome Web Store for a name clash | PR-11 | [#3](https://github.com/thecallmeBilalAshiq/Glimstack/issues/3) |
+| H-3 | GitHub: protect `main` (require a PR, require green CI, squash merge only) | right after PR-02 | [#4](https://github.com/thecallmeBilalAshiq/Glimstack/issues/4) |
+| H-4 | Create a Supabase project and add the DB URL and service key as secrets | PR-21 | [#5](https://github.com/thecallmeBilalAshiq/Glimstack/issues/5) |
+| H-5 | Create a Vercel project linked to this repo | PR-20 | [#6](https://github.com/thecallmeBilalAshiq/Glimstack/issues/6) |
+| H-6 | Create Cloudflare Turnstile site and secret keys | PR-21 | [#7](https://github.com/thecallmeBilalAshiq/Glimstack/issues/7) |
+| H-7 | Chrome Web Store developer account ($5 once) | PR-11 | [#8](https://github.com/thecallmeBilalAshiq/Glimstack/issues/8) |
+| H-8 | Rent a 4 GB VPS | PR-23 | [#9](https://github.com/thecallmeBilalAshiq/Glimstack/issues/9) |
+| H-9 | Create a Sentry project (free tier) | PR-23 | [#10](https://github.com/thecallmeBilalAshiq/Glimstack/issues/10) |
+| H-10 | Decide PLAN §22 items. #2 open source and #3 repo visibility: before PR-01. #4 extension mode: before PR-08. #5 vibe wording: before PR-28. #6 who sees critical details: before PR-31. | see each item | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
 
 ---
 
 # Phase 0: Setup
 
 ### PR-00 · Docs and agent setup
-`docs/agent-setup` · Depends on: none · Status: in review
+`docs/agent-setup` · Depends on: none · Status: done (PR #1)
 
 **Goal:** give any agent the rules, the architecture record and this work queue.
 - [x] `CLAUDE.md` (agent rules), `AGENTS.md` (points other agents to it)
@@ -99,7 +100,7 @@ or just: **"do the next PR"**.
 - [x] This work queue
 - [x] README rewritten; name banner added to PLAN.md
 
-**Done when:** merged to `main`.
+**Done when:** merged to `main`. ✅ Merged 2026-12-12.
 
 ### PR-01 · Monorepo skeleton
 `chore/monorepo` · Depends on: PR-00 · PLAN §15 · needs H-10 #2, #3
