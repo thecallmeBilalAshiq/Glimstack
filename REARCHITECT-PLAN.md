@@ -3,7 +3,7 @@
 > This file describes **what is built today** and why it differs from the plan. `PLAN.md` is the target design.
 > **Every PR updates this file** (see "How to update"). If this file and the code disagree, the code is right, so fix this file.
 
-**Last updated:** 2026-12-12 by PR-00
+**Last updated:** 2026-12-12 by PR-00 follow-up (ticket links)
 
 ---
 
@@ -118,4 +118,5 @@ Newest first. One row per PR.
 
 | Date | PR | Change |
 |---|---|---|
+| 2026-12-12 | PR-00 follow-up | Created 45 GitHub issues (35 PR cards #12–#46, 10 👤 tasks #2–#11) with milestones Day 1 and Day 2 and native blocked-by links. Added the Issue column to the work queue. Project board linked in README. |
 | 2026-12-12 | PR-00 | Added CLAUDE.md, AGENTS.md, this file and the work queue. Rewrote README. Added a name banner to PLAN.md. No code. |
