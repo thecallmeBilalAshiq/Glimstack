@@ -1,6 +1,8 @@
 # Work queue: read this before starting any work
 
-This file lists all Glimstack work as small PRs, in build order. **One card = one branch = one PR.**
+This file lists all Glimstack work as small cards, in build order. **One card = one branch = one pull request.**
+
+**Card IDs are `GS-NN`** (GS = Glimstack). They are not pull request numbers: a real pull request is written `PR #53`, and an issue `#12`.
 - The rules for doing a card are in `CLAUDE.md` (Workflow).
 - Spec details are in `PLAN.md`. Each card cites the sections it needs as §N.
 - What is already built is recorded in `REARCHITECT-PLAN.md`.
@@ -9,81 +11,81 @@ This file lists all Glimstack work as small PRs, in build order. **One card = on
 
 Tell your agent (Claude Code, Codex, Cursor and others):
 
-> Read CLAUDE.md, then do **PR-04** from see-this-file-before-start-any-work.md.
+> Read CLAUDE.md, then do **GS-04** from see-this-file-before-start-any-work.md.
 
-or just: **"do the next PR"**.
+or just: **"do the next card"**.
 
-- **Next PR:** the first `todo` card whose `Depends on` cards are all `done`.
-- **Parallel work:** cards that don't depend on each other can run at the same time in separate branches. For example, once PR-01 is done, PR-03, PR-08, PR-12, PR-13 and PR-20 can all start.
+- **Next card:** the first `todo` card whose `Depends on` cards are all `done`.
+- **Parallel work:** cards that don't depend on each other can run at the same time in separate branches. For example, once GS-01 is done, GS-03, GS-08, GS-12, GS-13 and GS-20 can all start.
 - **Status:** `todo` → `in progress` → `in review` → `done`. The agent updates the status in its own PR.
-- **New work found mid-PR:** add a new card (for example PR-05a) instead of making the current PR bigger.
+- **New work found mid-PR:** add a new card (for example GS-05a) instead of making the current PR bigger.
 - **👤 = human task:** accounts, payments, DNS, decisions and release tags. Agents list these and stop.
-- **Tickets:** every card and 👤 task is a GitHub issue titled `[PR-NN] …` or `[H-N] …`, tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7) with milestones Day 1 and Day 2. A card's PR description says `Closes #<issue>`.
+- **Tickets:** every card and 👤 task is a GitHub issue titled `[GS-NN] …` or `[H-N] …`, tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7) with milestones Day 1 and Day 2. A card's PR description says `Closes #<issue>`.
 
 ---
 
 ## Status board
 
-| PR | Title | Branch | Depends on | Status | Issue |
+| Card | Title | Branch | Depends on | Status | Issue |
 |---|---|---|---|---|---|
 | **Phase 0: Setup** | | | | | |
-| PR-00 | Docs and agent setup | `docs/agent-setup` | — | done | [PR #1](https://github.com/thecallmeBilalAshiq/Glimstack/pull/1) |
-| PR-01 | Monorepo skeleton | `chore/monorepo` | PR-00 | in review | [#12](https://github.com/thecallmeBilalAshiq/Glimstack/issues/12) |
-| PR-02 | CI and repo guardrails | `chore/ci` | PR-01 | todo | [#13](https://github.com/thecallmeBilalAshiq/Glimstack/issues/13) |
+| GS-00 | Docs and agent setup | `docs/agent-setup` | — | done | [PR #1](https://github.com/thecallmeBilalAshiq/Glimstack/pull/1) |
+| GS-01 | Monorepo skeleton | `chore/monorepo` | GS-00 | in review | [#12](https://github.com/thecallmeBilalAshiq/Glimstack/issues/12) |
+| GS-02 | CI and repo guardrails | `chore/ci` | GS-01 | todo | [#13](https://github.com/thecallmeBilalAshiq/Glimstack/issues/13) |
 | **Phase 1: Detection engine** | | | | | |
-| PR-03 | Fingerprint updater | `feat/fingerprints` | PR-01 | todo | [#14](https://github.com/thecallmeBilalAshiq/Glimstack/issues/14) |
-| PR-04 | Engine types and pattern parser | `feat/engine-patterns` | PR-03 | todo | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
-| PR-05 | Matchers and `getProbes` | `feat/engine-match` | PR-04 | todo | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
-| PR-06 | Resolver and `detect()` | `feat/engine-resolve` | PR-05 | todo | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
-| PR-07 | Fixture recorder and golden tests | `test/engine-fixtures` | PR-06 | todo | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
+| GS-03 | Fingerprint updater | `feat/fingerprints` | GS-01 | todo | [#14](https://github.com/thecallmeBilalAshiq/Glimstack/issues/14) |
+| GS-04 | Engine types and pattern parser | `feat/engine-patterns` | GS-03 | todo | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
+| GS-05 | Matchers and `getProbes` | `feat/engine-match` | GS-04 | todo | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
+| GS-06 | Resolver and `detect()` | `feat/engine-resolve` | GS-05 | todo | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
+| GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | todo | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
 | **Phase 2: Extension** | | | | | |
-| PR-08 | Extension scaffold | `feat/extension-scaffold` | PR-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
-| PR-09 | Extension collectors and detection | `feat/extension-collect` | PR-06, PR-08 | todo | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
-| PR-10 | Popup UI | `feat/extension-popup` | PR-09 | todo | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
-| PR-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | PR-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
+| GS-08 | Extension scaffold | `feat/extension-scaffold` | GS-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
+| GS-09 | Extension collectors and detection | `feat/extension-collect` | GS-06, GS-08 | todo | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
+| GS-10 | Popup UI | `feat/extension-popup` | GS-09 | todo | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
+| GS-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | GS-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
 | **Phase 3: Website** | | | | | |
-| PR-12 | Database schema | `feat/db-schema` | PR-01 | todo | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
-| PR-13 | URL safety (SSRF guard) | `feat/url-safety` | PR-01 | todo | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
-| PR-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | PR-12 | todo | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
-| PR-15 | Page collector (Playwright) | `feat/scanner-page` | PR-07, PR-13, PR-14 | todo | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
-| PR-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | PR-13, PR-14 | todo | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
-| PR-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | PR-16 | todo | [#28](https://github.com/thecallmeBilalAshiq/Glimstack/issues/28) |
-| PR-18 | Report sections H, I, J, K | `feat/report-sections` | PR-15, PR-17 | todo | [#29](https://github.com/thecallmeBilalAshiq/Glimstack/issues/29) |
-| PR-19 | Save report and stack history | `feat/scanner-save` | PR-15 | todo | [#30](https://github.com/thecallmeBilalAshiq/Glimstack/issues/30) |
-| PR-20 | Web app scaffold | `feat/web-scaffold` | PR-01 | todo | [#31](https://github.com/thecallmeBilalAshiq/Glimstack/issues/31) |
-| PR-21 | Scan API | `feat/scan-api` | PR-12, PR-13, PR-20 | todo | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
-| PR-22 | Report page `/site/[domain]` | `feat/report-page` | PR-18, PR-19, PR-21 | todo | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
-| PR-23 | Scanner deploy and ops | `chore/scanner-deploy` | PR-18, PR-19 | todo | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
+| GS-12 | Database schema | `feat/db-schema` | GS-01 | todo | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
+| GS-13 | URL safety (SSRF guard) | `feat/url-safety` | GS-01 | todo | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
+| GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | todo | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
+| GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | todo | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
+| GS-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | GS-13, GS-14 | todo | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
+| GS-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | GS-16 | todo | [#28](https://github.com/thecallmeBilalAshiq/Glimstack/issues/28) |
+| GS-18 | Report sections H, I, J, K | `feat/report-sections` | GS-15, GS-17 | todo | [#29](https://github.com/thecallmeBilalAshiq/Glimstack/issues/29) |
+| GS-19 | Save report and stack history | `feat/scanner-save` | GS-15 | todo | [#30](https://github.com/thecallmeBilalAshiq/Glimstack/issues/30) |
+| GS-20 | Web app scaffold | `feat/web-scaffold` | GS-01 | todo | [#31](https://github.com/thecallmeBilalAshiq/Glimstack/issues/31) |
+| GS-21 | Scan API | `feat/scan-api` | GS-12, GS-13, GS-20 | todo | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
+| GS-22 | Report page `/site/[domain]` | `feat/report-page` | GS-18, GS-19, GS-21 | todo | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
+| GS-23 | Scanner deploy and ops | `chore/scanner-deploy` | GS-18, GS-19 | todo | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
 | **Phase 4: Growth** | | | | | |
-| PR-24 | Extension auto-detect mode | `feat/auto-detect` | PR-10 | todo | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
-| PR-25 | Technology and category pages, sitemap | `feat/tech-pages` | PR-22 | todo | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
-| PR-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | PR-22 | todo | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
+| GS-24 | Extension auto-detect mode | `feat/auto-detect` | GS-10 | todo | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
+| GS-25 | Technology and category pages, sitemap | `feat/tech-pages` | GS-22 | todo | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
+| GS-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | GS-22 | todo | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
 | **Phase 5: Vibe score** | | | | | |
-| PR-27 | Vibe scorer and labelled test set | `feat/vibe-score` | PR-07 | todo | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
-| PR-28 | Vibe score in popup and report | `feat/vibe-ui` | PR-27, PR-10, PR-22 | todo | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
+| GS-27 | Vibe scorer and labelled test set | `feat/vibe-score` | GS-07 | todo | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
+| GS-28 | Vibe score in popup and report | `feat/vibe-ui` | GS-27, GS-10, GS-22 | todo | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
 | **Phase 6: Security check** | | | | | |
-| PR-29 | Passive security checks and secret masking | `feat/security-secrets` | PR-18, PR-19, PR-22 | todo | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
-| PR-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | PR-29 | todo | [#41](https://github.com/thecallmeBilalAshiq/Glimstack/issues/41) |
-| PR-31 | Owner verification by DNS TXT | `feat/owner-verify` | PR-29 | todo | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
+| GS-29 | Passive security checks and secret masking | `feat/security-secrets` | GS-18, GS-19, GS-22 | todo | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
+| GS-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | GS-29 | todo | [#41](https://github.com/thecallmeBilalAshiq/Glimstack/issues/41) |
+| GS-31 | Owner verification by DNS TXT | `feat/owner-verify` | GS-29 | todo | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
 | **Phase 7: Common errors** | | | | | |
-| PR-32 | Common errors and fix tips | `feat/common-errors` | PR-15, PR-22 | todo | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
+| GS-32 | Common errors and fix tips | `feat/common-errors` | GS-15, GS-22 | todo | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
 | **Phase 8: Demo kit** | | | | | |
-| PR-33 | Overall grade and case-file look | `feat/demo-grade` | PR-22, PR-29 | todo | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
-| PR-34 | Compare mode and share card | `feat/demo-compare` | PR-33 | todo | [#45](https://github.com/thecallmeBilalAshiq/Glimstack/issues/45) |
-| PR-35 | Demo prep | `chore/demo` | PR-34 | todo | [#46](https://github.com/thecallmeBilalAshiq/Glimstack/issues/46) |
+| GS-33 | Overall grade and case-file look | `feat/demo-grade` | GS-22, GS-29 | todo | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
+| GS-34 | Compare mode and share card | `feat/demo-compare` | GS-33 | todo | [#45](https://github.com/thecallmeBilalAshiq/Glimstack/issues/45) |
+| GS-35 | Demo prep | `chore/demo` | GS-34 | todo | [#46](https://github.com/thecallmeBilalAshiq/Glimstack/issues/46) |
 
 ## 👤 Human tasks
 
 | ID | Task | Needed before | Issue |
 |---|---|---|---|
-| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | PR-20 | [#2](https://github.com/thecallmeBilalAshiq/Glimstack/issues/2) |
-| H-3 | GitHub: protect `main` (require a PR, require green CI, squash merge only) | right after PR-02 | [#4](https://github.com/thecallmeBilalAshiq/Glimstack/issues/4) |
-| H-4 | Create a Supabase project and add the DB URL and service key as secrets | PR-21 | [#5](https://github.com/thecallmeBilalAshiq/Glimstack/issues/5) |
-| H-5 | Create a Vercel project linked to this repo | PR-20 | [#6](https://github.com/thecallmeBilalAshiq/Glimstack/issues/6) |
-| H-6 | Create Cloudflare Turnstile site and secret keys | PR-21 | [#7](https://github.com/thecallmeBilalAshiq/Glimstack/issues/7) |
-| H-8 | Rent a 4 GB VPS | PR-23 | [#9](https://github.com/thecallmeBilalAshiq/Glimstack/issues/9) |
-| H-9 | Create a Sentry project (free tier) | PR-23 | [#10](https://github.com/thecallmeBilalAshiq/Glimstack/issues/10) |
-| H-10 | Decide PLAN §22 items. ~~#2 open source and #3 repo visibility~~: decided 2026-12-12, all public under GPL-3.0 (D-010, D-011). #4 extension mode: before PR-08. #5 vibe wording: before PR-28. #6 who sees critical details: before PR-31. | see each item | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
+| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | GS-20 | [#2](https://github.com/thecallmeBilalAshiq/Glimstack/issues/2) |
+| H-3 | GitHub: protect `main` (require a PR, require green CI, squash merge only) | right after GS-02 | [#4](https://github.com/thecallmeBilalAshiq/Glimstack/issues/4) |
+| H-4 | Create a Supabase project and add the DB URL and service key as secrets | GS-21 | [#5](https://github.com/thecallmeBilalAshiq/Glimstack/issues/5) |
+| H-5 | Create a Vercel project linked to this repo | GS-20 | [#6](https://github.com/thecallmeBilalAshiq/Glimstack/issues/6) |
+| H-6 | Create Cloudflare Turnstile site and secret keys | GS-21 | [#7](https://github.com/thecallmeBilalAshiq/Glimstack/issues/7) |
+| H-8 | Rent a 4 GB VPS | GS-23 | [#9](https://github.com/thecallmeBilalAshiq/Glimstack/issues/9) |
+| H-9 | Create a Sentry project (free tier) | GS-23 | [#10](https://github.com/thecallmeBilalAshiq/Glimstack/issues/10) |
+| H-10 | Decide PLAN §22 items. ~~#2 open source and #3 repo visibility~~: decided 2026-12-12, all public under GPL-3.0 (D-010, D-011). #4 extension mode: before GS-08. #5 vibe wording: before GS-28. #6 who sees critical details: before GS-31. | see each item | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
 
 H-2 (store name search) and H-7 (store developer account) were dropped: the extension ships as a zip, not through the Chrome Web Store (D-015).
 
@@ -91,7 +93,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 0: Setup
 
-### PR-00 · Docs and agent setup
+### GS-00 · Docs and agent setup
 `docs/agent-setup` · Depends on: none · Status: done (PR #1)
 
 **Goal:** give any agent the rules, the architecture record and this work queue.
@@ -102,8 +104,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 **Done when:** merged to `main`. ✅ Merged 2026-12-12.
 
-### PR-01 · Monorepo skeleton
-`chore/monorepo` · Depends on: PR-00 · PLAN §15 · needs H-10 #2, #3 (decided) · Status: in review
+### GS-01 · Monorepo skeleton
+`chore/monorepo` · Depends on: GS-00 · PLAN §15 · needs H-10 #2, #3 (decided) · Status: in review ([PR #53](https://github.com/thecallmeBilalAshiq/Glimstack/pull/53))
 
 **Goal:** an empty monorepo where `pnpm test` runs green.
 - [x] Root `package.json`: `private`, pinned `packageManager` (pnpm), `engines.node` set to the current Node LTS.
@@ -120,8 +122,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] On a fresh clone, `pnpm install && pnpm typecheck && pnpm lint && pnpm test` all pass.
 - [x] README "Develop" section lists the real commands.
 
-### PR-02 · CI and repo guardrails
-`chore/ci` · Depends on: PR-01 · PLAN §13, §27
+### GS-02 · CI and repo guardrails
+`chore/ci` · Depends on: GS-01 · PLAN §13, §27
 
 **Goal:** every PR is checked automatically, including the rule that the architecture doc is always updated.
 - [ ] `.github/workflows/ci.yml` runs on every PR and on push to `main`:
@@ -145,8 +147,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 1: Detection engine
 
-### PR-03 · Fingerprint updater
-`feat/fingerprints` · Depends on: PR-01 · PLAN §3, §6 "Keeping fingerprints up to date"
+### GS-03 · Fingerprint updater
+`feat/fingerprints` · Depends on: GS-01 · PLAN §3, §6 "Keeping fingerprints up to date"
 
 **Goal:** a reproducible, pinned copy of the community fingerprints.
 - [ ] `scripts/update-fingerprints.ts <commit-sha>` downloads that commit of `enthec/webappanalyzer` and copies these into `packages/engine/fingerprints/upstream/`:
@@ -163,8 +165,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Running the script twice with the same SHA leaves no git diff.
 - [ ] `SOURCE.md` names the SHA.
 
-### PR-04 · Engine types and pattern parser
-`feat/engine-patterns` · Depends on: PR-03 · PLAN §3, §6 step 1
+### GS-04 · Engine types and pattern parser
+`feat/engine-patterns` · Depends on: GS-03 · PLAN §3, §6 step 1
 
 **Goal:** turn upstream pattern strings into compiled matchers.
 - [ ] `src/types.ts`: `Signals`, `Detection`, `FingerprintDb`, `Technology`, `Pattern` (shapes from PLAN §6).
@@ -180,8 +182,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Every upstream pattern compiles or appears in the warnings snapshot.
 - [ ] REARCHITECT "Key interfaces" points to the real types.
 
-### PR-05 · Matchers and `getProbes`
-`feat/engine-match` · Depends on: PR-04 · PLAN §3, §6 step 2 and Safety
+### GS-05 · Matchers and `getProbes`
+`feat/engine-match` · Depends on: GS-04 · PLAN §3, §6 step 2 and Safety
 
 **Goal:** match each signal field against every technology, and record evidence for every hit.
 - [ ] `src/match.ts` has one matcher per field: `url, html, text, css, scripts, scriptSrc, meta, headers, cookies, js, dom, xhr, dns, certIssuer, robots`.
@@ -197,8 +199,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] At least one unit test per matcher type.
 - [ ] A test proves oversized input is capped.
 
-### PR-06 · Resolver and `detect()`
-`feat/engine-resolve` · Depends on: PR-05 · PLAN §6 steps 3–4
+### GS-06 · Resolver and `detect()`
+`feat/engine-resolve` · Depends on: GS-05 · PLAN §6 steps 3–4
 
 **Goal:** the engine's public API works end to end.
 - [ ] Add up confidence per technology, capped at 100.
@@ -212,12 +214,12 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Tests cover implies chains, cycles, excludes, requires, requiresCategory and version choice.
 - [ ] `detect()` returns `[]` for empty or partial `Signals`. A test feeds every subset shape.
 
-### PR-07 · Fixture recorder and golden tests
-`test/engine-fixtures` · Depends on: PR-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007
+### GS-07 · Fixture recorder and golden tests
+`test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007
 
 **Goal:** prove the engine on real sites, so any fingerprint update shows an exact diff.
 - [ ] `scripts/record-fixture.ts <url> <name>` (local only, Playwright) saves `packages/engine/test/fixtures/<name>.signals.json`.
-  - Put the collection logic in `scripts/lib/collect-page.ts`. PR-15 moves it into the scanner.
+  - Put the collection logic in `scripts/lib/collect-page.ts`. GS-15 moves it into the scanner.
 - [ ] Golden test: for each fixture, `detect()` output (slug, version, categories) must equal `<name>.expected.json`.
   - `pnpm test:fixtures --update` rewrites the expected files. A human reviews that diff.
 - [ ] Record 20 sites: WordPress, WooCommerce, Shopify, Next.js, Nuxt, Webflow, Wix, Squarespace, Laravel, Django, Rails, Ghost, a plain static site, a big SPA, and 6 more.
@@ -232,8 +234,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 2: Extension
 
-### PR-08 · Extension scaffold
-`feat/extension-scaffold` · Depends on: PR-01 · PLAN §7 · needs H-10 #4
+### GS-08 · Extension scaffold
+`feat/extension-scaffold` · Depends on: GS-01 · PLAN §7 · needs H-10 #4
 
 **Goal:** an installable MV3 extension with the minimum permissions.
 - [ ] WXT + React in `apps/extension`, named Glimstack, with placeholder icons.
@@ -246,8 +248,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Loaded unpacked, the popup shows the hostname.
 - [ ] Install shows no host-permission warning.
 
-### PR-09 · Extension collectors and detection
-`feat/extension-collect` · Depends on: PR-06, PR-08 · PLAN §7 "Flow when the user clicks", "MV3 gotchas"
+### GS-09 · Extension collectors and detection
+`feat/extension-collect` · Depends on: GS-06, GS-08 · PLAN §7 "Flow when the user clicks", "MV3 gotchas"
 
 **Goal:** a click on the icon produces real detections, entirely inside the browser.
 - [ ] ISOLATED-world collector:
@@ -264,8 +266,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] On 5 fixture sites, the popup matches the golden expected files. Header-only or HttpOnly-cookie gaps are listed in the PR.
 - [ ] A restricted page shows the message, not an error.
 
-### PR-10 · Popup UI
-`feat/extension-popup` · Depends on: PR-09 · PLAN §7 "Popup UI", §13
+### GS-10 · Popup UI
+`feat/extension-popup` · Depends on: GS-09 · PLAN §7 "Popup UI", §13
 
 **Goal:** a popup you could demo.
 - [ ] Results grouped by category: icon, name, version, and confidence when it's under 100. Clicking a tech shows its evidence.
@@ -280,8 +282,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Checked by hand on 3 sites.
 - [ ] `grep -r "innerHTML" apps/extension/src` finds nothing.
 
-### PR-11 · Release v0.1.0 (zip for manual install)
-`chore/extension-release` · Depends on: PR-10 · PLAN §7 "Distribution" · Decision D-015
+### GS-11 · Release v0.1.0 (zip for manual install)
+`chore/extension-release` · Depends on: GS-10 · PLAN §7 "Distribution" · Decision D-015
 
 **Goal:** anyone can download the extension as a zip and install it in Chrome with **Load unpacked**. There is no Chrome Web Store release (future plan, PLAN §19).
 - [ ] `pnpm --filter @glimstack/extension zip` builds `glimstack-<version>.zip`. The version comes from `apps/extension/package.json`.
@@ -298,8 +300,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 3: Website
 
-### PR-12 · Database schema
-`feat/db-schema` · Depends on: PR-01 · PLAN §10
+### GS-12 · Database schema
+`feat/db-schema` · Depends on: GS-01 · PLAN §10
 
 **Goal:** the three tables, locked down.
 - [ ] `supabase/migrations/0001_init.sql`: `domains`, `scans`, `domain_technologies`, and the indexes from §10.
@@ -310,8 +312,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] The migration applies to a clean Postgres.
 - [ ] A test asserts RLS is on and no policies exist on every table.
 
-### PR-13 · URL safety (SSRF guard)
-`feat/url-safety` · Depends on: PR-01 · PLAN §9 "SSRF" · Decision D-006
+### GS-13 · URL safety (SSRF guard)
+`feat/url-safety` · Depends on: GS-01 · PLAN §9 "SSRF" · Decision D-006
 
 **Goal:** the server never fetches a private or internal address. This is the project's #1 security risk.
 - [ ] New package `packages/url-safety`.
@@ -337,8 +339,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
   - a redirect into `10.0.0.1` (local test server)
 - [ ] Normal sites pass.
 
-### PR-14 · Scanner core: queue, reaper, partial reports
-`feat/scanner-core` · Depends on: PR-12 · PLAN §9 "The loop" · Decision D-008
+### GS-14 · Scanner core: queue, reaper, partial reports
+`feat/scanner-core` · Depends on: GS-12 · PLAN §9 "The loop" · Decision D-008
 
 **Goal:** a worker that claims jobs safely and never crashes on a bad scan. No real collectors yet.
 - [ ] Node app in `apps/scanner`, configured with `DATABASE_URL` and `SCAN_CONCURRENCY` (default 3).
@@ -358,15 +360,15 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] A throwing or hanging collector gives a partial report.
 - [ ] `docker build` passes.
 
-### PR-15 · Page collector (Playwright)
-`feat/scanner-page` · Depends on: PR-07, PR-13, PR-14 · PLAN §9, §6 Safety · Decision D-009
+### GS-15 · Page collector (Playwright)
+`feat/scanner-page` · Depends on: GS-07, GS-13, GS-14 · PLAN §9, §6 Safety · Decision D-009
 
 **Goal:** the rendered page becomes `Signals` and section A (technologies) and O (screenshot).
 - [ ] Move `scripts/lib/collect-page.ts` into the scanner. `record-fixture` now calls the scanner's code.
 - [ ] One Chromium process, a fresh context per scan, downloads off.
   - User-Agent: `GlimstackBot/1.0 (+https://<domain>/bot)`.
 - [ ] Navigate only after `normalizeTarget` and `resolvePublic` pass.
-  - `page.route()` also blocks private hosts. The firewall in PR-23 is the real guarantee.
+  - `page.route()` also blocks private hosts. The firewall in GS-23 is the real guarantee.
 - [ ] Collect:
   - main response headers
   - all cookies (including HttpOnly)
@@ -382,8 +384,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] A site that hangs is cut at the time budget.
 - [ ] A test proves the detect timeout kills the thread.
 
-### PR-16 · DNS, email and TLS collectors
-`feat/scanner-dns-tls` · Depends on: PR-13, PR-14 · PLAN §8 rows D, E, G
+### GS-16 · DNS, email and TLS collectors
+`feat/scanner-dns-tls` · Depends on: GS-13, GS-14 · PLAN §8 rows D, E, G
 
 **Goal:** report sections D (DNS), E (email setup) and G (SSL/TLS).
 - [ ] DNS: A, AAAA, CNAME, MX, NS, TXT, CAA and `_dmarc` TXT, using `node:dns/promises` with timeouts. Also feed them into `Signals.dns`.
@@ -394,8 +396,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Unit tests use recorded DNS and TLS answers.
 - [ ] A live smoke test exists, skipped in CI.
 
-### PR-17 · RDAP, hosting, CDN, robots and sitemap
-`feat/scanner-domain-hosting` · Depends on: PR-16 · PLAN §8 rows B, C, I (robots/sitemap), M
+### GS-17 · RDAP, hosting, CDN, robots and sitemap
+`feat/scanner-domain-hosting` · Depends on: GS-16 · PLAN §8 rows B, C, I (robots/sitemap), M
 
 **Goal:** report sections B (hosting), C (CDN/WAF) and M (domain), plus the raw robots and sitemap data.
 - [ ] RDAP: registrar, created and expiry dates, age. Fetch through `safeFetch`.
@@ -407,8 +409,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Unit tests use recorded responses.
 - [ ] The ASN lookup is tested on known IPs.
 
-### PR-18 · Report sections H, I, J, K
-`feat/report-sections` · Depends on: PR-15, PR-17 · PLAN §8 rows H–K · Decision D-008
+### GS-18 · Report sections H, I, J, K
+`feat/report-sections` · Depends on: GS-15, GS-17 · PLAN §8 rows H–K · Decision D-008
 
 **Goal:** sections for security headers, SEO, performance and privacy/trackers, as pure builders in `packages/engine/src/sections/`.
 - [ ] H: graded A–F. The grading rubric is written in a code comment and tested at every letter.
@@ -419,8 +421,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 **Done when**
 - [ ] Each builder has unit tests driven by fixtures.
 
-### PR-19 · Save report and stack history
-`feat/scanner-save` · Depends on: PR-15 · PLAN §9 step 4, §8 row P
+### GS-19 · Save report and stack history
+`feat/scanner-save` · Depends on: GS-15 · PLAN §9 step 4, §8 row P
 
 **Goal:** finished scans are stored, and the stack history is correct.
 - [ ] Save `report`, `engine_version`, `fingerprints_version`, `finished_at`, `status = 'done'`.
@@ -434,8 +436,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Tests cover add, keep and remove.
 - [ ] A test proves a blocked scan leaves the stack unchanged.
 
-### PR-20 · Web app scaffold
-`feat/web-scaffold` · Depends on: PR-01 · PLAN §8 "Pages" · needs 👤 H-5
+### GS-20 · Web app scaffold
+`feat/web-scaffold` · Depends on: GS-01 · PLAN §8 "Pages" · needs 👤 H-5
 
 **Goal:** the public site shell, deployed with a preview build per PR.
 - [ ] Next.js (App Router) in `apps/web`.
@@ -449,8 +451,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 **Done when**
 - [ ] The Vercel preview URL loads every page.
 
-### PR-21 · Scan API
-`feat/scan-api` · Depends on: PR-12, PR-13, PR-20 · PLAN §11, §12 · needs 👤 H-4, H-6
+### GS-21 · Scan API
+`feat/scan-api` · Depends on: GS-12, GS-13, GS-20 · PLAN §11, §12 · needs 👤 H-4, H-6
 
 **Goal:** `POST /api/scans` and `GET /api/scans/:id` with fair-use limits.
 - [ ] `POST`, in this order:
@@ -473,8 +475,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
   - successful enqueue
 - [ ] Grepping the client bundle finds no DB key.
 
-### PR-22 · Report page `/site/[domain]`
-`feat/report-page` · Depends on: PR-18, PR-19, PR-21 · PLAN §8, §13
+### GS-22 · Report page `/site/[domain]`
+`feat/report-page` · Depends on: GS-18, GS-19, GS-21 · PLAN §8, §13
 
 **Goal:** the A–Z report people share.
 - [ ] Server-rendered from the latest finished scan. With no scan yet, show a "Scan now" button.
@@ -488,8 +490,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] The 20 fixture-site reports render.
 - [ ] XSS test: a report with `<script>` in the title and a `javascript:` link renders inert.
 
-### PR-23 · Scanner deploy and ops
-`chore/scanner-deploy` · Depends on: PR-18, PR-19 · PLAN §9 "Lock down the network", §10 notes, §12 · needs 👤 H-8, H-9
+### GS-23 · Scanner deploy and ops
+`chore/scanner-deploy` · Depends on: GS-18, GS-19 · PLAN §9 "Lock down the network", §10 notes, §12 · needs 👤 H-8, H-9
 
 **Goal:** the scanner running safely in production.
 - [ ] `apps/scanner/deploy/`: Docker Compose for the VPS, with a restart policy and memory and CPU limits.
@@ -508,8 +510,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 4: Growth
 
-### PR-24 · Extension auto-detect mode
-`feat/auto-detect` · Depends on: PR-10 · PLAN §7 "The big decision: permissions"
+### GS-24 · Extension auto-detect mode
+`feat/auto-detect` · Depends on: GS-10 · PLAN §7 "The big decision: permissions"
 
 **Goal:** an opt-in badge count on every page.
 - [ ] A Settings toggle calls `chrome.permissions.request` for the optional `<all_urls>`, `webRequest` and `cookies` permissions.
@@ -521,8 +523,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Turning it on and off adds and removes the permissions.
 - [ ] A service-worker restart doesn't lose headers for open tabs.
 
-### PR-25 · Technology and category pages, sitemap
-`feat/tech-pages` · Depends on: PR-22 · PLAN §8 "Pages", "SEO"
+### GS-25 · Technology and category pages, sitemap
+`feat/tech-pages` · Depends on: GS-22 · PLAN §8 "Pages", "SEO"
 
 **Goal:** pages that search engines index.
 - [ ] `/technology/[slug]` and `/category/[slug]`: what the tech is, plus "sites using X" from `domain_technologies`.
@@ -532,8 +534,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] Pages list real scanned sites.
 - [ ] The sitemap validates.
 
-### PR-26 · Report sections F, L, N and Core Web Vitals
-`feat/report-extras` · Depends on: PR-22 · PLAN §8 rows F, J, L, N
+### GS-26 · Report sections F, L, N and Core Web Vitals
+`feat/report-extras` · Depends on: GS-22 · PLAN §8 rows F, J, L, N
 
 **Goal:** the remaining report sections.
 - [ ] F: services proven by DNS TXT verification tokens.
@@ -548,8 +550,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 5: Vibe score
 
-### PR-27 · Vibe scorer and labelled test set
-`feat/vibe-score` · Depends on: PR-07 · PLAN §24
+### GS-27 · Vibe scorer and labelled test set
+`feat/vibe-score` · Depends on: GS-07 · PLAN §24
 
 **Goal:** `scoreVibe(signals, detections) → { score, label, builder?, clues[] }`, calibrated on real sites.
 - [ ] `vibe-signals.json`: builder fingerprints, template leftovers, the "AI default stack", phrase lists and weights. All of these are data, not code.
@@ -561,8 +563,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] At least 80% of the labelled set is classified correctly (asserted in a test).
 - [ ] Every score lists its clues.
 
-### PR-28 · Vibe score in popup and report
-`feat/vibe-ui` · Depends on: PR-27, PR-10, PR-22 · PLAN §24 "Fairness" · needs H-10 #5
+### GS-28 · Vibe score in popup and report
+`feat/vibe-ui` · Depends on: GS-27, GS-10, GS-22 · PLAN §24 "Fairness" · needs H-10 #5
 
 **Goal:** show the score fairly.
 - [ ] Popup and report section Q, using the wording decided in H-10.
@@ -576,22 +578,22 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 6: Security check
 
-### PR-29 · Passive security checks and secret masking
-`feat/security-secrets` · Depends on: PR-18, PR-19, PR-22 · PLAN §25
+### GS-29 · Passive security checks and secret masking
+`feat/security-secrets` · Depends on: GS-18, GS-19, GS-22 · PLAN §25
 
 **Goal:** report section R, passive only.
 - [ ] `src/analyzers/security.ts` covers every check in the §25 table except OSV.
 - [ ] The scanner fetches same-site JS files only, with caps on count and size.
 - [ ] Mask secrets like `sk_live_••••1a2b`. Store only the masked value and a hash.
 - [ ] Keys that are public by design are shown as Info.
-- [ ] For now, critical findings show only as a count. PR-31 adds the details.
+- [ ] For now, critical findings show only as a count. GS-31 adds the details.
 
 **Done when**
 - [ ] A test page with planted fake keys and an old jQuery gets every issue found.
 - [ ] A test proves no raw secret is ever written to the DB.
 
-### PR-30 · Vulnerable libraries via OSV.dev
-`feat/security-vulns` · Depends on: PR-29 · PLAN §25
+### GS-30 · Vulnerable libraries via OSV.dev
+`feat/security-vulns` · Depends on: GS-29 · PLAN §25
 
 **Goal:** detected library + version → known vulnerabilities.
 - [ ] Query the OSV.dev API through `safeFetch`, batched, and cache results per (package, version).
@@ -601,8 +603,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] A recorded OSV response gives the expected findings.
 - [ ] An OSV outage marks the section `unavailable`.
 
-### PR-31 · Owner verification by DNS TXT
-`feat/owner-verify` · Depends on: PR-29 · PLAN §25 · needs H-10 #6
+### GS-31 · Owner verification by DNS TXT
+`feat/owner-verify` · Depends on: GS-29 · PLAN §25 · needs H-10 #6
 
 **Goal:** critical details visible only to the domain's owner, with no account.
 - [ ] Migration: `domain_verifications (domain_id, token_hash, created_at, verified_at)`.
@@ -619,8 +621,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 7: Common errors
 
-### PR-32 · Common errors and fix tips
-`feat/common-errors` · Depends on: PR-15, PR-22 · PLAN §26
+### GS-32 · Common errors and fix tips
+`feat/common-errors` · Depends on: GS-15, GS-22 · PLAN §26
 
 **Goal:** report section S: what's broken on the site, and how to fix it.
 - [ ] Add `consoleErrors`, `failedRequests` and `links` to `Signals`, and collect them in the scanner.
@@ -635,8 +637,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 # Phase 8: Demo kit
 
-### PR-33 · Overall grade and case-file look
-`feat/demo-grade` · Depends on: PR-22, PR-29 · PLAN §23
+### GS-33 · Overall grade and case-file look
+`feat/demo-grade` · Depends on: GS-22, GS-29 · PLAN §23
 
 **Goal:** one letter a CEO reads, plus the detective style.
 - [ ] Overall A–F grade from 5 sub-scores. The weights live in config (Security 30, Performance 20, SEO 20, Privacy 15, Freshness 15).
@@ -647,8 +649,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] The grade has unit tests.
 - [ ] The report renders the new look on all fixture sites.
 
-### PR-34 · Compare mode and share card
-`feat/demo-compare` · Depends on: PR-33 · PLAN §23
+### GS-34 · Compare mode and share card
+`feat/demo-compare` · Depends on: GS-33 · PLAN §23
 
 **Goal:** your site vs a competitor, and a link preview worth sharing.
 - [ ] `/compare/[a]/[b]`: side by side, with differences highlighted.
@@ -658,8 +660,8 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] The compare page works for any two scanned domains.
 - [ ] A shared link shows the card (checked with a link-preview debugger).
 
-### PR-35 · Demo prep
-`chore/demo` · Depends on: PR-34 · PLAN §23 "5-minute demo script", "Demo-day safety"
+### GS-35 · Demo prep
+`chore/demo` · Depends on: GS-34 · PLAN §23 "5-minute demo script", "Demo-day safety"
 
 **Goal:** a demo that can't fail on the day.
 - [ ] A script that pre-scans the demo sites.

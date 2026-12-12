@@ -1,12 +1,12 @@
 # Glimstack: rules for AI agents
 
-Glimstack is two free products with no accounts: a Chrome extension that detects a website's tech stack, and a website that gives a full A–Z report for any URL. **Status: Phase 0.** The monorepo skeleton exists (PR-01). Product code starts with PR-03.
+Glimstack is two free products with no accounts: a Chrome extension that detects a website's tech stack, and a website that gives a full A–Z report for any URL. **Status: Phase 0.** The monorepo skeleton exists (GS-01). Product code starts with GS-03.
 
 ## Read first, every task
 
 | File | What it is | When |
 |---|---|---|
-| `see-this-file-before-start-any-work.md` | **Work queue.** Every PR as a card: scope, tasks, Done-when, status | Every task. Find your card first. |
+| `see-this-file-before-start-any-work.md` | **Work queue.** All work as cards `GS-NN` (not pull request numbers): scope, tasks, Done-when, status | Every task. Find your card first. |
 | `REARCHITECT-PLAN.md` | **Living architecture.** What is built today, decisions, changelog | Every task. You update it in every PR. |
 | `PLAN.md` | **The spec.** Cards cite its sections as §N | When your card cites a § |
 
@@ -17,7 +17,7 @@ Glimstack is two free products with no accounts: a Chrome extension that detects
 1. **Pick the card.** Use the one the user names. Otherwise take the first `todo` card whose `Depends on` cards are all `done`.
 2. **Branch** from the latest `main`, using the branch name on the card. Set the card's status to `in progress`.
 3. **Build the card's scope only.** If you find work outside it, add a new card to the queue (next free number in that phase) and keep going.
-4. **Test.** Every new branch, loop, parser, or security check gets a test. Before you finish, `pnpm typecheck && pnpm lint && pnpm test` must pass (after PR-01 exists).
+4. **Test.** Every new branch, loop, parser, or security check gets a test. Before you finish, `pnpm typecheck && pnpm lint && pnpm test` must pass (after GS-01 exists).
 5. **Update `REARCHITECT-PLAN.md` in the same PR. Do this every time, even for a one-line change:**
    - Components table: update the status of what you touched.
    - New package, interface, table, env var, or external service: add it to its section.
