@@ -65,10 +65,10 @@ There are two products:
 
 | Phase | Cards | State |
 |---|---|---|
-| 0 · Setup | GS-00 docs ✅, GS-01 monorepo ✅ (PR #53), GS-02 CI | GS-02 built, in review |
-| 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 built, in review. GS-07 next |
+| 0 · Setup | GS-00 docs ✅, GS-01 monorepo ✅ (PR #53), GS-02 CI | GS-02 merged (PR #54); waits only for 👤 H-3 branch protection |
+| 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 ✅ (PR #54). GS-07 next |
 | 2 · Extension | GS-08 → GS-11 | not started (GS-08 waits for H-10 #4, extension mode) |
-| 3 · Website | GS-12 → GS-23 | GS-13 (SSRF guard) built, in review. GS-12 next (needs Docker running) |
+| 3 · Website | GS-12 → GS-23 | GS-13 (SSRF guard) ✅ (PR #54). GS-12 next (needs Docker running) |
 | 4–8 | GS-24 → GS-35 | not started |
 
 What works today, concretely:
@@ -84,11 +84,11 @@ What works today, concretely:
 | Component | Path | Status | Built by | Notes |
 |---|---|---|---|---|
 | Monorepo tooling | root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `biome.json`, `vitest.config.ts` | working | GS-01 | pnpm 12, Node 26, TS 6 strict + `noUncheckedIndexedAccess`, Biome, one Vitest run for the repo (§6). GPL-3.0 `LICENSE` at the root |
-| CI and guardrails | `.github/` | in progress | GS-02 | `ci.yml` (typecheck, lint, test, audit, doc gate), PR template, Dependabot (§10). Needs a real PR to prove the gate, then H-3 branch protection |
-| Fingerprint data | `packages/engine/fingerprints` | in progress | GS-03 | Pinned copy of enthec/webappanalyzer @ `64231c0` (2026-12-10): 27 technology files (3.9 MB), 6,378 icons (18.7 MB; 643 over 16 KB dropped, D-022). `custom/` for our own entries (§7) |
-| Fingerprint updater | `scripts/update-fingerprints.ts` | in progress | GS-03 | Downloads a commit tarball, copies the data, writes `SOURCE.md` + `upstream/source.json`. Deterministic (§7) |
+| CI and guardrails | `.github/` | working | GS-02 | `ci.yml` (typecheck, lint, test, audit, doc gate), PR template, Dependabot (§10). Gate proven on PR #54 (pass) and PR #55 (fail). Waits for H-3 branch protection |
+| Fingerprint data | `packages/engine/fingerprints` | working | GS-03 | Pinned copy of enthec/webappanalyzer @ `64231c0` (2026-12-10): 27 technology files (3.9 MB), 6,378 icons (18.7 MB; 643 over 16 KB dropped, D-022). `custom/` for our own entries (§7) |
+| Fingerprint updater | `scripts/update-fingerprints.ts` | working | GS-03 | Downloads a commit tarball, copies the data, writes `SOURCE.md` + `upstream/source.json`. Deterministic (§7) |
 | Detection engine | `packages/engine/src` | in progress | GS-04 → GS-07 | Pure TS. Loader + parser (GS-04), matchers + probes (GS-05), resolver + `detect()` (GS-06) built. Golden real-site fixtures are GS-07 (§8) |
-| URL safety (SSRF guard) | `packages/url-safety` | in progress | GS-13 | `normalizeTarget`, `resolvePublic`, `safeFetch` with pinned IPs and re-checked redirects. Deps `ipaddr.js`, `undici` (§9) |
+| URL safety (SSRF guard) | `packages/url-safety` | working | GS-13 | `normalizeTarget`, `resolvePublic`, `safeFetch` with pinned IPs and re-checked redirects. Deps `ipaddr.js`, `undici` (§9) |
 | Chrome extension | `apps/extension` | not started | GS-08 → GS-11 | WXT + React, MV3, on-click mode (PLAN §7). Ships as a release zip for Load unpacked (D-015) |
 | Database | `supabase/migrations` | not started | GS-12 | 3 tables; `scans` is also the job queue (PLAN §10) |
 | Scanner worker | `apps/scanner` | not started | GS-14 → GS-19, GS-23 | Node + Playwright in Docker on a VPS (PLAN §9). Will use `url-safety` and the engine |
@@ -366,8 +366,9 @@ Layer 4, the network firewall on the scanner VPS, comes in GS-23. It is the real
 - `permissions: contents: read`: the workflow token can't write to the repo.
 - `concurrency` cancels a running check when a newer commit arrives on the same branch.
 - **PR template** (`.github/pull_request_template.md`): `Closes #`, card ID, what changed, how each Done-when item was verified, and the checklist (card, this file, README).
-- **Dependabot** (`.github/dependabot.yml`): npm (it reads `pnpm-lock.yaml`) and GitHub Actions, weekly. Dev-dependency bumps are grouped into one PR.
-- **Still to do:** H-3 (👤) turns on branch protection so the two jobs are required. The doc gate's behaviour (fail without this file, pass with it) is proven on the first real PR. Locally, the shell logic was checked against all three cases: missing, present, and a look-alike path.
+- **Dependabot** (`.github/dependabot.yml`): npm (it reads `pnpm-lock.yaml`) and GitHub Actions, weekly. Dev-dependency bumps are grouped into one PR. TypeScript major bumps are ignored while D-016 holds (PR #55 tried 6 → 7). Dependabot PRs skip the doc gate, because a bot can't write this file (D-032).
+- **Merging a Dependabot PR:** merge it if `typecheck, lint, test, audit` is green. Then add a Changelog row in your next PR if the bump matters (a major version, or a security fix).
+- **Still to do:** H-3 (👤) turns on branch protection so the two jobs are required. The doc gate is proven: it passed on PR #54 (which changed this file) and failed on Dependabot's PR #55 (which didn't). A skipped job counts as passed for a required check, so Dependabot PRs still merge once H-3 is on.
 
 ## 11. Security model
 
@@ -468,7 +469,7 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-003 | 2026-12-10 | No accounts | Removes auth and personal data (PLAN §1) | Decided |
 | D-004 | 2026-12-10 | A Postgres table is the job queue (`SKIP LOCKED`) | No Redis to run (PLAN §5) | Decided |
 | D-005 | 2026-12-12 | One branch and one PR per work-queue card, not one per phase | Smaller PRs that an agent can finish. Departs from PLAN §27 branch map | Decided (see D-021) |
-| D-006 | 2026-12-12 | The SSRF guard lives in a new `packages/url-safety`, shared by web and scanner | Both need URL checks, and PLAN §15 has no place for shared server code | Proposed (GS-13) |
+| D-006 | 2026-12-12 | The SSRF guard lives in a new `packages/url-safety`, shared by web and scanner | Both need URL checks, and PLAN §15 has no place for shared server code | Decided (PR #54) |
 | D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in GS-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Proposed (GS-07) |
 | D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Proposed (GS-14, GS-18) |
 | D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Proposed (GS-15) |
@@ -484,16 +485,17 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-019 | 2026-12-12 | One root `vitest run` with `test.projects: ['packages/*', 'apps/*', 'scripts']` | One command and one report. A package that needs jsdom or plugins adds its own `vitest.config.ts`. `scripts` was added in GS-03 | Decided (PR #53) |
 | D-020 | 2026-12-12 | Work-queue card IDs are `GS-NN` (was `PR-NN`). GitHub issue titles use `[GS-NN]` too. | `PR-01` was easy to confuse with real pull request numbers like PR #53 | Decided |
 | D-021 | 2026-12-12 | The owner commits and pushes by hand, and may ship several finished cards in one PR (this batch: GS-02, GS-03, GS-04, GS-05, GS-06, GS-13). The PR lists every `Closes #`. Agents never run git write commands; they hand over the commands instead. | Owner's choice. Fewer round trips; cards stay the unit of planning and review. Relaxes D-005 | Decided |
-| D-022 | 2026-12-12 | Fingerprint icons over 16 KB are not copied. Missing icons show a placeholder | Upstream icons total 69 MB (single SVGs up to 1.4 MB). 16 KB keeps 6,378 of 7,021 (91%) in 18.7 MB, which the extension can ship | Proposed (GS-03) |
-| D-023 | 2026-12-12 | All patterns compile when the DB loads, not lazily per pattern | Measured: ~16k regexes compile in ~11 ms (V8 defers code generation to first use anyway). Invalid regexes then surface at load as warnings, which the card requires | Proposed (GS-04) |
-| D-024 | 2026-12-12 | Two engine entry points: `@glimstack/engine` (code) and `@glimstack/engine/fingerprints` (data via static JSON imports) | Code-only users (report page, types) don't bundle 4 MB of JSON. Static imports keep the engine I/O-free | Proposed (GS-06) |
-| D-025 | 2026-12-12 | Technology identity is the upstream slug rule. Duplicate slugs keep the first entry. References resolve by slug. All lookups use `Map` | Matches upstream tooling. 8 upstream duplicates differ only in case. A technology is named `Constructor`, so plain objects are unsafe | Proposed (GS-04) |
-| D-026 | 2026-12-12 | A keyed name (cookie, header, meta) containing regex syntax is matched as an anchored case-insensitive regex. Other names match exactly | 20 upstream cookie names are regexes (`SESS[a-f0-9]{32}`, `connect\.sid`); exact matching would never hit them | Proposed (GS-04) |
-| D-027 | 2026-12-12 | Evidence never quotes cookie values | Cookie values can be session tokens, and reports are public | Proposed (GS-05) |
-| D-028 | 2026-12-12 | `getProbes` returns `{ jsPaths, domSelectors, dom }`, with `dom` saying which text, attributes and properties to read per selector. `DomHit` holds arrays of values across matched elements | The card's `{ jsPaths, domSelectors }` can't express upstream's attribute/property patterns. Arrays let a pattern match any matched element, not just the first | Proposed (GS-05) |
-| D-029 | 2026-12-12 | Resolver rules: implied confidence = min(parent, tag); mutual excludes keep the more confident; excluded or unmet technologies are blocked and implies re-run without them | Deterministic results, and no orphan implications from a dropped technology | Proposed (GS-06) |
-| D-030 | 2026-12-12 | url-safety specifics: only ipaddr `unicast` passes; IP literals detected after WHATWG parsing; `dns.lookup` (honours /etc/hosts) as resolver; GET only, raw bytes, no decompression; errors omit resolved IPs; test-only `testOnly: { allowAddress, connectPort }` | Stricter than PLAN's range list. Parsing first defeats IP-spelling tricks. Raw bytes make the size cap real. Hooks exist only because a test server can't bind port 80 | Proposed (GS-13) |
-| D-031 | 2026-12-12 | Fingerprints pinned to enthec/webappanalyzer `64231c071c49ece0314dfe2de86eea20befd00c2` (2026-12-10) | Latest upstream commit when GS-03 was built | Proposed (GS-03) |
+| D-022 | 2026-12-12 | Fingerprint icons over 16 KB are not copied. Missing icons show a placeholder | Upstream icons total 69 MB (single SVGs up to 1.4 MB). 16 KB keeps 6,378 of 7,021 (91%) in 18.7 MB, which the extension can ship | Decided (PR #54) |
+| D-023 | 2026-12-12 | All patterns compile when the DB loads, not lazily per pattern | Measured: ~16k regexes compile in ~11 ms (V8 defers code generation to first use anyway). Invalid regexes then surface at load as warnings, which the card requires | Decided (PR #54) |
+| D-024 | 2026-12-12 | Two engine entry points: `@glimstack/engine` (code) and `@glimstack/engine/fingerprints` (data via static JSON imports) | Code-only users (report page, types) don't bundle 4 MB of JSON. Static imports keep the engine I/O-free | Decided (PR #54) |
+| D-025 | 2026-12-12 | Technology identity is the upstream slug rule. Duplicate slugs keep the first entry. References resolve by slug. All lookups use `Map` | Matches upstream tooling. 8 upstream duplicates differ only in case. A technology is named `Constructor`, so plain objects are unsafe | Decided (PR #54) |
+| D-026 | 2026-12-12 | A keyed name (cookie, header, meta) containing regex syntax is matched as an anchored case-insensitive regex. Other names match exactly | 20 upstream cookie names are regexes (`SESS[a-f0-9]{32}`, `connect\.sid`); exact matching would never hit them | Decided (PR #54) |
+| D-027 | 2026-12-12 | Evidence never quotes cookie values | Cookie values can be session tokens, and reports are public | Decided (PR #54) |
+| D-028 | 2026-12-12 | `getProbes` returns `{ jsPaths, domSelectors, dom }`, with `dom` saying which text, attributes and properties to read per selector. `DomHit` holds arrays of values across matched elements | The card's `{ jsPaths, domSelectors }` can't express upstream's attribute/property patterns. Arrays let a pattern match any matched element, not just the first | Decided (PR #54) |
+| D-029 | 2026-12-12 | Resolver rules: implied confidence = min(parent, tag); mutual excludes keep the more confident; excluded or unmet technologies are blocked and implies re-run without them | Deterministic results, and no orphan implications from a dropped technology | Decided (PR #54) |
+| D-030 | 2026-12-12 | url-safety specifics: only ipaddr `unicast` passes; IP literals detected after WHATWG parsing; `dns.lookup` (honours /etc/hosts) as resolver; GET only, raw bytes, no decompression; errors omit resolved IPs; test-only `testOnly: { allowAddress, connectPort }` | Stricter than PLAN's range list. Parsing first defeats IP-spelling tricks. Raw bytes make the size cap real. Hooks exist only because a test server can't bind port 80 | Decided (PR #54) |
+| D-031 | 2026-12-12 | Fingerprints pinned to enthec/webappanalyzer `64231c071c49ece0314dfe2de86eea20befd00c2` (2026-12-10) | Latest upstream commit when GS-03 was built | Decided (PR #54) |
+| D-032 | 2026-12-12 | Dependabot PRs skip the doc gate (`if: … pull_request.user.login != 'dependabot[bot]'`). Dependabot ignores TypeScript major bumps | A bot can't write this doc, so every Dependabot PR would fail forever. The TS ignore enforces D-016 instead of closing a PR every week | Decided |
 
 ## 18. Changelog
 
@@ -501,6 +503,7 @@ Newest first. One row per PR.
 
 | Date | Card | Change |
 |---|---|---|
+| 2026-12-12 | GS-02 follow-up | PR #54 merged: GS-03 → GS-06 and GS-13 set to `done`; GS-02 waits only for H-3. Doc gate proven (pass on #54, fail on #55). Dependabot PRs now skip the doc gate, and TypeScript major bumps are ignored (D-032, enforcing D-016); PR #55 (TS 7) is closed. D-006, D-022 to D-031 marked decided |
 | 2026-12-12 | GS-02, GS-03, GS-04, GS-05, GS-06, GS-13 | **CI:** `ci.yml` (typecheck, lint, test, audit; doc gate on PRs), PR template, Dependabot. **Fingerprints:** `scripts/update-fingerprints.ts` + tests; pinned enthec/webappanalyzer @ `64231c0`, 27 files, 6,378 icons (18.7 MB, D-022), `custom/`, `.gitattributes`. **Engine 0.1.0:** types, pattern parser, loader with warnings, 15 field matchers with caps and evidence, `getProbes`, resolver, `detect()`, `groupByCategory`, data entry `@glimstack/engine/fingerprints`. **url-safety:** `normalizeTarget`, `resolvePublic`, `safeFetch`. 153 tests. Root `@types/node`, `typecheck` covers `scripts/`. This file rewritten as a full explainer (deep dives, security model, glossary). Decisions D-021 to D-031; D-016 to D-019 marked decided |
 | 2026-12-12 | GS-01 | Monorepo skeleton: pnpm 12 workspaces (`packages/*`, `apps/*`), Node 26, TypeScript 6.0.3, Biome 2.6, Vitest 5.1. `@glimstack/engine` stub with `ENGINE_VERSION` and one test. GPL-3.0 `LICENSE` at the root (D-010, D-011 decided). Added D-016 to D-019. README Development section lists the real commands. Renamed card IDs from `PR-NN` to `GS-NN` in every doc and issue title (D-020). |
 | 2026-12-12 | docs: zip distribution | Dropped the Chrome Web Store release (D-015). GS-11 is now a zip release with install steps. Removed H-2 and H-7 (issues #3 and #8 closed as not planned). Store publishing listed under future plans (PLAN §19). README rewritten. |
