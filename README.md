@@ -9,12 +9,12 @@ No accounts, no sign-up, no paid plans.
 
 [![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)](see-this-file-before-start-any-work.md)
 [![Chrome: Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](PLAN.md#7-chrome-extension-manifest-v3)
-[![License: GPL-3.0 (planned)](https://img.shields.io/badge/license-GPL--3.0%20%28planned%29-blue)](#license)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 </div>
 
 > [!NOTE]
-> **Pre-alpha.** The design and the work plan are done. Code starts with PR-01. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
+> **Pre-alpha.** The monorepo skeleton is in place. The detection engine is next. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
 
 ## Features
 
@@ -29,7 +29,7 @@ No accounts, no sign-up, no paid plans.
 Glimstack is not in the Chrome Web Store. Each release is a zip you load into Chrome yourself.
 
 > [!IMPORTANT]
-> The first release, `v0.1.0`, ships with PR-11. Until then there is nothing to download.
+> The first release, `v0.1.0`, ships with GS-11. Until then there is nothing to download.
 
 1. Download `glimstack-<version>.zip` from the [latest release](https://github.com/thecallmeBilalAshiq/Glimstack/releases/latest).
 2. Unzip it into a folder you'll keep. Chrome loads the extension from that folder, and it can't install a `.zip` directly.
@@ -94,18 +94,35 @@ apps/web (Next.js on Vercel) ──── Postgres (Supabase, also the job queue
 |---|---|
 | [PLAN.md](PLAN.md) | Full product spec. Written under the old name "Stacktective". |
 | [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) | Living architecture: what is built, decisions, changelog. Updated in every PR. |
-| [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | Work queue: every PR as a card with tasks and "done when" checks |
+| [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | Work queue: all work as cards (`GS-01`, `GS-02`, …) with tasks and "done when" checks |
 | [CLAUDE.md](CLAUDE.md) · [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
 
 ## Development
 
-Setup commands arrive with PR-01 (monorepo skeleton). Until then there is nothing to install.
+You need **Node 26** (the version in `.nvmrc`) and **pnpm 12**. Node 25 and later no longer ship Corepack, so install pnpm with npm:
 
-The work is split into small PRs that an AI coding agent (Claude Code, Codex, Cursor) can build one at a time:
+```sh
+npm install -g pnpm@12
+pnpm install
+```
 
-> Read CLAUDE.md, then do **PR-01** from see-this-file-before-start-any-work.md.
+| Command | What it does |
+|---|---|
+| `pnpm typecheck` | Type-checks every workspace package (`tsc`) |
+| `pnpm lint` | Biome lint and format check across the repo |
+| `pnpm format` | Biome: format files and apply safe lint fixes |
+| `pnpm test` | Runs every package's Vitest tests in one run |
+| `pnpm build` | Builds every package that has a `build` script (none yet) |
 
-After that, ask for **"the next PR"**. Review and merge each PR before starting one that depends on it. Steps marked 👤 (accounts, DNS, decisions, release tags) are done by a person.
+Before you open a PR, run `pnpm typecheck && pnpm lint && pnpm test`.
+
+Layout: shared code lives in `packages/*` (today only `@glimstack/engine`) and apps in `apps/*`. See [PLAN.md §15](PLAN.md#15-repo-layout-and-tooling).
+
+The work is split into small cards (`GS-01`, `GS-02`, …), one pull request each, that an AI coding agent (Claude Code, Codex, Cursor) can build one at a time:
+
+> Read CLAUDE.md, then do **GS-01** from see-this-file-before-start-any-work.md.
+
+After that, ask for **"the next card"**. Review and merge each PR before starting one that depends on it. Steps marked 👤 (accounts, DNS, decisions, release tags) are done by a person.
 
 ## Contributing
 
@@ -122,6 +139,6 @@ After that, ask for **"the next PR"**. Review and merge each PR before starting 
 
 ## License
 
-The engine and extension are planned as **GPL-3.0**, because they bundle the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer). This becomes final once [PLAN.md §22](PLAN.md#22-decisions-you-need-to-make) is decided.
+All of Glimstack is open source under **[GPL-3.0](LICENSE)**: the engine, the extension, the website and the scanner. The engine and extension must be GPL-3.0 because they bundle the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer). The rest uses the same license to keep things simple.
 
 Glimstack is an independent project and is not affiliated with Wappalyzer.

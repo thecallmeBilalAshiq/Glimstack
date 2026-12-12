@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // The engine is pure: no DOM or Node types, so browser and Node APIs fail typecheck.
+    "types": []
+  },
+  "include": ["src", "test"]
+}
