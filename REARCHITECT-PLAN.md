@@ -3,7 +3,7 @@
 > This file describes **what is built today** and why it differs from the plan. `PLAN.md` is the target design.
 > **Every PR updates this file** (see "How to update"). If this file and the code disagree, the code is right, so fix this file.
 
-**Last updated:** 2026-12-12 by docs: zip-only extension distribution
+**Last updated:** 2026-12-12 by PR-01 (monorepo skeleton)
 
 ---
 
@@ -21,13 +21,14 @@ Status values: `not started` → `in progress` → `working` (merged and tested)
 
 ## Current state
 
-Docs only. No code, no infrastructure, no accounts yet.
+Monorepo skeleton only (PR-01): pnpm workspaces, TypeScript 6, Biome and Vitest. `@glimstack/engine` is a stub that exports `ENGINE_VERSION`. There is no infrastructure and there are no accounts yet.
 
 ## Components
 
 | Component | Path | Status | Built by | Notes |
 |---|---|---|---|---|
-| Detection engine | `packages/engine` | not started | PR-03 → PR-07 | Pure TS. Fingerprints + matcher + resolver (PLAN §6) |
+| Monorepo tooling | root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `biome.json`, `vitest.config.ts` | working | PR-01 | pnpm 12, Node 26, TS 6 strict + `noUncheckedIndexedAccess`, Biome, one Vitest run for the repo. GPL-3.0 `LICENSE` at the root |
+| Detection engine | `packages/engine` | in progress | PR-01 → PR-07 | Pure TS. Fingerprints + matcher + resolver (PLAN §6). Today: stub exporting `ENGINE_VERSION`. Its tsconfig has no DOM or Node types, so I/O fails typecheck (D-018) |
 | Fingerprint data | `packages/engine/fingerprints` | not started | PR-03 | Pinned copy of enthec/webappanalyzer, GPL-3.0 |
 | URL safety (SSRF guard) | `packages/url-safety` | not started | PR-13 | Shared by web and scanner (D-006) |
 | Chrome extension | `apps/extension` | not started | PR-08 → PR-11 | WXT + React, MV3, on-click mode (PLAN §7). Ships as a release zip for Load unpacked (D-015) |
@@ -42,7 +43,7 @@ Target shape. Each box shows its status. Change a box when its status changes.
 
 ```
                  ┌─────────────────────────────────┐
-                 │ packages/engine   [not started] │  fingerprints + matcher
+                 │ packages/engine   [in progress] │  fingerprints + matcher
                  │ pure functions, no I/O          │  ONE engine, used twice
                  └───────┬─────────────────┬───────┘
                          │                 │
@@ -79,6 +80,7 @@ Until code exists, PLAN.md is the source for these. Once code exists, replace ea
 
 | Interface | Defined in | Source today |
 |---|---|---|
+| `ENGINE_VERSION: string` (equals the engine package version, enforced by a test) | `packages/engine/src/index.ts` | **Real code** (PR-01) |
 | `Signals`, `Detection`, `detect()`, `getProbes()` | `packages/engine/src/types.ts` (PR-04) | PLAN §6 |
 | `Report` (versioned, one entry per section) | `packages/engine/src/report.ts` (PR-14) | PLAN §8 |
 | `normalizeTarget()`, `resolvePublic()`, `safeFetch()` | `packages/url-safety` (PR-13) | PLAN §9 |
@@ -106,9 +108,13 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in PR-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Proposed (PR-07) |
 | D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Proposed (PR-14, PR-18) |
 | D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Proposed (PR-15) |
+| D-016 | 2026-12-12 | TypeScript **6.0.x**, not 7 | TS 7 (the native Go compiler) ships only an `unstable/*` JS API. Next.js and WXT still call the TS JS API. Move to 7 once they support it | Proposed (PR-01) |
+| D-017 | 2026-12-12 | Biome does not format Markdown | Biome 2.6 pads Markdown tables, so every edit to a doc table would rewrite the whole table | Proposed (PR-01) |
+| D-018 | 2026-12-12 | Relative imports keep the `.ts` extension (`allowImportingTsExtensions`). The engine's tsconfig sets `types: []` with lib `es2024` only. | Node 26 runs `.ts` files directly (scripts, scanner) only when imports have extensions. Without DOM or Node types, the "engine is pure" rule is checked by `tsc` | Proposed (PR-01) |
+| D-019 | 2026-12-12 | One root `vitest run` with `test.projects: ['packages/*', 'apps/*']` | One command and one report. A package that needs jsdom or plugins adds its own `vitest.config.ts` | Proposed (PR-01) |
 | D-015 | 2026-12-12 | The extension ships as a zip on GitHub Releases, installed with **Load unpacked**. No Chrome Web Store for now. | Owner's choice: no store account or review wait, and releases go out right away. Departs from PLAN §7 "Publishing". Store publishing moved to PLAN §19. | Decided |
-| D-010 | — | Engine and extension are open source under GPL-3.0 | Required by the fingerprint license (PLAN §3) | Open: PLAN §22.2 (recommended yes) |
-| D-011 | — | Repo visibility | | Open: PLAN §22.3 (recommended all public) |
+| D-010 | 2026-12-12 | Engine and extension are open source under GPL-3.0 | Required by the fingerprint license (PLAN §3) | Decided (H-10 #2) |
+| D-011 | 2026-12-12 | The whole repo is public under one GPL-3.0 `LICENSE` at the root, SPDX `GPL-3.0-only`. This covers web and scanner too. | Owner's choice. The repo was already public, and one license is simplest | Decided (H-10 #3) |
 | D-012 | — | The extension's default mode is on-click | No scary install warning (PLAN §7) | Open: PLAN §22.4 (recommended on-click) |
 | D-013 | — | Vibe score wording | | Open: PLAN §22.5 |
 | D-014 | — | Critical security details are shown only to verified owners | Responsible disclosure (PLAN §25) | Open: PLAN §22.6 (recommended owners only) |
@@ -119,6 +125,7 @@ Newest first. One row per PR.
 
 | Date | PR | Change |
 |---|---|---|
+| 2026-12-12 | PR-01 | Monorepo skeleton: pnpm 12 workspaces (`packages/*`, `apps/*`), Node 26, TypeScript 6.0.3, Biome 2.6, Vitest 5.1. `@glimstack/engine` stub with `ENGINE_VERSION` and one test. GPL-3.0 `LICENSE` at the root (D-010, D-011 decided). Added D-016 to D-019. README Development section lists the real commands. |
 | 2026-12-12 | docs: zip distribution | Dropped the Chrome Web Store release (D-015). PR-11 is now a zip release with install steps. Removed H-2 and H-7 (issues #3 and #8 closed as not planned). Store publishing listed under future plans (PLAN §19). README rewritten. |
 | 2026-12-12 | PR-00 follow-up | Created 45 GitHub issues (35 PR cards #12–#46, 10 👤 tasks #2–#11) with milestones Day 1 and Day 2 and native blocked-by links. Added the Issue column to the work queue. Project board linked in README. |
 | 2026-12-12 | PR-00 | Added CLAUDE.md, AGENTS.md, this file and the work queue. Rewrote README. Added a name banner to PLAN.md. No code. |
