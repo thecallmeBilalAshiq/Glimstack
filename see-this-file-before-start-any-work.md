@@ -30,13 +30,13 @@ or just: **"do the next card"**.
 |---|---|---|---|---|---|
 | **Phase 0: Setup** | | | | | |
 | GS-00 | Docs and agent setup | `docs/agent-setup` | — | done | [PR #1](https://github.com/thecallmeBilalAshiq/Glimstack/pull/1) |
-| GS-01 | Monorepo skeleton | `chore/monorepo` | GS-00 | in review | [#12](https://github.com/thecallmeBilalAshiq/Glimstack/issues/12) |
-| GS-02 | CI and repo guardrails | `chore/ci` | GS-01 | todo | [#13](https://github.com/thecallmeBilalAshiq/Glimstack/issues/13) |
+| GS-01 | Monorepo skeleton | `chore/monorepo` | GS-00 | done | [#12](https://github.com/thecallmeBilalAshiq/Glimstack/issues/12) |
+| GS-02 | CI and repo guardrails | `chore/ci` | GS-01 | in review | [#13](https://github.com/thecallmeBilalAshiq/Glimstack/issues/13) |
 | **Phase 1: Detection engine** | | | | | |
-| GS-03 | Fingerprint updater | `feat/fingerprints` | GS-01 | todo | [#14](https://github.com/thecallmeBilalAshiq/Glimstack/issues/14) |
-| GS-04 | Engine types and pattern parser | `feat/engine-patterns` | GS-03 | todo | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
-| GS-05 | Matchers and `getProbes` | `feat/engine-match` | GS-04 | todo | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
-| GS-06 | Resolver and `detect()` | `feat/engine-resolve` | GS-05 | todo | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
+| GS-03 | Fingerprint updater | `feat/fingerprints` | GS-01 | in review | [#14](https://github.com/thecallmeBilalAshiq/Glimstack/issues/14) |
+| GS-04 | Engine types and pattern parser | `feat/engine-patterns` | GS-03 | in review | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
+| GS-05 | Matchers and `getProbes` | `feat/engine-match` | GS-04 | in review | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
+| GS-06 | Resolver and `detect()` | `feat/engine-resolve` | GS-05 | in review | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
 | GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | todo | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
 | **Phase 2: Extension** | | | | | |
 | GS-08 | Extension scaffold | `feat/extension-scaffold` | GS-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
@@ -45,7 +45,7 @@ or just: **"do the next card"**.
 | GS-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | GS-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
 | **Phase 3: Website** | | | | | |
 | GS-12 | Database schema | `feat/db-schema` | GS-01 | todo | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
-| GS-13 | URL safety (SSRF guard) | `feat/url-safety` | GS-01 | todo | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
+| GS-13 | URL safety (SSRF guard) | `feat/url-safety` | GS-01 | in review | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
 | GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | todo | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
 | GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | todo | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
 | GS-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | GS-13, GS-14 | todo | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
@@ -105,7 +105,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 **Done when:** merged to `main`. ✅ Merged 2026-12-12.
 
 ### GS-01 · Monorepo skeleton
-`chore/monorepo` · Depends on: GS-00 · PLAN §15 · needs H-10 #2, #3 (decided) · Status: in review ([PR #53](https://github.com/thecallmeBilalAshiq/Glimstack/pull/53))
+`chore/monorepo` · Depends on: GS-00 · PLAN §15 · needs H-10 #2, #3 (decided) · Status: done ([PR #53](https://github.com/thecallmeBilalAshiq/Glimstack/pull/53))
 
 **Goal:** an empty monorepo where `pnpm test` runs green.
 - [x] Root `package.json`: `private`, pinned `packageManager` (pnpm), `engines.node` set to the current Node LTS.
@@ -123,24 +123,24 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] README "Develop" section lists the real commands.
 
 ### GS-02 · CI and repo guardrails
-`chore/ci` · Depends on: GS-01 · PLAN §13, §27
+`chore/ci` · Depends on: GS-01 · PLAN §13, §27 · Status: in review (batch PR, D-021)
 
 **Goal:** every PR is checked automatically, including the rule that the architecture doc is always updated.
-- [ ] `.github/workflows/ci.yml` runs on every PR and on push to `main`:
+- [x] `.github/workflows/ci.yml` runs on every PR and on push to `main`:
   - frozen-lockfile install with pnpm cache
   - `typecheck`, `lint`, `test`
   - `pnpm audit --audit-level high`
-- [ ] **Doc gate** (PRs only): fail when `git diff --name-only origin/main...HEAD` doesn't include `REARCHITECT-PLAN.md`.
-- [ ] `.github/pull_request_template.md` with these sections:
+- [x] **Doc gate** (PRs only): fail when `git diff --name-only origin/main...HEAD` doesn't include `REARCHITECT-PLAN.md`.
+- [x] `.github/pull_request_template.md` with these sections:
   - card ID
   - what changed
   - how each Done-when item was verified
   - checklist: card updated, REARCHITECT updated, README updated if needed
-- [ ] `.github/dependabot.yml` for npm and github-actions, weekly.
+- [x] `.github/dependabot.yml` for npm and github-actions, weekly.
 - [ ] 👤 H-3 branch protection.
 
 **Done when**
-- [ ] A test PR without a REARCHITECT change fails the doc gate, and one with the change passes.
+- [ ] A test PR without a REARCHITECT change fails the doc gate, and one with the change passes. *(Shell logic checked locally for missing / present / look-alike paths; prove on the first real PR.)*
 - [ ] CI is green on `main`.
 
 ---
@@ -148,71 +148,71 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 1: Detection engine
 
 ### GS-03 · Fingerprint updater
-`feat/fingerprints` · Depends on: GS-01 · PLAN §3, §6 "Keeping fingerprints up to date"
+`feat/fingerprints` · Depends on: GS-01 · PLAN §3, §6 "Keeping fingerprints up to date" · Status: in review (batch PR, D-021)
 
 **Goal:** a reproducible, pinned copy of the community fingerprints.
-- [ ] `scripts/update-fingerprints.ts <commit-sha>` downloads that commit of `enthec/webappanalyzer` and copies these into `packages/engine/fingerprints/upstream/`:
+- [x] `scripts/update-fingerprints.ts <commit-sha>` downloads that commit of `enthec/webappanalyzer` and copies these into `packages/engine/fingerprints/upstream/`:
   - `src/technologies/*.json`
   - `categories.json`
   - `groups.json`
   - icons
-- [ ] Write `fingerprints/SOURCE.md` (repo, commit, date, GPL-3.0) and copy the upstream LICENSE.
-- [ ] Add a `fingerprints/custom/` folder with a short README on the format. Custom entries override upstream by slug.
-- [ ] Root script `pnpm fingerprints:update <sha>`. Commit the downloaded data.
-- [ ] Record the icon bundle size in REARCHITECT (the extension ships the icons).
+- [x] Write `fingerprints/SOURCE.md` (repo, commit, date, GPL-3.0) and copy the upstream LICENSE.
+- [x] Add a `fingerprints/custom/` folder with a short README on the format. Custom entries override upstream by slug.
+- [x] Root script `pnpm fingerprints:update <sha>`. Commit the downloaded data.
+- [x] Record the icon bundle size in REARCHITECT (the extension ships the icons). *(6,378 icons, 18.7 MB; 643 over 16 KB dropped, D-022.)*
 
 **Done when**
-- [ ] Running the script twice with the same SHA leaves no git diff.
-- [ ] `SOURCE.md` names the SHA.
+- [x] Running the script twice with the same SHA leaves no git diff.
+- [x] `SOURCE.md` names the SHA.
 
 ### GS-04 · Engine types and pattern parser
-`feat/engine-patterns` · Depends on: GS-03 · PLAN §3, §6 step 1
+`feat/engine-patterns` · Depends on: GS-03 · PLAN §3, §6 step 1 · Status: in review (batch PR, D-021)
 
 **Goal:** turn upstream pattern strings into compiled matchers.
-- [ ] `src/types.ts`: `Signals`, `Detection`, `FingerprintDb`, `Technology`, `Pattern` (shapes from PLAN §6).
-- [ ] `src/patterns.ts` parses `regex\;version:\1\;confidence:50` into `{ re, version, confidence }`.
+- [x] `src/types.ts`: `Signals`, `Detection`, `FingerprintDb`, `Technology`, `Pattern` (shapes from PLAN §6).
+- [x] `src/patterns.ts` parses `regex\;version:\1\;confidence:50` into `{ re, version, confidence }`.
   - Case-insensitive.
   - Compiled on first use and cached.
   - Confidence defaults to 100.
-- [ ] An invalid upstream regex is skipped and logged in a warnings list. The loader keeps going.
-- [ ] DB loader merges upstream with `custom/`; custom wins.
+- [x] An invalid upstream regex is skipped and logged in a warnings list. The loader keeps going.
+- [x] DB loader merges upstream with `custom/`; custom wins.
 
 **Done when**
-- [ ] Unit tests cover every version form: `\1`, `\1?a:b`, `\1?:b`, `foo\1`, and no version.
-- [ ] Every upstream pattern compiles or appears in the warnings snapshot.
-- [ ] REARCHITECT "Key interfaces" points to the real types.
+- [x] Unit tests cover every version form: `\1`, `\1?a:b`, `\1?:b`, `foo\1`, and no version.
+- [x] Every upstream pattern compiles or appears in the warnings snapshot.
+- [x] REARCHITECT "Key interfaces" points to the real types.
 
 ### GS-05 · Matchers and `getProbes`
-`feat/engine-match` · Depends on: GS-04 · PLAN §3, §6 step 2 and Safety
+`feat/engine-match` · Depends on: GS-04 · PLAN §3, §6 step 2 and Safety · Status: in review (batch PR, D-021)
 
 **Goal:** match each signal field against every technology, and record evidence for every hit.
-- [ ] `src/match.ts` has one matcher per field: `url, html, text, css, scripts, scriptSrc, meta, headers, cookies, js, dom, xhr, dns, certIssuer, robots`.
+- [x] `src/match.ts` has one matcher per field: `url, html, text, css, scripts, scriptSrc, meta, headers, cookies, js, dom, xhr, dns, certIssuer, robots`.
   - Skip `probe` (server-only, later).
   - An empty pattern means "exists".
   - Header, cookie and meta names match case-insensitively.
   - `dom` handles both forms: a plain selector string, and the object form (`exists`, `text`, `attributes`, `properties`).
-- [ ] Every hit returns evidence text, for example `header x-powered-by: "Express"`. Truncate values to about 100 characters.
-- [ ] Input caps: HTML 1 MB, each script 100 KB, CSS and text capped too.
-- [ ] `getProbes(db)` returns deduplicated `{ jsPaths, domSelectors }`.
+- [x] Every hit returns evidence text, for example `header x-powered-by: "Express"`. Truncate values to about 100 characters.
+- [x] Input caps: HTML 1 MB, each script 100 KB, CSS and text capped too.
+- [x] `getProbes(db)` returns deduplicated `{ jsPaths, domSelectors }`. *(Plus `dom`: which text/attributes/properties to read per selector, D-028.)*
 
 **Done when**
-- [ ] At least one unit test per matcher type.
-- [ ] A test proves oversized input is capped.
+- [x] At least one unit test per matcher type.
+- [x] A test proves oversized input is capped.
 
 ### GS-06 · Resolver and `detect()`
-`feat/engine-resolve` · Depends on: GS-05 · PLAN §6 steps 3–4
+`feat/engine-resolve` · Depends on: GS-05 · PLAN §6 steps 3–4 · Status: in review (batch PR, D-021)
 
 **Goal:** the engine's public API works end to end.
-- [ ] Add up confidence per technology, capped at 100.
-- [ ] `implies` expands recursively, with a cycle guard. Evidence reads `implied by <name>`.
-- [ ] Apply `excludes`, then drop anything whose `requires` or `requiresCategory` isn't met.
-- [ ] Keep the most specific version (for example `6.6.1` over `6`).
-- [ ] Group results by category name.
-- [ ] Export `detect`, `getProbes`, `ENGINE_VERSION`, `FINGERPRINTS_VERSION` (the pinned SHA).
+- [x] Add up confidence per technology, capped at 100.
+- [x] `implies` expands recursively, with a cycle guard. Evidence reads `implied by <name>`.
+- [x] Apply `excludes`, then drop anything whose `requires` or `requiresCategory` isn't met.
+- [x] Keep the most specific version (for example `6.6.1` over `6`).
+- [x] Group results by category name.
+- [x] Export `detect`, `getProbes`, `ENGINE_VERSION`, `FINGERPRINTS_VERSION` (the pinned SHA).
 
 **Done when**
-- [ ] Tests cover implies chains, cycles, excludes, requires, requiresCategory and version choice.
-- [ ] `detect()` returns `[]` for empty or partial `Signals`. A test feeds every subset shape.
+- [x] Tests cover implies chains, cycles, excludes, requires, requiresCategory and version choice.
+- [x] `detect()` returns `[]` for empty or partial `Signals`. A test feeds every subset shape.
 
 ### GS-07 · Fixture recorder and golden tests
 `test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007
@@ -313,31 +313,31 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] A test asserts RLS is on and no policies exist on every table.
 
 ### GS-13 · URL safety (SSRF guard)
-`feat/url-safety` · Depends on: GS-01 · PLAN §9 "SSRF" · Decision D-006
+`feat/url-safety` · Depends on: GS-01 · PLAN §9 "SSRF" · Decision D-006 · Status: in review (batch PR, D-021)
 
 **Goal:** the server never fetches a private or internal address. This is the project's #1 security risk.
-- [ ] New package `packages/url-safety`.
-- [ ] `normalizeTarget(input)`:
+- [x] New package `packages/url-safety`.
+- [x] `normalizeTarget(input)`:
   - Add `https://` when no scheme is given.
   - Allow only `http`/`https`, on ports 80 and 443.
   - Strip `user:pass@`.
   - Lowercase the hostname and convert it to punycode.
   - Reject raw IPs, `localhost`, `*.local`, `*.internal` and single-label hosts.
   - Return a typed result or error.
-- [ ] `resolvePublic(hostname)`: resolve A and AAAA records, and reject if **any** address isn't public unicast.
+- [x] `resolvePublic(hostname)`: resolve A and AAAA records, and reject if **any** address isn't public unicast.
   - Use `ipaddr.js` (`process()` handles IPv4-mapped IPv6). Never hand-parse IPs.
   - Return the addresses to pin.
-- [ ] `safeFetch(url)`:
+- [x] `safeFetch(url)`:
   - Connect to the pinned IP (undici Agent with a custom `lookup`).
   - Re-check every redirect hop, up to 5.
   - Cap response size and total time.
 
 **Done when**
-- [ ] A table test rejects every bad URL from §9:
+- [x] A table test rejects every bad URL from §9:
   - `127.1`, `2130706433`, `[::ffff:127.0.0.1]`, `169.254.169.254`
   - `localtest.me` (mocked DNS to 127.0.0.1)
   - a redirect into `10.0.0.1` (local test server)
-- [ ] Normal sites pass.
+- [x] Normal sites pass. *(normalizeTarget accept table; no live network in tests, D-030.)*
 
 ### GS-14 · Scanner core: queue, reaper, partial reports
 `feat/scanner-core` · Depends on: GS-12 · PLAN §9 "The loop" · Decision D-008

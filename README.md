@@ -14,7 +14,7 @@ No accounts, no sign-up, no paid plans.
 </div>
 
 > [!NOTE]
-> **Pre-alpha.** The monorepo skeleton is in place. The detection engine is next. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
+> **Pre-alpha.** The detection engine works (7,720 technologies, with versions and evidence), and the SSRF guard and CI are built. The extension and website come next. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
 
 ## Features
 
@@ -76,10 +76,10 @@ apps/web (Next.js on Vercel) ──── Postgres (Supabase, also the job queue
 
 | Phase | Scope |
 |---|---|
-| 0 · Setup | Monorepo, CI, repo guardrails |
-| 1 · Detection engine | Fingerprints, pattern parser, matchers, golden tests on 20 real sites |
+| 0 · Setup ✅ | Monorepo, CI, repo guardrails |
+| 1 · Detection engine 🔨 | Fingerprints, pattern parser, matchers, resolver (built); golden tests on 20 real sites (next) |
 | 2 · Extension | Page collectors, popup, `v0.1.0` zip release |
-| 3 · Website | Scanner worker, SSRF guard, scan API, A–Z report page |
+| 3 · Website | Scanner worker, SSRF guard (built), scan API, A–Z report page |
 | 4 · Growth | Opt-in auto-detect mode, technology pages, extra report sections |
 | 5 · Vibe score | How strongly a site looks AI-built, with the clues shown |
 | 6 · Security check | Passive checks, vulnerable libraries, owner verification |
@@ -113,10 +113,20 @@ pnpm install
 | `pnpm format` | Biome: format files and apply safe lint fixes |
 | `pnpm test` | Runs every package's Vitest tests in one run |
 | `pnpm build` | Builds every package that has a `build` script (none yet) |
+| `pnpm fingerprints:update <sha>` | Re-pins the fingerprint data to an enthec/webappanalyzer commit (see `packages/engine/fingerprints/SOURCE.md`) |
 
 Before you open a PR, run `pnpm typecheck && pnpm lint && pnpm test`.
 
-Layout: shared code lives in `packages/*` (today only `@glimstack/engine`) and apps in `apps/*`. See [PLAN.md §15](PLAN.md#15-repo-layout-and-tooling).
+Layout:
+
+| Path | What |
+|---|---|
+| `packages/engine` | `@glimstack/engine`: the pure detection engine. `detect(signals, db)` → technologies with evidence. Data entry: `@glimstack/engine/fingerprints` |
+| `packages/url-safety` | `@glimstack/url-safety`: the SSRF guard. Every URL the server fetches goes through `safeFetch()` |
+| `scripts/` | `update-fingerprints.ts` and its tests |
+| `apps/*` | extension, web, scanner (not started) |
+
+How each part works, and why, is explained in [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md).
 
 The work is split into small cards (`GS-01`, `GS-02`, …), one pull request each, that an AI coding agent (Claude Code, Codex, Cursor) can build one at a time:
 
@@ -127,7 +137,7 @@ After that, ask for **"the next card"**. Review and merge each PR before startin
 ## Contributing
 
 - `main` always works. Every change goes on its own branch and merges through a PR with green CI.
-- One work-queue card per PR. The PR description says `Closes #<issue>`.
+- One work-queue card per PR, or a batch of finished cards in one PR (D-021). The PR description says `Closes #<issue>` for each card.
 - Commit messages: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
 - Questions and ideas go in [Discussions](https://github.com/thecallmeBilalAshiq/Glimstack/discussions).
 
@@ -140,5 +150,7 @@ After that, ask for **"the next card"**. Review and merge each PR before startin
 ## License
 
 All of Glimstack is open source under **[GPL-3.0](LICENSE)**: the engine, the extension, the website and the scanner. The engine and extension must be GPL-3.0 because they bundle the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer). The rest uses the same license to keep things simple.
+
+The fingerprint data's source, pinned commit and license are recorded in [`packages/engine/fingerprints/SOURCE.md`](packages/engine/fingerprints/SOURCE.md).
 
 Glimstack is an independent project and is not affiliated with Wappalyzer.
