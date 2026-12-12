@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Server-only package: it uses node:dns and undici.
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

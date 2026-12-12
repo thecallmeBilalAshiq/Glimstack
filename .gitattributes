@@ -1,0 +1,2 @@
+# Vendored third-party data: hide it from GitHub language stats and collapse it in PR diffs.
+packages/engine/fingerprints/upstream/** linguist-vendored linguist-generated

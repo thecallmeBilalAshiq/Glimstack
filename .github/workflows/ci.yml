@@ -1,0 +1,53 @@
+# Runs on every pull request and every push to main. Branch protection (H-3) requires both jobs to pass.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: typecheck, lint, test, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # reads the pnpm version from package.json "packageManager"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm audit --audit-level high
+
+  doc-gate:
+    # Every PR must update the living architecture doc (CLAUDE.md workflow step 5).
+    name: REARCHITECT-PLAN.md updated
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check that REARCHITECT-PLAN.md changed in this PR
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if git diff --name-only "origin/$BASE_REF...HEAD" | grep -qx 'REARCHITECT-PLAN.md'; then
+            echo "REARCHITECT-PLAN.md is updated."
+          else
+            echo "::error file=REARCHITECT-PLAN.md::Every PR must update REARCHITECT-PLAN.md (at least one Changelog row). See CLAUDE.md, workflow step 5."
+            exit 1
+          fi

@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the pinned upstream fingerprints > every upstream pattern compiles, or is listed in the warnings snapshot 1`] = `
+[
+  "duplicate slug "fastspring": kept "FastSpring", skipped "Fastspring"",
+  "duplicate slug "framework7": kept "Framework7", skipped "framework7"",
+  "duplicate slug "litespeed-cache": kept "LiteSpeed Cache", skipped "Litespeed Cache"",
+  "duplicate slug "moxie": kept "Moxie", skipped "mOxie"",
+  "duplicate slug "publive": kept "PubLive", skipped "Publive"",
+  "duplicate slug "spin-js": kept "Spin.js", skipped "spin.js"",
+  "duplicate slug "timeago": kept "Timeago", skipped "timeago"",
+  "duplicate slug "websocket": kept "WebSocket", skipped "Websocket"",
+  "WebSphere: cookie: invalid key regex "(?i)ltpatoken", matched literally",
+]
+`;

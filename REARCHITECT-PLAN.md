@@ -1,49 +1,106 @@
 # Glimstack Architecture (living document)
 
-> This file describes **what is built today** and why it differs from the plan. `PLAN.md` is the target design.
+> This file explains **what is built today, how it works, and why it was built that way**. `PLAN.md` is the target design; this file is the truth about the code.
 > **Every PR updates this file** (see "How to update"). If this file and the code disagree, the code is right, so fix this file.
 
-**Last updated:** 2026-12-12 by GS-01 (monorepo skeleton)
+**Last updated:** 2026-12-12 by GS-02, GS-03, GS-04, GS-05, GS-06, GS-13 (CI, fingerprints, detection engine, SSRF guard)
 
 ---
 
+## Contents
+
+1. [Glimstack in one minute](#1-glimstack-in-one-minute)
+2. [Where we are](#2-where-we-are)
+3. [Components](#3-components)
+4. [System diagram](#4-system-diagram)
+5. [Data flow](#5-data-flow)
+6. [Deep dive: monorepo and tooling](#6-deep-dive-monorepo-and-tooling)
+7. [Deep dive: fingerprint data](#7-deep-dive-fingerprint-data)
+8. [Deep dive: the detection engine](#8-deep-dive-the-detection-engine)
+9. [Deep dive: URL safety (the SSRF guard)](#9-deep-dive-url-safety-the-ssrf-guard)
+10. [Deep dive: CI and repo guardrails](#10-deep-dive-ci-and-repo-guardrails)
+11. [Security model](#11-security-model)
+12. [Key interfaces](#12-key-interfaces)
+13. [Environment variables and external services](#13-environment-variables-and-external-services)
+14. [Known limits and shortcuts](#14-known-limits-and-shortcuts)
+15. [What's next](#15-whats-next)
+16. [Glossary](#16-glossary)
+17. [Decisions](#17-decisions)
+18. [Changelog](#18-changelog)
+
 ## How to update (every PR)
 
-1. **Components:** update the status and notes for every component you touched.
-2. **Interfaces, environment and services:** add any new public type, API route, table, env var or external service to its section.
-3. **Decisions:** add a row for any choice PLAN.md doesn't settle, and for any departure from PLAN.md.
-4. **Changelog:** add one row at the top. This is required even for docs-only PRs.
-5. Change **Last updated** above.
+1. **Components (§3):** update the status and notes for every component you touched.
+2. **Deep dives (§6–§10):** if you changed how a part works, update its deep dive. Add a new deep dive for a new component. Write for someone who has never seen the code: what it does, how, and why.
+3. **Interfaces, environment and services (§12, §13):** add any new public type, API route, table, env var or external service.
+4. **Security model (§11) and known limits (§14):** add new threats you defended against, and every `// shortcut:` you left.
+5. **Decisions (§17):** add a row for any choice PLAN.md doesn't settle, and for any departure from PLAN.md.
+6. **Changelog (§18):** add one row at the top. This is required even for docs-only PRs (CI's doc gate checks it).
+7. Change **Last updated** above.
 
 Status values: `not started` → `in progress` → `working` (merged and tested) → `live` (deployed or published).
 
 ---
 
-## Current state
+## 1. Glimstack in one minute
 
-Monorepo skeleton only (GS-01): pnpm workspaces, TypeScript 6, Biome and Vitest. `@glimstack/engine` is a stub that exports `ENGINE_VERSION`. There is no infrastructure and there are no accounts yet.
+Glimstack answers one question: **"What is this website built with?"** It is free and has no accounts.
 
-## Components
+There are two products:
+
+| Product | Who uses it | What happens |
+|---|---|---|
+| **Chrome extension** | Anyone browsing | Click the icon on any site and see its stack: CMS, framework, analytics, CDN, payments, with versions and the **evidence** for each. Everything runs inside your browser. Nothing is sent to us. |
+| **Website** | Anyone with a URL | Paste a URL and get an A–Z report: technologies, hosting, DNS, email setup, SSL, security headers, SEO, trackers and more. A server-side scanner visits the site in a real browser. |
+
+**The core idea (D-002):** both products share **one detection engine** (`packages/engine`). The engine is pure TypeScript: it takes facts about a page ("this header says `x-powered-by: Express`") and returns technologies. It never fetches anything itself. So the extension (in Chrome) and the scanner (in Node on a server) run the exact same code, and a detection fixed once is fixed everywhere.
+
+**Where the knowledge comes from:** the engine doesn't hard-code thousands of technologies. It uses the community fingerprint database from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer) (7,728 technologies, GPL-3.0), pinned to one exact commit so every result is reproducible.
+
+**The biggest risk, and its guard:** the website fetches URLs that strangers type. Without care, someone could make our server fetch `http://169.254.169.254/` (a cloud's secret-metadata address) or internal services. `packages/url-safety` is the guard every server-side fetch must go through (§9).
+
+## 2. Where we are
+
+**Phase 1 (detection engine) is built end to end, plus CI and the SSRF guard.** Nothing is deployed and there are no accounts or infrastructure yet.
+
+| Phase | Cards | State |
+|---|---|---|
+| 0 · Setup | GS-00 docs ✅, GS-01 monorepo ✅ (PR #53), GS-02 CI | GS-02 built, in review |
+| 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 built, in review. GS-07 next |
+| 2 · Extension | GS-08 → GS-11 | not started (GS-08 waits for H-10 #4, extension mode) |
+| 3 · Website | GS-12 → GS-23 | GS-13 (SSRF guard) built, in review. GS-12 next (needs Docker running) |
+| 4–8 | GS-24 → GS-35 | not started |
+
+What works today, concretely:
+
+- `pnpm fingerprints:update <sha>` downloads a pinned upstream commit and produces a byte-identical copy every time.
+- `detect(signals, db)` turns page facts into technologies with versions, confidence and evidence. For example, a page with `<meta name="generator" content="WordPress 6.6.1">`, a `x-powered-by: PHP/8.2.12` header and WooCommerce script URLs gives WordPress 6.6.1, WooCommerce 9.1.2, PHP 8.2.12, plus MySQL (implied by WordPress), each with the line of evidence that proves it.
+- `safeFetch(url)` fetches a stranger's URL safely: public addresses only, pinned IPs, every redirect re-checked, size and time capped.
+- CI runs typecheck, lint, tests and `pnpm audit` on every PR, and fails any PR that doesn't update this file.
+- **153 tests** pass: 83 engine, 66 url-safety, 4 fingerprint script.
+
+## 3. Components
 
 | Component | Path | Status | Built by | Notes |
 |---|---|---|---|---|
-| Monorepo tooling | root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `biome.json`, `vitest.config.ts` | working | GS-01 | pnpm 12, Node 26, TS 6 strict + `noUncheckedIndexedAccess`, Biome, one Vitest run for the repo. GPL-3.0 `LICENSE` at the root |
-| Detection engine | `packages/engine` | in progress | GS-01 → GS-07 | Pure TS. Fingerprints + matcher + resolver (PLAN §6). Today: stub exporting `ENGINE_VERSION`. Its tsconfig has no DOM or Node types, so I/O fails typecheck (D-018) |
-| Fingerprint data | `packages/engine/fingerprints` | not started | GS-03 | Pinned copy of enthec/webappanalyzer, GPL-3.0 |
-| URL safety (SSRF guard) | `packages/url-safety` | not started | GS-13 | Shared by web and scanner (D-006) |
+| Monorepo tooling | root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `biome.json`, `vitest.config.ts` | working | GS-01 | pnpm 12, Node 26, TS 6 strict + `noUncheckedIndexedAccess`, Biome, one Vitest run for the repo (§6). GPL-3.0 `LICENSE` at the root |
+| CI and guardrails | `.github/` | in progress | GS-02 | `ci.yml` (typecheck, lint, test, audit, doc gate), PR template, Dependabot (§10). Needs a real PR to prove the gate, then H-3 branch protection |
+| Fingerprint data | `packages/engine/fingerprints` | in progress | GS-03 | Pinned copy of enthec/webappanalyzer @ `64231c0` (2026-12-10): 27 technology files (3.9 MB), 6,378 icons (18.7 MB; 643 over 16 KB dropped, D-022). `custom/` for our own entries (§7) |
+| Fingerprint updater | `scripts/update-fingerprints.ts` | in progress | GS-03 | Downloads a commit tarball, copies the data, writes `SOURCE.md` + `upstream/source.json`. Deterministic (§7) |
+| Detection engine | `packages/engine/src` | in progress | GS-04 → GS-07 | Pure TS. Loader + parser (GS-04), matchers + probes (GS-05), resolver + `detect()` (GS-06) built. Golden real-site fixtures are GS-07 (§8) |
+| URL safety (SSRF guard) | `packages/url-safety` | in progress | GS-13 | `normalizeTarget`, `resolvePublic`, `safeFetch` with pinned IPs and re-checked redirects. Deps `ipaddr.js`, `undici` (§9) |
 | Chrome extension | `apps/extension` | not started | GS-08 → GS-11 | WXT + React, MV3, on-click mode (PLAN §7). Ships as a release zip for Load unpacked (D-015) |
 | Database | `supabase/migrations` | not started | GS-12 | 3 tables; `scans` is also the job queue (PLAN §10) |
-| Scanner worker | `apps/scanner` | not started | GS-14 → GS-19, GS-23 | Node + Playwright in Docker on a VPS (PLAN §9) |
-| Web app + API | `apps/web` | not started | GS-20 → GS-22 | Next.js on Vercel (PLAN §8, §11) |
-| CI | `.github/workflows` | not started | GS-02 | typecheck, lint, test, doc gate |
+| Scanner worker | `apps/scanner` | not started | GS-14 → GS-19, GS-23 | Node + Playwright in Docker on a VPS (PLAN §9). Will use `url-safety` and the engine |
+| Web app + API | `apps/web` | not started | GS-20 → GS-22 | Next.js on Vercel (PLAN §8, §11). Will use `url-safety` for the scan API |
 
-## System diagram
+## 4. System diagram
 
 Target shape. Each box shows its status. Change a box when its status changes.
 
 ```
                  ┌─────────────────────────────────┐
-                 │ packages/engine   [in progress] │  fingerprints + matcher
+                 │ packages/engine   [in progress] │  fingerprints + matcher + resolver
                  │ pure functions, no I/O          │  ONE engine, used twice
                  └───────┬─────────────────┬───────┘
                          │                 │
@@ -51,7 +108,7 @@ Target shape. Each box shows its status. Change a box when its status changes.
    │ apps/extension         │   │ apps/scanner          [not started]  │
    │ [not started]          │   │ Node + Playwright, Docker, VPS       │
    │ runs in user's browser │   │ page, headers, DNS, TLS, RDAP, ...   │
-   │ no server calls        │   │ uses packages/url-safety             │
+   │ no server calls        │   │ every fetch via packages/url-safety  │
    └────────────────────────┘   └──────▲───────────────────┬───────────┘
                                        │ claim job          │ save report
    ┌───────────────────────────────────┴───────────────────▼───────────┐
@@ -63,37 +120,344 @@ Target shape. Each box shows its status. Change a box when its status changes.
                          │ Postgres (Supabase)│  [not started]
                          │ scans = job queue  │
                          └────────────────────┘
+
+   packages/url-safety [in progress]: normalizeTarget → resolvePublic → safeFetch
+   (shared by apps/web for input checks and apps/scanner for every server-side fetch)
 ```
 
-## Data flow
+## 5. Data flow
 
-1. **Extension (no server).** The user clicks the icon. Collectors run in the ISOLATED world and the MAIN world, then build `Signals`. The popup runs `detect(signals, db)` and renders the result.
+1. **Extension (no server).** The user clicks the icon. Collectors run in the page's ISOLATED world (HTML, meta, script URLs, cookies, DOM probes) and MAIN world (JS globals), then build `Signals`. The popup runs `detect(signals, db)` and renders the result. The only network request is a same-origin fetch of the current page to read its headers.
 2. **Website scan.**
-   - `POST /api/scans` inserts a `queued` row into `scans`.
-   - The scanner claims the row with `FOR UPDATE SKIP LOCKED` and runs the collectors in parallel.
-   - It runs `detect()` and the section builders, then saves the report (JSONB) and updates `domain_technologies`.
+   - `POST /api/scans` checks the URL with `normalizeTarget`, then inserts a `queued` row into `scans`.
+   - The scanner claims the row with `FOR UPDATE SKIP LOCKED` and runs the collectors in parallel. Every fetch goes through `safeFetch`; the browser is also fenced by a firewall.
+   - It runs `detect()` and the section builders, then saves the report (JSONB) and updates `domain_technologies` (stack history).
    - `/site/[domain]` polls `GET /api/scans/:id` until the scan is done.
 
-## Key interfaces
+---
 
-Until code exists, PLAN.md is the source for these. Once code exists, replace each pointer with the real signature and its file path.
+## 6. Deep dive: monorepo and tooling
 
-| Interface | Defined in | Source today |
+**What:** one Git repo with pnpm workspaces. Shared code lives in `packages/*` and runnable apps in `apps/*`. Tooling scripts live in `scripts/`.
+
+```
+Glimstack/
+├─ packages/
+│  ├─ engine/          @glimstack/engine      pure detection engine + fingerprint data
+│  └─ url-safety/      @glimstack/url-safety  SSRF guard (server only)
+├─ apps/               (extension, web, scanner: not started)
+├─ scripts/            update-fingerprints.ts (+ its tests)
+├─ .github/            CI, PR template, Dependabot
+├─ tsconfig.base.json  shared compiler settings
+├─ biome.json          lint + format
+└─ vitest.config.ts    one test run for everything
+```
+
+**How the pieces connect:** packages are not built or published. Each `package.json` points `exports` straight at its TypeScript source (`"./src/index.ts"`). Bundlers (WXT, Next.js) and Vitest compile it on the fly, and Node 26 runs `.ts` files directly (type stripping). This means no build step, no stale `dist/` folders, and "go to definition" lands in real source.
+
+**Why each choice:**
+
+| Choice | Why |
+|---|---|
+| pnpm workspaces | Share the engine between extension, web and scanner without publishing it to npm (PLAN §15) |
+| TypeScript 6, not 7 (D-016) | TS 7 is the new native compiler, but it has no stable JS API yet, and Next.js and WXT call that API |
+| `strict` + `noUncheckedIndexedAccess` | `arr[0]` is typed `T \| undefined`, so missing-data bugs fail at compile time. The engine handles stranger-controlled input everywhere |
+| `.ts` extensions in imports (D-018) | Node 26 can only run TypeScript directly when imports name the real file |
+| Engine typechecks with `types: []` and lib `es2024` (D-018) | No DOM or Node types exist inside the engine, so `fetch`, `document` or `process` there is a compile error. The "engine is pure" rule is enforced by the compiler, not by memory |
+| Biome | One fast tool for lint + format. It doesn't format Markdown (D-017) or the vendored fingerprints |
+| One root Vitest run (D-019) | `pnpm test` runs every package and `scripts/` in one report |
+
+**Commands** (root `package.json` is the source of truth):
+
+| Command | What it does |
+|---|---|
+| `pnpm typecheck` | `tsc` for `scripts/` and every package |
+| `pnpm lint` | Biome lint + format check (CI fails on unformatted code) |
+| `pnpm format` | Biome: format and apply safe fixes |
+| `pnpm test` | Vitest, all projects |
+| `pnpm build` | Packages with a `build` script (none yet) |
+| `pnpm fingerprints:update <sha>` | Re-pin the fingerprint data (§7) |
+
+## 7. Deep dive: fingerprint data
+
+**What:** a copy of the community fingerprint database, pinned to one upstream commit, plus a folder for our own fingerprints.
+
+```
+packages/engine/fingerprints/
+├─ SOURCE.md                 which commit, when, license, icon counts (generated)
+├─ upstream/                 generated by the script, never edited by hand
+│  ├─ technologies/_.json, a.json … z.json    7,728 technologies
+│  ├─ categories.json        109 categories (CMS, Analytics, …) with display priority
+│  ├─ groups.json            category groups
+│  ├─ icons/                 6,378 icons (SVG/PNG), each ≤ 16 KB
+│  ├─ source.json            { repo, commit, date, license, icon stats }, read by the engine
+│  └─ LICENSE                upstream GPL-3.0 text
+└─ custom/
+   ├─ technologies.json      our own entries (empty today)
+   └─ README.md              format and rules
+```
+
+**What a fingerprint looks like** (simplified):
+
+```json
+"WordPress": {
+  "cats": [1, 11],
+  "meta": { "generator": "^WordPress(?: ([\\d.]+))?\\;version:\\1" },
+  "headers": { "link": "rel=\"https://api\\.w\\.org/\"" },
+  "js": { "wp_username": "" },
+  "implies": ["PHP", "MySQL"]
+}
+```
+
+Each field is a kind of evidence (meta tag, header, JS global, …). Each value is a regex with optional tags: `\;version:\1` means "the version is capture group 1", and `\;confidence:50` means "this is only half proof". An empty pattern (`""`) means "it's enough that this exists". `implies`, `excludes`, `requires` and `requiresCategory` are rules between technologies.
+
+**How the update works** (`pnpm fingerprints:update <sha>`):
+
+1. Download `https://codeload.github.com/enthec/webappanalyzer/tar.gz/<sha>` into a temporary folder and unpack it with `tar`.
+2. Read the commit date from the GitHub API (uses `GITHUB_TOKEN` if set, to avoid rate limits).
+3. `syncFingerprints()` deletes `upstream/` and copies technologies, categories, groups, LICENSE and icons ≤ 16 KB, in sorted order.
+4. Write `upstream/source.json` and `SOURCE.md`. Both use the commit date, never "today", so the output only depends on the SHA.
+
+**Why it is built this way:**
+
+- **Pinned commit, committed data.** Detection results only change when we choose to update, and the update is one reviewable git diff. GS-07's golden tests then show exactly which sites' results changed.
+- **Deterministic.** Verified: two runs with the same SHA produced the same sha256 over every file. The test suite proves the same on a fake checkout (`scripts/test/update-fingerprints.test.ts`).
+- **Icons capped at 16 KB (D-022).** Upstream's 7,021 icons total 69 MB, because a few SVGs embed huge images (one is 1.4 MB). The extension ships every icon, and a 69 MB extension is unreasonable. At 16 KB we keep 91% of icons (6,378) in 18.7 MB. Technologies whose icon was dropped show a placeholder.
+- **Icons are untrusted files.** SVGs can contain scripts. Rule for the UI: render icons only with `<img src>` (which never runs SVG scripts), never inline them.
+- **Vendored data is excluded** from Biome and marked `linguist-vendored` in `.gitattributes`, so it doesn't drown lint or PR diffs.
+- **Custom overrides.** An entry in `custom/technologies.json` replaces the upstream entry with the same slug, whole. Whole replacement is predictable: you never get half-old, half-new patterns.
+- **License.** Upstream is GPL-3.0, so the engine and extension are GPL-3.0 (D-010). `upstream/LICENSE` and `SOURCE.md` keep the attribution and the pinned commit, as the license requires.
+
+**Current pin (D-031):** `64231c071c49ece0314dfe2de86eea20befd00c2` (2026-12-10). Upstream has 7,728 entries. The engine loads 7,720, because 8 names are duplicates that differ only in case (see §8).
+
+## 8. Deep dive: the detection engine
+
+**What:** a pure function, `detect(signals, db) → Detection[]`. **Signals** are facts a collector saw on a page. A **Detection** is a technology with version, confidence, categories and evidence.
+
+**The pipeline**, one file per step:
+
+```
+ fingerprint JSON ──► db.ts: loadDb() ──► FingerprintDb (compiled once, cached)
+                                                │
+ page ──► collector ──► Signals ──► match.ts: match() ──► Hit[] ──► resolve.ts: resolve() ──► Detection[]
+                         ▲                                                    │
+                         └── match.ts: getProbes() tells collectors           └─► groupByCategory() for display
+                             which JS globals and selectors to read
+```
+
+| File | Card | Role |
 |---|---|---|
-| `ENGINE_VERSION: string` (equals the engine package version, enforced by a test) | `packages/engine/src/index.ts` | **Real code** (GS-01) |
-| `Signals`, `Detection`, `detect()`, `getProbes()` | `packages/engine/src/types.ts` (GS-04) | PLAN §6 |
+| `src/types.ts` | GS-04 | Every shape: `Signals`, raw upstream JSON, compiled `Technology`/`FingerprintDb`, `Detection`, `Probes` |
+| `src/patterns.ts` | GS-04 | `splitTags`, `parsePattern` (pattern string → compiled regex + version + confidence) and `resolveVersion` (fills `\1`, `\1?a:b`, … from a match) |
+| `src/db.ts` | GS-04 | `loadDb`: merge upstream + custom, compile everything, collect warnings. `slugify` |
+| `src/match.ts` | GS-05 | `CAPS`, `prepare` (caps every input), `match` (one matcher per field, evidence per hit), `getProbes` |
+| `src/resolve.ts` | GS-06 | `resolve` (confidence, implies, excludes, requires, version), `detect`, `pickVersion`, `groupByCategory` |
+| `src/fingerprints.ts` | GS-06 | The bundled data: 27 static JSON imports + `defaultDb()` |
+| `src/index.ts` | GS-06 | Public API, `ENGINE_VERSION` (0.1.0), `FINGERPRINTS_VERSION` (the pinned SHA) |
+
+**Two entry points (D-024):** `@glimstack/engine` is the code (small). `@glimstack/engine/fingerprints` is the data (~4 MB of JSON). Code that only needs types or helpers, like the website's report page, never bundles the data. The data is loaded with static `import … with { type: 'json' }`: bundlers inline it, Node loads it natively, and the engine never reads files, so it stays pure.
+
+### Step 1: load and compile (`loadDb`)
+
+- Upstream files are merged in order. Technology identity is the **slug**: the name lowercased, with every run of other characters turned into `-` (`Node.js` → `node-js`), the same rule upstream tooling uses (D-025).
+- **Duplicates:** upstream has 8 pairs that differ only in case (`FastSpring`/`Fastspring`, `WebSocket`/`Websocket`, …). The first wins and the other becomes a warning.
+- **Custom entries** replace upstream entries with the same slug.
+- **Everything is stored in `Map`s,** never plain objects. Upstream really has a technology named `Constructor`, and JSON can contain the key `__proto__`. With plain objects those collide with JavaScript's built-ins (prototype pollution).
+- **Every regex is compiled at load (D-023).** All ~16k patterns compile in about 11 ms, and V8 still defers the expensive part to first use. Compiling up front means a broken upstream regex is found at load and listed in `db.warnings`, and the loader keeps going. Today all upstream regexes compile; the only warnings are the 8 duplicates and one cookie name written in a regex dialect JavaScript lacks (`(?i)ltpatoken`). A snapshot test fails if a fingerprint update changes this list, and a counting test proves compiled + reported = everything upstream wrote.
+- **Names that are really regexes (D-026).** 20 upstream cookie names are regexes (`SESS[a-f0-9]{32}` for Drupal, `connect\.sid`). A name containing regex syntax is compiled as an anchored, case-insensitive regex. Any other name is matched exactly.
+- `implies`/`excludes`/`requires` references are resolved to slugs. A reference to an unknown technology becomes a warning.
+- Full load of the real data: about 45 ms. `defaultDb()` caches it.
+
+### Step 2: match (`match`)
+
+- `prepare()` caps every input first: HTML 1 MB, each inline script 100 KB (at most 200 scripts), text 200 KB, CSS 500 KB, robots.txt 50 KB, every other value 4 KB, lists 500 items. **Why:** page content comes from strangers, and a slow regex on a huge input could freeze a popup or a worker (ReDoS). Caps bound the worst case. Empty values are dropped, so nothing ever matches on nothing.
+- Then each technology's patterns are tried against the matching field: `url, html, text, css, scripts, scriptSrc, meta, headers, cookies, js, dom, xhr, dns, certIssuer, robots`. `probe` is skipped (it would make extra requests; server-only, later).
+- **Name matching:** header, cookie, meta and DNS-type names match case-insensitively. JS paths are case-sensitive (`Shopify` ≠ `shopify` in JavaScript).
+- **DOM** supports both upstream forms: a plain selector ("exists"), and the object form with `exists`, `text`, `attributes` and `properties`.
+- **Every hit carries evidence**, for example `header x-powered-by: "Express"`, `meta generator: "WordPress 6.6.1"`, `js Shopify exists`, `implied by WooCommerce`. Quoted text is cut to 100 characters and control characters are removed.
+- **Cookie values are never shown in evidence (D-027),** only `cookie _ga exists` or `cookie session (value matches)`. A cookie value can be a session token, and reports are public.
+
+**`getProbes(db)`:** the extension and scanner don't know about 7,720 technologies. The engine tells them what to read: 5,654 JS global paths, 1,833 DOM selectors, and for 220 selectors which text, attributes or properties to collect (D-028).
+
+### Step 3: resolve (`resolve`)
+
+1. **Confidence adds up** per technology, capped at 100. Two half-proofs make a sure thing.
+2. **Implies** expand recursively: WooCommerce → WordPress → PHP + MySQL. An implied technology gets min(parent's confidence, the implies tag's confidence). Cycles (A → B → A) are safe: a technology is revisited only when its confidence rises, and confidence can't pass 100.
+3. **Excludes:** if two detected technologies rule each other out, the more confident one stays (D-029).
+4. **Requires / requiresCategory:** a technology that needs another (a WordPress plugin needs WordPress) or a category (a shop widget needs some e-commerce platform) is dropped when that's missing. A requirement met only through `implies` counts.
+5. **Dropped means gone everywhere:** an excluded or dropped technology is "blocked", and the implies expansion runs again without it, so what it implied disappears too. This repeats until nothing changes. Each round blocks at least one more technology, so it always ends.
+6. **Version:** the most specific wins: more dot-separated parts (`6.6.1` beats `6`), then the longer string, then the higher number.
+7. Output is sorted by slug (stable for tests). `groupByCategory()` groups for display by category priority (CMS and E-commerce before Widgets).
+
+### Performance
+
+A warm `detect()` on a 324 KB page takes about 60 ms. Almost all of it is the ~470 `html` patterns, each scanning the page (about 0.6 ms each, with no single bad regex). Typical pages are smaller. GS-07 asserts a median under 50 ms on 20 real sites, and the `shortcut:` in `match.ts` names the fix if needed (§14).
+
+### How it's tested (83 tests)
+
+| Test file | Proves |
+|---|---|
+| `patterns.test.ts` | Tag parsing, case-insensitivity, empty = exists, confidence clamping, invalid regex → warning. Every version form: `\1`, `\1?a:b`, `\1?:b`, `foo\1`, `\1.\2`, literals, none, and `\10` vs `\1` |
+| `db.test.ts` | Slugs (including non-ASCII names), name lowercasing, custom override, duplicates, bad data → warnings, regex keys, `Constructor`/`__proto__` safety, stable order, and on the **real data** the warnings snapshot plus the compiled-count check |
+| `match.test.ts` | At least one test per field type, cookie value hiding, regex cookie names, case rules, all DOM forms, every cap (HTML past 1 MB never matches), evidence truncation, prototype-key safety, `getProbes` |
+| `resolve.test.ts` | Confidence sum and cap, implies chains, cycles, implied confidence and versions, excludes (including mutual), requires, requiresCategory, requirement via implies, version choice. `detect()` returns `[]` on all 16,384 subsets of empty signal fields, and on each partial shape against the real database. Plus an end-to-end WooCommerce shop on real fingerprints |
+| `index.test.ts` | `ENGINE_VERSION` = package version, `FINGERPRINTS_VERSION` = pinned SHA, public exports |
+
+Two tests were checked by breaking the code on purpose: removing the HTML cap failed the cap test, and disabling `excludes` failed all 3 excludes tests.
+
+## 9. Deep dive: URL safety (the SSRF guard)
+
+**The threat (PLAN §9):** the website fetches any URL a stranger types. Typed naively, `http://169.254.169.254/` would make our server read the cloud's metadata service (which can leak credentials), and `http://localhost:5432` would make it talk to our own database. This is **SSRF** (server-side request forgery), the #1 security risk in this project.
+
+**The defence is layered**, one function per layer, all in `packages/url-safety`:
+
+```
+ "Example.COM/path"                                      stranger's input
+        │
+        ▼  normalizeTarget()   layer 1: is this a sane public URL?
+ https://example.com/path      http/https only · ports 80/443 · no user:pass@ · lowercase + punycode
+        │                       no IP literals (any spelling) · no localhost/*.local/*.internal/single-label
+        ▼  resolvePublic()     layer 2: where does it really point?
+ [93.184.215.14, 2606:…]       DNS A + AAAA · reject if ANY address isn't public unicast
+        │
+        ▼  safeFetch()         layer 3: connect only where we checked
+ GET, pinned to those IPs       custom undici lookup returns only the checked IPs (defeats DNS rebinding)
+        │                       redirects followed by hand, max 5, every hop goes back through layers 1–2
+        ▼                       body ≤ 5 MB (raw bytes, never decompressed), total time ≤ 15 s
+ { status, headers, body }
+```
+
+Layer 4, the network firewall on the scanner VPS, comes in GS-23. It is the real guarantee for the headless browser, which loads subresources the code above never sees.
+
+**Key details and why:**
+
+- **IP spellings.** `http://127.1`, `http://2130706433`, `http://0x7f000001` and `http://0177.0.0.1` all mean 127.0.0.1. The WHATWG URL parser rewrites all of them to a dotted quad first, and `ipaddr.js` then recognises it. We never hand-parse IPs.
+- **"Any address" rule.** If DNS returns one public and one private address, we refuse. An attacker controls the DNS, so they could make the client pick the private one.
+- **Only the `unicast` range passes** (D-030). This is stricter than PLAN's list: it also blocks CGNAT `100.64/10`, 6to4, Teredo, NAT64, documentation and benchmark ranges, `240/4`, multicast and broadcast. `ipaddr.process()` unwraps IPv4-mapped IPv6 (`::ffff:10.0.0.1` is treated as `10.0.0.1`).
+- **DNS rebinding.** An attacker's DNS can answer "public" when we check and "private" a millisecond later when the HTTP client resolves again. So the HTTP client never resolves: its `lookup` hook returns only the addresses we already checked, and refuses any other hostname.
+- **Size cap on raw bytes.** We send no `Accept-Encoding` and undici's `request` doesn't decompress, so a small compressed "zip bomb" can't expand past the cap. A declared `content-length` over the cap is refused before reading.
+- **Errors never include resolved IPs,** so the API can't be used to map our internal network.
+- **Test hooks can't be switched on in production.** Tests need a local server on 127.0.0.1, so `safeFetch` takes `testOnly: { allowAddress, connectPort }`. Nothing (no env var, no default) sets it outside tests, and a test proves loopback stays blocked when it's absent.
+
+**How it's tested (66 tests, no real network):**
+- 22 URLs that must be rejected, each with its exact error code. They include every URL from PLAN §9 plus `0x7f000001`, `0177.0.0.1`, `[::1]`, `0`, `[fd00::1]`, `app.localhost`, `intranet.`, `file:`, `javascript:` and `localhost:5432`.
+- 7 URLs that must be accepted. Examples: `bücher.de` becomes `xn--bcher-kva.de`, and `user:pass@` is stripped.
+- 18 private addresses that `isPublicAddress` refuses.
+- DNS cases with a mocked resolver: `localtest.me` → 127.0.0.1, mixed public + private answers, mapped IPv6, empty answers, DNS failure.
+- A real local HTTP server for:
+  - a redirect into `10.0.0.1`, refused on the second hop
+  - a redirect to a name that resolves to 10.0.0.1, refused
+  - 5 redirects allowed, a 6th refused
+  - an oversized body, streamed or declared, refused
+  - a hung response, cut off by the timeout
+  - re-pinning after a cross-host redirect
+  - proof that pinning is real: an unresolvable name is fetched only through the pin
+
+## 10. Deep dive: CI and repo guardrails
+
+**What runs** (`.github/workflows/ci.yml`):
+
+| Job | When | Steps | Why |
+|---|---|---|---|
+| `check` | every PR and every push to `main` | frozen-lockfile install (pnpm cache), `typecheck`, `lint`, `test`, `pnpm audit --audit-level high` | `main` always works. A lockfile that doesn't match `package.json` fails, so CI tests exactly what was committed |
+| `doc-gate` | PRs only | fails unless `git diff --name-only origin/<base>...HEAD` lists `REARCHITECT-PLAN.md` | This file stays true. The rule from CLAUDE.md, enforced by a machine |
+
+- Actions are pinned by major version (`checkout@v7`, `setup-node@v7`, `pnpm/action-setup@v6`), and Dependabot proposes updates weekly. Node comes from `.nvmrc` and pnpm from `packageManager`, so CI uses exactly the local versions.
+- `permissions: contents: read`: the workflow token can't write to the repo.
+- `concurrency` cancels a running check when a newer commit arrives on the same branch.
+- **PR template** (`.github/pull_request_template.md`): `Closes #`, card ID, what changed, how each Done-when item was verified, and the checklist (card, this file, README).
+- **Dependabot** (`.github/dependabot.yml`): npm (it reads `pnpm-lock.yaml`) and GitHub Actions, weekly. Dev-dependency bumps are grouped into one PR.
+- **Still to do:** H-3 (👤) turns on branch protection so the two jobs are required. The doc gate's behaviour (fail without this file, pass with it) is proven on the first real PR. Locally, the shell logic was checked against all three cases: missing, present, and a look-alike path.
+
+## 11. Security model
+
+| Threat | Control | Where | Tested by |
+|---|---|---|---|
+| SSRF through typed URLs | normalize → resolve all addresses → pin IP → re-check redirects | `packages/url-safety` | `url-safety/test/*` (66 tests) |
+| SSRF through the headless browser's subresources | egress firewall + `page.route()` block | GS-15, GS-23 | GS-23 |
+| DNS rebinding | pinned `lookup` in the HTTP client | `url-safety/src/fetch.ts` | "pinning is real" test |
+| Compressed or huge responses | raw-byte cap, no decompression, timeout | `url-safety/src/fetch.ts` | size and timeout tests |
+| ReDoS / huge pages freezing detection | input caps on every field; scanner adds a 3 s worker limit (GS-15) | `engine/src/match.ts` | cap tests |
+| Prototype pollution from fingerprint or page keys | `Map`s and `Object.hasOwn` | `engine/src/db.ts`, `match.ts` | `Constructor`/`__proto__` tests |
+| Secrets leaking into public reports | cookie values never in evidence | `engine/src/match.ts` | cookie evidence test |
+| XSS from page-derived strings | render as text only, links only when `http(s):` | GS-10, GS-22 | GS-22 XSS test |
+| Scripts inside SVG icons | render icons with `<img>` only | GS-10 rule | GS-10 |
+| Engine accidentally doing I/O | no DOM/Node types in the engine's tsconfig | `packages/engine/tsconfig.json` | `tsc` |
+| Vulnerable dependencies | `pnpm audit` in CI, Dependabot | `.github/` | CI |
+| Unreviewed changes to `main` | PR + green CI required | H-3 | 👤 |
+
+## 12. Key interfaces
+
+| Interface | Defined in | Status |
+|---|---|---|
+| `detect(signals: Signals, db: FingerprintDb): Detection[]` | `packages/engine/src/resolve.ts` | **Real code** (GS-06) |
+| `getProbes(db: FingerprintDb): Probes`, which returns `{ jsPaths, domSelectors, dom }` | `packages/engine/src/match.ts` | **Real code** (GS-05) |
+| `loadDb(raw: RawFingerprints): FingerprintDb` (`technologies`, `bySlug`, `categories`, `warnings`) | `packages/engine/src/db.ts` | **Real code** (GS-04) |
+| `defaultDb(): FingerprintDb`, `rawFingerprints` | `@glimstack/engine/fingerprints` → `src/fingerprints.ts` | **Real code** (GS-06) |
+| `groupByCategory(detections, db): { category, technologies }[]` | `packages/engine/src/resolve.ts` | **Real code** (GS-06) |
+| `Signals`, `DomHit`, `Detection`, `Probes`, `Technology`, `Pattern`, `FingerprintDb`, `Raw*` | `packages/engine/src/types.ts` | **Real code** (GS-04) |
+| `parsePattern`, `resolveVersion`, `splitTags`, `slugify`, `CAPS` | `packages/engine/src/patterns.ts`, `db.ts`, `match.ts` | **Real code** (GS-04, GS-05) |
+| `ENGINE_VERSION = '0.1.0'`, `FINGERPRINTS_VERSION` (pinned SHA) | `packages/engine/src/index.ts` | **Real code** (GS-01, GS-06) |
+| `normalizeTarget(input): { ok: true, url, hostname } \| { ok: false, code, message }` | `packages/url-safety/src/normalize.ts` | **Real code** (GS-13) |
+| `resolvePublic(hostname, { resolve? }): Promise<string[]>`, `isPublicAddress(ip)` | `packages/url-safety/src/resolve.ts` | **Real code** (GS-13) |
+| `safeFetch(url, { maxRedirects=5, maxBytes=5 MiB, timeoutMs=15 s, userAgent, resolve? }): Promise<{ url, status, headers, body, redirects }>` | `packages/url-safety/src/fetch.ts` | **Real code** (GS-13) |
+| `SafeFetchError` with `code`: `invalid_url`, `unsupported_scheme`, `blocked_port`, `ip_literal`, `blocked_host`, `dns_failed`, `private_address`, `too_many_redirects`, `too_large`, `timeout`, `network_error` | `packages/url-safety/src/errors.ts` | **Real code** (GS-13) |
+| `syncFingerprints(srcRoot, destDir, meta, iconMaxBytes?)` | `scripts/update-fingerprints.ts` | **Real code** (GS-03) |
 | `Report` (versioned, one entry per section) | `packages/engine/src/report.ts` (GS-14) | PLAN §8 |
-| `normalizeTarget()`, `resolvePublic()`, `safeFetch()` | `packages/url-safety` (GS-13) | PLAN §9 |
 | HTTP API | `apps/web/app/api` (GS-21) | PLAN §11 |
 | Database tables | `supabase/migrations` (GS-12) | PLAN §10 |
 
-## Environment variables and external services
+## 13. Environment variables and external services
 
 | Name | Used by | Purpose | Added in |
 |---|---|---|---|
-| _none yet_ | | | |
+| `GITHUB_TOKEN` (optional) | `scripts/update-fingerprints.ts` | Raises the GitHub API rate limit when reading the pinned commit's date. Works without it | GS-03 |
+| codeload.github.com, api.github.com | `scripts/update-fingerprints.ts` (developer machine only) | Download the pinned upstream tarball and commit date | GS-03 |
 
-## Decisions
+Nothing at runtime talks to an external service yet. The engine and url-safety make no calls of their own; `safeFetch` only fetches what its caller passes.
+
+## 14. Known limits and shortcuts
+
+Every `// shortcut:` in the code is listed here, with when to fix it.
+
+| Where | Limit | Fix when |
+|---|---|---|
+| `packages/engine/src/match.ts` | Each `html` pattern scans the whole page: ~60 ms warm on 324 KB | GS-07 fixtures miss the 50 ms median. Fix: prefilter each regex by a required literal |
+| `packages/url-safety/src/fetch.ts` | The DNS lookup isn't covered by `timeoutMs` (the OS resolver has its own timeout) | Slow DNS ever stalls scans |
+| `packages/engine/src/db.ts` | `(?i)ltpatoken` (WebSphere cookie) uses a regex dialect JS lacks, so it's matched literally (listed in warnings) | Fix upstream, or add a custom entry |
+| Fingerprints | 643 icons (9%) dropped for size; those technologies show a placeholder | A UI review finds a common technology without an icon. Fix: add a small icon in `custom/icons/` |
+| `safeFetch` | HTTPS through the pinned lookup is not covered by an automated test (only HTTP; no real network in CI) | GS-15/GS-16 live smoke tests |
+
+## 15. What's next
+
+| Card | Why it's next | Blocked on |
+|---|---|---|
+| GS-07 golden fixtures | Proves the engine on 20 real sites; every future fingerprint update shows an exact diff | nothing (needs Playwright locally) |
+| GS-12 database schema | Unblocks the scanner core | Docker running locally for the Postgres test |
+| GS-20 web scaffold | The public site shell | 👤 H-5 Vercel project (H-1 domain for the final URL) |
+| GS-08 extension scaffold | First user-visible product | 👤 H-10 #4 extension default mode |
+| H-3 branch protection | Make CI mandatory | 👤 after this batch merges |
+
+## 16. Glossary
+
+| Term | Meaning |
+|---|---|
+| **Card** | One unit of work in the work queue, ID `GS-NN`. One card = one branch = one PR (a batch PR may close several, D-021) |
+| **Signals** | Facts a collector saw on a page: headers, meta tags, script URLs, JS globals, DOM, DNS, TLS issuer |
+| **Fingerprint** | One technology's patterns, from enthec/webappanalyzer or `custom/` |
+| **Pattern** | A regex with optional `version` and `confidence` tags |
+| **Hit** | One pattern matched one signal. Has evidence |
+| **Detection** | A technology after resolving: name, version, confidence, categories, evidence |
+| **Evidence** | The human-readable reason for a detection, e.g. `header x-powered-by: "Express"` |
+| **Slug** | URL-safe technology ID, e.g. `node-js` |
+| **Probes** | The JS globals and DOM selectors the engine asks collectors to read |
+| **implies / excludes / requires** | Rules between technologies: WooCommerce implies WordPress; one framework excludes another; a plugin requires its platform |
+| **SSRF** | Server-side request forgery: tricking our server into fetching internal addresses |
+| **Pinning** | Connecting to the exact IP we checked, never resolving again |
+
+---
+
+## 17. Decisions
 
 Proposed decisions become Decided when their PR merges. Open decisions need the human (H-10 in the work queue).
 
@@ -103,29 +467,41 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-002 | 2026-12-10 | One pure engine, used by both the extension and the scanner | Fix a detection once and it's fixed everywhere (PLAN §5) | Decided |
 | D-003 | 2026-12-10 | No accounts | Removes auth and personal data (PLAN §1) | Decided |
 | D-004 | 2026-12-10 | A Postgres table is the job queue (`SKIP LOCKED`) | No Redis to run (PLAN §5) | Decided |
-| D-005 | 2026-12-12 | One branch and one PR per work-queue card, not one per phase | Smaller PRs that an agent can finish. Departs from PLAN §27 branch map | Decided |
+| D-005 | 2026-12-12 | One branch and one PR per work-queue card, not one per phase | Smaller PRs that an agent can finish. Departs from PLAN §27 branch map | Decided (see D-021) |
 | D-006 | 2026-12-12 | The SSRF guard lives in a new `packages/url-safety`, shared by web and scanner | Both need URL checks, and PLAN §15 has no place for shared server code | Proposed (GS-13) |
 | D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in GS-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Proposed (GS-07) |
 | D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Proposed (GS-14, GS-18) |
 | D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Proposed (GS-15) |
-| D-016 | 2026-12-12 | TypeScript **6.0.x**, not 7 | TS 7 (the native Go compiler) ships only an `unstable/*` JS API. Next.js and WXT still call the TS JS API. Move to 7 once they support it | Proposed (GS-01) |
-| D-017 | 2026-12-12 | Biome does not format Markdown | Biome 2.6 pads Markdown tables, so every edit to a doc table would rewrite the whole table | Proposed (GS-01) |
-| D-018 | 2026-12-12 | Relative imports keep the `.ts` extension (`allowImportingTsExtensions`). The engine's tsconfig sets `types: []` with lib `es2024` only. | Node 26 runs `.ts` files directly (scripts, scanner) only when imports have extensions. Without DOM or Node types, the "engine is pure" rule is checked by `tsc` | Proposed (GS-01) |
-| D-019 | 2026-12-12 | One root `vitest run` with `test.projects: ['packages/*', 'apps/*']` | One command and one report. A package that needs jsdom or plugins adds its own `vitest.config.ts` | Proposed (GS-01) |
-| D-020 | 2026-12-12 | Work-queue card IDs are `GS-NN` (was `PR-NN`). GitHub issue titles use `[GS-NN]` too. | `PR-01` was easy to confuse with real pull request numbers like PR #53 | Decided |
-| D-015 | 2026-12-12 | The extension ships as a zip on GitHub Releases, installed with **Load unpacked**. No Chrome Web Store for now. | Owner's choice: no store account or review wait, and releases go out right away. Departs from PLAN §7 "Publishing". Store publishing moved to PLAN §19. | Decided |
 | D-010 | 2026-12-12 | Engine and extension are open source under GPL-3.0 | Required by the fingerprint license (PLAN §3) | Decided (H-10 #2) |
 | D-011 | 2026-12-12 | The whole repo is public under one GPL-3.0 `LICENSE` at the root, SPDX `GPL-3.0-only`. This covers web and scanner too. | Owner's choice. The repo was already public, and one license is simplest | Decided (H-10 #3) |
 | D-012 | — | The extension's default mode is on-click | No scary install warning (PLAN §7) | Open: PLAN §22.4 (recommended on-click) |
 | D-013 | — | Vibe score wording | | Open: PLAN §22.5 |
 | D-014 | — | Critical security details are shown only to verified owners | Responsible disclosure (PLAN §25) | Open: PLAN §22.6 (recommended owners only) |
+| D-015 | 2026-12-12 | The extension ships as a zip on GitHub Releases, installed with **Load unpacked**. No Chrome Web Store for now. | Owner's choice: no store account or review wait, and releases go out right away. Departs from PLAN §7 "Publishing". Store publishing moved to PLAN §19. | Decided |
+| D-016 | 2026-12-12 | TypeScript **6.0.x**, not 7 | TS 7 (the native Go compiler) ships only an `unstable/*` JS API. Next.js and WXT still call the TS JS API. Move to 7 once they support it | Decided (PR #53) |
+| D-017 | 2026-12-12 | Biome does not format Markdown | Biome 2.6 pads Markdown tables, so every edit to a doc table would rewrite the whole table | Decided (PR #53) |
+| D-018 | 2026-12-12 | Relative imports keep the `.ts` extension (`allowImportingTsExtensions`). The engine's tsconfig sets `types: []` with lib `es2024` only. | Node 26 runs `.ts` files directly (scripts, scanner) only when imports have extensions. Without DOM or Node types, the "engine is pure" rule is checked by `tsc` | Decided (PR #53) |
+| D-019 | 2026-12-12 | One root `vitest run` with `test.projects: ['packages/*', 'apps/*', 'scripts']` | One command and one report. A package that needs jsdom or plugins adds its own `vitest.config.ts`. `scripts` was added in GS-03 | Decided (PR #53) |
+| D-020 | 2026-12-12 | Work-queue card IDs are `GS-NN` (was `PR-NN`). GitHub issue titles use `[GS-NN]` too. | `PR-01` was easy to confuse with real pull request numbers like PR #53 | Decided |
+| D-021 | 2026-12-12 | The owner commits and pushes by hand, and may ship several finished cards in one PR (this batch: GS-02, GS-03, GS-04, GS-05, GS-06, GS-13). The PR lists every `Closes #`. Agents never run git write commands; they hand over the commands instead. | Owner's choice. Fewer round trips; cards stay the unit of planning and review. Relaxes D-005 | Decided |
+| D-022 | 2026-12-12 | Fingerprint icons over 16 KB are not copied. Missing icons show a placeholder | Upstream icons total 69 MB (single SVGs up to 1.4 MB). 16 KB keeps 6,378 of 7,021 (91%) in 18.7 MB, which the extension can ship | Proposed (GS-03) |
+| D-023 | 2026-12-12 | All patterns compile when the DB loads, not lazily per pattern | Measured: ~16k regexes compile in ~11 ms (V8 defers code generation to first use anyway). Invalid regexes then surface at load as warnings, which the card requires | Proposed (GS-04) |
+| D-024 | 2026-12-12 | Two engine entry points: `@glimstack/engine` (code) and `@glimstack/engine/fingerprints` (data via static JSON imports) | Code-only users (report page, types) don't bundle 4 MB of JSON. Static imports keep the engine I/O-free | Proposed (GS-06) |
+| D-025 | 2026-12-12 | Technology identity is the upstream slug rule. Duplicate slugs keep the first entry. References resolve by slug. All lookups use `Map` | Matches upstream tooling. 8 upstream duplicates differ only in case. A technology is named `Constructor`, so plain objects are unsafe | Proposed (GS-04) |
+| D-026 | 2026-12-12 | A keyed name (cookie, header, meta) containing regex syntax is matched as an anchored case-insensitive regex. Other names match exactly | 20 upstream cookie names are regexes (`SESS[a-f0-9]{32}`, `connect\.sid`); exact matching would never hit them | Proposed (GS-04) |
+| D-027 | 2026-12-12 | Evidence never quotes cookie values | Cookie values can be session tokens, and reports are public | Proposed (GS-05) |
+| D-028 | 2026-12-12 | `getProbes` returns `{ jsPaths, domSelectors, dom }`, with `dom` saying which text, attributes and properties to read per selector. `DomHit` holds arrays of values across matched elements | The card's `{ jsPaths, domSelectors }` can't express upstream's attribute/property patterns. Arrays let a pattern match any matched element, not just the first | Proposed (GS-05) |
+| D-029 | 2026-12-12 | Resolver rules: implied confidence = min(parent, tag); mutual excludes keep the more confident; excluded or unmet technologies are blocked and implies re-run without them | Deterministic results, and no orphan implications from a dropped technology | Proposed (GS-06) |
+| D-030 | 2026-12-12 | url-safety specifics: only ipaddr `unicast` passes; IP literals detected after WHATWG parsing; `dns.lookup` (honours /etc/hosts) as resolver; GET only, raw bytes, no decompression; errors omit resolved IPs; test-only `testOnly: { allowAddress, connectPort }` | Stricter than PLAN's range list. Parsing first defeats IP-spelling tricks. Raw bytes make the size cap real. Hooks exist only because a test server can't bind port 80 | Proposed (GS-13) |
+| D-031 | 2026-12-12 | Fingerprints pinned to enthec/webappanalyzer `64231c071c49ece0314dfe2de86eea20befd00c2` (2026-12-10) | Latest upstream commit when GS-03 was built | Proposed (GS-03) |
 
-## Changelog
+## 18. Changelog
 
 Newest first. One row per PR.
 
 | Date | Card | Change |
 |---|---|---|
+| 2026-12-12 | GS-02, GS-03, GS-04, GS-05, GS-06, GS-13 | **CI:** `ci.yml` (typecheck, lint, test, audit; doc gate on PRs), PR template, Dependabot. **Fingerprints:** `scripts/update-fingerprints.ts` + tests; pinned enthec/webappanalyzer @ `64231c0`, 27 files, 6,378 icons (18.7 MB, D-022), `custom/`, `.gitattributes`. **Engine 0.1.0:** types, pattern parser, loader with warnings, 15 field matchers with caps and evidence, `getProbes`, resolver, `detect()`, `groupByCategory`, data entry `@glimstack/engine/fingerprints`. **url-safety:** `normalizeTarget`, `resolvePublic`, `safeFetch`. 153 tests. Root `@types/node`, `typecheck` covers `scripts/`. This file rewritten as a full explainer (deep dives, security model, glossary). Decisions D-021 to D-031; D-016 to D-019 marked decided |
 | 2026-12-12 | GS-01 | Monorepo skeleton: pnpm 12 workspaces (`packages/*`, `apps/*`), Node 26, TypeScript 6.0.3, Biome 2.6, Vitest 5.1. `@glimstack/engine` stub with `ENGINE_VERSION` and one test. GPL-3.0 `LICENSE` at the root (D-010, D-011 decided). Added D-016 to D-019. README Development section lists the real commands. Renamed card IDs from `PR-NN` to `GS-NN` in every doc and issue title (D-020). |
 | 2026-12-12 | docs: zip distribution | Dropped the Chrome Web Store release (D-015). GS-11 is now a zip release with install steps. Removed H-2 and H-7 (issues #3 and #8 closed as not planned). Store publishing listed under future plans (PLAN §19). README rewritten. |
 | 2026-12-12 | GS-00 follow-up | Created 45 GitHub issues (35 cards #12–#46, 10 👤 tasks #2–#11) with milestones Day 1 and Day 2 and native blocked-by links. Added the Issue column to the work queue. Project board linked in README. |
