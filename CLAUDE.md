@@ -1,6 +1,6 @@
 # Glimstack: rules for AI agents
 
-Glimstack is two free products with no accounts: a Chrome extension that detects a website's tech stack, and a website that gives a full A–Z report for any URL. **Status: planning. No code yet.** PR-01 creates the monorepo.
+Glimstack is two free products with no accounts: a Chrome extension that detects a website's tech stack, and a website that gives a full A–Z report for any URL. **Status: Phase 0.** The monorepo skeleton exists (PR-01). Product code starts with PR-03.
 
 ## Read first, every task
 

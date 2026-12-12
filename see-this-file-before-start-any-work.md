@@ -28,7 +28,7 @@ or just: **"do the next PR"**.
 |---|---|---|---|---|---|
 | **Phase 0: Setup** | | | | | |
 | PR-00 | Docs and agent setup | `docs/agent-setup` | — | done | [PR #1](https://github.com/thecallmeBilalAshiq/Glimstack/pull/1) |
-| PR-01 | Monorepo skeleton | `chore/monorepo` | PR-00 | todo | [#12](https://github.com/thecallmeBilalAshiq/Glimstack/issues/12) |
+| PR-01 | Monorepo skeleton | `chore/monorepo` | PR-00 | in review | [#12](https://github.com/thecallmeBilalAshiq/Glimstack/issues/12) |
 | PR-02 | CI and repo guardrails | `chore/ci` | PR-01 | todo | [#13](https://github.com/thecallmeBilalAshiq/Glimstack/issues/13) |
 | **Phase 1: Detection engine** | | | | | |
 | PR-03 | Fingerprint updater | `feat/fingerprints` | PR-01 | todo | [#14](https://github.com/thecallmeBilalAshiq/Glimstack/issues/14) |
@@ -83,7 +83,7 @@ or just: **"do the next PR"**.
 | H-6 | Create Cloudflare Turnstile site and secret keys | PR-21 | [#7](https://github.com/thecallmeBilalAshiq/Glimstack/issues/7) |
 | H-8 | Rent a 4 GB VPS | PR-23 | [#9](https://github.com/thecallmeBilalAshiq/Glimstack/issues/9) |
 | H-9 | Create a Sentry project (free tier) | PR-23 | [#10](https://github.com/thecallmeBilalAshiq/Glimstack/issues/10) |
-| H-10 | Decide PLAN §22 items. #2 open source and #3 repo visibility: before PR-01. #4 extension mode: before PR-08. #5 vibe wording: before PR-28. #6 who sees critical details: before PR-31. | see each item | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
+| H-10 | Decide PLAN §22 items. ~~#2 open source and #3 repo visibility~~: decided 2026-12-12, all public under GPL-3.0 (D-010, D-011). #4 extension mode: before PR-08. #5 vibe wording: before PR-28. #6 who sees critical details: before PR-31. | see each item | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
 
 H-2 (store name search) and H-7 (store developer account) were dropped: the extension ships as a zip, not through the Chrome Web Store (D-015).
 
@@ -103,22 +103,22 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 **Done when:** merged to `main`. ✅ Merged 2026-12-12.
 
 ### PR-01 · Monorepo skeleton
-`chore/monorepo` · Depends on: PR-00 · PLAN §15 · needs H-10 #2, #3
+`chore/monorepo` · Depends on: PR-00 · PLAN §15 · needs H-10 #2, #3 (decided) · Status: in review
 
 **Goal:** an empty monorepo where `pnpm test` runs green.
-- [ ] Root `package.json`: `private`, pinned `packageManager` (pnpm), `engines.node` set to the current Node LTS.
+- [x] Root `package.json`: `private`, pinned `packageManager` (pnpm), `engines.node` set to the current Node LTS.
   - Scripts: `build`, `test`, `typecheck`, `lint`, `format`, each running across the workspace.
-- [ ] `pnpm-workspace.yaml` with `packages/*` and `apps/*`.
-- [ ] `tsconfig.base.json` with `strict` and `noUncheckedIndexedAccess`.
-- [ ] `biome.json`, Vitest config, `.gitignore`, `.nvmrc`.
-- [ ] `packages/engine` stub: `@glimstack/engine` exporting `ENGINE_VERSION`, plus one test.
-- [ ] License files, per H-10:
-  - If everything is public: GPL-3.0 at the root.
+- [x] `pnpm-workspace.yaml` with `packages/*` and `apps/*`.
+- [x] `tsconfig.base.json` with `strict` and `noUncheckedIndexedAccess`.
+- [x] `biome.json`, Vitest config, `.gitignore`, `.nvmrc`.
+- [x] `packages/engine` stub: `@glimstack/engine` exporting `ENGINE_VERSION`, plus one test.
+- [x] License files, per H-10:
+  - If everything is public: GPL-3.0 at the root. ← chosen
   - Otherwise: GPL-3.0 in `packages/engine` and `apps/extension`.
 
 **Done when**
-- [ ] On a fresh clone, `pnpm install && pnpm typecheck && pnpm lint && pnpm test` all pass.
-- [ ] README "Develop" section lists the real commands.
+- [x] On a fresh clone, `pnpm install && pnpm typecheck && pnpm lint && pnpm test` all pass.
+- [x] README "Develop" section lists the real commands.
 
 ### PR-02 · CI and repo guardrails
 `chore/ci` · Depends on: PR-01 · PLAN §13, §27
