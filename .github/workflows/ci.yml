@@ -33,8 +33,9 @@ jobs:
 
   doc-gate:
     # Every PR must update the living architecture doc (CLAUDE.md workflow step 5).
+    # Dependabot PRs are skipped (D-032): a bot can't write the doc, and a skipped check counts as passed.
     name: REARCHITECT-PLAN.md updated
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
