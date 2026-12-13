@@ -156,3 +156,23 @@ All of Glimstack is open source under **[GPL-3.0](LICENSE)**: the engine, the ex
 The fingerprint data's source, pinned commit and license are recorded in [`packages/engine/fingerprints/SOURCE.md`](packages/engine/fingerprints/SOURCE.md).
 
 Glimstack is an independent project and is not affiliated with Wappalyzer.
+
+
+## 👩‍💻 Developers
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center" width="220">
+<a href="https://github.com/thecallmeBilalAshiq"><img src="https://github.com/thecallmeBilalAshiq.png?size=200" width="100" alt="Muhammad Bilal Ashiq"><br><b>Muhammad Bilal Ashiq</b></a><br>
+<sub>@thecallmeBilalAshiq</sub>
+</td>
+<td align="center" width="220">
+<a href="https://github.com/T-A-Y-Y-A-B-A"><img src="https://github.com/T-A-Y-Y-A-B-A.png?size=200" width="100" alt="Tayyaba Imtiaz"><br><b>Tayyaba Imtiaz</b></a><br>
+<sub>@T-A-Y-Y-A-B-A</sub>
+</td>
+</tr>
+</table>
+
+<br>
