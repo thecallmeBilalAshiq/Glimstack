@@ -54,13 +54,20 @@ export type EmailSetup = {
   /** Unique, in SPF order. */
   sendingServices: string[];
   dmarc: { record: string; policy: 'none' | 'quarantine' | 'reject' | null } | null;
+  /** 'SPF' / 'DMARC' when DNS didn't answer that question: then null above means unknown, not missing. */
+  unknown: ('SPF' | 'DMARC')[];
 };
 
 export function emailSetup(r: {
   mx: { exchange: string }[];
   txt: string[];
   dmarc: string[];
+  unanswered?: string[];
 }): EmailSetup {
+  const missed = r.unanswered ?? [];
+  const unknown: EmailSetup['unknown'] = [];
+  if (missed.some((q) => q.startsWith('TXT ') && !q.startsWith('TXT _dmarc.'))) unknown.push('SPF');
+  if (missed.some((q) => q.startsWith('TXT _dmarc.'))) unknown.push('DMARC');
   const provider = r.mx.map((m) => bySuffix(MX_PROVIDERS, m.exchange)).find(Boolean) ?? null;
   const spfRecord = r.txt.find((t) => /^v=spf1(\s|$)/i.test(t));
   let spf: EmailSetup['spf'] = null;
@@ -87,5 +94,6 @@ export function emailSetup(r: {
     dmarc: dmarcRecord
       ? { record: dmarcRecord, policy: (p as 'none' | 'quarantine' | 'reject') ?? null }
       : null,
+    unknown,
   };
 }

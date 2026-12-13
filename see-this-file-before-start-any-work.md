@@ -56,20 +56,20 @@ or just: **"do the next card"**.
 | GS-21 | Scan API | `feat/scan-api` | GS-12, GS-13, GS-20 | done | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
 | GS-22 | Report page `/site/[domain]` | `feat/report-page` | GS-18, GS-19, GS-21 | done | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
 | GS-23 | Scanner deploy and ops | `chore/scanner-deploy` | GS-18, GS-19 | in progress | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
-| GS-36 | DNS: keep large TXT answers | `fix/dns-tcp` | GS-16 | todo | [#63](https://github.com/thecallmeBilalAshiq/Glimstack/issues/63) |
+| GS-36 | DNS: keep large TXT answers | `fix/dns-tcp` | GS-16 | in review | [#63](https://github.com/thecallmeBilalAshiq/Glimstack/issues/63) |
 | **Phase 4: Growth** | | | | | |
 | GS-24 | Extension auto-detect mode | `feat/auto-detect` | GS-10 | done | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
-| GS-25 | Technology and category pages, sitemap | `feat/tech-pages` | GS-22 | in review | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
-| GS-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | GS-22 | in review | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
+| GS-25 | Technology and category pages, sitemap | `feat/tech-pages` | GS-22 | done | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
+| GS-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | GS-22 | done | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
 | **Phase 5: Vibe score** | | | | | |
 | GS-27 | Vibe scorer and labelled test set | `feat/vibe-score` | GS-07 | done | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
 | GS-28 | Vibe score in popup and report | `feat/vibe-ui` | GS-27, GS-10, GS-22 | todo | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
 | **Phase 6: Security check** | | | | | |
-| GS-29 | Passive security checks and secret masking | `feat/security-secrets` | GS-18, GS-19, GS-22 | in review | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
-| GS-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | GS-29 | in review | [#41](https://github.com/thecallmeBilalAshiq/Glimstack/issues/41) |
+| GS-29 | Passive security checks and secret masking | `feat/security-secrets` | GS-18, GS-19, GS-22 | done | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
+| GS-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | GS-29 | done | [#41](https://github.com/thecallmeBilalAshiq/Glimstack/issues/41) |
 | GS-31 | Owner verification by DNS TXT | `feat/owner-verify` | GS-29 | todo | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
 | **Phase 7: Common errors** | | | | | |
-| GS-32 | Common errors and fix tips | `feat/common-errors` | GS-15, GS-22 | in review | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
+| GS-32 | Common errors and fix tips | `feat/common-errors` | GS-15, GS-22 | done | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
 | **Phase 8: Demo kit** | | | | | |
 | GS-33 | Overall grade and case-file look | `feat/demo-grade` | GS-22, GS-29 | todo | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
 | GS-34 | Compare mode and share card | `feat/demo-compare` | GS-33 | todo | [#45](https://github.com/thecallmeBilalAshiq/Glimstack/issues/45) |
@@ -511,15 +511,15 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 
 ### GS-36 · DNS: keep large TXT answers
-`fix/dns-tcp` · Depends on: GS-16 · Found in GS-29
+`fix/dns-tcp` · Depends on: GS-16 · Found in GS-29 · Status: in review
 
 **Goal:** large TXT answers (SPF, verification tokens) are never silently lost.
-- [ ] Retry a timed-out or truncated question over TCP (or a public resolver), within the collector's time limit.
-- [ ] Report which questions failed, so D, E, F and R say "unknown" instead of "none".
+- [x] Retry a timed-out or truncated question over TCP (or a public resolver), within the collector's time limit.
+- [x] Report which questions failed, so D, E, F and R say "unknown" instead of "none".
 
 **Done when**
-- [ ] A recorded ETIMEOUT on TXT gives "unknown", not "no SPF".
-- [ ] drupal.org and github.com TXT come back on a resolver that drops large UDP answers.
+- [x] A recorded ETIMEOUT on TXT gives "unknown", not "no SPF".
+- [x] drupal.org and github.com TXT come back on a resolver that drops large UDP answers.
 ---
 
 # Phase 4: Growth
@@ -538,7 +538,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] A service-worker restart doesn't lose headers for open tabs.
 
 ### GS-25 · Technology and category pages, sitemap
-`feat/tech-pages` · Depends on: GS-22 · PLAN §8 "Pages", "SEO" · Status: in review
+`feat/tech-pages` · Depends on: GS-22 · PLAN §8 "Pages", "SEO" · Status: done (PR #64)
 
 **Goal:** pages that search engines index.
 - [x] `/technology/[slug]` and `/category/[slug]`: what the tech is, plus "sites using X" from `domain_technologies`.
@@ -549,7 +549,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] The sitemap validates.
 
 ### GS-26 · Report sections F, L, N and Core Web Vitals
-`feat/report-extras` · Depends on: GS-22 · PLAN §8 rows F, J, L, N · Status: in review
+`feat/report-extras` · Depends on: GS-22 · PLAN §8 rows F, J, L, N · Status: done (PR #64)
 
 **Goal:** the remaining report sections.
 - [x] F: services proven by DNS TXT verification tokens.
@@ -593,7 +593,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 6: Security check
 
 ### GS-29 · Passive security checks and secret masking
-`feat/security-secrets` · Depends on: GS-18, GS-19, GS-22 · PLAN §25 · Status: in review
+`feat/security-secrets` · Depends on: GS-18, GS-19, GS-22 · PLAN §25 · Status: done (PR #64)
 
 **Goal:** report section R, passive only.
 - [x] `src/analyzers/security.ts` covers every check in the §25 table except OSV.
@@ -607,7 +607,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] A test proves no raw secret is ever written to the DB.
 
 ### GS-30 · Vulnerable libraries via OSV.dev
-`feat/security-vulns` · Depends on: GS-29 · PLAN §25 · Status: in review
+`feat/security-vulns` · Depends on: GS-29 · PLAN §25 · Status: done (PR #64)
 
 **Goal:** detected library + version → known vulnerabilities.
 - [x] Query the OSV.dev API through `safeFetch`, batched, and cache results per (package, version).
@@ -636,7 +636,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 7: Common errors
 
 ### GS-32 · Common errors and fix tips
-`feat/common-errors` · Depends on: GS-15, GS-22 · PLAN §26 · Status: in review
+`feat/common-errors` · Depends on: GS-15, GS-22 · PLAN §26 · Status: done (PR #64)
 
 **Goal:** report section S: what's broken on the site, and how to fix it.
 - [x] Add `consoleErrors`, `failedRequests` and `links` to `Signals`, and collect them in the scanner.

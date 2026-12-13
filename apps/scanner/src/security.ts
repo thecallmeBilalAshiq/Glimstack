@@ -90,9 +90,12 @@ export function securityCheck(fetcher: Fetcher = safeFetch): SecurityCheck {
     const publicMaps = maps.filter((_, i) => isPublic[i]);
 
     const email = okData<EmailSetup>(sections.E);
-    // shortcut: a TXT lookup that timed out looks like "no records", so "no SPF" is claimed only when
-    // other TXT records came back; upgrade when dns.ts reports per-question failures.
-    const txt = okData<{ txt?: string[] }>(sections.D)?.txt ?? [];
+    // Unanswered DNS questions are unknown, not missing: never claim "no SPF/DMARC" from them (GS-36).
+    const emailForChecks = email && {
+      ...email,
+      spf: email.unknown?.includes('SPF') ? 'unknown' : email.spf,
+      dmarc: email.unknown?.includes('DMARC') ? { policy: null } : email.dmarc,
+    };
     const findings: Finding[] = passiveFindings({
       url: page,
       headers: signals.headers ?? {},
@@ -103,7 +106,7 @@ export function securityCheck(fetcher: Fetcher = safeFetch): SecurityCheck {
       ],
       hash: sha256,
       securityHeaders: okData<SecurityHeaders>(sections.H),
-      email: email && (txt.length ? email : { ...email, spf: 'unknown' }),
+      email: emailForChecks,
       certDaysLeft: okData<TlsSummary>(sections.G)?.daysLeft ?? null,
       httpsRedirect,
       publicSourceMaps: publicMaps,
