@@ -14,5 +14,12 @@ export const FINGERPRINTS_VERSION: string = source.commit;
 export { loadDb, slugify } from './db.ts';
 export { CAPS, getProbes, type Hit, match } from './match.ts';
 export { parsePattern, resolveVersion, splitTags } from './patterns.ts';
+export {
+  REPORT_VERSION,
+  type Report,
+  SECTION_IDS,
+  type Section,
+  type SectionId,
+} from './report.ts';
 export { detect, groupByCategory, pickVersion, resolve } from './resolve.ts';
 export type * from './types.ts';

@@ -1,0 +1,91 @@
+{
+  "recordedAt": "2026-12-13T12:11:11.876Z",
+  "answers": {
+    "github.com A": ["4.186.157.192"],
+    "github.com AAAA": {
+      "code": "ENODATA"
+    },
+    "github.com CNAME": {
+      "code": "ENODATA"
+    },
+    "github.com MX": [
+      {
+        "exchange": "github-com.mail.protection.outlook.com",
+        "priority": 0,
+        "type": "MX"
+      }
+    ],
+    "github.com CAA": [
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issuewild": "digicert.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "globalsign.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "sectigo.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "letsencrypt.org"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "digicert.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issuewild": "letsencrypt.org"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issuewild": "sectigo.com"
+      }
+    ],
+    "_dmarc.github.com TXT": [
+      [
+        "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:dmarc@github.com; ruf=mailto:dmarc@github.com; fo=1"
+      ]
+    ],
+    "github.com NS": [
+      "dns1.p08.nsone.net",
+      "ns-421.awsdns-52.com",
+      "dns3.p08.nsone.net",
+      "dns2.p08.nsone.net",
+      "dns4.p08.nsone.net",
+      "ns-520.awsdns-01.net",
+      "ns-1283.awsdns-32.org",
+      "ns-1707.awsdns-21.co.uk"
+    ],
+    "github.com TXT": {
+      "code": "ETIMEOUT"
+    }
+  },
+  "tls": {
+    "cert": {
+      "subject": {
+        "CN": "github.com"
+      },
+      "issuer": {
+        "C": "GB",
+        "O": "Sectigo Limited",
+        "CN": "Sectigo Public Server Authentication CA DV E36"
+      },
+      "valid_from": "Oct 30 00:00:00 2026 GMT",
+      "valid_to": "Jan 27 23:59:59 2027 GMT",
+      "subjectaltname": "DNS:github.com, DNS:www.github.com"
+    },
+    "protocol": "TLSv1.3",
+    "authorized": true
+  }
+}

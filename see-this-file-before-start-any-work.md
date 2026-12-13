@@ -37,22 +37,22 @@ or just: **"do the next card"**.
 | GS-04 | Engine types and pattern parser | `feat/engine-patterns` | GS-03 | done | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
 | GS-05 | Matchers and `getProbes` | `feat/engine-match` | GS-04 | done | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
 | GS-06 | Resolver and `detect()` | `feat/engine-resolve` | GS-05 | done | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
-| GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | in review | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
+| GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | done | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
 | **Phase 2: Extension** | | | | | |
-| GS-08 | Extension scaffold | `feat/extension-scaffold` | GS-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
-| GS-09 | Extension collectors and detection | `feat/extension-collect` | GS-06, GS-08 | todo | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
-| GS-10 | Popup UI | `feat/extension-popup` | GS-09 | todo | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
+| GS-08 | Extension scaffold | `feat/extension-scaffold` | GS-01 | in review | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
+| GS-09 | Extension collectors and detection | `feat/extension-collect` | GS-06, GS-08 | in review | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
+| GS-10 | Popup UI | `feat/extension-popup` | GS-09 | in review | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
 | GS-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | GS-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
 | **Phase 3: Website** | | | | | |
-| GS-12 | Database schema | `feat/db-schema` | GS-01 | in review | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
+| GS-12 | Database schema | `feat/db-schema` | GS-01 | done | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
 | GS-13 | URL safety (SSRF guard) | `feat/url-safety` | GS-01 | done | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
-| GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | todo | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
-| GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | todo | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
-| GS-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | GS-13, GS-14 | todo | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
+| GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | in review | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
+| GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | in review | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
+| GS-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | GS-13, GS-14 | in review | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
 | GS-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | GS-16 | todo | [#28](https://github.com/thecallmeBilalAshiq/Glimstack/issues/28) |
 | GS-18 | Report sections H, I, J, K | `feat/report-sections` | GS-15, GS-17 | todo | [#29](https://github.com/thecallmeBilalAshiq/Glimstack/issues/29) |
 | GS-19 | Save report and stack history | `feat/scanner-save` | GS-15 | todo | [#30](https://github.com/thecallmeBilalAshiq/Glimstack/issues/30) |
-| GS-20 | Web app scaffold | `feat/web-scaffold` | GS-01 | todo | [#31](https://github.com/thecallmeBilalAshiq/Glimstack/issues/31) |
+| GS-20 | Web app scaffold | `feat/web-scaffold` | GS-01 | in review | [#31](https://github.com/thecallmeBilalAshiq/Glimstack/issues/31) |
 | GS-21 | Scan API | `feat/scan-api` | GS-12, GS-13, GS-20 | todo | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
 | GS-22 | Report page `/site/[domain]` | `feat/report-page` | GS-18, GS-19, GS-21 | todo | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
 | GS-23 | Scanner deploy and ops | `chore/scanner-deploy` | GS-18, GS-19 | todo | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
@@ -215,7 +215,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] `detect()` returns `[]` for empty or partial `Signals`. A test feeds every subset shape.
 
 ### GS-07 · Fixture recorder and golden tests
-`test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007 · Status: in review (20 fixtures; median detect() 20 ms; part 1 in PR #57)
+`test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007 · Status: done (PR #57, PR #59)
 
 **Goal:** prove the engine on real sites, so any fingerprint update shows an exact diff.
 - [x] `scripts/record-fixture.ts <url> <name>` (local only, Playwright) saves `packages/engine/test/fixtures/<name>.signals.json`.
@@ -237,52 +237,52 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 2: Extension
 
 ### GS-08 · Extension scaffold
-`feat/extension-scaffold` · Depends on: GS-01 · PLAN §7 · needs H-10 #4
+`feat/extension-scaffold` · Depends on: GS-01 · PLAN §7 · needs H-10 #4 · Status: in review
 
 **Goal:** an installable MV3 extension with the minimum permissions.
-- [ ] WXT + React in `apps/extension`, named Glimstack, with placeholder icons.
-- [ ] Manifest permissions: `activeTab`, `scripting`, `storage`, and nothing else.
-- [ ] The popup shows the active tab's hostname.
-- [ ] Scripts: `dev`, `build`, `zip`.
+- [x] WXT + React in `apps/extension`, named Glimstack, with placeholder icons.
+- [x] Manifest permissions: `activeTab`, `scripting`, `storage`, and nothing else.
+- [x] The popup shows the active tab's hostname.
+- [x] Scripts: `dev`, `build`, `zip`.
 
 **Done when**
-- [ ] `build` produces a zip.
+- [x] `build` produces a zip.
 - [ ] Loaded unpacked, the popup shows the hostname.
-- [ ] Install shows no host-permission warning.
+- [x] Install shows no host-permission warning.
 
 ### GS-09 · Extension collectors and detection
-`feat/extension-collect` · Depends on: GS-06, GS-08 · PLAN §7 "Flow when the user clicks", "MV3 gotchas"
+`feat/extension-collect` · Depends on: GS-06, GS-08 · PLAN §7 "Flow when the user clicks", "MV3 gotchas" · Status: in review
 
 **Goal:** a click on the icon produces real detections, entirely inside the browser.
-- [ ] ISOLATED-world collector:
+- [x] ISOLATED-world collector:
   - capped HTML, meta tags, script `src`s, capped inline scripts
   - DOM probes
   - `document.cookie`
   - third-party hostnames from `performance.getEntriesByType('resource')`
-- [ ] MAIN-world collector: JS probes from `getProbes`. Return `{ path: String(value) }` only for paths that exist, and catch getters that throw.
-- [ ] Headers: one same-origin `fetch(location.href)`. On failure, skip header detections and show a note.
-- [ ] Run both collectors with `chrome.scripting.executeScript` in parallel, build `Signals`, and run `detect()` in the popup.
-- [ ] Restricted pages (`chrome://`, the Web Store) show a friendly message.
+- [x] MAIN-world collector: JS probes from `getProbes`. Return `{ path: String(value) }` only for paths that exist, and catch getters that throw.
+- [x] Headers: one same-origin `fetch(location.href)`. On failure, skip header detections and show a note.
+- [x] Run both collectors with `chrome.scripting.executeScript` in parallel, build `Signals`, and run `detect()` in the popup.
+- [x] Restricted pages (`chrome://`, the Web Store) show a friendly message.
 
 **Done when**
-- [ ] On 5 fixture sites, the popup matches the golden expected files. Header-only or HttpOnly-cookie gaps are listed in the PR.
-- [ ] A restricted page shows the message, not an error.
+- [x] On 5 fixture sites, the popup matches the golden expected files. Header-only or HttpOnly-cookie gaps are listed in the PR.
+- [x] A restricted page shows the message, not an error.
 
 ### GS-10 · Popup UI
-`feat/extension-popup` · Depends on: GS-09 · PLAN §7 "Popup UI", §13
+`feat/extension-popup` · Depends on: GS-09 · PLAN §7 "Popup UI", §13 · Status: in review
 
 **Goal:** a popup you could demo.
-- [ ] Results grouped by category: icon, name, version, and confidence when it's under 100. Clicking a tech shows its evidence.
-- [ ] Header: domain, favicon, and a **Full report →** link. The link's base URL is one constant until H-1 is done.
-- [ ] Copy as text. Export JSON (Blob download).
-- [ ] Results cached in `chrome.storage.session`, keyed by tab and URL.
-- [ ] Page-derived strings rendered as text. Icons come only from bundled files.
-- [ ] Keyboard navigation and accessible labels.
+- [x] Results grouped by category: icon, name, version, and confidence when it's under 100. Clicking a tech shows its evidence.
+- [x] Header: domain, favicon, and a **Full report →** link. The link's base URL is one constant until H-1 is done.
+- [x] Copy as text. Export JSON (Blob download).
+- [x] Results cached in `chrome.storage.session`, keyed by tab and URL.
+- [x] Page-derived strings rendered as text. Icons come only from bundled files.
+- [x] Keyboard navigation and accessible labels.
 
 **Done when**
-- [ ] Component tests cover grouping and the evidence toggle.
+- [x] Component tests cover grouping and the evidence toggle.
 - [ ] Checked by hand on 3 sites.
-- [ ] `grep -r "innerHTML" apps/extension/src` finds nothing.
+- [x] `grep -r "innerHTML" apps/extension/src` finds nothing.
 
 ### GS-11 · Release v0.1.0 (zip for manual install)
 `chore/extension-release` · Depends on: GS-10 · PLAN §7 "Distribution" · Decision D-015
@@ -303,7 +303,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 3: Website
 
 ### GS-12 · Database schema
-`feat/db-schema` · Depends on: GS-01 · PLAN §10 · Decision D-037 · Status: in review
+`feat/db-schema` · Depends on: GS-01 · PLAN §10 · Decision D-037 · Status: done (PR #60)
 
 **Goal:** the three tables, locked down.
 - [x] `supabase/migrations/0001_init.sql`: `domains`, `scans`, `domain_technologies`, and the indexes from §10.
@@ -342,61 +342,61 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] Normal sites pass. *(normalizeTarget accept table; no live network in tests, D-030.)*
 
 ### GS-14 · Scanner core: queue, reaper, partial reports
-`feat/scanner-core` · Depends on: GS-12 · PLAN §9 "The loop" · Decision D-008
+`feat/scanner-core` · Depends on: GS-12 · PLAN §9 "The loop" · Decision D-008 · Status: in review
 
 **Goal:** a worker that claims jobs safely and never crashes on a bad scan. No real collectors yet.
-- [ ] Node app in `apps/scanner`, configured with `DATABASE_URL` and `SCAN_CONCURRENCY` (default 3).
-- [ ] Claim loop using the §9 SQL, with backoff when the queue is idle.
-- [ ] Reaper, every minute: scans `running` for over 2 minutes go back to `queued` when `attempts < 3`, otherwise to `failed`.
-- [ ] Runner: collectors run in parallel, each with its own timeout, and the whole scan gets 45 s.
+- [x] Node app in `apps/scanner`, configured with `DATABASE_URL` and `SCAN_CONCURRENCY` (default 3).
+- [x] Claim loop using the §9 SQL, with backoff when the queue is idle.
+- [x] Reaper, every minute: scans `running` for over 2 minutes go back to `queued` when `attempts < 3`, otherwise to `failed`.
+- [x] Runner: collectors run in parallel, each with its own timeout, and the whole scan gets 45 s.
   - A collector that fails or hangs becomes a section with `{ status: 'unavailable', reason }`.
-- [ ] `Report` type in `packages/engine/src/report.ts`:
+- [x] `Report` type in `packages/engine/src/report.ts`:
   - `reportVersion: 1`
   - per section: `{ status: 'ok' | 'unavailable' | 'blocked', data }`
-- [ ] Graceful shutdown on SIGTERM: stop claiming new jobs and finish running ones.
-- [ ] Dockerfile: pinned Playwright base image, non-root user.
+- [x] Graceful shutdown on SIGTERM: stop claiming new jobs and finish running ones.
+- [x] Dockerfile: pinned Playwright base image, non-root user.
 
 **Done when** (tests against real Postgres)
-- [ ] Two workers never claim the same job.
-- [ ] The reaper transitions are tested.
-- [ ] A throwing or hanging collector gives a partial report.
-- [ ] `docker build` passes.
+- [x] Two workers never claim the same job.
+- [x] The reaper transitions are tested.
+- [x] A throwing or hanging collector gives a partial report.
+- [x] `docker build` passes.
 
 ### GS-15 · Page collector (Playwright)
-`feat/scanner-page` · Depends on: GS-07, GS-13, GS-14 · PLAN §9, §6 Safety · Decision D-009
+`feat/scanner-page` · Depends on: GS-07, GS-13, GS-14 · PLAN §9, §6 Safety · Decision D-009 · Status: in review
 
 **Goal:** the rendered page becomes `Signals` and section A (technologies) and O (screenshot).
-- [ ] Move `scripts/lib/collect-page.ts` into the scanner. `record-fixture` now calls the scanner's code.
-- [ ] One Chromium process, a fresh context per scan, downloads off.
+- [x] Move `scripts/lib/collect-page.ts` into the scanner. `record-fixture` now calls the scanner's code.
+- [x] One Chromium process, a fresh context per scan, downloads off.
   - User-Agent: `GlimstackBot/1.0 (+https://<domain>/bot)`.
-- [ ] Navigate only after `normalizeTarget` and `resolvePublic` pass.
+- [x] Navigate only after `normalizeTarget` and `resolvePublic` pass.
   - `page.route()` also blocks private hosts. The firewall in GS-23 is the real guarantee.
-- [ ] Collect:
+- [x] Collect:
   - main response headers
   - all cookies (including HttpOnly)
   - HTML and scripts
   - JS and DOM probes
   - network hostnames
   - an above-the-fold JPEG screenshot, uploaded to a Supabase Storage bucket
-- [ ] Bot challenge (for example a Cloudflare challenge): the section becomes `blocked`. Keep the other sections and never try to get past it.
-- [ ] Run `detect()` in `worker_threads` with a 3 s limit, and terminate the thread on timeout.
+- [x] Bot challenge (for example a Cloudflare challenge): the section becomes `blocked`. Keep the other sections and never try to get past it.
+- [x] Run `detect()` in `worker_threads` with a 3 s limit, and terminate the thread on timeout.
 
 **Done when**
 - [ ] Scanning the 20 fixture sites matches the golden detections.
-- [ ] A site that hangs is cut at the time budget.
-- [ ] A test proves the detect timeout kills the thread.
+- [x] A site that hangs is cut at the time budget.
+- [x] A test proves the detect timeout kills the thread.
 
 ### GS-16 · DNS, email and TLS collectors
-`feat/scanner-dns-tls` · Depends on: GS-13, GS-14 · PLAN §8 rows D, E, G
+`feat/scanner-dns-tls` · Depends on: GS-13, GS-14 · PLAN §8 rows D, E, G · Status: in review
 
 **Goal:** report sections D (DNS), E (email setup) and G (SSL/TLS).
-- [ ] DNS: A, AAAA, CNAME, MX, NS, TXT, CAA and `_dmarc` TXT, using `node:dns/promises` with timeouts. Also feed them into `Signals.dns`.
-- [ ] Email: provider from MX, SPF includes mapped to sending services, DMARC policy.
-- [ ] TLS: connect to the pinned IP with `servername`. Read issuer, valid from/to, days left and protocol. Feed the issuer into `Signals.certIssuer`.
+- [x] DNS: A, AAAA, CNAME, MX, NS, TXT, CAA and `_dmarc` TXT, using `node:dns/promises` with timeouts. Also feed them into `Signals.dns`.
+- [x] Email: provider from MX, SPF includes mapped to sending services, DMARC policy.
+- [x] TLS: connect to the pinned IP with `servername`. Read issuer, valid from/to, days left and protocol. Feed the issuer into `Signals.certIssuer`.
 
 **Done when**
-- [ ] Unit tests use recorded DNS and TLS answers.
-- [ ] A live smoke test exists, skipped in CI.
+- [x] Unit tests use recorded DNS and TLS answers.
+- [x] A live smoke test exists, skipped in CI.
 
 ### GS-17 · RDAP, hosting, CDN, robots and sitemap
 `feat/scanner-domain-hosting` · Depends on: GS-16 · PLAN §8 rows B, C, I (robots/sitemap), M
@@ -439,16 +439,16 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] A test proves a blocked scan leaves the stack unchanged.
 
 ### GS-20 · Web app scaffold
-`feat/web-scaffold` · Depends on: GS-01 · PLAN §8 "Pages" · needs 👤 H-5
+`feat/web-scaffold` · Depends on: GS-01 · PLAN §8 "Pages" · needs 👤 H-5 · Status: in review
 
 **Goal:** the public site shell, deployed with a preview build per PR.
-- [ ] Next.js (App Router) in `apps/web`.
-- [ ] Pages:
+- [x] Next.js (App Router) in `apps/web`.
+- [x] Pages:
   - `/`: URL box, example sites, "Get the extension"
   - `/extension`: download link to the latest release zip, plus the Load unpacked steps from the README
   - `/privacy` and `/terms`
   - `/bot`, which explains the scanner User-Agent
-- [ ] Strong security headers on our own site (CSP, HSTS and others). We grade other sites, so ours should score an A.
+- [x] Strong security headers on our own site (CSP, HSTS and others). We grade other sites, so ours should score an A.
 
 **Done when**
 - [ ] The Vercel preview URL loads every page.

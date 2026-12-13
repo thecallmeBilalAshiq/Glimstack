@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --line: #e5e5e5;
+  --hover: #f2f2f2;
+  --accent: #3b5bdb;
+  font:
+    13px / 1.4 system-ui,
+    sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --fg: #eee;
+    --muted: #999;
+    --line: #333;
+    --hover: #2a2a2d;
+    --accent: #8ea2ff;
+  }
+}
+body {
+  margin: 0;
+  width: 360px;
+  max-height: 580px;
+  background: var(--bg);
+  color: var(--fg);
+}
+main {
+  padding: 12px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.host {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a {
+  color: var(--accent);
+}
+h2 {
+  margin: 12px 0 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tech {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tech:hover,
+.tech:focus-visible {
+  background: var(--hover);
+}
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.letter {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--line);
+  font-size: 10px;
+  font-weight: 600;
+}
+.version,
+.confidence {
+  color: var(--muted);
+}
+.confidence {
+  margin-left: auto;
+}
+.evidence {
+  margin: 0 0 6px 30px;
+  font:
+    11px / 1.4 ui-monospace,
+    monospace;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.note {
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.actions button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

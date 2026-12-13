@@ -1,14 +1,21 @@
 /// <reference lib="dom" />
-// Loads one page in Playwright and returns the engine's Signals for it (PLAN §6).
-// Local tooling for GS-07 fixtures; GS-15 moves this into the scanner behind url-safety.
+// Loads one page in Playwright and returns the engine's Signals for it (PLAN §6). Used by the scanner's
+// page collector (behind url-safety, see collector.ts) and by `pnpm fixture:record` (GS-07).
 import type { Probes, Signals } from '@glimstack/engine';
 import type { Page } from 'playwright';
 
 const MAX_ELEMENTS = 10;
 const MAX_VALUE = 500;
 
-/** Navigates `page` to `url`, waits for the network to settle, and reads every signal the probes ask for. */
-export async function collectPage(page: Page, url: string, probes: Probes): Promise<Signals> {
+/**
+ * Navigates `page` to `url`, waits for the network to settle, and reads every signal the probes ask
+ * for. `status` is the main response's HTTP status (null if there was no response).
+ */
+export async function collectPage(
+  page: Page,
+  url: string,
+  probes: Probes,
+): Promise<{ signals: Signals; status: number | null; title: string }> {
   const hosts = new Set<string>();
   page.on('request', (r) => {
     try {
@@ -109,5 +116,9 @@ export async function collectPage(page: Page, url: string, probes: Probes): Prom
     { probes, maxEl: MAX_ELEMENTS, maxVal: MAX_VALUE },
   );
 
-  return { url: page.url(), headers, cookies, xhr: [...hosts].sort(), ...inPage };
+  return {
+    signals: { url: page.url(), headers, cookies, xhr: [...hosts].sort(), ...inPage },
+    status: response?.status() ?? null,
+    title: await page.title().catch(() => ''),
+  };
 }

@@ -1,0 +1,26 @@
+{
+  "name": "@glimstack/extension",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "typecheck": "wxt prepare && tsc"
+  },
+  "dependencies": {
+    "@glimstack/engine": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "wxt": "0.21.5",
+    "@wxt-dev/module-react": "1.2.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@testing-library/react": "16.3.3",
+    "jsdom": "31.0.1"
+  }
+}

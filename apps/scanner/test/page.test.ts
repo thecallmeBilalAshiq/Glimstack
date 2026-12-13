@@ -1,0 +1,71 @@
+import { describe, expect, test } from 'vitest';
+import { detectInWorker } from '../src/detect.ts';
+import { isBotChallenge } from '../src/page/collector.ts';
+import { robotsBlocks } from '../src/page/robots.ts';
+
+describe('robotsBlocks', () => {
+  test('our own group with Disallow: / blocks', () => {
+    expect(robotsBlocks('User-agent: GlimstackBot\nDisallow: /')).toBe(true);
+    expect(robotsBlocks('user-agent: glimstackbot # us\ndisallow: /  ')).toBe(true);
+  });
+  test('rules for * or other bots, and empty Disallow, do not block', () => {
+    expect(robotsBlocks('User-agent: *\nDisallow: /')).toBe(false);
+    expect(robotsBlocks('User-agent: GPTBot\nDisallow: /')).toBe(false);
+    expect(robotsBlocks('User-agent: GlimstackBot\nDisallow:')).toBe(false);
+    expect(robotsBlocks('')).toBe(false);
+  });
+  test('a group shared with other agents counts; a new group after rules does not inherit', () => {
+    expect(robotsBlocks('User-agent: Foo\nUser-agent: GlimstackBot\nDisallow: /')).toBe(true);
+    expect(robotsBlocks('User-agent: GlimstackBot\nAllow: /\nUser-agent: Foo\nDisallow: /')).toBe(
+      false,
+    );
+  });
+  test('longest rule wins, Allow wins a tie; paths are prefixes', () => {
+    const r = 'User-agent: GlimstackBot\nDisallow: /\nAllow: /shop';
+    expect(robotsBlocks(r, '/shop/item')).toBe(false);
+    expect(robotsBlocks(r, '/blog')).toBe(true);
+    expect(robotsBlocks('User-agent: GlimstackBot\nDisallow: /private', '/')).toBe(false);
+    expect(robotsBlocks('User-agent: GlimstackBot\nDisallow: /\nAllow: /', '/')).toBe(false);
+  });
+});
+
+describe('isBotChallenge', () => {
+  test('Cloudflare challenge header, or a challenge title on 403/429/503', () => {
+    expect(isBotChallenge(200, { 'cf-mitigated': 'challenge' }, '')).toBe(true);
+    expect(isBotChallenge(403, {}, 'Just a moment...')).toBe(true);
+    expect(isBotChallenge(503, {}, 'Attention Required! | Cloudflare')).toBe(true);
+  });
+  test('a normal page, or an error page with a normal title, is not', () => {
+    expect(isBotChallenge(200, {}, 'Just a moment with our CEO')).toBe(false);
+    expect(isBotChallenge(404, {}, 'Not found')).toBe(false);
+    expect(isBotChallenge(403, {}, 'Forbidden')).toBe(false);
+  });
+});
+
+describe('detectInWorker', () => {
+  test('runs the real engine in a thread', async () => {
+    const out = await detectInWorker({
+      url: 'https://example.com/',
+      meta: { generator: ['WordPress 6.6.1'] },
+    });
+    expect(out.find((d) => d.slug === 'wordpress')?.version).toBe('6.6.1');
+  });
+
+  test('a detection that overruns is cut off and its thread is terminated', async () => {
+    let exited = false;
+    await expect(
+      detectInWorker(
+        { url: 'https://example.com/' },
+        {
+          timeoutMs: 200,
+          script: new URL('./fixtures/hang-worker.ts', import.meta.url),
+          onExit: () => {
+            exited = true;
+          },
+        },
+      ),
+    ).rejects.toThrow('detection timed out after 200 ms');
+    await new Promise((r) => setTimeout(r, 100));
+    expect(exited).toBe(true);
+  });
+});

@@ -1,0 +1,38 @@
+// Scanner entry point. Env: DATABASE_URL (required), SCAN_CONCURRENCY (default 3, PLAN §9).
+import postgres from 'postgres';
+import { defaultCollectors } from './collectors/index.ts';
+import { closeBrowser } from './page/collector.ts';
+import { reap } from './queue.ts';
+import { startWorker } from './worker.ts';
+
+const url = process.env.DATABASE_URL;
+if (!url) {
+  console.error('DATABASE_URL is not set');
+  process.exit(1);
+}
+const concurrency = Number(process.env.SCAN_CONCURRENCY ?? 3);
+if (!Number.isInteger(concurrency) || concurrency < 1) {
+  console.error('SCAN_CONCURRENCY must be a positive integer');
+  process.exit(1);
+}
+
+const collectors = defaultCollectors();
+
+const sql = postgres(url, { max: concurrency + 1, onnotice: () => {} });
+const worker = startWorker(sql, { concurrency, collectors });
+const reaper = setInterval(() => {
+  reap(sql).catch((error) => console.error('reaper failed', error));
+}, 60_000);
+console.log(`scanner up: concurrency ${concurrency}`);
+
+// Docker sends SIGTERM on stop: finish running scans, then exit (the reaper requeues any we lose).
+for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+  process.once(signal, async () => {
+    console.log(`${signal}: finishing running scans`);
+    clearInterval(reaper);
+    await worker.stop();
+    await closeBrowser();
+    await sql.end();
+    process.exit(0);
+  });
+}

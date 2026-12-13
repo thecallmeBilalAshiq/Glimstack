@@ -1,0 +1,80 @@
+// Popup side of a scan (PLAN §7): run both collectors in the tab, detect, cache per tab + URL.
+import { CAPS, type Detection, detect, getProbes } from '@glimstack/engine';
+import { defaultDb } from '@glimstack/engine/fingerprints';
+import { browser } from 'wxt/browser';
+import {
+  buildSignals,
+  collectIsolated,
+  collectMain,
+  type Limits,
+  propertyProbes,
+} from './collect.ts';
+
+export type ScanResult = {
+  url: string;
+  detections: Detection[];
+  /** False when the header fetch failed, so header-based detections are missing. */
+  headersOk: boolean;
+};
+
+const LIMITS: Limits = {
+  html: CAPS.html,
+  text: CAPS.text,
+  css: CAPS.css,
+  script: CAPS.script,
+  scriptCount: CAPS.scriptCount,
+  listCount: CAPS.listCount,
+  elements: 10,
+  value: 500,
+};
+
+/** Pages Chrome never lets extensions script: non-web schemes and the Web Store. */
+export function isRestricted(url: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return true;
+  }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return true;
+  return (
+    u.hostname === 'chromewebstore.google.com' ||
+    (u.hostname === 'chrome.google.com' && u.pathname.startsWith('/webstore'))
+  );
+}
+
+export const cacheKey = (tabId: number, url: string): string => `scan:${tabId}:${url}`;
+
+// shortcut: entries for closed tabs stay until the browser restarts (session storage, 10 MB);
+// add a background tabs.onRemoved cleanup if the quota ever fills.
+export async function scanTab(tabId: number, url: string): Promise<ScanResult> {
+  const key = cacheKey(tabId, url);
+  const cached = (await browser.storage.session.get(key))[key] as ScanResult | undefined;
+  if (cached) return cached;
+
+  const db = defaultDb();
+  const probes = getProbes(db);
+  const [[iso], [main]] = await Promise.all([
+    browser.scripting.executeScript({
+      target: { tabId },
+      world: 'ISOLATED',
+      func: collectIsolated,
+      args: [{ domSelectors: probes.domSelectors, dom: probes.dom }, LIMITS],
+    }),
+    browser.scripting.executeScript({
+      target: { tabId },
+      world: 'MAIN',
+      func: collectMain,
+      args: [probes.jsPaths, propertyProbes(probes), LIMITS],
+    }),
+  ]);
+  if (!iso?.result) throw new Error('The page returned nothing.');
+  const signals = buildSignals(iso.result, main?.result);
+  const result = {
+    url: signals.url,
+    detections: detect(signals, db),
+    headersOk: iso.result.headers !== null,
+  };
+  await browser.storage.session.set({ [key]: result });
+  return result;
+}

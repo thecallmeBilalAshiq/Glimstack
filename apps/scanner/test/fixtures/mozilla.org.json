@@ -1,0 +1,115 @@
+{
+  "recordedAt": "2026-12-13T12:11:23.068Z",
+  "answers": {
+    "mozilla.org A": ["35.190.14.201"],
+    "mozilla.org AAAA": ["2600:1901:0:c197::"],
+    "mozilla.org CNAME": {
+      "code": "ENODATA"
+    },
+    "mozilla.org NS": ["ns1-240.akam.net", "ns7-66.akam.net", "ns4-64.akam.net", "ns5-65.akam.net"],
+    "mozilla.org CAA": [
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "digicert.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "comodoca.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "sectigo.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "amazon.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "iodef": "mailto:foxsec+caaiodef@mozilla.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "amazonaws.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "amazontrust.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "certainly.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "awstrust.com"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "letsencrypt.org"
+      },
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "pki.goog"
+      }
+    ],
+    "mozilla.org MX": [
+      {
+        "exchange": "aspmx3.googlemail.com",
+        "priority": 10,
+        "type": "MX"
+      },
+      {
+        "exchange": "aspmx.l.google.com",
+        "priority": 1,
+        "type": "MX"
+      },
+      {
+        "exchange": "alt1.aspmx.l.google.com",
+        "priority": 5,
+        "type": "MX"
+      },
+      {
+        "exchange": "alt2.aspmx.l.google.com",
+        "priority": 5,
+        "type": "MX"
+      }
+    ],
+    "_dmarc.mozilla.org TXT": [
+      [
+        "v=DMARC1; p=reject; pct=100; adkim=r; aspf=r; rua=mailto:dmarc_agg@vali.email,mailto:dmarc@mozilla.com"
+      ]
+    ],
+    "mozilla.org TXT": {
+      "code": "ETIMEOUT"
+    }
+  },
+  "tls": {
+    "cert": {
+      "subject": {
+        "CN": "mozilla.org"
+      },
+      "issuer": {
+        "C": "US",
+        "O": "Google Trust Services",
+        "CN": "WR3"
+      },
+      "valid_from": "Nov  5 10:30:45 2026 GMT",
+      "valid_to": "Feb  3 11:25:18 2027 GMT",
+      "subjectaltname": "DNS:mozilla.org"
+    },
+    "protocol": "TLSv1.3",
+    "authorized": true
+  }
+}
