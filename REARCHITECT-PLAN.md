@@ -61,14 +61,14 @@ There are two products:
 
 ## 2. Where we are
 
-**Phase 1 (detection engine) is built end to end, plus CI and the SSRF guard.** Nothing is deployed and there are no accounts or infrastructure yet.
+**Phase 1 (engine) is done. The extension (GS-08 → GS-10), the scanner core and its page, DNS, email and TLS collectors (GS-14 → GS-16), and the website shell (GS-20) are built.** Nothing is deployed and there are no accounts or infrastructure yet.
 
 | Phase | Cards | State |
 |---|---|---|
 | 0 · Setup | GS-00 docs ✅, GS-01 monorepo ✅ (PR #53), GS-02 CI | GS-02 merged (PR #54); waits only for 👤 H-3 branch protection |
-| 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 ✅ (PR #54). GS-07 in review (20 fixtures) |
-| 2 · Extension | GS-08 → GS-11 | not started (GS-08 waits for H-10 #4, extension mode) |
-| 3 · Website | GS-12 → GS-23 | GS-13 (SSRF guard) ✅ (PR #54). GS-12 (schema) in review. GS-14 next |
+| 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 ✅ (PR #54), GS-07 ✅ (PR #57, #59) |
+| 2 · Extension | GS-08 → GS-11 | GS-08 → GS-10 in review (on-click mode, pending 👤 H-10 #4 sign-off). GS-11 release next |
+| 3 · Website | GS-12 → GS-23 | GS-13 ✅ (PR #54), GS-12 ✅ (PR #60). GS-14, GS-15, GS-16, GS-20 in review. GS-17, GS-19 next |
 | 4–8 | GS-24 → GS-35 | not started |
 
 What works today, concretely:
@@ -87,12 +87,12 @@ What works today, concretely:
 | CI and guardrails | `.github/` | working | GS-02 | `ci.yml` (typecheck, lint, test, audit, doc gate), PR template, Dependabot (§10). Gate proven on PR #54 (pass) and PR #55 (fail). Waits for H-3 branch protection |
 | Fingerprint data | `packages/engine/fingerprints` | working | GS-03 | Pinned copy of enthec/webappanalyzer @ `64231c0` (2026-12-10): 27 technology files (3.9 MB), 6,378 icons (18.7 MB; 643 over 16 KB dropped, D-022). `custom/` for our own entries (§7) |
 | Fingerprint updater | `scripts/update-fingerprints.ts` | working | GS-03 | Downloads a commit tarball, copies the data, writes `SOURCE.md` + `upstream/source.json`. Deterministic (§7) |
-| Detection engine | `packages/engine/src` | in progress | GS-04 → GS-07 | Pure TS. Loader + parser (GS-04), matchers + probes (GS-05), resolver + `detect()` (GS-06) built. Golden tests on 20 real-site fixtures (GS-07, §8) |
+| Detection engine | `packages/engine/src` | working | GS-04 → GS-07 | Pure TS. Loader + parser (GS-04), matchers + probes (GS-05), resolver + `detect()` (GS-06) built. Golden tests on 20 real-site fixtures (GS-07, §8) |
 | URL safety (SSRF guard) | `packages/url-safety` | working | GS-13 | `normalizeTarget`, `resolvePublic`, `safeFetch` with pinned IPs and re-checked redirects. Deps `ipaddr.js`, `undici` (§9) |
-| Chrome extension | `apps/extension` | not started | GS-08 → GS-11 | WXT + React, MV3, on-click mode (PLAN §7). Ships as a release zip for Load unpacked (D-015) |
+| Chrome extension | `apps/extension` | working (not released) | GS-08 → GS-10 | WXT 0.21.5 + React 19, MV3, on-click: permissions `activeTab`, `scripting`, `storage` only. Popup-only (no service worker, no content scripts): two parallel `executeScript` collectors (ISOLATED: HTML, meta, scripts, DOM, `document.cookie`, resource hosts; MAIN: JS probes and DOM property probes) plus the same-origin header fetch, `detect()` in the popup, cache in `storage.session` by tab + URL. Grouped results, evidence toggle, copy text, export JSON. Fingerprint icons copied in at build (zip 9.8 MB). Matches golden detections on 5 live sites. Ships as a release zip (D-015, GS-11) |
 | Database | `supabase/migrations` | working (local) | GS-12 | `0001_init.sql`: 3 tables + 4 indexes from PLAN §10, RLS on, no policies; `scans` is also the job queue. Local Postgres 17 via `compose.yaml`; `pnpm db:migrate` (`scripts/db-migrate.ts`, D-037). Not yet applied to Supabase (👤 H-4) |
-| Scanner worker | `apps/scanner` | not started | GS-14 → GS-19, GS-23 | Node + Playwright in Docker on a VPS (PLAN §9). Will use `url-safety` and the engine |
-| Web app + API | `apps/web` | not started | GS-20 → GS-22 | Next.js on Vercel (PLAN §8, §11). Will use `url-safety` for the scan API |
+| Scanner worker | `apps/scanner` | working (local) | GS-14 → GS-16 | Claim loop (`for update skip locked`) with idle backoff, reaper (2 min, 3 attempts), runner (per-collector timeout, 45 s budget, failures → `unavailable` sections), SIGTERM drain. Collectors: page (Playwright, one Chromium, fresh context per scan, `GlimstackBot` UA, robots.txt `GlimstackBot` rules obeyed, bot challenge → `blocked`, `page.route()` drops private hosts, screenshot → Supabase Storage), DNS + email (D, E), TLS (G, pinned IP + SNI). `detect()` in a worker thread with a 3 s kill. Docker: Node 26 on `playwright:v1.66.0-noble`, user `pwuser`. Saves the report; stack history is GS-19 |
+| Web app + API | `apps/web` | built, not deployed | GS-20 | Next.js 16 App Router: `/`, `/extension`, `/privacy`, `/terms`, `/bot`. Static security headers in `next.config.ts`, per-request nonce CSP in `proxy.ts` (D-041). Base URL in `lib/site.ts` (`SITE_URL`, placeholder until H-1). Deploy needs 👤 H-5. Scan API is GS-21 |
 
 ## 4. System diagram
 
@@ -412,6 +412,9 @@ Layer 4, the network firewall on the scanner VPS, comes in GS-23. It is the real
 
 | Name | Used by | Purpose | Added in |
 |---|---|---|---|
+| `SCAN_CONCURRENCY` | `apps/scanner` | Parallel scans per worker (default 3, PLAN §9) | GS-14 |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | `apps/scanner` (page collector) | Upload screenshots to the `screenshots` bucket. Unset: section O is `unavailable`. Server-only secret | GS-15 |
+| `SITE_URL` | `apps/scanner` | Base of the `/bot` link in the User-Agent (default `https://glimstack.com` until H-1) | GS-15 |
 | `DATABASE_URL` | `scripts/db-migrate.ts`, schema tests | Postgres to migrate or test against. Tests skip when unset; CI sets it to a service container. Local: `postgres://postgres:postgres@127.0.0.1:54329/postgres` (`compose.yaml`) | GS-12 |
 | `GITHUB_TOKEN` (optional) | `scripts/update-fingerprints.ts` | Raises the GitHub API rate limit when reading the pinned commit's date. Works without it | GS-03 |
 | codeload.github.com, api.github.com | `scripts/update-fingerprints.ts` (developer machine only) | Download the pinned upstream tarball and commit date | GS-03 |
@@ -424,9 +427,15 @@ Every `// shortcut:` in the code is listed here, with when to fix it.
 
 | Where | Limit | Fix when |
 |---|---|---|
-| `scripts/lib/collect-page.ts` | Fixtures keep cookie names only, so cookie-value version patterns never fire in golden tests | A fixture needs one |
+| `apps/scanner/src/page/collect.ts` | Fixtures keep cookie names only, so cookie-value version patterns never fire in golden tests | A fixture needs one |
 | `packages/url-safety/src/fetch.ts` | The DNS lookup isn't covered by `timeoutMs` (the OS resolver has its own timeout) | Slow DNS ever stalls scans |
 | `packages/engine/src/db.ts` | `(?i)ltpatoken` (WebSphere cookie) uses a regex dialect JS lacks, so it's matched literally (listed in warnings) | Fix upstream, or add a custom entry |
+| `apps/scanner/src/detect.ts` | A fresh worker thread per scan reloads the fingerprint database (~0.3 s) | Scan throughput matters: keep one warm thread, replace it after a timeout |
+| `apps/scanner/src/page/robots.ts` | `*` and `$` wildcards in robots.txt rules are cut off | An owner needs pattern rules for GlimstackBot |
+| `apps/scanner/src/collectors/dns.ts` | Email records come from the hostname minus `www.`, not the registrable domain | Reports for other subdomains need it (add a public-suffix list) |
+| `apps/extension/src/lib/scan.ts` | Cached results for closed tabs stay in `storage.session` until the browser restarts | Add a background `tabs.onRemoved` cleanup |
+| `apps/extension/.../Report.tsx`, `apps/web/lib/site.ts` | Placeholder domain `glimstack.com` | 👤 H-1 picks the real domain |
+| `apps/web/app/page.tsx` | The URL form is a GET back to `/` | GS-21 adds `POST /api/scans` |
 | Fingerprints | 643 icons (9%) dropped for size; those technologies show a placeholder | A UI review finds a common technology without an icon. Fix: add a small icon in `custom/icons/` |
 | `safeFetch` | HTTPS through the pinned lookup is not covered by an automated test (only HTTP; no real network in CI) | GS-15/GS-16 live smoke tests |
 
@@ -434,9 +443,10 @@ Every `// shortcut:` in the code is listed here, with when to fix it.
 
 | Card | Why it's next | Blocked on |
 |---|---|---|
-| GS-14 scanner core | Claim loop, reaper and partial reports on the GS-12 tables | nothing (Docker for tests) |
-| GS-20 web scaffold | The public site shell | 👤 H-5 Vercel project (H-1 domain for the final URL) |
-| GS-08 extension scaffold | First user-visible product | 👤 H-10 #4 extension default mode |
+| GS-17 domain, hosting, CDN | Sections B, C, M | nothing |
+| GS-19 save + stack history | `domain_technologies` upserts | nothing |
+| GS-11 extension release | First public download | 👤 release tag |
+| Deploy GS-20 | Vercel preview for every PR | 👤 H-5 Vercel project |
 | H-3 branch protection | Make CI mandatory | 👤 after this batch merges |
 
 ## 16. Glossary
@@ -471,11 +481,11 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-005 | 2026-12-12 | One branch and one PR per work-queue card, not one per phase | Smaller PRs that an agent can finish. Departs from PLAN §27 branch map | Decided (see D-021) |
 | D-006 | 2026-12-12 | The SSRF guard lives in a new `packages/url-safety`, shared by web and scanner | Both need URL checks, and PLAN §15 has no place for shared server code | Decided (PR #54) |
 | D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in GS-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Decided (GS-07) |
-| D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Proposed (GS-14, GS-18) |
-| D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Proposed (GS-15) |
+| D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Decided (GS-14): `packages/engine/src/report.ts` (`REPORT_VERSION`, `Section`, `SECTION_IDS` A–O) |
+| D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Decided (GS-15): bucket `screenshots`, path `<host>/<ms>.jpg` |
 | D-010 | 2026-12-12 | Engine and extension are open source under GPL-3.0 | Required by the fingerprint license (PLAN §3) | Decided (H-10 #2) |
 | D-011 | 2026-12-12 | The whole repo is public under one GPL-3.0 `LICENSE` at the root, SPDX `GPL-3.0-only`. This covers web and scanner too. | Owner's choice. The repo was already public, and one license is simplest | Decided (H-10 #3) |
-| D-012 | — | The extension's default mode is on-click | No scary install warning (PLAN §7) | Open: PLAN §22.4 (recommended on-click) |
+| D-012 | — | The extension's default mode is on-click | No scary install warning (PLAN §7) | Built that way in GS-08 → GS-10; still needs 👤 H-10 #4 sign-off (PLAN §22.4) |
 | D-013 | — | Vibe score wording | | Open: PLAN §22.5 |
 | D-014 | — | Critical security details are shown only to verified owners | Responsible disclosure (PLAN §25) | Open: PLAN §22.6 (recommended owners only) |
 | D-015 | 2026-12-12 | The extension ships as a zip on GitHub Releases, installed with **Load unpacked**. No Chrome Web Store for now. | Owner's choice: no store account or review wait, and releases go out right away. Departs from PLAN §7 "Publishing". Store publishing moved to PLAN §19. | Decided |
@@ -501,6 +511,11 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-035 | 2026-12-13 | A technology whose total confidence is 0 is not reported (also when implied with `confidence:0`). Its version still counts once another pattern hits | Upstream uses `confidence:0` for version-only patterns (16 of them). Counting them as proof made excalidraw.com "use" Fourthwall | Decided |
 | D-036 | 2026-12-13 | Upstream false positives are fixed by a whole-entry override in `custom/technologies.json`: PyScript without its `_mkto_trk` cookie (a Marketo cookie), Amazon Webstore with no patterns (product discontinued; `window.amzn` is Amazon's ad script) | Keeps the upstream copy pristine, so updates stay one clean diff. Both fixes should also go upstream | Decided |
 | D-037 | 2026-12-13 | Postgres client is `postgres` (postgres.js) 3.4.10. Migrations are plain SQL in `supabase/migrations/`: production applies them with the Supabase CLI, local and test databases with `scripts/db-migrate.ts`, which records applied files in its own `migrations` schema | No client named in PLAN. postgres.js has no dependencies and handles multi-statement files; GS-14 reuses it. Pinned to 3.4.x because 4.0 was 5 days old. A separate schema keeps `public` all app tables, all RLS-locked | Decided |
+| D-038 | 2026-12-13 | A collector can fill several sections and add engine `Signals` (`Collected = { sections, signals }`). `detect()` runs after all collectors, on the merged signals, and fills section A | DNS records and the certificate issuer match fingerprints too; D and E share one set of lookups; the page collector will fill H–K later |
+| D-039 | 2026-12-13 | The scanner obeys `robots.txt` rules for `User-agent: GlimstackBot` only (not `*`), and reports a bot challenge as `blocked` without retrying | `/bot` promises owners this opt-out. `*` rules target crawlers; we fetch one page because a person asked |
+| D-040 | 2026-12-13 | Scanner image: install with Node 26 + pnpm, run on the pinned `mcr.microsoft.com/playwright:v1.66.0-noble` with Node 26 copied in, as `pwuser`, app files root-owned | Our code runs `.ts` directly (Node 26); the Playwright image pins Chromium and its libraries to the npm version |
+| D-041 | 2026-12-13 | Web CSP: per-request nonce + `'strict-dynamic'` from `proxy.ts`, no `unsafe-inline`/`unsafe-eval` in production; every page renders per request | Next.js inlines page data scripts, so the only A-grade CSP is a nonce. Cost: no static prerendering, fine at our traffic |
+| D-042 | 2026-12-13 | Extension: popup-only, DOM property probes run in the MAIN world, fingerprint icons copied in by a WXT `build:publicAssets` hook (no second copy in git) | Property probes read page expandos the isolated world can't see. Icons stay single-sourced (D-022) |
 
 ## 18. Changelog
 
@@ -508,6 +523,7 @@ Newest first. One row per PR.
 
 | Date | Card | Change |
 |---|---|---|
+| 2026-12-13 | GS-08, GS-09, GS-10, GS-14, GS-15, GS-16, GS-20 | **Extension** (`apps/extension`): on-click MV3 popup, collectors, `detect()`, grouped results with evidence, copy/export, session cache; 25 tests; matches golden on 5 live sites. **Scanner** (`apps/scanner`): queue claim + reaper + runner + SIGTERM drain, page collector (moved `collect-page.ts` here; recorder uses it), robots.txt opt-out, bot-challenge detection, private-host route blocking, screenshot upload, DNS/email/TLS collectors with recorded-answer tests, `detect()` in a killable worker thread, Dockerfile (builds; runs as `pwuser`). `Report` type in the engine. **Web** (`apps/web`): Next.js shell, 5 pages, security headers + nonce CSP. Decisions D-038 → D-042; D-008, D-009 decided. 268 tests |
 | 2026-12-13 | GS-12 | `supabase/migrations/0001_init.sql` (domains, scans, domain_technologies, §10 indexes, RLS on, no policies). `compose.yaml` (Postgres 17, 127.0.0.1:54329), `pnpm db:up`, `pnpm db:migrate`. Schema tests on a throwaway database: applies clean and re-runs as a no-op, RLS on and no policies on every public table, indexes, constraints. CI `check` job gets a Postgres service and `DATABASE_URL`. Dependency `postgres` (D-037). 215 tests |
 | 2026-12-13 | GS-07 | Finished: 20 fixtures (re-recorded ghost → troyhunt.com and rails → dev.to, which detected Hugo and GitHub Pages before). Median `detect()` 20 ms, worst 73 ms. Every `expected.json` checked by hand: resolver drops confidence-0 detections (D-035); `custom/` overrides for PyScript and Amazon Webstore (D-036). Collector no longer crashes on JS globals that `String()` can't convert (woocommerce.com). 211 tests |
 | 2026-12-13 | GS-07 | WIP: `scripts/lib/collect-page.ts` (Playwright → Signals), `pnpm fixture:record`, golden test via `toMatchFileSnapshot` (`pnpm test:fixtures --update` rewrites), 11 fixtures. Playwright added (card names it). Literal prefilter in the matcher (D-033): median `detect()` 143 ms → 25 ms, golden outputs unchanged. The recorder masks token-shaped strings (`scripts/lib/mask-secrets.ts`); a test fails if any fixture holds an unmasked one |

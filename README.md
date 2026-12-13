@@ -116,6 +116,10 @@ pnpm install
 | `pnpm fingerprints:update <sha>` | Re-pins the fingerprint data to an enthec/webappanalyzer commit (see `packages/engine/fingerprints/SOURCE.md`) |
 | `pnpm fixture:record <url> <name>` | Records a real page into `packages/engine/test/fixtures/<name>.signals.json` (needs `pnpm exec playwright install chromium` once) |
 | `pnpm db:up` | Starts the local Postgres from `compose.yaml` (needs Docker). Then `export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres` so `pnpm test` runs the schema tests (they skip without it) |
+| `pnpm --filter @glimstack/extension build` | Builds the extension into `apps/extension/.output/chrome-mv3` (load it with Load unpacked). `dev` runs it with live reload; `zip` makes the release zip |
+| `pnpm --filter @glimstack/web dev` | Runs the website locally (`build` then `start` for the production build) |
+| `pnpm --filter @glimstack/scanner start` | Runs the scanner worker (needs `DATABASE_URL`; optional `SCAN_CONCURRENCY`, `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` for screenshots) |
+| `docker build -f apps/scanner/Dockerfile -t glimstack-scanner .` | Builds the scanner image from the repo root |
 | `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once) |
 | `pnpm test:fixtures --update` | Rewrites the golden `*.expected.json` files. Review that diff by hand before committing |
 

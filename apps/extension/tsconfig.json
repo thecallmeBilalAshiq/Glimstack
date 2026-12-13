@@ -1,0 +1,9 @@
+{
+  "extends": ["./.wxt/tsconfig.json", "../../tsconfig.base.json"],
+  "compilerOptions": {
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "types": ["node"]
+  },
+  "include": [".wxt/wxt.d.ts", "src", "test", "wxt.config.ts", "vitest.config.ts"]
+}

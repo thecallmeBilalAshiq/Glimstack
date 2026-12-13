@@ -1,0 +1,13 @@
+# Only the scanner image is built from this repo (apps/scanner/Dockerfile).
+**/node_modules
+.git
+**/.next
+**/.output
+**/.wxt
+coverage
+packages/engine/test
+apps/*/test
+apps/web/*
+!apps/web/package.json
+apps/extension/*
+!apps/extension/package.json
