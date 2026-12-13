@@ -22,5 +22,5 @@ Glimstack's own fingerprints. They are merged with `../upstream/` when the engin
 - Field reference: the upstream [schema.json](https://github.com/enthec/webappanalyzer/blob/main/schema.json) and PLAN.md §3.
 - `cats` are category IDs from `../upstream/categories.json`.
 - Put a custom icon in `icons/` next to this file (keep it under 16 KB, D-022).
-- Every custom entry needs a test or a fixture that proves it detects something.
+- Every custom entry needs a test or a fixture that proves it detects something (or, for an override that removes a false positive, that it no longer does: see `resolve.test.ts`).
 - Good entries should also go upstream as a pull request to enthec/webappanalyzer.

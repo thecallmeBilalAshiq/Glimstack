@@ -66,7 +66,7 @@ There are two products:
 | Phase | Cards | State |
 |---|---|---|
 | 0 · Setup | GS-00 docs ✅, GS-01 monorepo ✅ (PR #53), GS-02 CI | GS-02 merged (PR #54); waits only for 👤 H-3 branch protection |
-| 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 ✅ (PR #54). GS-07 next |
+| 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 ✅ (PR #54). GS-07 in review (20 fixtures) |
 | 2 · Extension | GS-08 → GS-11 | not started (GS-08 waits for H-10 #4, extension mode) |
 | 3 · Website | GS-12 → GS-23 | GS-13 (SSRF guard) ✅ (PR #54). GS-12 next (needs Docker running) |
 | 4–8 | GS-24 → GS-35 | not started |
@@ -87,7 +87,7 @@ What works today, concretely:
 | CI and guardrails | `.github/` | working | GS-02 | `ci.yml` (typecheck, lint, test, audit, doc gate), PR template, Dependabot (§10). Gate proven on PR #54 (pass) and PR #55 (fail). Waits for H-3 branch protection |
 | Fingerprint data | `packages/engine/fingerprints` | working | GS-03 | Pinned copy of enthec/webappanalyzer @ `64231c0` (2026-12-10): 27 technology files (3.9 MB), 6,378 icons (18.7 MB; 643 over 16 KB dropped, D-022). `custom/` for our own entries (§7) |
 | Fingerprint updater | `scripts/update-fingerprints.ts` | working | GS-03 | Downloads a commit tarball, copies the data, writes `SOURCE.md` + `upstream/source.json`. Deterministic (§7) |
-| Detection engine | `packages/engine/src` | in progress | GS-04 → GS-07 | Pure TS. Loader + parser (GS-04), matchers + probes (GS-05), resolver + `detect()` (GS-06) built. Golden real-site fixtures are GS-07 (§8) |
+| Detection engine | `packages/engine/src` | in progress | GS-04 → GS-07 | Pure TS. Loader + parser (GS-04), matchers + probes (GS-05), resolver + `detect()` (GS-06) built. Golden tests on 20 real-site fixtures (GS-07, §8) |
 | URL safety (SSRF guard) | `packages/url-safety` | working | GS-13 | `normalizeTarget`, `resolvePublic`, `safeFetch` with pinned IPs and re-checked redirects. Deps `ipaddr.js`, `undici` (§9) |
 | Chrome extension | `apps/extension` | not started | GS-08 → GS-11 | WXT + React, MV3, on-click mode (PLAN §7). Ships as a release zip for Load unpacked (D-015) |
 | Database | `supabase/migrations` | not started | GS-12 | 3 tables; `scans` is also the job queue (PLAN §10) |
@@ -281,7 +281,7 @@ Each field is a kind of evidence (meta tag, header, JS global, …). Each value 
 
 ### Step 3: resolve (`resolve`)
 
-1. **Confidence adds up** per technology, capped at 100. Two half-proofs make a sure thing.
+1. **Confidence adds up** per technology, capped at 100. Two half-proofs make a sure thing. A technology whose hits add up to 0 is dropped: upstream writes `confidence:0` on patterns that only read a version (D-035).
 2. **Implies** expand recursively: WooCommerce → WordPress → PHP + MySQL. An implied technology gets min(parent's confidence, the implies tag's confidence). Cycles (A → B → A) are safe: a technology is revisited only when its confidence rises, and confidence can't pass 100.
 3. **Excludes:** if two detected technologies rule each other out, the more confident one stays (D-029).
 4. **Requires / requiresCategory:** a technology that needs another (a WordPress plugin needs WordPress) or a category (a shop widget needs some e-commerce platform) is dropped when that's missing. A requirement met only through `implies` counts.
@@ -300,7 +300,7 @@ Each field is a kind of evidence (meta tag, header, JS global, …). Each value 
 | `patterns.test.ts` | Tag parsing, case-insensitivity, empty = exists, confidence clamping, invalid regex → warning. Every version form: `\1`, `\1?a:b`, `\1?:b`, `foo\1`, `\1.\2`, literals, none, and `\10` vs `\1` |
 | `db.test.ts` | Slugs (including non-ASCII names), name lowercasing, custom override, duplicates, bad data → warnings, regex keys, `Constructor`/`__proto__` safety, stable order, and on the **real data** the warnings snapshot plus the compiled-count check |
 | `match.test.ts` | At least one test per field type, cookie value hiding, regex cookie names, case rules, all DOM forms, every cap (HTML past 1 MB never matches), evidence truncation, prototype-key safety, `getProbes` |
-| `resolve.test.ts` | Confidence sum and cap, implies chains, cycles, implied confidence and versions, excludes (including mutual), requires, requiresCategory, requirement via implies, version choice. `detect()` returns `[]` on all 16,384 subsets of empty signal fields, and on each partial shape against the real database. Plus an end-to-end WooCommerce shop on real fingerprints |
+| `resolve.test.ts` | Confidence sum and cap, implies chains, cycles, implied confidence and versions, excludes (including mutual), requires, requiresCategory, requirement via implies, version choice. `detect()` returns `[]` on all 16,384 subsets of empty signal fields, and on each partial shape against the real database. Plus an end-to-end WooCommerce shop on real fingerprints, confidence 0 alone detects nothing, and the `custom/` overrides fix their false positives |
 | `index.test.ts` | `ENGINE_VERSION` = package version, `FINGERPRINTS_VERSION` = pinned SHA, public exports |
 
 Two tests were checked by breaking the code on purpose: removing the HTML cap failed the cap test, and disabling `excludes` failed all 3 excludes tests.
@@ -498,6 +498,8 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-033 | 2026-12-13 | Regexes are prefiltered by required literals (`Pattern.literals`), with a trigram set for values ≥ 4 KB and a joined-list check for list fields | Measured on GS-07 fixtures: median 143 ms → 25 ms, same detections. A prefilter changes no results; a bug in it could only drop matches, which the golden tests catch | Decided |
 | D-034 | 2026-12-13 | Golden files use Vitest `toMatchFileSnapshot`, so `pnpm test:fixtures --update` is Vitest's own `--update`. Fixture files are excluded from Biome | No custom update code. Biome reformatting `expected.json` broke the snapshot compare | Decided |
 | D-032 | 2026-12-12 | Dependabot PRs skip the doc gate (`if: … pull_request.user.login != 'dependabot[bot]'`). Dependabot ignores TypeScript major bumps | A bot can't write this doc, so every Dependabot PR would fail forever. The TS ignore enforces D-016 instead of closing a PR every week | Decided |
+| D-035 | 2026-12-13 | A technology whose total confidence is 0 is not reported (also when implied with `confidence:0`). Its version still counts once another pattern hits | Upstream uses `confidence:0` for version-only patterns (16 of them). Counting them as proof made excalidraw.com "use" Fourthwall | Decided |
+| D-036 | 2026-12-13 | Upstream false positives are fixed by a whole-entry override in `custom/technologies.json`: PyScript without its `_mkto_trk` cookie (a Marketo cookie), Amazon Webstore with no patterns (product discontinued; `window.amzn` is Amazon's ad script) | Keeps the upstream copy pristine, so updates stay one clean diff. Both fixes should also go upstream | Decided |
 
 ## 18. Changelog
 
@@ -505,6 +507,7 @@ Newest first. One row per PR.
 
 | Date | Card | Change |
 |---|---|---|
+| 2026-12-13 | GS-07 | Finished: 20 fixtures (re-recorded ghost → troyhunt.com and rails → dev.to, which detected Hugo and GitHub Pages before). Median `detect()` 20 ms, worst 73 ms. Every `expected.json` checked by hand: resolver drops confidence-0 detections (D-035); `custom/` overrides for PyScript and Amazon Webstore (D-036). Collector no longer crashes on JS globals that `String()` can't convert (woocommerce.com). 211 tests |
 | 2026-12-13 | GS-07 | WIP: `scripts/lib/collect-page.ts` (Playwright → Signals), `pnpm fixture:record`, golden test via `toMatchFileSnapshot` (`pnpm test:fixtures --update` rewrites), 11 fixtures. Playwright added (card names it). Literal prefilter in the matcher (D-033): median `detect()` 143 ms → 25 ms, golden outputs unchanged. The recorder masks token-shaped strings (`scripts/lib/mask-secrets.ts`); a test fails if any fixture holds an unmasked one |
 | 2026-12-12 | GS-02 follow-up | PR #54 merged: GS-03 → GS-06 and GS-13 set to `done`; GS-02 waits only for H-3. Doc gate proven (pass on #54, fail on #55). Dependabot PRs now skip the doc gate, and TypeScript major bumps are ignored (D-032, enforcing D-016); PR #55 (TS 7) is closed. D-006, D-022 to D-031 marked decided |
 | 2026-12-12 | GS-02, GS-03, GS-04, GS-05, GS-06, GS-13 | **CI:** `ci.yml` (typecheck, lint, test, audit; doc gate on PRs), PR template, Dependabot. **Fingerprints:** `scripts/update-fingerprints.ts` + tests; pinned enthec/webappanalyzer @ `64231c0`, 27 files, 6,378 icons (18.7 MB, D-022), `custom/`, `.gitattributes`. **Engine 0.1.0:** types, pattern parser, loader with warnings, 15 field matchers with caps and evidence, `getProbes`, resolver, `detect()`, `groupByCategory`, data entry `@glimstack/engine/fingerprints`. **url-safety:** `normalizeTarget`, `resolvePublic`, `safeFetch`. 153 tests. Root `@types/node`, `typecheck` covers `scripts/`. This file rewritten as a full explainer (deep dives, security model, glossary). Decisions D-021 to D-031; D-016 to D-019 marked decided |

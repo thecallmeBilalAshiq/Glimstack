@@ -1,15 +1,55 @@
 [
   {
-    "slug": "alpine-js",
-    "version": "3.10.0",
+    "slug": "cdnjs",
     "categories": [
-      "JavaScript frameworks"
+      "CDN"
     ]
   },
   {
-    "slug": "firstpromoter",
+    "slug": "cloudflare",
     "categories": [
-      "Affiliate programs"
+      "CDN"
+    ]
+  },
+  {
+    "slug": "cloudflare-browser-insights",
+    "categories": [
+      "Analytics",
+      "RUM"
+    ]
+  },
+  {
+    "slug": "cloudflare-rocket-loader",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "font-awesome",
+    "version": "6.5.1",
+    "categories": [
+      "Font scripts"
+    ]
+  },
+  {
+    "slug": "ghost",
+    "version": "6.83",
+    "categories": [
+      "CMS",
+      "Blogs"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
     ]
   },
   {
@@ -19,17 +59,21 @@
     ]
   },
   {
-    "slug": "hugo",
-    "version": "0.119.0",
+    "slug": "http-3",
     "categories": [
-      "Static site generator"
+      "Miscellaneous"
     ]
   },
   {
-    "slug": "netlify",
+    "slug": "jsdelivr",
     "categories": [
-      "PaaS",
       "CDN"
+    ]
+  },
+  {
+    "slug": "node-js",
+    "categories": [
+      "Programming languages"
     ]
   },
   {
@@ -39,9 +83,27 @@
     ]
   },
   {
-    "slug": "plausible",
+    "slug": "react",
     "categories": [
-      "Analytics"
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "recaptcha",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "rss",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "varnish",
+    "categories": [
+      "Caching"
     ]
   }
 ]

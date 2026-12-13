@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "astro",
+    "version": "7.4.14",
+    "categories": [
+      "Static site generator",
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "fathom",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "rss",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "tailwind-css",
+    "categories": [
+      "UI frameworks"
+    ]
+  }
+]

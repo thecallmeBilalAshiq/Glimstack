@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "angular",
+    "version": "22.3.3",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "firebase",
+    "categories": [
+      "Databases",
+      "Development"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-font-api",
+    "categories": [
+      "Font scripts"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "http-3",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "pwa",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "typescript",
+    "categories": [
+      "Programming languages"
+    ]
+  }
+]

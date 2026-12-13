@@ -37,7 +37,7 @@ or just: **"do the next card"**.
 | GS-04 | Engine types and pattern parser | `feat/engine-patterns` | GS-03 | done | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
 | GS-05 | Matchers and `getProbes` | `feat/engine-match` | GS-04 | done | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
 | GS-06 | Resolver and `detect()` | `feat/engine-resolve` | GS-05 | done | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
-| GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | in progress | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
+| GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | in review | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
 | **Phase 2: Extension** | | | | | |
 | GS-08 | Extension scaffold | `feat/extension-scaffold` | GS-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
 | GS-09 | Extension collectors and detection | `feat/extension-collect` | GS-06, GS-08 | todo | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
@@ -215,20 +215,22 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] `detect()` returns `[]` for empty or partial `Signals`. A test feeds every subset shape.
 
 ### GS-07 · Fixture recorder and golden tests
-`test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007 · Status: in progress (11 of 20 fixtures; median detect() 25 ms)
+`test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007 · Status: in review (20 fixtures; median detect() 20 ms; part 1 in PR #57)
 
 **Goal:** prove the engine on real sites, so any fingerprint update shows an exact diff.
-- [ ] `scripts/record-fixture.ts <url> <name>` (local only, Playwright) saves `packages/engine/test/fixtures/<name>.signals.json`.
+- [x] `scripts/record-fixture.ts <url> <name>` (local only, Playwright) saves `packages/engine/test/fixtures/<name>.signals.json`.
   - Put the collection logic in `scripts/lib/collect-page.ts`. GS-15 moves it into the scanner.
-- [ ] Golden test: for each fixture, `detect()` output (slug, version, categories) must equal `<name>.expected.json`.
+- [x] Golden test: for each fixture, `detect()` output (slug, version, categories) must equal `<name>.expected.json`.
   - `pnpm test:fixtures --update` rewrites the expected files. A human reviews that diff.
-- [ ] Record 20 sites: WordPress, WooCommerce, Shopify, Next.js, Nuxt, Webflow, Wix, Squarespace, Laravel, Django, Rails, Ghost, a plain static site, a big SPA, and 6 more.
-- [ ] Check every `expected.json` by hand for false positives.
+- [x] Record 20 sites: WordPress, WooCommerce, Shopify, Next.js, Nuxt, Webflow, Wix, Squarespace, Laravel, Django, Rails, Ghost, a plain static site, a big SPA, and 6 more.
+  - Done: the 14 named, plus Drupal, Joomla, Astro, SvelteKit, Angular and Gatsby. Big SPA = excalidraw.com.
+- [x] Check every `expected.json` by hand for false positives.
+  - Found 3: Fourthwall (a `confidence:0` pattern counted as proof, fixed in the resolver, D-035), PyScript (Marketo cookie) and Amazon Webstore (Amazon ads global), both fixed by `custom/` overrides (D-036).
 
 **Done when**
-- [ ] All 20 fixtures pass.
-- [ ] Every detection has at least one evidence item.
-- [ ] Median `detect()` time is under 50 ms per fixture (asserted in a test).
+- [x] All 20 fixtures pass.
+- [x] Every detection has at least one evidence item.
+- [x] Median `detect()` time is under 50 ms per fixture (asserted in a test). Measured 20 ms, worst 73 ms (Shopify).
 
 ---
 

@@ -142,7 +142,7 @@ describe('the pinned upstream fingerprints', () => {
     expect(db.warnings).toMatchSnapshot();
   });
 
-  test('pattern counts add up: compiled + reported invalid = everything upstream wrote', () => {
+  test('pattern counts add up: compiled + reported invalid = everything written', () => {
     const fields = [
       'url',
       'html',
@@ -158,8 +158,12 @@ describe('the pinned upstream fingerprints', () => {
     const count = (v: unknown): number => (v === undefined ? 0 : Array.isArray(v) ? v.length : 1);
     let written = 0;
     let compiled = 0;
-    for (const file of rawFingerprints.technologies) {
+    // A custom entry replaces the upstream entry with its slug (D-036), so count it in its place.
+    const custom = rawFingerprints.custom ?? {};
+    const overridden = new Set(Object.keys(custom).map(slugify));
+    for (const file of [...rawFingerprints.technologies, custom]) {
       for (const [name, raw] of Object.entries(file)) {
+        if (file !== custom && overridden.has(slugify(name))) continue;
         const t = db.bySlug.get(slugify(name));
         if (!t || t.name !== name) continue; // a skipped duplicate
         for (const f of fields) {

@@ -30,6 +30,14 @@ export async function collectPage(page: Page, url: string, probes: Probes): Prom
   const inPage = await page.evaluate(
     ({ probes, maxEl, maxVal }) => {
       const cap = (s: string) => s.slice(0, maxVal);
+      // String() throws on objects without a usable toString (null prototype, odd Symbol.toPrimitive).
+      const str = (x: unknown) => {
+        try {
+          return cap(String(x));
+        } catch {
+          return Object.prototype.toString.call(x);
+        }
+      };
       const meta: Record<string, string[]> = {};
       for (const m of document.querySelectorAll('meta')) {
         const key = (m.getAttribute('name') ?? m.getAttribute('property'))?.toLowerCase();
@@ -46,7 +54,7 @@ export async function collectPage(page: Page, url: string, probes: Probes): Prom
             v = undefined;
           }
         }
-        if (v !== undefined && v !== null) js[path] = cap(String(v));
+        if (v !== undefined && v !== null) js[path] = str(v);
       }
       const dom: Record<
         string,
@@ -80,7 +88,7 @@ export async function collectPage(page: Page, url: string, probes: Probes): Prom
             const vals = els
               .map((e) => (e as unknown as Record<string, unknown>)[p])
               .filter((x) => x !== undefined && x !== null);
-            if (vals.length > 0) hit.properties[p] = vals.map((x) => cap(String(x)));
+            if (vals.length > 0) hit.properties[p] = vals.map(str);
           }
         }
         dom[selector] = hit;

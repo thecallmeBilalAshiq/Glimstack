@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "core-js",
+    "version": "2.6.12",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "drupal",
+    "version": "11",
+    "categories": [
+      "CMS"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "handlebars",
+    "version": "4.7.9",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "http-3",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "java",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "jquery",
+    "version": "3.5.1",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "leaflet",
+    "version": "1.7.1+master.0f904a51",
+    "categories": [
+      "Maps"
+    ]
+  },
+  {
+    "slug": "modernizr",
+    "version": "3.6.0",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "moment-js",
+    "version": "2.30.1",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "new-relic",
+    "categories": [
+      "RUM"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "php",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "siteimprove",
+    "categories": [
+      "Analytics"
+    ]
+  }
+]

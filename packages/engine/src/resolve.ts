@@ -123,6 +123,8 @@ export function pickVersion(versions: readonly string[]): string | undefined {
 /** Hits → final detections. Exported for tests; most callers want detect(). */
 export function resolve(hits: readonly Hit[], db: FingerprintDb): Detection[] {
   const direct = aggregate(hits);
+  // `confidence:0` patterns only read a version (upstream uses them that way); alone they prove nothing.
+  for (const [slug, f] of direct) if (f.confidence === 0) direct.delete(slug);
   const blocked = new Set<string>();
   let all = expandImplies(direct, blocked, db);
   // Each round blocks at least one more technology, so this ends within (technology count) rounds.
@@ -137,7 +139,7 @@ export function resolve(hits: readonly Hit[], db: FingerprintDb): Detection[] {
   const out: Detection[] = [];
   for (const f of all.values()) {
     const tech = db.bySlug.get(f.slug);
-    if (!tech) continue;
+    if (!tech || f.confidence === 0) continue; // implied through a `confidence:0` implies tag
     const d: Detection = {
       slug: tech.slug,
       name: tech.name,
