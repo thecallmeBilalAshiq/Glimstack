@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "alpine-js",
+    "version": "3.10.0",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "firstpromoter",
+    "categories": [
+      "Affiliate programs"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "hugo",
+    "version": "0.119.0",
+    "categories": [
+      "Static site generator"
+    ]
+  },
+  {
+    "slug": "netlify",
+    "categories": [
+      "PaaS",
+      "CDN"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "plausible",
+    "categories": [
+      "Analytics"
+    ]
+  }
+]

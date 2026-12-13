@@ -1,0 +1,165 @@
+[
+  {
+    "slug": "cart-functionality",
+    "categories": [
+      "Ecommerce"
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "cloudflare-bot-management",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "core-js",
+    "version": "3.32.2",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "doubleclick-floodlight",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "facebook-pixel",
+    "version": "2.9.447",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "facebook-pixel-advanced-matching",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-sign-in",
+    "categories": [
+      "Authentication"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "gsap",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "http-3",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "linkedin-insight-tag",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "lodash",
+    "version": "4.18.1",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "microsoft-advertising",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "react",
+    "version": "18.3.1",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "sentry",
+    "version": "7.120.3",
+    "categories": [
+      "Issue trackers"
+    ]
+  },
+  {
+    "slug": "sirvoy",
+    "categories": [
+      "Appointment scheduling"
+    ]
+  },
+  {
+    "slug": "store-vantage",
+    "categories": [
+      "CRM"
+    ]
+  },
+  {
+    "slug": "twitter-ads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "websitebuilder",
+    "categories": [
+      "Page builders"
+    ]
+  },
+  {
+    "slug": "wix",
+    "categories": [
+      "CMS",
+      "Blogs"
+    ]
+  },
+  {
+    "slug": "wix-ecommerce",
+    "categories": [
+      "Ecommerce"
+    ]
+  }
+]

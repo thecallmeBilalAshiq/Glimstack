@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "http-3",
+    "categories": [
+      "Miscellaneous"
+    ]
+  }
+]

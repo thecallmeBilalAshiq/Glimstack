@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "jetpack",
+    "categories": [
+      "WordPress plugins"
+    ]
+  },
+  {
+    "slug": "mysql",
+    "categories": [
+      "Databases"
+    ]
+  },
+  {
+    "slug": "nginx",
+    "categories": [
+      "Web servers",
+      "Reverse proxies"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "php",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "preact",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "rss",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "wordpress",
+    "version": "7.3",
+    "categories": [
+      "CMS",
+      "Blogs"
+    ]
+  },
+  {
+    "slug": "wordpress-block-editor",
+    "categories": [
+      "Page builders"
+    ]
+  },
+  {
+    "slug": "wordpress-site-editor",
+    "categories": [
+      "Page builders"
+    ]
+  }
+]

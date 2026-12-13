@@ -1,0 +1,180 @@
+[
+  {
+    "slug": "apple-pay",
+    "categories": [
+      "Payment processors"
+    ]
+  },
+  {
+    "slug": "attentive",
+    "categories": [
+      "Personalisation"
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "cloudflare-bot-management",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "core-js",
+    "version": "2.6.12",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "datadog",
+    "categories": [
+      "RUM",
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "doubleclick-floodlight",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "facebook-pixel",
+    "version": "2.9.447",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "facebook-pixel-advanced-matching",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "framer-motion",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-font-api",
+    "categories": [
+      "Font scripts"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "gsap",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "http-3",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "impact",
+    "categories": [
+      "Affiliate programs"
+    ]
+  },
+  {
+    "slug": "microsoft-clarity",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "onetrust",
+    "categories": [
+      "Cookie compliance"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "paypal",
+    "categories": [
+      "Payment processors"
+    ]
+  },
+  {
+    "slug": "pinterest-ads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "pinterest-conversion-tag",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "shop-pay",
+    "categories": [
+      "Payment processors"
+    ]
+  },
+  {
+    "slug": "shopify",
+    "categories": [
+      "Ecommerce"
+    ]
+  },
+  {
+    "slug": "swiper",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "tiktok-pixel",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "vue-js",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  }
+]

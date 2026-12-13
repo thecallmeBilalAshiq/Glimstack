@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "framer-motion",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "next-js",
+    "version": "16.6.0-canary.10",
+    "categories": [
+      "JavaScript frameworks",
+      "Web frameworks",
+      "Web servers",
+      "Static site generator"
+    ]
+  },
+  {
+    "slug": "next-js-app-router",
+    "categories": [
+      "JavaScript frameworks",
+      "Web servers"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "radix-ui",
+    "categories": [
+      "UI frameworks"
+    ]
+  },
+  {
+    "slug": "react",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "turbopack",
+    "categories": [
+      "Development"
+    ]
+  },
+  {
+    "slug": "vercel",
+    "categories": [
+      "PaaS"
+    ]
+  },
+  {
+    "slug": "vercel-analytics",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "vercel-speed-insights",
+    "version": "2.1.0",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "webpack",
+    "categories": [
+      "Miscellaneous"
+    ]
+  }
+]

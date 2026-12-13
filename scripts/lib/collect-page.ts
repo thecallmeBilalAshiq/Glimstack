@@ -1,0 +1,105 @@
+/// <reference lib="dom" />
+// Loads one page in Playwright and returns the engine's Signals for it (PLAN §6).
+// Local tooling for GS-07 fixtures; GS-15 moves this into the scanner behind url-safety.
+import type { Probes, Signals } from '@glimstack/engine';
+import type { Page } from 'playwright';
+
+const MAX_ELEMENTS = 10;
+const MAX_VALUE = 500;
+
+/** Navigates `page` to `url`, waits for the network to settle, and reads every signal the probes ask for. */
+export async function collectPage(page: Page, url: string, probes: Probes): Promise<Signals> {
+  const hosts = new Set<string>();
+  page.on('request', (r) => {
+    try {
+      hosts.add(new URL(r.url()).hostname);
+    } catch {}
+  });
+  const response = await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
+  await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
+
+  const headers: Record<string, string> = {};
+  for (const [k, v] of Object.entries((await response?.allHeaders()) ?? {}))
+    headers[k.toLowerCase()] = v;
+
+  // Fixtures are committed, so keep cookie names only. shortcut: values dropped, so cookie-value
+  // version patterns never fire in golden tests; fine until a fixture needs one.
+  const cookies: Record<string, string> = {};
+  for (const c of await page.context().cookies()) cookies[c.name] = '';
+
+  const inPage = await page.evaluate(
+    ({ probes, maxEl, maxVal }) => {
+      const cap = (s: string) => s.slice(0, maxVal);
+      const meta: Record<string, string[]> = {};
+      for (const m of document.querySelectorAll('meta')) {
+        const key = (m.getAttribute('name') ?? m.getAttribute('property'))?.toLowerCase();
+        const content = m.getAttribute('content');
+        if (key && content !== null) meta[key] = [...(meta[key] ?? []), content];
+      }
+      const js: Record<string, string> = {};
+      for (const path of probes.jsPaths) {
+        let v: unknown = window;
+        for (const part of path.split('.')) {
+          try {
+            v = v == null ? undefined : (v as Record<string, unknown>)[part];
+          } catch {
+            v = undefined;
+          }
+        }
+        if (v !== undefined && v !== null) js[path] = cap(String(v));
+      }
+      const dom: Record<
+        string,
+        {
+          text?: string[];
+          attributes?: Record<string, string[]>;
+          properties?: Record<string, string[]>;
+        }
+      > = {};
+      for (const selector of probes.domSelectors) {
+        let els: Element[];
+        try {
+          els = [...document.querySelectorAll(selector)].slice(0, maxEl);
+        } catch {
+          continue; // upstream selector the browser can't parse
+        }
+        if (els.length === 0) continue;
+        const spec = probes.dom[selector];
+        const hit: (typeof dom)[string] = {};
+        if (spec?.text) hit.text = els.map((e) => cap(e.textContent ?? ''));
+        if (spec?.attributes) {
+          hit.attributes = {};
+          for (const a of spec.attributes) {
+            const vals = els.map((e) => e.getAttribute(a)).filter((x): x is string => x !== null);
+            if (vals.length > 0) hit.attributes[a] = vals.map(cap);
+          }
+        }
+        if (spec?.properties) {
+          hit.properties = {};
+          for (const p of spec.properties) {
+            const vals = els
+              .map((e) => (e as unknown as Record<string, unknown>)[p])
+              .filter((x) => x !== undefined && x !== null);
+            if (vals.length > 0) hit.properties[p] = vals.map((x) => cap(String(x)));
+          }
+        }
+        dom[selector] = hit;
+      }
+      const scripts = [...document.scripts];
+      return {
+        html: document.documentElement.outerHTML,
+        // biome-ignore lint/performance/useDomNodeTextContent: Signals.text is the visible text, which only innerText gives
+        text: document.body?.innerText ?? '',
+        css: [...document.querySelectorAll('style')].map((s) => s.textContent ?? '').join('\n'),
+        scripts: scripts.filter((s) => !s.src).map((s) => s.textContent ?? ''),
+        scriptSrc: scripts.filter((s) => s.src).map((s) => s.src),
+        meta,
+        js,
+        dom,
+      };
+    },
+    { probes, maxEl: MAX_ELEMENTS, maxVal: MAX_VALUE },
+  );
+
+  return { url: page.url(), headers, cookies, xhr: [...hosts].sort(), ...inPage };
+}

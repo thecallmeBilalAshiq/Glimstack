@@ -1,0 +1,141 @@
+[
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "cloudflare-bot-management",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "core-js",
+    "version": "3.0.1",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "doubleclick-floodlight",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "fathom",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "framer-motion",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hubspot",
+    "categories": [
+      "Marketing automation"
+    ]
+  },
+  {
+    "slug": "hubspot-analytics",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "inertia-js",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "laravel",
+    "categories": [
+      "Web frameworks"
+    ]
+  },
+  {
+    "slug": "linkedin-insight-tag",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "php",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "posthog",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "pwa",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "reddit-ads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "rudderstack",
+    "categories": [
+      "Customer data platform"
+    ]
+  },
+  {
+    "slug": "statamic",
+    "categories": [
+      "CMS"
+    ]
+  },
+  {
+    "slug": "twitter-ads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "workable",
+    "categories": [
+      "Recruitment & staffing"
+    ]
+  }
+]

@@ -5,8 +5,8 @@
 // the cost of a slow regex (ReDoS) and keep evidence short. The scanner also runs detect() in a
 // worker thread with a 3 s limit (GS-15); the extension relies on these caps alone.
 //
-// shortcut: every `html` pattern scans the whole (≤1 MB) HTML, ~0.6 ms each on 324 KB, ~60 ms warm in total.
-// If GS-07's real fixtures miss the 50 ms median, prefilter each regex by a required literal substring.
+// Speed: a regex runs only when the value contains its required literal (Pattern.literals). Without
+// that, every `html` pattern scanned the whole HTML: ~640 ms on a 1 MB page (GS-07 fixtures).
 import { resolveVersion } from './patterns.ts';
 import type {
   FingerprintDb,
@@ -106,6 +106,59 @@ export function prepare(s: Signals): Prepared {
   };
 }
 
+/** A value prepared for the literal prefilter. `grams` is set only for long values. */
+type Lowered = { text: string; grams?: Uint32Array };
+
+/** Values at least this long get a trigram set; for shorter ones `includes` alone is cheap. */
+const GRAM_MIN = 4096;
+
+// 3 chars × 7 bits = 21 bits: one bit per ASCII trigram, so the set is exact for ASCII literals.
+// Non-ASCII chars fold onto ASCII codes, which can only add bits, never drop one.
+const gram = (a: number, b: number, c: number) => ((a & 127) << 14) | ((b & 127) << 7) | (c & 127);
+
+function trigrams(text: string): Uint32Array {
+  const bits = new Uint32Array(1 << 16);
+  for (let i = 0; i + 2 < text.length; i++) {
+    const h = gram(text.charCodeAt(i), text.charCodeAt(i + 1), text.charCodeAt(i + 2));
+    bits[h >>> 5] = (bits[h >>> 5] as number) | (1 << (h & 31));
+  }
+  return bits;
+}
+
+/** Whether `v` contains `literal`. The trigram set rules out most misses without scanning the text. */
+function contains(v: Lowered, literal: string): boolean {
+  if (v.grams) {
+    for (let i = 0; i + 2 < literal.length; i++) {
+      const h = gram(literal.charCodeAt(i), literal.charCodeAt(i + 1), literal.charCodeAt(i + 2));
+      if (((v.grams[h >>> 5] as number) & (1 << (h & 31))) === 0) return false;
+    }
+  }
+  return v.text.includes(literal);
+}
+
+// Filled during one match() call, emptied after it.
+let lowered = new Map<string, Lowered>();
+function lower(s: string): Lowered {
+  let l = lowered.get(s);
+  if (l === undefined) {
+    const text = s.toLowerCase();
+    l = text.length >= GRAM_MIN ? { text, grams: trigrams(text) } : { text };
+    lowered.set(s, l);
+  }
+  return l;
+}
+
+// A list's values joined by NUL; a literal found here may still span two values, so test() rechecks each.
+const joined = new WeakMap<readonly string[], Lowered>();
+function lowerList(values: readonly string[]): Lowered {
+  let l = joined.get(values);
+  if (l === undefined) {
+    l = lower(values.join('\u0000'));
+    joined.set(values, l);
+  }
+  return l;
+}
+
 /** Tries one pattern against values. The first value that matches gives the hit. */
 function test(
   p: Pattern,
@@ -113,7 +166,16 @@ function test(
   slug: string,
   describe: (matched: string) => string,
 ): Hit | null {
+  // One check against the whole list first: if no value can contain a literal, skip them all.
+  if (p.literals !== undefined && values.length > 1) {
+    const all = lowerList(values);
+    if (!p.literals.some((lit) => contains(all, lit))) return null;
+  }
   for (const value of values) {
+    if (p.literals !== undefined) {
+      const l = lower(value);
+      if (!p.literals.some((lit) => contains(l, lit))) continue;
+    }
     const m = p.regex.exec(value);
     if (!m) continue;
     const hit: Hit = { slug, confidence: p.confidence, evidence: describe(m[0] || value) };
@@ -210,6 +272,15 @@ function matchDom(t: Technology, dom: Signals['dom'], out: Hit[]) {
 export function match(signals: Signals, db: FingerprintDb): Hit[] {
   const s = prepare(signals);
   const out: Hit[] = [];
+  try {
+    matchAll(s, signals, db, out);
+  } finally {
+    lowered = new Map();
+  }
+  return out;
+}
+
+function matchAll(s: Prepared, signals: Signals, db: FingerprintDb, out: Hit[]) {
   for (const t of db.technologies) {
     matchList(t, t.url, s.url, 'url', out);
     matchList(t, t.html, s.html, 'html', out);
@@ -227,7 +298,6 @@ export function match(signals: Signals, db: FingerprintDb): Hit[] {
     matchKeyed(t, t.dns, s.dns, 'dns', out);
     matchDom(t, signals.dom, out);
   }
-  return out;
 }
 
 /**

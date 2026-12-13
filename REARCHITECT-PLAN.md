@@ -291,7 +291,7 @@ Each field is a kind of evidence (meta tag, header, JS global, …). Each value 
 
 ### Performance
 
-A warm `detect()` on a 324 KB page takes about 60 ms. Almost all of it is the ~470 `html` patterns, each scanning the page (about 0.6 ms each, with no single bad regex). Typical pages are smaller. GS-07 asserts a median under 50 ms on 20 real sites, and the `shortcut:` in `match.ts` names the fix if needed (§14).
+**Literal prefilter (D-033).** Without it, every `html` regex scanned the whole page: 143 ms median and 700 ms on a 1 MB page (GS-07 fixtures). Now `parsePattern` stores `Pattern.literals`: lowercase ASCII texts, at least one of which every match must contain (`requiredLiterals` in `patterns.ts`). The matcher runs a regex only when the lowercased value contains one of them. Long values (≥ 4 KB) also get an exact set of their ASCII trigrams, so most misses are ruled out without scanning the text. List fields (`scriptSrc`, `xhr`, …) are first checked as one joined string. Result: 25 ms median, 75 ms worst (Shopify, 1 MB HTML), with identical detections. Safe because the regexes use `i` without `u`, where case folding never maps non-ASCII to ASCII.
 
 ### How it's tested (83 tests)
 
@@ -423,7 +423,7 @@ Every `// shortcut:` in the code is listed here, with when to fix it.
 
 | Where | Limit | Fix when |
 |---|---|---|
-| `packages/engine/src/match.ts` | Each `html` pattern scans the whole page: ~60 ms warm on 324 KB | GS-07 fixtures miss the 50 ms median. Fix: prefilter each regex by a required literal |
+| `scripts/lib/collect-page.ts` | Fixtures keep cookie names only, so cookie-value version patterns never fire in golden tests | A fixture needs one |
 | `packages/url-safety/src/fetch.ts` | The DNS lookup isn't covered by `timeoutMs` (the OS resolver has its own timeout) | Slow DNS ever stalls scans |
 | `packages/engine/src/db.ts` | `(?i)ltpatoken` (WebSphere cookie) uses a regex dialect JS lacks, so it's matched literally (listed in warnings) | Fix upstream, or add a custom entry |
 | Fingerprints | 643 icons (9%) dropped for size; those technologies show a placeholder | A UI review finds a common technology without an icon. Fix: add a small icon in `custom/icons/` |
@@ -470,7 +470,7 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-004 | 2026-12-10 | A Postgres table is the job queue (`SKIP LOCKED`) | No Redis to run (PLAN §5) | Decided |
 | D-005 | 2026-12-12 | One branch and one PR per work-queue card, not one per phase | Smaller PRs that an agent can finish. Departs from PLAN §27 branch map | Decided (see D-021) |
 | D-006 | 2026-12-12 | The SSRF guard lives in a new `packages/url-safety`, shared by web and scanner | Both need URL checks, and PLAN §15 has no place for shared server code | Decided (PR #54) |
-| D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in GS-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Proposed (GS-07) |
+| D-007 | 2026-12-12 | Fixtures are recorded by `scripts/record-fixture.ts` in Phase 1. The scanner reuses that code in GS-15. | PLAN §6 assumes a scanner `--record` flag, but the scanner doesn't exist until Phase 3 | Decided (GS-07) |
 | D-008 | 2026-12-12 | `Report` type and section builders live in `packages/engine` | They are pure, and web, scanner and extension all need them | Proposed (GS-14, GS-18) |
 | D-009 | 2026-12-12 | Screenshots go in a Supabase Storage bucket. The report stores only the path. | Images in JSONB bloat the free database | Proposed (GS-15) |
 | D-010 | 2026-12-12 | Engine and extension are open source under GPL-3.0 | Required by the fingerprint license (PLAN §3) | Decided (H-10 #2) |
@@ -495,6 +495,8 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-029 | 2026-12-12 | Resolver rules: implied confidence = min(parent, tag); mutual excludes keep the more confident; excluded or unmet technologies are blocked and implies re-run without them | Deterministic results, and no orphan implications from a dropped technology | Decided (PR #54) |
 | D-030 | 2026-12-12 | url-safety specifics: only ipaddr `unicast` passes; IP literals detected after WHATWG parsing; `dns.lookup` (honours /etc/hosts) as resolver; GET only, raw bytes, no decompression; errors omit resolved IPs; test-only `testOnly: { allowAddress, connectPort }` | Stricter than PLAN's range list. Parsing first defeats IP-spelling tricks. Raw bytes make the size cap real. Hooks exist only because a test server can't bind port 80 | Decided (PR #54) |
 | D-031 | 2026-12-12 | Fingerprints pinned to enthec/webappanalyzer `64231c071c49ece0314dfe2de86eea20befd00c2` (2026-12-10) | Latest upstream commit when GS-03 was built | Decided (PR #54) |
+| D-033 | 2026-12-13 | Regexes are prefiltered by required literals (`Pattern.literals`), with a trigram set for values ≥ 4 KB and a joined-list check for list fields | Measured on GS-07 fixtures: median 143 ms → 25 ms, same detections. A prefilter changes no results; a bug in it could only drop matches, which the golden tests catch | Decided |
+| D-034 | 2026-12-13 | Golden files use Vitest `toMatchFileSnapshot`, so `pnpm test:fixtures --update` is Vitest's own `--update`. Fixture files are excluded from Biome | No custom update code. Biome reformatting `expected.json` broke the snapshot compare | Decided |
 | D-032 | 2026-12-12 | Dependabot PRs skip the doc gate (`if: … pull_request.user.login != 'dependabot[bot]'`). Dependabot ignores TypeScript major bumps | A bot can't write this doc, so every Dependabot PR would fail forever. The TS ignore enforces D-016 instead of closing a PR every week | Decided |
 
 ## 18. Changelog
@@ -503,6 +505,7 @@ Newest first. One row per PR.
 
 | Date | Card | Change |
 |---|---|---|
+| 2026-12-13 | GS-07 | WIP: `scripts/lib/collect-page.ts` (Playwright → Signals), `pnpm fixture:record`, golden test via `toMatchFileSnapshot` (`pnpm test:fixtures --update` rewrites), 11 fixtures. Playwright added (card names it). Literal prefilter in the matcher (D-033): median `detect()` 143 ms → 25 ms, golden outputs unchanged. The recorder masks token-shaped strings (`scripts/lib/mask-secrets.ts`); a test fails if any fixture holds an unmasked one |
 | 2026-12-12 | GS-02 follow-up | PR #54 merged: GS-03 → GS-06 and GS-13 set to `done`; GS-02 waits only for H-3. Doc gate proven (pass on #54, fail on #55). Dependabot PRs now skip the doc gate, and TypeScript major bumps are ignored (D-032, enforcing D-016); PR #55 (TS 7) is closed. D-006, D-022 to D-031 marked decided |
 | 2026-12-12 | GS-02, GS-03, GS-04, GS-05, GS-06, GS-13 | **CI:** `ci.yml` (typecheck, lint, test, audit; doc gate on PRs), PR template, Dependabot. **Fingerprints:** `scripts/update-fingerprints.ts` + tests; pinned enthec/webappanalyzer @ `64231c0`, 27 files, 6,378 icons (18.7 MB, D-022), `custom/`, `.gitattributes`. **Engine 0.1.0:** types, pattern parser, loader with warnings, 15 field matchers with caps and evidence, `getProbes`, resolver, `detect()`, `groupByCategory`, data entry `@glimstack/engine/fingerprints`. **url-safety:** `normalizeTarget`, `resolvePublic`, `safeFetch`. 153 tests. Root `@types/node`, `typecheck` covers `scripts/`. This file rewritten as a full explainer (deep dives, security model, glossary). Decisions D-021 to D-031; D-016 to D-019 marked decided |
 | 2026-12-12 | GS-01 | Monorepo skeleton: pnpm 12 workspaces (`packages/*`, `apps/*`), Node 26, TypeScript 6.0.3, Biome 2.6, Vitest 5.1. `@glimstack/engine` stub with `ENGINE_VERSION` and one test. GPL-3.0 `LICENSE` at the root (D-010, D-011 decided). Added D-016 to D-019. README Development section lists the real commands. Renamed card IDs from `PR-NN` to `GS-NN` in every doc and issue title (D-020). |
