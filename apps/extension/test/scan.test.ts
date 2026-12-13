@@ -12,8 +12,13 @@ const executeScript = vi.fn(
     args: unknown[];
   }) => [{ result: await func(...args) }],
 );
+// chrome.cookies exists only while auto-detect's optional permission is granted.
+let cookies: { getAll: () => Promise<{ name: string; httpOnly: boolean }[]> } | undefined;
 vi.mock('wxt/browser', () => ({
   browser: {
+    get cookies() {
+      return cookies;
+    },
     scripting: { executeScript },
     storage: {
       session: {
@@ -50,6 +55,7 @@ describe('isRestricted', () => {
 describe('scanTab', () => {
   beforeEach(() => {
     store.clear();
+    cookies = undefined;
     executeScript.mockClear();
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
   });
@@ -69,5 +75,36 @@ describe('scanTab', () => {
     await scanTab(8, 'https://a.example/');
     await scanTab(7, 'https://a.example/b');
     expect(executeScript).toHaveBeenCalledTimes(6);
+  });
+
+  it('auto-detect: uses the stored headers (no fetch) and adds HttpOnly cookie names', async () => {
+    store.set('headers:7', {
+      url: 'https://a.example/',
+      headers: { 'x-powered-by': 'Express' },
+    });
+    cookies = {
+      getAll: async () => [
+        { name: 'PHPSESSID', httpOnly: true },
+        { name: 'laravel_session', httpOnly: false }, // readable ones come from document.cookie
+      ],
+    };
+    const r = await scanTab(7, 'https://a.example/#top');
+    expect(fetch).not.toHaveBeenCalled();
+    expect(executeScript.mock.calls.find(([c]) => c.world === 'ISOLATED')?.[0].args[2]).toBe(false);
+    expect(r.headersOk).toBe(true);
+    const slugs = r.detections.map((d) => d.slug);
+    expect(slugs).toEqual(expect.arrayContaining(['express', 'php']));
+    expect(slugs).not.toContain('laravel');
+  });
+
+  it('auto-detect: headers stored for another URL fall back to the page fetch', async () => {
+    store.set('headers:7', {
+      url: 'https://a.example/old',
+      headers: { 'x-powered-by': 'Express' },
+    });
+    const r = await scanTab(7, 'https://a.example/');
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(r.headersOk).toBe(false);
+    expect(r.detections.map((d) => d.slug)).not.toContain('express');
   });
 });

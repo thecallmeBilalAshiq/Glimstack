@@ -1,0 +1,229 @@
+{
+  "url": "https://www.postgresql.org/",
+  "headers": {
+    "accept-ranges": "bytes",
+    "age": "499",
+    "content-encoding": "gzip",
+    "content-security-policy": "default-src 'self' ; img-src * data: ; script-src 'unsafe-eval' 'self' www.google-analytics.com ssl.google-analytics.com www.googletagmanager.com tagmanager.google.com data: ; connect-src 'self' www.google-analytics.com ssl.google-analytics.com ; media-src 'self' ; style-src 'self' fonts.googleapis.com tagmanager.google.com ; font-src 'self' fonts.gstatic.com data: ; frame-ancestors 'none' ; report-uri https://csp-report.postgresql.org/",
+    "content-type": "text/html; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "date": "Sun, 13 Dec 2026 12:36:01 GMT",
+    "server": "nginx",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 zakdorn (Varnish/9.0)",
+    "x-frame-options": "DENY",
+    "x-varnish": "926059171 926092069",
+    "x-xss-protection": "1; mode=block"
+  },
+  "cookies": {
+    "_ga": "",
+    "_gid": "",
+    "_gat_UA-1345454-1": "",
+    "_ga_FGJ68XB9NC": ""
+  },
+  "xhr": [
+    "www.google-analytics.com",
+    "www.googletagmanager.com",
+    "www.postgresql.org"
+  ],
+  "html": "<html lang=\"en\" data-theme=\"light\"><head>\n  <title>PostgreSQL: The world's most advanced open source database</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\n  <meta http-equiv=\"Content-Type\" content=\"text/xhtml; charset=utf-8\">\n  \n  <meta name=\"description\" content=\"The official site for PostgreSQL, the world's most advanced open source database\">\n  <link rel=\"me\" href=\"https://fosstodon.org/@postgresql\">\n \n  <meta name=\"theme-color\" content=\"#336791\">\n  <meta name=\"copyright\" content=\"The PostgreSQL Global Development Group\">\n  <meta property=\"og:url\" content=\"https://www.postgresql.org/\">\n  <meta property=\"og:type\" content=\"article\">\n  <meta property=\"article:author\" content=\"PostgreSQL Global Development Group\">\n  <meta property=\"article:published_time\" content=\"2026-12-13T12:36:01.464067\">\n  <meta property=\"og:image\" content=\"https://www.postgresql.org/media/img/about/press/elephant.png\">\n  <meta property=\"og:title\" content=\"PostgreSQL\">\n  <meta property=\"og:description\" content=\"The world's most advanced open source database.\">\n  <meta property=\"og:site_name\" content=\"PostgreSQL\">\n  <link href=\"/media/css/fontawesome.css?5bdfcdac\" rel=\"stylesheet\">\n  <link rel=\"stylesheet\" href=\"/media/css/bootstrap-4.4.1.min.css\">\n  <link rel=\"shortcut icon\" href=\"/favicon.ico\">\n  \n  <link rel=\"stylesheet\" type=\"text/css\" href=\"/dyncss/base.css?5bdfcdac\">\n\n  <script type=\"text/javascript\" async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=G-FGJ68XB9NC&amp;cx=c&amp;_slc=1\"></script><script type=\"text/javascript\" async=\"\" src=\"https://www.google-analytics.com/analytics.js\"></script><script async=\"\" src=\"https://www.googletagmanager.com/gtm.js?id=GTM-WC97NKC\"></script><script src=\"/media/js/theme.js?5bdfcdac\"></script>\n\n  \n  </head>\n  <body>\n    <div class=\"container-fluid\">\n      <div class=\"row justify-content-md-center\">\n        <div class=\"col\">\n          <!-- Header -->\n          <nav class=\"navbar navbar-expand-lg navbar-light bg-light\">\n            <a class=\"navbar-brand p-0\" href=\"/\">\n              <img class=\"logo\" src=\"/media/img/about/press/elephant.png\" alt=\"PostgreSQL Elephant Logo\">\n            </a>\n            <input type=\"checkbox\" id=\"navbar-toggler\" aria-controls=\"pgNavbar\" aria-expanded=\"false\" aria-label=\"Toggle navigation\">\n            <label for=\"navbar-toggler\" id=\"navbar-toggler-label\" class=\"navbar-toggler\" tabindex=\"0\"><span class=\"navbar-toggler-icon\"></span></label>\n            <div class=\"navbar-collapse\" id=\"pgNavbar\">\n              <ul class=\"navbar-nav mr-auto\">\n                <li class=\"nav-item p-2\"><a href=\"/\" title=\"Home\">Home</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/about/\" title=\"About\">About</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/download/\" title=\"Download\">Download</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/docs/\" title=\"Documentation\">Documentation</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/community/\" title=\"Community\">Community</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/developer/\" title=\"Developers\">Developers</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/support/\" title=\"Support\">Support</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/about/donate/\" title=\"Donate\">Donate</a></li>\n                <li class=\"nav-item p-2\"><a href=\"/account/\" title=\"Your account\">Your account</a></li>\n              </ul>\n              <form role=\"search\" method=\"get\" action=\"/search/\">\n                <div class=\"input-group\">\n                  <input id=\"q\" name=\"q\" type=\"text\" size=\"20\" maxlength=\"255\" accesskey=\"s\" class=\"form-control\" placeholder=\"Search for...\">\n                  <span class=\"input-group-btn\">\n                    <button class=\"btn btn-default\" type=\"submit\"><i class=\"fas fa-search\"></i></button>\n                  </span>\n                </div><!-- /input-group -->\n              </form>\n              <form id=\"form-theme\" class=\"form-inline\">\n                <button id=\"btn-theme\" class=\"btn btn-default ml-1\" type=\"button\"><i class=\"fas fa-moon\"></i></button>\n              </form>\n            </div>\n          </nav>\n        </div>\n      </div>\n      <div class=\"row justify-content-center pg-shout-box\">\n        <div class=\"col text-white text-center\">November 19, 2026: <a href=\"/about/news/postgresql-19-released-3449/\">PostgreSQL 19 Released!</a>\n\n</div>\n      </div>\n    </div>\n    \n<div class=\"jumbotron jumbotron-fluid pg-jumbotron\">\n  <div class=\"container\">\n    <h1 class=\"text-white pg-jumbotron-header\">PostgreSQL: The World's Most Advanced Open Source Relational Database</h1>\n    <div class=\"row\">\n      <div class=\"col text-center\">\n        <a class=\"btn btn-light btn-rounded\" role=\"button\" href=\"/download/\">Download <i class=\"fa fa-arrow-right\" aria-hidden=\"true\"></i></a>\n        <a class=\"btn btn-light btn-rounded\" role=\"button\" href=\"/about/\">New to PostgreSQL?</a>\n      </div>\n    </div>\n  </div>\n</div>\n<!-- END Jumbotron -->\n<div class=\"container margin\">\n  <!-- Start First Feature Row -->\n\n  <div class=\"row\">\n    <!-- Feature -->\n    <div class=\"col-lg-6 feature\">\n      <img src=\"/media/img/about/press/elephant.png\" alt=\"PostgreSQL Elephant Logo\">\n      <h2>New to PostgreSQL?</h2>\n      <div class=\"text\">\n        <p>\n          PostgreSQL is a powerful, open source object-relational database system with over 40 years of active development\n          that has earned it a strong reputation for reliability, feature robustness, and performance.\n        </p>\n        <p>\n          There is a wealth of information to be found describing how to <a href=\"/download/\">install</a> and <a href=\"/docs/\">use</a> PostgreSQL through the <a href=\"/docs/\">official documentation</a>.\n          The <a href=\"/community/\">open source community</a>\n          provides many helpful places to become familiar with PostgreSQL,\n          discover how it works, and find career opportunities. Learn more on\n          how to <a href=\"/community/\">engage with the community</a>.\n        </p>\n      </div>\n      <a href=\"/about/\" title=\"Learn More\"><button type=\"button\" class=\"btn btn-center btn-primary btn-inline-block\">Learn More</button></a>\n      <a href=\"/about/featurematrix/\" title=\"Feature Matrix\"><button type=\"button\" class=\"btn btn-center btn-primary btn-inline-block\">Feature Matrix</button></a>\n      <a href=\"/about/governance/\" title=\"Governance\"><button type=\"button\" class=\"btn btn-center btn-primary btn-inline-block\">Governance</button></a>\n    </div>\n    <!-- END Feature -->\n\n    <!-- Feature -->\n    <div class=\"col-lg-6 feature\">\n      <i class=\"fas fa-download\"></i>\n      <h2>Latest Releases</h2>\n      <div class=\"text\">\n        <p>\n          <strong>2026-11-19 - <a href=\"/about/news/postgresql-19-released-3449/\">\nPostgreSQL 19 Released!\n</a></strong>\n        </p>\n\n\n\n\n\t<p>\n          The PostgreSQL Global Development Group today announced the release of\n          <a href=\"/docs/19/release-19.html\">PostgreSQL 19</a>,\n\t  the latest version of the world's most advanced open source database.\n\t</p>\n<p>\n  Mission-critical usage of PostgreSQL continues to rapidly rise, and PostgreSQL 19\n  responds to this by simplifying both administration and development for these\n  workloads at scale. This release introduces the <a href=\"https://www.postgresql.org/docs/19/sql-repack.html\"><code>REPACK (CONCURRENTLY)</code></a>\n  command so users can optimize tables for their current workload without\n  disruption to ongoing operations. PostgreSQL 19 gives users better control over\n  plan stability and query performance with the new <a href=\"https://www.postgresql.org/docs/19/pgplanadvice.html\"><code>pg_plan_advice</code></a> extension. Developers will find many delightful features in this release,\n  from support for \"read-your-writes\" consistency on standbys to \"get or create\"\n  behavior that saves a network round trip.\n</p>\n<p>\n  PostgreSQL, an innovative data management system known for its reliability,\n  robustness, and extensibility, benefits from 30 years of open source\n  development from a global developer community and has become the preferred open\n  source relational database for organizations of all sizes.\n</p>\n\n        <p>\n          For the full list of features in PostgreSQL 19, please review the\n          <a href=\"/docs/19/release-19.html\">release notes</a>. You can download\n          PostgreSQL 19 from the <a href=\"/download/\">download</a> page.\n        </p>\n        <p>\n          For the <a href=\"/about/press/\"></a>full press release\n          and <a href=\"/about/press/\">translations of the release announcement</a>,\n          please visit the <a href=\"/about/press/\">press kit</a>.\n       </p>\n\n\n\n\n\n\n\n\n        <ul>\n          \n            <li class=\"\"><strong>19.0</strong> · 2026-11-19 · <a href=\"/docs/19/release-19.html\">Notes</a></li>\n          \n            <li class=\"pg-bg-gray\"><strong>18.7</strong> · 2026-11-12 · <a href=\"/docs/18/release-18-7.html\">Notes</a></li>\n          \n            <li class=\"\"><strong>17.12</strong> · 2026-11-12 · <a href=\"/docs/17/release-17-12.html\">Notes</a></li>\n          \n            <li class=\"pg-bg-gray\"><strong>16.16</strong> · 2026-11-12 · <a href=\"/docs/16/release-16-16.html\">Notes</a></li>\n          \n            <li class=\"\"><strong>15.20</strong> · 2026-11-12 · <a href=\"/docs/15/release-15-20.html\">Notes</a></li>\n          \n        </ul>\n      </div>\n      <a href=\"/download/\" title=\"Download\"><button type=\"button\" class=\"btn btn-center btn-primary\">Download</button></a>\n      <a href=\"/support/versioning/\" title=\"Why Upgrade?\"><button type=\"button\" class=\"btn btn-center btn-outline-secondary btn-inline-block\">Why Upgrade?</button></a>\n      <a href=\"/support/security/\" title=\"Security\"><button type=\"button\" class=\"btn btn-center btn-outline-secondary btn-inline-block\">Security</button></a>\n    </div>\n    <!-- END Feature -->\n\n  </div>\n  <!-- END First Feature Row -->\n  <!-- Start Second Feature Row -->\n  <div class=\"row\">\n    <!-- Feature -->\n    <div class=\"col-lg-6 feature\">\n      <i class=\"fas fa-calendar-alt\"></i>\n      <h2>Upcoming Events</h2>\n      <div class=\"text\">\n        <ul>\n          \n            <li class=\" \">\n              \n                <img src=\"/media/img/PostgreSQL_Badge1.svg\" class=\"community\" alt=\"PostgreSQL Community Event\">\n              \n              2027-01-28 – 2027-01-29 · <a href=\"/about/event/fosdem-pgday-2027-2613/\">FOSDEM PGDay 2027</a>\n            </li>\n          \n            <li class=\"pg-bg-gray \">\n              \n                <img src=\"/media/img/PostgreSQL_Badge1.svg\" class=\"community\" alt=\"PostgreSQL Community Event\">\n              \n              2027-02-12 · <a href=\"/about/event/cern-pgday-2027-2604/\">CERN PGDay 2027</a>\n            </li>\n          \n            <li class=\" \">\n              \n                <img src=\"/media/img/PostgreSQL_Badge1.svg\" class=\"community\" alt=\"PostgreSQL Community Event\">\n              \n              2027-03-02 – 2027-03-05 · <a href=\"/about/event/pgconf-india-2027-2602/\">PGConf India 2027</a>\n            </li>\n          \n            <li class=\"pg-bg-gray non-badged\">\n              \n              2027-03-09 · <a href=\"/about/event/fossasia-pgday-2027-returns-to-thailand-on-march-9-cfp-open-2611/\">FOSSASIA PGDay 2027 Returns to Thailand on March 9 – CFP Open</a>\n            </li>\n          \n            <li class=\" \">\n              \n                <img src=\"/media/img/PostgreSQL_Badge1.svg\" class=\"community\" alt=\"PostgreSQL Community Event\">\n              \n              2027-03-16 · <a href=\"/about/event/nordic-pgday-2027-2619/\">Nordic PGDay 2027</a>\n            </li>\n          \n            <li class=\"pg-bg-gray \">\n              \n                <img src=\"/media/img/PostgreSQL_Badge1.svg\" class=\"community\" alt=\"PostgreSQL Community Event\">\n              \n              2027-03-18 · <a href=\"/about/event/pgday-paris-2027-2618/\">pgDay Paris 2027</a>\n            </li>\n          \n            <li class=\" \">\n              \n                <img src=\"/media/img/PostgreSQL_Badge1.svg\" class=\"community\" alt=\"PostgreSQL Community Event\">\n              \n              2027-04-01 – 2027-04-04 · <a href=\"/about/event/postgresqlscale24x-2599/\">PostgreSQL@SCaLE24x</a>\n            </li>\n          \n        </ul>\n        <p>\n          <img src=\"/media/img/PostgreSQL_Badge1.svg\" class=\"community\" alt=\"PostgreSQL Community Event\">\n          indicates that an event is recognised under the <a href=\"/about/policies/conferences/\">community event guidelines</a> and is directly helping the PostgreSQL community.\n        </p>\n      </div>\n      <a href=\"/about/events/\" title=\"Check Schedule\"><button type=\"button\" class=\"btn btn-center btn-primary btn-inline-block\">Check Schedule</button></a>\n      <a href=\"/account/events/new/\" title=\"Add Your Event\"><button type=\"button\" class=\"btn btn-center btn-primary btn-inline-block\">Add Your Event</button></a>\n    </div>\n    <!-- END Feature -->\n    <!-- Feature -->\n    <div class=\"col-lg-6 feature\">\n      <i class=\"fas fa-envelope\"></i>\n      <h2>Mailing Lists</h2>\n      <div class=\"text\">\n        <p>\n          The PostgreSQL <a href=\"https://lists.postgresql.org\" target=\"_blank\" rel=\"noopener\">mailing lists</a> enable you to interact with active community participants on subjects related to the development of PostgreSQL, discovering how to use PostgreSQL, or learning about upcoming events and product releases.\n        </p>\n        <p>\n          In order to manage your mailing list subscription, you need a <a href=\"/account/\">PostgreSQL community account</a>. <a href=\"/account/\">Signing up</a> is easy and gives you direct access to the <a href=\"/community/\">global PostgreSQL community</a>.\n        </p>\n      </div>\n      <a href=\"https://lists.postgresql.org\" title=\"Subscribe\"><button type=\"button\" class=\"btn btn-center btn-primary btn-inline-block\">Subscribe</button></a>\n      <a href=\"https://www.postgresql.org/list/\" title=\"View Archives\"><button type=\"button\" class=\"btn btn-center btn-outline-secondary btn-inline-block\">View Archives</button></a>\n    </div>\n    <!-- END Feature -->\n  </div>\n  <!-- END Second Feature Row -->\n</div>\n<!-- CTA -->\n<div class=\"container-fluid\">\n  <div class=\"row\">\n    <div class=\"col-lg-6 cta cta-3\"></div>\n    <div class=\"col-lg-6 cta-text\">\n      <h2>Learning Opportunities Ahead</h2>\n      <p class=\"text-left\">\n        Want to learn more about PostgreSQL and help build the community? Come to one of the many events, local user groups, &amp; training sessions where you can meet experienced PostgreSQL users and enhance your database skills.\n      </p>\n      <a href=\"/about/events/\" title=\"Browse Events\"><button type=\"button\" class=\"btn btn-light btn-rounded\">Browse Events</button></a>\n      <a href=\"/community/user-groups/\" title=\"Browse User Groups\"><button type=\"button\" class=\"btn btn-light btn-rounded\">Browse User Groups</button></a>\n    </div>\n  </div>\n</div>\n<!-- END CTA -->\n<!-- News -->\n<div class=\"container\">\n  <div class=\"row\">\n    <div class=\"col-lg-7\">\n      <h2 class=\"centered-lines\">Latest News</h2>\n      <!-- Featured Post -->\n        <header>\n          <h3>\n            <a href=\"/about/news/postgresql-19-released-3449/\">\nPostgreSQL 19 Released!\n</a>\n          </h3>\n          <ul class=\"meta\">\n            <li><i class=\"far fa-clock\"></i>&nbsp;2026-11-19</li>\n          </ul>\n        </header>\n\n\n\n\n\t<p>\n          The PostgreSQL Global Development Group today announced the release of\n          <a href=\"/docs/19/release-19.html\">PostgreSQL 19</a>,\n\t  the latest version of the world's most advanced open source database.\n\t</p>\n<p>\n  Mission-critical usage of PostgreSQL continues to rapidly rise, and PostgreSQL 19\n  responds to this by simplifying both administration and development for these\n  workloads at scale. This release introduces the <a href=\"https://www.postgresql.org/docs/19/sql-repack.html\"><code>REPACK (CONCURRENTLY)</code></a>\n  command so users can optimize tables for their current workload without\n  disruption to ongoing operations. PostgreSQL 19 gives users better control over\n  plan stability and query performance with the new <a href=\"https://www.postgresql.org/docs/19/pgplanadvice.html\"><code>pg_plan_advice</code></a> extension. Developers will find many delightful features in this release,\n  from support for \"read-your-writes\" consistency on standbys to \"get or create\"\n  behavior that saves a network round trip.\n</p>\n<p>\n  PostgreSQL, an innovative data management system known for its reliability,\n  robustness, and extensibility, benefits from 30 years of open source\n  development from a global developer community and has become the preferred open\n  source relational database for organizations of all sizes.\n</p>\n\n        <p>\n          For the full list of features in PostgreSQL 19, please review the\n          <a href=\"/docs/19/release-19.html\">release notes</a>. You can download\n          PostgreSQL 19 from the <a href=\"/download/\">download</a> page.\n        </p>\n        <p>\n          For the <a href=\"/about/press/\"></a>full press release\n          and <a href=\"/about/press/\">translations of the release announcement</a>,\n          please visit the <a href=\"/about/press/\">press kit</a>.\n       </p>\n\n\n\n\n\n\n\n\n        <ul class=\"bold\">\n          <li><a href=\"/about/news/postgresql-19-released-3449/\">Release Announcement</a></li>\n          <li><a href=\"/docs/release/\">Release Notes</a></li>\n\n\t  <li><a href=\"/about/press/\">PostgreSQL 19 Press Kit</a></li>\n\n          <li><a href=\"/support/versioning/\">Versioning Policy</a>\n          </li><li><a href=\"/download/\">Download</a></li>\n        </ul>\n        <a href=\"/about/newsarchive/\" title=\"Archives\"><button type=\"button\" class=\"btn btn-primary btn-center btn-inline-block\">Browse Archives</button></a>\n        <a href=\"/account/news/new/\" title=\"Submit News\"><button type=\"button\" class=\"btn btn-primary btn-center btn-inline-block\">Submit News</button></a>\n    </div>\n    <div class=\"col-lg-5\">\n      <div class=\"sidebar\">\n\n        <!-- Archives -->\n        <ul class=\"divided\">\n          \n            <li>\n              <h3><a href=\"/about/news/changes-to-the-postgresql-minor-release-schedule-3482/\">Changes to the PostgreSQL Minor Release Schedule</a></h3>\n              <ul class=\"meta\">\n                <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-11 by PostgreSQL Global Development Group</li>\n              </ul>\n            </li>\n          \n            <li>\n              <h3><a href=\"/about/news/pgconfde-2027-cfp-is-open-3473/\">PGConf.de 2027 – CFP is Open</a></h3>\n              <ul class=\"meta\">\n                <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-10 by PostgreSQL User Group Germany</li>\n              </ul>\n            </li>\n          \n            <li>\n              <h3><a href=\"/about/news/prague-postgresql-developer-day-2027-may-18-19-3475/\">Prague PostgreSQL Developer Day 2027 / May 18-19</a></h3>\n              <ul class=\"meta\">\n                <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-10 by CSPUG (Czech and Slovak PostgreSQL Users Group)</li>\n              </ul>\n            </li>\n          \n            <li>\n              <h3><a href=\"/about/news/pg_repack_safe-100-a-safe-guard-for-repack-concurrently-3467/\">pg_repack_safe 1.0.0: a safe guard for REPACK (CONCURRENTLY)</a></h3>\n              <ul class=\"meta\">\n                <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-10 by dataStone Inc.</li>\n              </ul>\n            </li>\n          \n            <li>\n              <h3><a href=\"/about/news/cloudnativepg-1310-and-1303-released-3480/\">CloudNativePG 1.31.0 and 1.30.3 Released!</a></h3>\n              <ul class=\"meta\">\n                <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-10 by The CloudNativePG Contributors</li>\n              </ul>\n            </li>\n          \n        </ul>\n        <!-- END Archives -->\n      </div>\n    </div>\n  </div>\n</div>\n<!-- Blog -->\n <div class=\"container margin\">\n   <div class=\"row\">\n     <div class=\"col-md-12\">\n       <h2 class=\"centered-lines\"><span>PLANET POSTGRESQL</span></h2>\n       <div class=\"feature\"><i class=\"fas fa-globe\"></i></div>\n    </div>\n   </div>\n   <!-- First Row Planet PostgreSQL -->\n   <div class=\"row\">\n     <!-- First Column First Row Planet PostgreSQL -->\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hn\"> pgvector: AI Search Directly in PostgreSQL</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Frank Glück</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-13</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hl\"> A manual RLS review is an opinion. Nobody can rerun it.</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Munaf Khatri</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-12</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hm\"> Tracing PostgreSQL Production Builds with eBPF and DWARF</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Jan Kristof Nidzwetzki</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-12</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hj\"> Analytics in replication-manager 4.0.1 and on Cloud18</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Stéphane VAROQUI</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-11</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hh\"> postgres.scot December 2026: Data Vault, PostgreSQL 19 &amp; what's next for January 20</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Jimmy Angelakos</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-11</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hk\"> DBLab 5 beta and DBLab Cloud: git worktree for Postgres</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Nikolay Samokhvalov</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-11</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hf\"> New why-upgrade.depesz.com</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Hubert 'depesz' Lubaczewski</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-11</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9Hi\"> DOAG 2026 [UNLOGGED]</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Pavlo Golub</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-11</li>\n            </ul>\n          </div>\n        </div>\n      \n        <div class=\"col-md-4\">\n          <div class=\"text-center\">\n            <h3><a href=\"https://postgr.es/p/9He\"> Optimize PostgreSQL Indexes: Maintenance, Monitoring, Setup</a></h3>\n            <ul class=\"meta\">\n              <li><i class=\"far fa-comments\"></i>&nbsp;Frank Glück</li>\n              <li><i class=\"far fa-clock\"></i>&nbsp;2026-12-11</li>\n            </ul>\n          </div>\n        </div>\n      \n   </div>\n   <!-- END First Row Planet PostgreSQL -->\n   <div class=\"row\">\n     <div class=\"col-sm-12\">\n       <a href=\"https://planet.postgresql.org\" title=\"Browse Archives\" target=\"_blank\" rel=\"noopener\"><button type=\"button\" class=\"btn btn-center btn-primary\">Browse Archives</button></a>\n     </div>\n   </div>\n </div>\n <!-- SUBMIT A BUG -->\n <div class=\"container-fluid\">\n   <div class=\"row\">\n     <div class=\"col-lg-6 cta-text\">\n       <h2>Seeing unexpected behavior?</h2>\n       <p>\n         The PostgreSQL community takes pride in releasing software that reliably stores your data. If you believe you've discovered a bug, please click the button below and follow the instructions on how to submit a bug.\n       </p>\n       <a href=\"/account/submitbug/\" title=\"Submit a Bug\"><button type=\"button\" class=\"btn btn-light btn-rounded\">Submit a Bug</button></a>\n     </div>\n     <div class=\"col-lg-6 cta cta-2\"></div>\n   </div>\n </div>\n <!-- END SUBMIT A BUG -->\n\n    <!-- Footer -->\n    <footer id=\"footer\">\n      <!-- Copyright -->\n      <div class=\"container\">\n        <a href=\"/about/policies/\">Policies</a> |\n        <a href=\"/about/policies/coc/\">Code of Conduct</a> |\n        <a href=\"/about/\">About PostgreSQL</a> |\n        <a href=\"/about/contact/\">Contact</a><br>\n        <p>Copyright © 1996-2026 The PostgreSQL Global Development Group</p>\n      </div>\n    </footer>\n    <script src=\"/media/js/main.js?5bdfcdac\"></script>\n\n  \n\n</body></html>",
+  "text": "Home\nAbout\nDownload\nDocumentation\nCommunity\nDevelopers\nSupport\nDonate\nYour account\nNovember 19, 2026: PostgreSQL 19 Released!\nPostgreSQL: The World's Most Advanced Open Source Relational Database\nDownload  New to PostgreSQL?\nNew to PostgreSQL?\n\nPostgreSQL is a powerful, open source object-relational database system with over 40 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.\n\nThere is a wealth of information to be found describing how to install and use PostgreSQL through the official documentation. The open source community provides many helpful places to become familiar with PostgreSQL, discover how it works, and find career opportunities. Learn more on how to engage with the community.\n\nLearn More Feature Matrix Governance\nLatest Releases\n\n2026-11-19 - PostgreSQL 19 Released!\n\nThe PostgreSQL Global Development Group today announced the release of PostgreSQL 19, the latest version of the world's most advanced open source database.\n\nMission-critical usage of PostgreSQL continues to rapidly rise, and PostgreSQL 19 responds to this by simplifying both administration and development for these workloads at scale. This release introduces the REPACK (CONCURRENTLY) command so users can optimize tables for their current workload without disruption to ongoing operations. PostgreSQL 19 gives users better control over plan stability and query performance with the new pg_plan_advice extension. Developers will find many delightful features in this release, from support for \"read-your-writes\" consistency on standbys to \"get or create\" behavior that saves a network round trip.\n\nPostgreSQL, an innovative data management system known for its reliability, robustness, and extensibility, benefits from 30 years of open source development from a global developer community and has become the preferred open source relational database for organizations of all sizes.\n\nFor the full list of features in PostgreSQL 19, please review the release notes. You can download PostgreSQL 19 from the download page.\n\nFor the full press release and translations of the release announcement, please visit the press kit.\n\n19.0 · 2026-11-19 · Notes\n18.7 · 2026-11-12 · Notes\n17.12 · 2026-11-12 · Notes\n16.16 · 2026-11-12 · Notes\n15.20 · 2026-11-12 · Notes\nDownload\nWhy Upgrade? Security\nUpcoming Events\n 2027-01-28 – 2027-01-29 · FOSDEM PGDay 2027\n 2027-02-12 · CERN PGDay 2027\n 2027-03-02 – 2027-03-05 · PGConf India 2027\n2027-03-09 · FOSSASIA PGDay 2027 Returns to Thailand on March 9 – CFP Open\n 2027-03-16 · Nordic PGDay 2027\n 2027-03-18 · pgDay Paris 2027\n 2027-04-01 – 2027-04-04 · PostgreSQL@SCaLE24x\n\n indicates that an event is recognised under the community event guidelines and is directly helping the PostgreSQL community.\n\nCheck Schedule Add Your Event\nMailing Lists\n\nThe PostgreSQL mailing lists enable you to interact with active community participants on subjects related to the development of PostgreSQL, discovering how to use PostgreSQL, or learning about upcoming events and product releases.\n\nIn order to manage your mailing list subscription, you need a PostgreSQL community account. Signing up is easy and gives you direct access to the global PostgreSQL community.\n\nSubscribe View Archives\nLearning Opportunities Ahead\n\nWant to learn more about PostgreSQL and help build the community? Come to one of the many events, local user groups, & training sessions where you can meet experienced PostgreSQL users and enhance your database skills.\n\nBrowse Events Browse User Groups\nLatest News\nPostgreSQL 19 Released!\n 2026-11-19\n\nThe PostgreSQL Global Development Group today announced the release of PostgreSQL 19, the latest version of the world's most advanced open source database.\n\nMission-critical usage of PostgreSQL continues to rapidly rise, and PostgreSQL 19 responds to this by simplifying both administration and development for these workloads at scale. This release introduces the REPACK (CONCURRENTLY) command so users can optimize tables for their current workload without disruption to ongoing operations. PostgreSQL 19 gives users better control over plan stability and query performance with the new pg_plan_advice extension. Developers will find many delightful features in this release, from support for \"read-your-writes\" consistency on standbys to \"get or create\" behavior that saves a network round trip.\n\nPostgreSQL, an innovative data management system known for its reliability, robustness, and extensibility, benefits from 30 years of open source development from a global developer community and has become the preferred open source relational database for organizations of all sizes.\n\nFor the full list of features in PostgreSQL 19, please review the release notes. You can download PostgreSQL 19 from the download page.\n\nFor the full press release and translations of the release announcement, please visit the press kit.\n\nRelease Announcement\nRelease Notes\nPostgreSQL 19 Press Kit\nVersioning Policy\nDownload\nBrowse Archives Submit News\nChanges to the PostgreSQL Minor Release Schedule\n 2026-12-11 by PostgreSQL Global Development Group\nPGConf.de 2027 – CFP is Open\n 2026-12-10 by PostgreSQL User Group Germany\nPrague PostgreSQL Developer Day 2027 / May 18-19\n 2026-12-10 by CSPUG (Czech and Slovak PostgreSQL Users Group)\npg_repack_safe 1.0.0: a safe guard for REPACK (CONCURRENTLY)\n 2026-12-10 by dataStone Inc.\nCloudNativePG 1.31.0 and 1.30.3 Released!\n 2026-12-10 by The CloudNativePG Contributors\nPLANET POSTGRESQL\npgvector: AI Search Directly in PostgreSQL\n Frank Glück  2026-12-13\nA manual RLS review is an opinion. Nobody can rerun it.\n Munaf Khatri  2026-12-12\nTracing PostgreSQL Production Builds with eBPF and DWARF\n Jan Kristof Nidzwetzki  2026-12-12\nAnalytics in replication-manager 4.0.1 and on Cloud18\n Stéphane VAROQUI  2026-12-11\npostgres.scot December 2026: Data Vault, PostgreSQL 19 & what's next for January 20\n Jimmy Angelakos  2026-12-11\nDBLab 5 beta and DBLab Cloud: git worktree for Postgres\n Nikolay Samokhvalov  2026-12-11\nNew why-upgrade.depesz.com\n Hubert 'depesz' Lubaczewski  2026-12-11\nDOAG 2026 [UNLOGGED]\n Pavlo Golub  2026-12-11\nOptimize PostgreSQL Indexes: Maintenance, Monitoring, Setup\n Frank Glück  2026-12-11\nBrowse Archives\nSeeing unexpected behavior?\n\nThe PostgreSQL community takes pride in releasing software that reliably stores your data. If you believe you've discovered a bug, please click the button below and follow the instructions on how to submit a bug.\n\nSubmit a Bug\nPolicies | Code of Conduct | About PostgreSQL | Contact\n\n\nCopyright © 1996-2026 The PostgreSQL Global Development Group",
+  "css": "",
+  "scripts": [],
+  "scriptSrc": [
+    "https://www.googletagmanager.com/gtag/js?id=G-FGJ68XB9NC&cx=c&_slc=1",
+    "https://www.google-analytics.com/analytics.js",
+    "https://www.googletagmanager.com/gtm.js?id=GTM-WC97NKC",
+    "https://www.postgresql.org/media/js/theme.js?5bdfcdac",
+    "https://www.postgresql.org/media/js/main.js?5bdfcdac"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1, shrink-to-fit=no"
+    ],
+    "description": [
+      "The official site for PostgreSQL, the world's most advanced open source database"
+    ],
+    "theme-color": [
+      "#336791"
+    ],
+    "copyright": [
+      "The PostgreSQL Global Development Group"
+    ],
+    "og:url": [
+      "https://www.postgresql.org/"
+    ],
+    "og:type": [
+      "article"
+    ],
+    "article:author": [
+      "PostgreSQL Global Development Group"
+    ],
+    "article:published_time": [
+      "2026-12-13T12:36:01.464067"
+    ],
+    "og:image": [
+      "https://www.postgresql.org/media/img/about/press/elephant.png"
+    ],
+    "og:title": [
+      "PostgreSQL"
+    ],
+    "og:description": [
+      "The world's most advanced open source database."
+    ],
+    "og:site_name": [
+      "PostgreSQL"
+    ]
+  },
+  "js": {
+    "GoogleAnalyticsObject": "ga",
+    "gaGlobal": "[object Object]",
+    "google_tag_data": "[object Object]",
+    "google_tag_manager": "[object Object]"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "[class*='fa']": {
+      "attributes": {
+        "class": [
+          "btn btn-default",
+          "fas fa-search",
+          "btn btn-default ml-1",
+          "fas fa-moon",
+          "fa fa-arrow-right",
+          "fas fa-download",
+          "fas fa-calendar-alt",
+          "fas fa-envelope",
+          "far fa-clock",
+          "far fa-clock"
+        ]
+      }
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "",
+        "",
+        "Learn More",
+        "Feature Matrix",
+        "Governance",
+        "Download",
+        "Why Upgrade?",
+        "Security",
+        "Check Schedule",
+        "Add Your Event"
+      ],
+      "attributes": {
+        "id": [
+          "btn-theme"
+        ]
+      }
+    },
+    "div": {
+      "text": [
+        "\n      \n        \n          \n          \n            \n              \n            \n            \n            \n            \n              \n                Home\n                About\n                Download\n                Documentation\n                Community\n                Developers\n                Support\n                Donate\n                Your account\n              \n              \n                \n                  \n                  \n                    \n                  \n              ",
+        "\n        \n          \n          \n            \n              \n            \n            \n            \n            \n              \n                Home\n                About\n                Download\n                Documentation\n                Community\n                Developers\n                Support\n                Donate\n                Your account\n              \n              \n                \n                  \n                  \n                    \n                  \n                \n    ",
+        "\n          \n          \n            \n              \n            \n            \n            \n            \n              \n                Home\n                About\n                Download\n                Documentation\n                Community\n                Developers\n                Support\n                Donate\n                Your account\n              \n              \n                \n                  \n                  \n                    \n                  \n                \n             ",
+        "\n              \n                Home\n                About\n                Download\n                Documentation\n                Community\n                Developers\n                Support\n                Donate\n                Your account\n              \n              \n                \n                  \n                  \n                    \n                  \n                \n              \n              \n                \n              \n            ",
+        "\n                  \n                  \n                    \n                  \n                ",
+        "\n        November 19, 2026: PostgreSQL 19 Released!\n\n\n      ",
+        "November 19, 2026: PostgreSQL 19 Released!\n\n",
+        "\n  \n    PostgreSQL: The World's Most Advanced Open Source Relational Database\n    \n      \n        Download \n        New to PostgreSQL?\n      \n    \n  \n",
+        "\n    PostgreSQL: The World's Most Advanced Open Source Relational Database\n    \n      \n        Download \n        New to PostgreSQL?\n      \n    \n  ",
+        "\n      \n        Download \n        New to PostgreSQL?\n      \n    "
+      ],
+      "attributes": {
+        "id": [
+          "pgNavbar"
+        ]
+      }
+    },
+    "footer > div": {
+      "text": [
+        "\n        Policies |\n        Code of Conduct |\n        About PostgreSQL |\n        Contact\n        Copyright © 1996-2026 The PostgreSQL Global Development Group\n      "
+      ]
+    },
+    "h2": {
+      "text": [
+        "New to PostgreSQL?",
+        "Latest Releases",
+        "Upcoming Events",
+        "Mailing Lists",
+        "Learning Opportunities Ahead",
+        "Latest News",
+        "PLANET POSTGRESQL",
+        "Seeing unexpected behavior?"
+      ]
+    },
+    "head > title": {
+      "text": [
+        "PostgreSQL: The world's most advanced open source database"
+      ]
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "https://fosstodon.org/@postgresql",
+          "/media/css/fontawesome.css?5bdfcdac",
+          "/media/css/bootstrap-4.4.1.min.css",
+          "/favicon.ico",
+          "/dyncss/base.css?5bdfcdac"
+        ]
+      }
+    },
+    "link[href*='awesome']": {
+      "attributes": {
+        "href": [
+          "/media/css/fontawesome.css?5bdfcdac"
+        ]
+      }
+    },
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/media/css/fontawesome.css?5bdfcdac",
+          "/media/css/bootstrap-4.4.1.min.css",
+          "/dyncss/base.css?5bdfcdac"
+        ]
+      }
+    },
+    "meta[property*='og:']": {},
+    "script": {
+      "text": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style, script": {
+      "text": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "title": {
+      "text": [
+        "PostgreSQL: The world's most advanced open source database"
+      ]
+    }
+  }
+}

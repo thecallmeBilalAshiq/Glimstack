@@ -40,28 +40,28 @@ or just: **"do the next card"**.
 | GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | done | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
 | **Phase 2: Extension** | | | | | |
 | GS-08 | Extension scaffold | `feat/extension-scaffold` | GS-01 | in review | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
-| GS-09 | Extension collectors and detection | `feat/extension-collect` | GS-06, GS-08 | in review | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
+| GS-09 | Extension collectors and detection | `feat/extension-collect` | GS-06, GS-08 | done | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
 | GS-10 | Popup UI | `feat/extension-popup` | GS-09 | in review | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
-| GS-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | GS-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
+| GS-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | GS-10 | in review | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
 | **Phase 3: Website** | | | | | |
 | GS-12 | Database schema | `feat/db-schema` | GS-01 | done | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
 | GS-13 | URL safety (SSRF guard) | `feat/url-safety` | GS-01 | done | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
-| GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | in review | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
+| GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | done | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
 | GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | in review | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
-| GS-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | GS-13, GS-14 | in review | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
-| GS-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | GS-16 | todo | [#28](https://github.com/thecallmeBilalAshiq/Glimstack/issues/28) |
-| GS-18 | Report sections H, I, J, K | `feat/report-sections` | GS-15, GS-17 | todo | [#29](https://github.com/thecallmeBilalAshiq/Glimstack/issues/29) |
-| GS-19 | Save report and stack history | `feat/scanner-save` | GS-15 | todo | [#30](https://github.com/thecallmeBilalAshiq/Glimstack/issues/30) |
+| GS-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | GS-13, GS-14 | done | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
+| GS-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | GS-16 | in review | [#28](https://github.com/thecallmeBilalAshiq/Glimstack/issues/28) |
+| GS-18 | Report sections H, I, J, K | `feat/report-sections` | GS-15, GS-17 | in review | [#29](https://github.com/thecallmeBilalAshiq/Glimstack/issues/29) |
+| GS-19 | Save report and stack history | `feat/scanner-save` | GS-15 | in review | [#30](https://github.com/thecallmeBilalAshiq/Glimstack/issues/30) |
 | GS-20 | Web app scaffold | `feat/web-scaffold` | GS-01 | in review | [#31](https://github.com/thecallmeBilalAshiq/Glimstack/issues/31) |
-| GS-21 | Scan API | `feat/scan-api` | GS-12, GS-13, GS-20 | todo | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
-| GS-22 | Report page `/site/[domain]` | `feat/report-page` | GS-18, GS-19, GS-21 | todo | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
+| GS-21 | Scan API | `feat/scan-api` | GS-12, GS-13, GS-20 | in review | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
+| GS-22 | Report page `/site/[domain]` | `feat/report-page` | GS-18, GS-19, GS-21 | in review | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
 | GS-23 | Scanner deploy and ops | `chore/scanner-deploy` | GS-18, GS-19 | todo | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
 | **Phase 4: Growth** | | | | | |
-| GS-24 | Extension auto-detect mode | `feat/auto-detect` | GS-10 | todo | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
+| GS-24 | Extension auto-detect mode | `feat/auto-detect` | GS-10 | in review | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
 | GS-25 | Technology and category pages, sitemap | `feat/tech-pages` | GS-22 | todo | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
 | GS-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | GS-22 | todo | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
 | **Phase 5: Vibe score** | | | | | |
-| GS-27 | Vibe scorer and labelled test set | `feat/vibe-score` | GS-07 | todo | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
+| GS-27 | Vibe scorer and labelled test set | `feat/vibe-score` | GS-07 | in review | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
 | GS-28 | Vibe score in popup and report | `feat/vibe-ui` | GS-27, GS-10, GS-22 | todo | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
 | **Phase 6: Security check** | | | | | |
 | GS-29 | Passive security checks and secret masking | `feat/security-secrets` | GS-18, GS-19, GS-22 | todo | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
@@ -251,7 +251,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] Install shows no host-permission warning.
 
 ### GS-09 · Extension collectors and detection
-`feat/extension-collect` · Depends on: GS-06, GS-08 · PLAN §7 "Flow when the user clicks", "MV3 gotchas" · Status: in review
+`feat/extension-collect` · Depends on: GS-06, GS-08 · PLAN §7 "Flow when the user clicks", "MV3 gotchas" · Status: done (PR #61)
 
 **Goal:** a click on the icon produces real detections, entirely inside the browser.
 - [x] ISOLATED-world collector:
@@ -285,17 +285,17 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] `grep -r "innerHTML" apps/extension/src` finds nothing.
 
 ### GS-11 · Release v0.1.0 (zip for manual install)
-`chore/extension-release` · Depends on: GS-10 · PLAN §7 "Distribution" · Decision D-015
+`chore/extension-release` · Depends on: GS-10 · PLAN §7 "Distribution" · Decision D-015 · Status: in review
 
 **Goal:** anyone can download the extension as a zip and install it in Chrome with **Load unpacked**. There is no Chrome Web Store release (future plan, PLAN §19).
-- [ ] `pnpm --filter @glimstack/extension zip` builds `glimstack-<version>.zip`. The version comes from `apps/extension/package.json`.
-- [ ] `.github/workflows/release.yml`: on a `v*` tag, build the zip and attach it to a GitHub release with short release notes.
-- [ ] Check the README "Install the extension" steps (install, update, remove) against the real zip, and fix any difference. Remove the "nothing to download" note.
+- [x] `pnpm --filter @glimstack/extension zip` builds `glimstack-<version>.zip`. The version comes from `apps/extension/package.json`.
+- [x] `.github/workflows/release.yml`: on a `v*` tag, build the zip and attach it to a GitHub release with short release notes.
+- [x] Check the README "Install the extension" steps (install, update, remove) against the real zip, and fix any difference. Remove the "nothing to download" note.
 - [ ] 👤 Push the tag `v0.1.0` when you're ready to release.
 
 **Done when**
 - [ ] On a fresh Chrome profile, following only the README steps installs the extension, and the popup works on 3 sites.
-- [ ] Install shows no host-permission warning.
+- [x] Install shows no host-permission warning.
 - [ ] The `v0.1.0` GitHub release has the zip attached.
 
 ---
@@ -342,7 +342,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] Normal sites pass. *(normalizeTarget accept table; no live network in tests, D-030.)*
 
 ### GS-14 · Scanner core: queue, reaper, partial reports
-`feat/scanner-core` · Depends on: GS-12 · PLAN §9 "The loop" · Decision D-008 · Status: in review
+`feat/scanner-core` · Depends on: GS-12 · PLAN §9 "The loop" · Decision D-008 · Status: done (PR #61)
 
 **Goal:** a worker that claims jobs safely and never crashes on a bad scan. No real collectors yet.
 - [x] Node app in `apps/scanner`, configured with `DATABASE_URL` and `SCAN_CONCURRENCY` (default 3).
@@ -387,7 +387,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] A test proves the detect timeout kills the thread.
 
 ### GS-16 · DNS, email and TLS collectors
-`feat/scanner-dns-tls` · Depends on: GS-13, GS-14 · PLAN §8 rows D, E, G · Status: in review
+`feat/scanner-dns-tls` · Depends on: GS-13, GS-14 · PLAN §8 rows D, E, G · Status: done (PR #61)
 
 **Goal:** report sections D (DNS), E (email setup) and G (SSL/TLS).
 - [x] DNS: A, AAAA, CNAME, MX, NS, TXT, CAA and `_dmarc` TXT, using `node:dns/promises` with timeouts. Also feed them into `Signals.dns`.
@@ -399,44 +399,44 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] A live smoke test exists, skipped in CI.
 
 ### GS-17 · RDAP, hosting, CDN, robots and sitemap
-`feat/scanner-domain-hosting` · Depends on: GS-16 · PLAN §8 rows B, C, I (robots/sitemap), M
+`feat/scanner-domain-hosting` · Depends on: GS-16 · PLAN §8 rows B, C, I (robots/sitemap), M · Status: in review
 
 **Goal:** report sections B (hosting), C (CDN/WAF) and M (domain), plus the raw robots and sitemap data.
-- [ ] RDAP: registrar, created and expiry dates, age. Fetch through `safeFetch`.
-- [ ] Hosting: IP → ASN, provider and country from a local copy of the iptoasn.com dataset, refreshed weekly.
-- [ ] CDN/WAF from headers, CNAME and engine categories.
-- [ ] `robots.txt` and `sitemap.xml` through `safeFetch` with size caps. Feed robots into `Signals.robots`.
+- [x] RDAP: registrar, created and expiry dates, age. Fetch through `safeFetch`.
+- [x] Hosting: IP → ASN, provider and country from a local copy of the iptoasn.com dataset, refreshed weekly.
+- [x] CDN/WAF from headers, CNAME and engine categories.
+- [x] `robots.txt` and `sitemap.xml` through `safeFetch` with size caps. Feed robots into `Signals.robots`.
 
 **Done when**
-- [ ] Unit tests use recorded responses.
-- [ ] The ASN lookup is tested on known IPs.
+- [x] Unit tests use recorded responses.
+- [x] The ASN lookup is tested on known IPs.
 
 ### GS-18 · Report sections H, I, J, K
-`feat/report-sections` · Depends on: GS-15, GS-17 · PLAN §8 rows H–K · Decision D-008
+`feat/report-sections` · Depends on: GS-15, GS-17 · PLAN §8 rows H–K · Decision D-008 · Status: in review
 
 **Goal:** sections for security headers, SEO, performance and privacy/trackers, as pure builders in `packages/engine/src/sections/`.
-- [ ] H: graded A–F. The grading rubric is written in a code comment and tested at every letter.
-- [ ] I: title, description, canonical, H1s, hreflang, robots meta, Open Graph and Twitter cards, JSON-LD types, robots.txt, sitemap.
-- [ ] J: load time, page weight, request count, third-party share. The page collector adds the timings it needs.
-- [ ] K: trackers from engine categories, cookies set before consent, whether a consent banner (CMP) is present.
+- [x] H: graded A–F. The grading rubric is written in a code comment and tested at every letter.
+- [x] I: title, description, canonical, H1s, hreflang, robots meta, Open Graph and Twitter cards, JSON-LD types, robots.txt, sitemap.
+- [x] J: load time, page weight, request count, third-party share. The page collector adds the timings it needs.
+- [x] K: trackers from engine categories, cookies set before consent, whether a consent banner (CMP) is present.
 
 **Done when**
-- [ ] Each builder has unit tests driven by fixtures.
+- [x] Each builder has unit tests driven by fixtures.
 
 ### GS-19 · Save report and stack history
-`feat/scanner-save` · Depends on: GS-15 · PLAN §9 step 4, §8 row P
+`feat/scanner-save` · Depends on: GS-15 · PLAN §9 step 4, §8 row P · Status: in review
 
 **Goal:** finished scans are stored, and the stack history is correct.
-- [ ] Save `report`, `engine_version`, `fingerprints_version`, `finished_at`, `status = 'done'`.
-- [ ] Upsert `domain_technologies`:
+- [x] Save `report`, `engine_version`, `fingerprints_version`, `finished_at`, `status = 'done'`.
+- [x] Upsert `domain_technologies`:
   - a new technology gets `first_seen`
   - one that's still present gets `last_seen` updated and `removed_at` cleared
   - one that's gone gets `removed_at = now()`
-- [ ] A blocked or partial page section **must not** mark technologies as removed.
+- [x] A blocked or partial page section **must not** mark technologies as removed.
 
 **Done when**
-- [ ] Tests cover add, keep and remove.
-- [ ] A test proves a blocked scan leaves the stack unchanged.
+- [x] Tests cover add, keep and remove.
+- [x] A test proves a blocked scan leaves the stack unchanged.
 
 ### GS-20 · Web app scaffold
 `feat/web-scaffold` · Depends on: GS-01 · PLAN §8 "Pages" · needs 👤 H-5 · Status: in review
@@ -454,43 +454,43 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [ ] The Vercel preview URL loads every page.
 
 ### GS-21 · Scan API
-`feat/scan-api` · Depends on: GS-12, GS-13, GS-20 · PLAN §11, §12 · needs 👤 H-4, H-6
+`feat/scan-api` · Depends on: GS-12, GS-13, GS-20 · PLAN §11, §12 · needs 👤 H-4, H-6 · Status: in review
 
 **Goal:** `POST /api/scans` and `GET /api/scans/:id` with fair-use limits.
-- [ ] `POST`, in this order:
+- [x] `POST`, in this order:
   1. `normalizeTarget`
   2. Turnstile check
   3. If a finished scan is under 24 h old, return `{ report }`
   4. Daily limit: `count(*)` of scans for this `ip_hash` in the last 24 h must be under 20
   5. Upsert the domain, insert a queued scan, return `{ scanId }`
-- [ ] `ip_hash = sha256(IP_HASH_SALT + ip)`. Read the IP from Vercel's forwarded headers.
-- [ ] `GET` returns `{ status, report?, queuePosition? }`.
-- [ ] Errors are always `{ error: { code, message } }`. Over the limit returns `429` with `Retry-After`.
-- [ ] DB access is server-only, using the service key.
+- [x] `ip_hash = sha256(IP_HASH_SALT + ip)`. Read the IP from Vercel's forwarded headers.
+- [x] `GET` returns `{ status, report?, queuePosition? }`.
+- [x] Errors are always `{ error: { code, message } }`. Over the limit returns `429` with `Retry-After`.
+- [x] DB access is server-only, using the service key.
 
 **Done when**
-- [ ] Route tests cover:
+- [x] Route tests cover:
   - invalid URL → 400
   - failed Turnstile → 403
   - cache hit
   - over the limit → 429 with `Retry-After`
   - successful enqueue
-- [ ] Grepping the client bundle finds no DB key.
+- [x] Grepping the client bundle finds no DB key.
 
 ### GS-22 · Report page `/site/[domain]`
-`feat/report-page` · Depends on: GS-18, GS-19, GS-21 · PLAN §8, §13
+`feat/report-page` · Depends on: GS-18, GS-19, GS-21 · PLAN §8, §13 · Status: in review
 
 **Goal:** the A–Z report people share.
-- [ ] Server-rendered from the latest finished scan. With no scan yet, show a "Scan now" button.
-- [ ] While a scan runs, poll every 1.5 s and show "you're #N in line".
-- [ ] Sections A–E, G–K, M, O and P. Unavailable or blocked sections show the reason.
-- [ ] Rescan button (Turnstile). Export JSON and CSV in the browser.
-- [ ] Treat page-derived data as hostile: React escaping only, and links only when they're `http(s):`.
-- [ ] Per-domain metadata. Failed or empty scans get `noindex`.
+- [x] Server-rendered from the latest finished scan. With no scan yet, show a "Scan now" button.
+- [x] While a scan runs, poll every 1.5 s and show "you're #N in line".
+- [x] Sections A–E, G–K, M, O and P. Unavailable or blocked sections show the reason.
+- [x] Rescan button (Turnstile). Export JSON and CSV in the browser.
+- [x] Treat page-derived data as hostile: React escaping only, and links only when they're `http(s):`.
+- [x] Per-domain metadata. Failed or empty scans get `noindex`.
 
 **Done when**
-- [ ] The 20 fixture-site reports render.
-- [ ] XSS test: a report with `<script>` in the title and a `javascript:` link renders inert.
+- [x] The 20 fixture-site reports render.
+- [x] XSS test: a report with `<script>` in the title and a `javascript:` link renders inert.
 
 ### GS-23 · Scanner deploy and ops
 `chore/scanner-deploy` · Depends on: GS-18, GS-19 · PLAN §9 "Lock down the network", §10 notes, §12 · needs 👤 H-8, H-9
@@ -513,17 +513,17 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 4: Growth
 
 ### GS-24 · Extension auto-detect mode
-`feat/auto-detect` · Depends on: GS-10 · PLAN §7 "The big decision: permissions"
+`feat/auto-detect` · Depends on: GS-10 · PLAN §7 "The big decision: permissions" · Status: in review
 
 **Goal:** an opt-in badge count on every page.
-- [ ] A Settings toggle calls `chrome.permissions.request` for the optional `<all_urls>`, `webRequest` and `cookies` permissions.
-- [ ] Register service-worker listeners at the top level. Store main-frame headers in `chrome.storage.session`.
-- [ ] Show a badge with the tech count. Turning the toggle off removes the permissions.
+- [x] A Settings toggle calls `chrome.permissions.request` for the optional `<all_urls>`, `webRequest` and `cookies` permissions.
+- [x] Register service-worker listeners at the top level. Store main-frame headers in `chrome.storage.session`.
+- [x] Show a badge with the tech count. Turning the toggle off removes the permissions.
 
 **Done when**
-- [ ] The mode is off by default.
-- [ ] Turning it on and off adds and removes the permissions.
-- [ ] A service-worker restart doesn't lose headers for open tabs.
+- [x] The mode is off by default.
+- [x] Turning it on and off adds and removes the permissions.
+- [x] A service-worker restart doesn't lose headers for open tabs.
 
 ### GS-25 · Technology and category pages, sitemap
 `feat/tech-pages` · Depends on: GS-22 · PLAN §8 "Pages", "SEO"
@@ -553,17 +553,17 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 5: Vibe score
 
 ### GS-27 · Vibe scorer and labelled test set
-`feat/vibe-score` · Depends on: GS-07 · PLAN §24
+`feat/vibe-score` · Depends on: GS-07 · PLAN §24 · Status: in review (86.7% on 60 sites)
 
 **Goal:** `scoreVibe(signals, detections) → { score, label, builder?, clues[] }`, calibrated on real sites.
-- [ ] `vibe-signals.json`: builder fingerprints, template leftovers, the "AI default stack", phrase lists and weights. All of these are data, not code.
-- [ ] `src/analyzers/vibe.ts`: a builder fingerprint alone sets the score to at least 80.
-- [ ] Check every builder fingerprint against real sites, and list those sites in `vibe-sources.md`.
-- [ ] Labelled set: 30 AI-built sites (from builder showcase galleries) and 30 hand-built sites, stored as signal fixtures.
+- [x] `vibe-signals.json`: builder fingerprints, template leftovers, the "AI default stack", phrase lists and weights. All of these are data, not code.
+- [x] `src/analyzers/vibe.ts`: a builder fingerprint alone sets the score to at least 80.
+- [x] Check every builder fingerprint against real sites, and list those sites in `vibe-sources.md`.
+- [x] Labelled set: 30 AI-built sites (from builder showcase galleries) and 30 hand-built sites, stored as signal fixtures.
 
 **Done when**
-- [ ] At least 80% of the labelled set is classified correctly (asserted in a test).
-- [ ] Every score lists its clues.
+- [x] At least 80% of the labelled set is classified correctly (asserted in a test).
+- [x] Every score lists its clues.
 
 ### GS-28 · Vibe score in popup and report
 `feat/vibe-ui` · Depends on: GS-27, GS-10, GS-22 · PLAN §24 "Fairness" · needs H-10 #5

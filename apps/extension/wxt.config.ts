@@ -16,8 +16,11 @@ export default defineConfig({
       'See the tech stack of the site you are on. Runs in your browser; nothing is sent to us.',
     // On-click mode (PLAN §7, D-012): no host permissions, so no install warning.
     permissions: ['activeTab', 'scripting', 'storage'],
+    // Auto-detect mode (GS-24) asks for these only when the user turns it on in the popup.
+    optional_permissions: ['webRequest', 'cookies'],
+    optional_host_permissions: ['<all_urls>'],
   },
-  zip: { artifactTemplate: 'glimstack-{{version}}-{{browser}}.zip' },
+  zip: { artifactTemplate: 'glimstack-{{version}}.zip' },
   hooks: {
     // Ship the fingerprint icons (D-022) without keeping a second copy in this app.
     'build:publicAssets': (_wxt, files) => {

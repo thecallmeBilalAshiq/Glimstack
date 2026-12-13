@@ -1,0 +1,129 @@
+{
+  "url": "https://www.kidtime.club/",
+  "headers": {
+    "accept-ranges": "bytes",
+    "age": "0",
+    "cache-control": "public,max-age=0,must-revalidate",
+    "cache-status": "\"Netlify Edge\"; fwd=miss; fwd-status=200; stored",
+    "content-length": "584",
+    "content-type": "text/html; charset=UTF-8",
+    "date": "Sun, 13 Dec 2026 12:44:17 GMT",
+    "etag": "\"bfd762d733e72a11179f79f181e5b426-ssl\"",
+    "server": "Netlify",
+    "strict-transport-security": "max-age=31536000",
+    "x-nf-request-id": "01M9QPXEECX0BNN7CTXM5YPQ5K"
+  },
+  "cookies": {},
+  "xhr": [
+    "images.unsplash.com",
+    "js.stripe.com",
+    "www.kidtime.club"
+  ],
+  "html": "<html lang=\"en\"><head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link rel=\"icon\" href=\"data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;📚&lt;/text&gt;&lt;/svg&gt;\">\n    <title>Kid Time</title>\n    <script type=\"module\" crossorigin=\"\" src=\"/assets/index-p9GKahRr.js\"></script>\n    <link rel=\"stylesheet\" crossorigin=\"\" href=\"/assets/index-DgM3t3iY.css\">\n  <script src=\"https://js.stripe.com/v3\"></script></head>\n  <body>\n    <div id=\"app\" data-v-app=\"\"><div class=\"min-h-screen bg-gray-100 flex flex-col\"><div class=\"container mx-auto px-4 flex justify-between py-4\"><a href=\"/\" class=\"router-link-active router-link-exact-active text-2xl md:text-4xl font-bold cursor-pointer text-gray-800 hover:text-gray-600 transition-colors\" aria-current=\"page\"> 📚 Kid Time </a><!----><!----></div><!----><!----><div class=\"min-h-screen flex-grow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1476469535352-80159d0af31d?q=80&amp;w=3872&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\" alt=\"Children reading\" class=\"w-full h-[500px] object-cover opacity-20\"><div class=\"absolute inset-0 bg-gradient-to-b from-teal-500/10 to-white\"></div><div class=\"absolute inset-0 container mx-auto px-4 flex items-center\"><div class=\"max-w-4xl mx-auto text-center\"><h1 class=\"text-4xl md:text-6xl font-bold text-gray-900 mb-6\">Create Magical Stories for Children</h1><p class=\"text-xl md:text-2xl text-gray-600 mb-12\">Generate unique, personalized stories with beautiful illustrations in minutes</p><button class=\"bg-teal-600 text-white text-lg font-bold py-3 px-8 rounded-lg hover:bg-teal-700 transition-colors\">Get Started</button></div></div></div><div class=\"px-4 py-24 bg-gradient-to-b from-white to-teal-50\"><div class=\"grid md:grid-cols-2 lg:grid-cols-3 gap-8\"><div class=\"p-6 bg-white rounded-lg shadow-md relative group hover:shadow-lg transition-shadow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&amp;fit=crop&amp;w=800&amp;q=80\" alt=\"AI Stories\" class=\"w-full h-48 object-cover rounded-lg mb-6\"><!----></div><h3 class=\"text-xl font-semibold mb-4\">AI Stories</h3><p class=\"text-gray-600\">Create unique stories tailored to your child's interests and age</p></div><div class=\"p-6 bg-white rounded-lg shadow-md relative group hover:shadow-lg transition-shadow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1650783756094-25f4ef2e3d1f?auto=format&amp;fit=crop&amp;w=800&amp;q=80\" alt=\"Illustrations\" class=\"w-full h-48 object-cover rounded-lg mb-6\"><!----></div><h3 class=\"text-xl font-semibold mb-4\">Beautiful Illustrations</h3><p class=\"text-gray-600\">Each story comes with custom illustrations that bring the narrative to life</p></div><div class=\"p-6 bg-white rounded-lg shadow-md relative group hover:shadow-lg transition-shadow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1484820540004-14229fe36ca4?auto=format&amp;fit=crop&amp;w=800&amp;q=80\" alt=\"Easy to Use\" class=\"w-full h-48 object-cover rounded-lg mb-6\"><!----></div><h3 class=\"text-xl font-semibold mb-4\">Easy to Use</h3><p class=\"text-gray-600\">Create a story in minutes with our simple wizard</p></div><div class=\"p-6 bg-white rounded-lg shadow-md relative group hover:shadow-lg transition-shadow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1476234251651-f353703a034d?auto=format&amp;fit=crop&amp;w=800&amp;q=80\" alt=\"Share Stories\" class=\"w-full h-48 object-cover rounded-lg mb-6\"><div class=\"absolute top-4 right-4 bg-teal-600 text-white px-3 py-1 rounded-full text-sm font-medium\">Coming Soon</div></div><h3 class=\"text-xl font-semibold mb-4\">Story Sharing</h3><p class=\"text-gray-600\">Share your stories with family and friends</p></div><div class=\"p-6 bg-white rounded-lg shadow-md relative group hover:shadow-lg transition-shadow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1495175448924-1d9a30c90a42?auto=format&amp;fit=crop&amp;w=800&amp;q=80\" alt=\"Audio Stories\" class=\"w-full h-48 object-cover rounded-lg mb-6\"><div class=\"absolute top-4 right-4 bg-teal-600 text-white px-3 py-1 rounded-full text-sm font-medium\">Coming Soon</div></div><h3 class=\"text-xl font-semibold mb-4\">Audio Stories</h3><p class=\"text-gray-600\">Listen to your stories with professional narration</p></div><div class=\"p-6 bg-white rounded-lg shadow-md relative group hover:shadow-lg transition-shadow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&amp;fit=crop&amp;w=800&amp;q=80\" alt=\"Story Collections\" class=\"w-full h-48 object-cover rounded-lg mb-6\"><div class=\"absolute top-4 right-4 bg-teal-600 text-white px-3 py-1 rounded-full text-sm font-medium\">Coming Soon</div></div><h3 class=\"text-xl font-semibold mb-4\">Story Collections</h3><p class=\"text-gray-600\">Create themed collections of stories</p></div><div class=\"p-6 bg-white rounded-lg shadow-md relative group hover:shadow-lg transition-shadow\"><div class=\"relative\"><img src=\"https://images.unsplash.com/photo-1514467159223-eae20502f859?auto=format&amp;fit=crop&amp;w=800&amp;q=80\" alt=\"Print Stories\" class=\"w-full h-48 object-cover rounded-lg mb-6\"><div class=\"absolute top-4 right-4 bg-teal-600 text-white px-3 py-1 rounded-full text-sm font-medium\">Coming Soon</div></div><h3 class=\"text-xl font-semibold mb-4\">Print Your Stories</h3><p class=\"text-gray-600\">Print your stories in a beautiful format to read in real life</p></div></div></div><div class=\"bg-teal-50 py-24\"><div class=\"container mx-auto px-4\"><h2 class=\"text-3xl md:text-4xl font-bold text-center mb-16\">Why Choose Kid Time?</h2><div class=\"grid md:grid-cols-3 gap-8\"><div class=\"text-center\"><h3 class=\"text-xl font-semibold mb-4\">Personalized Stories</h3><p class=\"text-gray-600\">Every story is uniquely crafted based on your child's interests, age, and preferences</p></div><div class=\"text-center\"><h3 class=\"text-xl font-semibold mb-4\">Professional Quality</h3><p class=\"text-gray-600\">Beautiful illustrations and engaging narratives that capture your child's imagination</p></div><div class=\"text-center\"><h3 class=\"text-xl font-semibold mb-4\">Quick &amp; Easy</h3><p class=\"text-gray-600\">Create a complete story with illustrations in just minutes</p></div></div></div></div><div class=\"py-24 bg-gradient-to-b from-teal-50 to-teal-100\"><div class=\"container mx-auto px-4\"><h2 class=\"text-3xl md:text-4xl font-bold text-center mb-16\">What Parents Say</h2><div class=\"grid md:grid-cols-2 gap-8 max-w-4xl mx-auto\"><div class=\"bg-white p-8 rounded-lg shadow-md\"><p class=\"text-gray-600 italic mb-6\"> \"My kids can't wait for their next story. It's amazing how each one is unique and perfectly tailored to their interests.\" </p><div><p class=\"font-semibold\">Sarah M.</p><p class=\"text-sm text-gray-500\">Mother of two</p></div></div><div class=\"bg-white p-8 rounded-lg shadow-md\"><p class=\"text-gray-600 italic mb-6\"> \"The illustrations are beautiful and the stories are engaging. It's become our favorite bedtime routine.\" </p><div><p class=\"font-semibold\">Michael P.</p><p class=\"text-sm text-gray-500\">Father of three</p></div></div></div></div></div><div class=\"bg-teal-600 text-white py-24\"><div class=\"container mx-auto px-4 text-center\"><h2 class=\"text-3xl md:text-4xl font-bold mb-6\">Start Creating Magical Stories Today</h2><p class=\"text-xl mb-12 text-teal-100\">Join thousands of parents creating unforgettable moments</p><button class=\"bg-white text-teal-600 text-lg font-bold py-3 px-8 rounded-lg hover:bg-teal-50 transition-colors\">Start Your Story Journey</button></div></div></div><footer class=\"bg-gray-50 border-t border-gray-200 mt-auto\"><div class=\"container mx-auto px-4 py-8\"><div class=\"flex flex-col md:flex-row justify-between items-center gap-4\"><div class=\"text-sm text-gray-600\"> © 2026 Kid Time. All rights reserved.</div><div class=\"flex gap-6 text-sm text-gray-600\"><a href=\"/legal/terms\" class=\"hover:text-gray-900\">Terms of Service</a><a href=\"/legal/privacy\" class=\"hover:text-gray-900\">Privacy Policy</a><a href=\"/legal/cookies\" class=\"hover:text-gray-900\">Cookie Policy</a></div></div></div></footer></div></div>\n  \n\n</body></html>",
+  "text": "📚 Kid Time\nCreate Magical Stories for Children\n\nGenerate unique, personalized stories with beautiful illustrations in minutes\n\nGet Started\nAI Stories\n\nCreate unique stories tailored to your child's interests and age\n\nBeautiful Illustrations\n\nEach story comes with custom illustrations that bring the narrative to life\n\nEasy to Use\n\nCreate a story in minutes with our simple wizard\n\nComing Soon\nStory Sharing\n\nShare your stories with family and friends\n\nComing Soon\nAudio Stories\n\nListen to your stories with professional narration\n\nComing Soon\nStory Collections\n\nCreate themed collections of stories\n\nComing Soon\nPrint Your Stories\n\nPrint your stories in a beautiful format to read in real life\n\nWhy Choose Kid Time?\nPersonalized Stories\n\nEvery story is uniquely crafted based on your child's interests, age, and preferences\n\nProfessional Quality\n\nBeautiful illustrations and engaging narratives that capture your child's imagination\n\nQuick & Easy\n\nCreate a complete story with illustrations in just minutes\n\nWhat Parents Say\n\n\"My kids can't wait for their next story. It's amazing how each one is unique and perfectly tailored to their interests.\"\n\nSarah M.\n\nMother of two\n\n\"The illustrations are beautiful and the stories are engaging. It's become our favorite bedtime routine.\"\n\nMichael P.\n\nFather of three\n\nStart Creating Magical Stories Today\n\nJoin thousands of parents creating unforgettable moments\n\nStart Your Story Journey\n© 2026 Kid Time. All rights reserved.\nTerms of Service\nPrivacy Policy\nCookie Policy",
+  "css": "",
+  "scripts": [],
+  "scriptSrc": [
+    "https://www.kidtime.club/assets/index-p9GKahRr.js",
+    "https://js.stripe.com/v3"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1.0"
+    ]
+  },
+  "js": {
+    "Stripe.version": "3",
+    "__VUE__": "true",
+    "___FONT_AWESOME___": "[object Object]"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "Get Started",
+        "Start Your Story Journey"
+      ],
+      "attributes": {}
+    },
+    "div": {
+      "text": [
+        " 📚 Kid Time Create Magical Stories for ChildrenGenerate unique, personalized stories with beautiful illustrations in minutesGet StartedAI StoriesCreate unique stories tailored to your child's interests and ageBeautiful IllustrationsEach story comes with custom illustrations that bring the narrative to lifeEasy to UseCreate a story in minutes with our simple wizardComing SoonStory SharingShare your stories with family and friendsComing SoonAudio StoriesListen to your stories with professional na",
+        " 📚 Kid Time Create Magical Stories for ChildrenGenerate unique, personalized stories with beautiful illustrations in minutesGet StartedAI StoriesCreate unique stories tailored to your child's interests and ageBeautiful IllustrationsEach story comes with custom illustrations that bring the narrative to lifeEasy to UseCreate a story in minutes with our simple wizardComing SoonStory SharingShare your stories with family and friendsComing SoonAudio StoriesListen to your stories with professional na",
+        " 📚 Kid Time ",
+        "Create Magical Stories for ChildrenGenerate unique, personalized stories with beautiful illustrations in minutesGet StartedAI StoriesCreate unique stories tailored to your child's interests and ageBeautiful IllustrationsEach story comes with custom illustrations that bring the narrative to lifeEasy to UseCreate a story in minutes with our simple wizardComing SoonStory SharingShare your stories with family and friendsComing SoonAudio StoriesListen to your stories with professional narrationComing",
+        "Create Magical Stories for ChildrenGenerate unique, personalized stories with beautiful illustrations in minutesGet Started",
+        "",
+        "Create Magical Stories for ChildrenGenerate unique, personalized stories with beautiful illustrations in minutesGet Started",
+        "Create Magical Stories for ChildrenGenerate unique, personalized stories with beautiful illustrations in minutesGet Started",
+        "AI StoriesCreate unique stories tailored to your child's interests and ageBeautiful IllustrationsEach story comes with custom illustrations that bring the narrative to lifeEasy to UseCreate a story in minutes with our simple wizardComing SoonStory SharingShare your stories with family and friendsComing SoonAudio StoriesListen to your stories with professional narrationComing SoonStory CollectionsCreate themed collections of storiesComing SoonPrint Your StoriesPrint your stories in a beautiful fo",
+        "AI StoriesCreate unique stories tailored to your child's interests and ageBeautiful IllustrationsEach story comes with custom illustrations that bring the narrative to lifeEasy to UseCreate a story in minutes with our simple wizardComing SoonStory SharingShare your stories with family and friendsComing SoonAudio StoriesListen to your stories with professional narrationComing SoonStory CollectionsCreate themed collections of storiesComing SoonPrint Your StoriesPrint your stories in a beautiful fo"
+      ],
+      "attributes": {
+        "id": [
+          "app"
+        ]
+      }
+    },
+    "footer > div": {
+      "text": [
+        " © 2026 Kid Time. All rights reserved.Terms of ServicePrivacy PolicyCookie Policy"
+      ]
+    },
+    "h2": {
+      "text": [
+        "Why Choose Kid Time?",
+        "What Parents Say",
+        "Start Creating Magical Stories Today"
+      ]
+    },
+    "head > title": {
+      "text": [
+        "Kid Time"
+      ]
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>",
+          "/assets/index-DgM3t3iY.css"
+        ]
+      }
+    },
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/assets/index-DgM3t3iY.css"
+        ]
+      }
+    },
+    "script": {
+      "text": [
+        "",
+        ""
+      ]
+    },
+    "style, script": {
+      "text": [
+        "",
+        ""
+      ]
+    },
+    "title": {
+      "text": [
+        "Kid Time"
+      ]
+    }
+  }
+}

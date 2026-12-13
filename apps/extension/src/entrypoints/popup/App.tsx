@@ -3,6 +3,7 @@ import { defaultDb } from '@glimstack/engine/fingerprints';
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
 import { isRestricted, type ScanResult, scanTab } from '../../lib/scan.ts';
+import { AutoDetect } from './AutoDetect.tsx';
 import { Report } from './Report.tsx';
 
 type State =
@@ -20,6 +21,15 @@ async function activeTab() {
 }
 
 export function App() {
+  return (
+    <>
+      <Result />
+      <AutoDetect />
+    </>
+  );
+}
+
+function Result() {
   const [state, setState] = useState<State>({ kind: 'loading' });
   useEffect(() => {
     (async () => {

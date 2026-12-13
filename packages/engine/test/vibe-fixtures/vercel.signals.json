@@ -1,0 +1,359 @@
+{
+  "url": "https://vercel.com/",
+  "headers": {
+    "accept-ch": "Sec-CH-Prefers-Color-Scheme",
+    "access-control-allow-origin": "*",
+    "age": "42212",
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-disposition": "inline",
+    "content-encoding": "br",
+    "content-security-policy": "default-src 'self' vercel.com *.vercel.com *.vercel.sh vercel.live assets.vercel.com wss://*.vercel.com *.codesandbox.io https://www.youtube-nocookie.com;script-src 'self' vercel.com *.vercel.com *.vercel.sh vercel.live va.vercel-scripts.com chrome-extension://* https://vercel.live assets.vercel.com wss://*.vercel.com *.codesandbox.io https://www.youtube-nocookie.com 'inline-speculation-rules' 'unsafe-eval' 'unsafe-inline' blob: https://www.youtube.com cdp.vercel.com https://*.fides-cdn.ethyca.com;style-src 'self' vercel.com *.vercel.com *.vercel.sh vercel.live https://vercel.live 'unsafe-inline' assets.vercel.com wss://*.vercel.com *.codesandbox.io https://www.youtube-nocookie.com;img-src 'self' blob: data: vercel.com *.vercel.sh vercel.live https://vercel.live https://vercel.com https://assets.vercel.com assets.vercel.com https://github.com/haydenbleasel.png https://github.com/openai.png https://avatars.githubusercontent.com/u/4142719 https://avatars.githubusercontent.com/u/14957082 https://cdn.raster.app https://images.ctfassets.net https://7nyt0uhk7sse4zvn.public.blob.vercel-storage.com https://lishhsx6kmthaacj.public.blob.vercel-storage.com https://mxpmvzzjgr9hogon.public.blob.vercel-storage.com https://image.mux.com https://fvqcrhkhgatlyl2m.public.blob.vercel-storage.com https://k2mkucxia43oc7fa.public.blob.vercel-storage.com https://py8fhxnkzwtsqdo9.public.blob.vercel-storage.com https://sefv1owa9ikadhua.public.blob.vercel-storage.com https://0plb106nqtqzwjym.public.blob.vercel-storage.com https://i.ytimg.com pbs.twimg.com https://*.litix.io;media-src 'self' vercel.com *.vercel.com *.vercel.sh vercel.live blob: data: assets.vercel.com wss://*.vercel.com *.codesandbox.io https://www.youtube-nocookie.com https://eleven-public-cdn.elevenlabs.io https://lishhsx6kmthaacj.public.blob.vercel-storage.com https://fvqcrhkhgatlyl2m.public.blob.vercel-storage.com https://sefv1owa9ikadhua.public.blob.vercel-storage.com https://0plb106nqtqzwjym.public.blob.vercel-storage.com https://video.twimg.com https://*.mux.com https://*.litix.io https://ejiidnob33g9ap1r.public.blob.vercel-storage.com;connect-src data: 'self' vercel.com *.vercel.com *.vercel.sh vercel.live https://vercel.live wss://ws-us3.pusher.com wss://*.vercel.com *.codesandbox.io assets.vercel.com https://www.youtube-nocookie.com https://*.contentful.com https://lishhsx6kmthaacj.public.blob.vercel-storage.com https://fvqcrhkhgatlyl2m.public.blob.vercel-storage.com https://sefv1owa9ikadhua.public.blob.vercel-storage.com https://0plb106nqtqzwjym.public.blob.vercel-storage.com wss://ai-gateway.vercel.sh www.vercel-status.com *.ingest.sentry.io *.ingest.us.sentry.io react-tweet.vercel.app https://*.mux.com https://*.litix.io https://sockjs-us3.pusher.com https://ejiidnob33g9ap1r.public.blob.vercel-storage.com https://unpkg.com/@rive-app/ https://cdn.jsdelivr.net/npm/@rive-app/ cdp.vercel.com https://*.fides-cdn.ethyca.com;font-src 'self' vercel.live https://vercel.live https://assets.vercel.com *.vercel.sh vercel.com https://lishhsx6kmthaacj.public.blob.vercel-storage.com https://k2mkucxia43oc7fa.public.blob.vercel-storage.com;frame-src 'self' vercel.com *.vercel.com *.vercel.sh vercel.live *.codesandbox.io https://www.youtube-nocookie.com assets.vercel.com wss://*.vercel.com;worker-src 'self' blob:;frame-ancestors 'self' https://vercel.com https://app.contentful.com https://*.contentful.com https://*.vercel.sh https://*.vercel.com https://claude.ai https://37a30e4bfcf9dbabb336cfdd75e343b1.claudemcpcontent.com https://ac6127567836815e3d8be55c5ee20681.claudemcpcontent.com;",
+    "content-type": "text/html; charset=utf-8",
+    "critical-ch": "Sec-CH-Prefers-Color-Scheme",
+    "date": "Sun, 13 Dec 2026 12:44:53 GMT",
+    "etag": "W/\"c5b75d4e17b98695c51b312616624845\"",
+    "feature-policy": "fullscreen 'self' https://www.youtube.com https://www.youtube-nocookie.com; camera 'none'",
+    "link": "</.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\", </.well-known/agent-skills/index.json>; rel=\"agent-skills\"; type=\"application/json\"",
+    "referrer-policy": "origin-when-cross-origin",
+    "server": "Vercel",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "on",
+    "x-download-options": "noopen",
+    "x-frame-options": "DENY",
+    "x-matched-path": "/precomputed/exp~-empty-/home/eyJhbGciOiJIUzI1NiJ9._Q.aMof3srSV1KKRHk_nWkMDadW4V0TOF3mnKsCUgaNaZ4/redesign-2026",
+    "x-nextjs-prerender": "1",
+    "x-nextjs-stale-time": "300",
+    "x-pathname": "/",
+    "x-powered-by": "Next.js, Payload",
+    "x-vercel-cache": "HIT",
+    "x-vercel-id": "cdg1::67kbc-1797165893864-d7ca8b33d39b",
+    "x-xss-protection": "0"
+  },
+  "cookies": {
+    "_v-consent": "",
+    "_v-visitor-id": "",
+    "_v-visitor-id-renewed": "",
+    "vercel_session_id": "",
+    "__ssid": ""
+  },
+  "xhr": [
+    "lishhsx6kmthaacj.public.blob.vercel-storage.com",
+    "o205439.ingest.us.sentry.io",
+    "vercel.com"
+  ],
+  "html": "<html class=\"VEU71W_className K11vfG_className VEU71W_variable K11vfG_variable light-theme\" lang=\"en\" data-user-display=\"logged-out\" style=\"color-scheme: light; --ai-chat-panel-width: 0px; background-color: rgb(250, 250, 250);\"><head><style id=\"react-aria-pressable-style\">@layer {\n  [data-react-aria-pressable] {\n    touch-action: pan-x pan-y pinch-zoom;\n  }\n}</style><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/07a39a8a4660cc7c.p.1v5bejj26fx9h.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Circle.p.33ptqjycga8_k.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Grid.p.2u9udzfirdsy9.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Line.p.2mkbez_3692ug.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Square.p.3i-voztpvqxl2.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Triangle.p.2yt1keahkoo6c.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/Geist_Variable-s.p.2wz-lhd5-5z0-.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/vercel-light.3_gxxexgi1nmy.svg\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/vercel-dark.1f3cgy23m5_jy.svg\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/logo-claude-color-light.44opgk1h22zu1.svg\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/logo-claude-color-dark.44opgk1h22zu1.svg\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/logo-cursor-color-light.404d-vkjpq-4k.svg\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/logo-cursor-color-dark.3a_-818hc-m_2.svg\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/logo-codex-color-light.3hz32jr-5un43.svg\"><link rel=\"preload\" as=\"image\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/media/logo-codex-color-dark.3hz32jr-5un43.svg\"><link rel=\"preload\" as=\"image\" imagesrcset=\"/vc-ap-vercel-marketing/_next/image?url=%2Fvc-ap-vercel-marketing%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Ffallback-dark-glow-mobile.3b4fyu5pe7opg.webp&amp;w=1920&amp;q=95 1x, /vc-ap-vercel-marketing/_next/image?url=%2Fvc-ap-vercel-marketing%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Ffallback-dark-glow-mobile.3b4fyu5pe7opg.webp&amp;w=3840&amp;q=95 2x\"><link rel=\"preload\" as=\"image\" imagesrcset=\"/vc-ap-vercel-marketing/_next/image?url=%2Fvc-ap-vercel-marketing%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Ffallback-dark-glow-desktop.25ylksegigbc-.webp&amp;w=1920&amp;q=95 1x, /vc-ap-vercel-marketing/_next/image?url=%2Fvc-ap-vercel-marketing%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Ffallback-dark-glow-desktop.25ylksegigbc-.webp&amp;w=3840&amp;q=95 2x\"><link rel=\"stylesheet\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0g59ubfa6hrx_.css\" data-precedence=\"next\"><link rel=\"stylesheet\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/29vn9uggkwta8.css\" data-precedence=\"next\"><link rel=\"stylesheet\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3u82rwmj_1n8p.css\" data-precedence=\"next\"><link rel=\"preload\" as=\"script\" fetchpriority=\"low\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3d_ptif7sp57f.js\"><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0ffiw3hiyn2v5.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/17t1mhnzfp25y.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1ji29vrpo5l03.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1j-t2qx34yr3u.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1z838mlvkccj6.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0hro8qpjb52m-.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3zskhig21h04m.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/turbopack-2lvajv9cdv720.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3i0jkfn1_4iea.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2byossprcm7l-.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3g2p7vsajtun9.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/00coaos4kot3j.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/17e75-nv_xft6.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/309xpbn0sixk1.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1cecuyumjsg8z.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/34jg2_9e_v65b.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1htzwigmhs46k.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1qw9o0vrb73il.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1-_2x2tzu-68z.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1jyz454cxlvyp.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/214duvewif5xe.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0m5vyhzc9ujo4.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0balrzwxk79wt.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1osyl8kn17drj.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/41o7ek9w5iusa.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0iqnsjw5bq05a.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2inhwc3h8zm1_.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1c163z1aju5di.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0f9f7g73p2-8-.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/12tc85q-l7q93.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1z-jbz0g2bmqi.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/4078gmqxq7cbv.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/19itukvc5792s.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3qxqlarx2nce_.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0x8kg2wy9obbp.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3lwie4nruuleb.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0z-akr2ev47sv.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3i1rgfq_-pqa4.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2nv7rmj7gfj-d.js\" async=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2o6w14l1zh-m7.js\" async=\"\"></script><meta name=\"next-size-adjust\" content=\"\"><meta name=\"theme-color\" content=\"#FAFAFA\" media=\"(prefers-color-scheme: light)\"><meta name=\"theme-color\" content=\"#FAFAFA\" media=\"(prefers-color-scheme: dark)\"><meta name=\"color-scheme\" content=\"dark light\"><title>Agentic Infrastructure - Vercel</title><meta name=\"description\" content=\"The autonomous stack for every app and agent.\"><link rel=\"manifest\" href=\"/manifest.webmanifest\"><meta name=\"robots\" content=\"index, max-image-preview:large\"><meta name=\"trace-attributes\" content=\"{&quot;next.appdir&quot;:true}\"><link rel=\"canonical\" href=\"https://vercel.com\"><meta name=\"mobile-web-app-capable\" content=\"yes\"><meta name=\"apple-mobile-web-app-title\" content=\"Vercel\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"default\"><meta property=\"og:title\" content=\"Agentic Infrastructure - Vercel\"><meta property=\"og:description\" content=\"The autonomous stack for every app and agent.\"><meta property=\"og:url\" content=\"https://vercel.com\"><meta property=\"og:site_name\" content=\"Vercel\"><meta property=\"og:locale\" content=\"en_US\"><meta property=\"og:image\" content=\"https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:site\" content=\"@vercel\"><meta name=\"twitter:title\" content=\"Agentic Infrastructure - Vercel\"><meta name=\"twitter:description\" content=\"The autonomous stack for every app and agent.\"><meta name=\"twitter:image\" content=\"https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-x.png\"><link rel=\"icon shortcut\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/favicon.ico\" type=\"image/x-icon\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-57x57.png\" sizes=\"57x57\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-60x60.png\" sizes=\"60x60\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-72x72.png\" sizes=\"72x72\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-76x76.png\" sizes=\"76x76\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-114x114.png\" sizes=\"114x114\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-120x120.png\" sizes=\"120x120\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-144x144.png\" sizes=\"144x144\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-152x152.png\" sizes=\"152x152\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-180x180.png\" sizes=\"180x180\"><link rel=\"apple-touch-icon\" href=\"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-256x256.png\" sizes=\"256x256\"><script id=\"theme-script\">((a,b,c,d,e,f,g,h,i)=>{let j=document.documentElement,k=[\"light\",\"dark\"],l=a=>f?.[a]||a,m=Array.from(new Set([...e.map(a=>l(a)),...Object.values(f??{})]));function n(b){let c=Array.isArray(a)?a:[a],d=l(b);c.forEach(a=>{\"class\"===a?(j.classList.remove(...m),j.classList.add(d)):j.setAttribute(a,d)}),h&&k.includes(b)&&(j.style.colorScheme=b)}if(d)n(d);else try{let a=localStorage.getItem(b)||c,d=g&&\"system\"===a?window.matchMedia(\"(prefers-color-scheme: dark)\"):null,e=d?d.matches?\"dark\":\"light\":a;if(n(e),d){var o;let a=(o=a=>{try{let d=localStorage.getItem(b)||c;\"system\"===d&&n(a.matches?\"dark\":\"light\")}catch(a){}},d.addEventListener?(d.addEventListener(\"change\",o),()=>d.removeEventListener(\"change\",o)):(d.addListener(o),()=>d.removeListener(o)));window.addEventListener(i,a,{once:!0})}}catch(a){}})(\"class\",\"zeit-theme\",\"system\",null,[\"light\",\"dark\"],{\"light\":\"light-theme\",\"dark\":\"dark-theme\"},true,true,\"next-themes:zeit-theme:[\\\"class\\\"]:provider-mounted\")</script><style>\nhtml[data-user-display=\"logged-in\"]  [data-user-display=\"logged-out\"],\nhtml[data-user-display=\"logged-out\"] [data-user-display=\"logged-in\"] {\n  display: none !important;\n}\n</style><script>(function c(){document.documentElement.dataset.userDisplay=document.cookie.split(\"; \").some(a=>\"isLoggedIn=1\"===a)?\"logged-in\":\"logged-out\"})();</script><script>(({protect:a})=>{function b(a){return new Promise((b,c)=>{if(document.querySelector(`script[src=\"${a}\"]`))return void b();let d=document.createElement(\"script\");d.src=a,d.async=!0,d.onload=()=>b(),d.onerror=a=>{console.error(\"Error loading script\",a),c(a)},document.head.appendChild(d)})}var c=class a{#a;#b;#c=0;constructor(){let{promise:b,resolve:c}=a.#d();this.#a=b,this.#b=c,this.#e(),window.addEventListener(\"online\",this.#f),window.addEventListener(\"visibilitychange\",this.#f)}getChallenge=async()=>(await this.#g(),await this.#a.then(a=>\"function\"==typeof a?a():a));#f=()=>{if(document.hidden)return;let{promise:b,resolve:c}=a.#d();this.#a=b,this.#b=c,window.V_C=[],window.V_C.push=c;let d=document.querySelector('script[src*=\"c.js\"]');d&&d.remove(),this.#c+=1};#e=()=>{if(window.V_C){let a=window.V_C.pop();a&&this.#b(a)}else window.V_C=[],window.V_C.push=this.#b};#g=()=>{let a=new URL(\"/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js\",window.location.origin);return a.searchParams.set(\"i\",String(this.#c)),a.searchParams.set(\"v\",String(3)),a.searchParams.set(\"h\",window.location.host),b(a.pathname+a.search)};#h=()=>{window.V_C=void 0};static #d(){let a,b;return{promise:new Promise((c,d)=>{a=c,b=d}),resolve:a,reject:b}}},d=class a{#a=!1;#b;constructor(a){this.#b=a}get loaded(){return this.#a}load=async()=>{this.#a||await this.#f()};#c=()=>{if(typeof globalThis.window>\"u\")throw Error(\"KPSDK is not available in the server\");if(!window.KPSDK)throw Error(\"KPSDK is not loaded\");let b=this.#b.map(b=>{let c=a.#e(b.path);return{domain:c.host,path:c.pathname,method:b.method}});try{window.KPSDK.configure(b)}catch(a){console.error(\"Error configuring KPSDK...\",a)}};#f=async()=>{let a=this;return new Promise((c,d)=>{let e=()=>{document.removeEventListener(\"kpsdk-load\",e),this.#c()},f=()=>{document.removeEventListener(\"kpsdk-ready\",f),a.#a=!0,c()};document.addEventListener(\"kpsdk-load\",e,{once:!0}),document.addEventListener(\"kpsdk-ready\",f,{once:!0}),b(\"/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js\").catch(a=>{document.removeEventListener(\"kpsdk-load\",e),document.removeEventListener(\"kpsdk-ready\",f),d(a)})})};static #e(a){let b;try{b=new URL(a)}catch{b=new URL(a,location.origin)}return b}},e=a=>{let b=a.replace(/[.?+^$[\\]\\\\(){}|-]/g,\"\\\\$&\").split(\"*\").join(\".*\");return RegExp(`^${b}$`)},f=({path:a,pattern:b})=>-1!==a.search(b);!function({protect:a=[]}){let b;for(let b of a)if(b.advancedOptions?.checkLevel!==void 0&&\"deepAnalysis\"!==b.advancedOptions.checkLevel&&\"basic\"!==b.advancedOptions.checkLevel)throw Error(`Invalid checkLevel \"${b.advancedOptions.checkLevel}\" for route \"${b.path}\". Must be one of: deepAnalysis, basic`);let g=new c,h=new d(a);(async function(a,b,c){let d=XMLHttpRequest.prototype.open,g=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(a,b,c,e,f){return this._requestUrl=b.toString(),this._requestMethod=a,d.call(this,a,b,c??!0,e,f)},XMLHttpRequest.prototype.send=async function(d){let h=this._requestUrl;if(!h||this._isReexecution)return g.call(this,d);let i=new URL(h,location.href),j=i.origin===location.origin,k=this._requestMethod??\"GET\",l=c.find(a=>{let b=f({path:i.pathname,pattern:e(a.path)}),c=a.method.toLowerCase()===k.toLowerCase()||\"*\"===a.method;return b&&c});if(!l||!j)return g.call(this,d);let m=await a.getChallenge();if(this.setRequestHeader(\"x-is-human\",JSON.stringify(m)),this.setRequestHeader(\"x-path\",i.pathname),this.setRequestHeader(\"x-method\",k),0!==m.b||b.loaded||((1===m.d||l?.advancedOptions?.checkLevel===\"deepAnalysis\")&&await b.load(),!b.loaded))return g.call(this,d);this.setRequestHeader(\"x-is-human\",JSON.stringify(m)),this.setRequestHeader(\"x-path\",i.pathname),this.setRequestHeader(\"x-method\",k);let n=new XMLHttpRequest;return n._isReexecution=!0,n.open(k,h,!0),n.setRequestHeader(\"x-is-human\",JSON.stringify(m)),n.setRequestHeader(\"x-path\",i.pathname),n.setRequestHeader(\"x-method\",k),this.timeout&&(n.timeout=this.timeout),this.responseType&&(n.responseType=this.responseType),this.withCredentials&&(n.withCredentials=this.withCredentials),n.onreadystatechange=()=>{Object.defineProperty(this,\"readyState\",{value:n.readyState,writable:!0,configurable:!0}),n.readyState===XMLHttpRequest.DONE&&(Object.defineProperty(this,\"status\",{value:n.status,writable:!0,configurable:!0}),Object.defineProperty(this,\"statusText\",{value:n.statusText,writable:!0,configurable:!0}),Object.defineProperty(this,\"response\",{value:n.response,writable:!0,configurable:!0}),Object.defineProperty(this,\"responseText\",{value:n.responseText,writable:!0,configurable:!0}),Object.defineProperty(this,\"responseXML\",{value:n.responseXML,writable:!0,configurable:!0}),this.getAllResponseHeaders=()=>n.getAllResponseHeaders(),this.getResponseHeader=a=>n.getResponseHeader(a)),this.onreadystatechange&&this.onreadystatechange.call(this,new Event(\"readystatechange\"))},n.onload=a=>{this.onload&&this.onload.call(this,a)},n.onerror=a=>{this.onerror&&this.onerror.call(this,a)},n.onabort=a=>{this.onabort&&this.onabort.call(this,a)},n.ontimeout=a=>{this.ontimeout&&this.ontimeout.call(this,a)},n.onloadstart=a=>{this.onloadstart&&this.onloadstart.call(this,a)},n.onloadend=a=>{this.onloadend&&this.onloadend.call(this,a)},n.onprogress=a=>{this.onprogress&&this.onprogress.call(this,a)},n.send(d)}})(g,h,a).catch(a=>{console.error(\"Error patching XMLHttpRequest:\",a)}),b=window.fetch,window.fetch=async(c,d)=>{let i=new URL(c instanceof Request?c.url:c,location.href),j=i.origin===location.origin,k=d?.method??(c instanceof Request?c.method:\"GET\"),l=a.find(a=>{let b=f({path:i.pathname,pattern:e(a.path)}),c=a.method.toLowerCase()===k.toLowerCase()||\"*\"===a.method;return b&&c});if(null==l||!j)return b(c,d);let m=await g.getChallenge(),n=new Headers(d?.headers||(c instanceof Request?c.headers:void 0));n.set(\"x-is-human\",JSON.stringify(m)),n.set(\"x-path\",i.pathname),n.set(\"x-method\",k);let o={...d,headers:n};return h.loaded||0!==m.b?b(c,o):1===m.d||l?.advancedOptions?.checkLevel===\"deepAnalysis\"?(await h.load(),window.fetch(c,o)):b(c,o)}}({protect:a})})({ protect: [{\"path\":\"/api/forms/submit\",\"method\":\"POST\",\"advancedOptions\":{\"checkLevel\":\"deepAnalysis\"}},{\"path\":\"/api/try/register\",\"method\":\"POST\",\"advancedOptions\":{\"checkLevel\":\"deepAnalysis\"}},{\"path\":\"/api/security-support\",\"method\":\"POST\"},{\"path\":\"/api/solution-partners/contact-solution-partner\",\"method\":\"POST\"},{\"path\":\"/api/report-abuse\",\"method\":\"POST\"},{\"path\":\"/api/appeals\",\"method\":\"POST\"},{\"path\":\"/ai-gateway/models/providers/apply/eligibility\",\"method\":\"POST\",\"advancedOptions\":{\"checkLevel\":\"basic\"}},{\"path\":\"/api/ai-chat\",\"method\":\"POST\"},{\"path\":\"/api/ai-chat/title\",\"method\":\"POST\"},{\"path\":\"/api/ai-chat/share\",\"method\":\"POST\"},{\"path\":\"/functions/sales-email\",\"method\":\"POST\",\"advancedOptions\":{\"checkLevel\":\"deepAnalysis\"}}] });</script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0c0hxoamwjsbw.js\" nomodule=\"\"></script><script>\n  requestAnimationFrame(() => {\n    globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES = globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES || new Map();\n    const reportNavigation = \"critical\" === \"critical\" && !globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.has(\"content visible\");\n    const reportMarker = \"critical\" === \"performance\" && !globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.has(\"marker content visible MarketingPageWrapper\");\n    if (!reportNavigation && !reportMarker) {\n      \n      return;\n    }\n    if (reportNavigation) {\n      globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.set(\"content visible\", \"MarketingPageWrapper\");\n    }\n    if (reportMarker) {\n      globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.set(\"marker content visible MarketingPageWrapper\", \"MarketingPageWrapper\");\n    }\n\n    try {\n      performance.measure(\"content visible\", {\n        end: performance.now(),\n        detail: {\n          vercelNavigation: {\n            isHardNavigation: true,\n            attrs: JSON.parse(\"{\\\"phase\\\":\\\"content\\\",\\\"label\\\":\\\"MarketingPageWrapper\\\",\\\"route\\\":\\\"/precomputed/[experimentCode]/home/[homeFlagsCode]/redesign-2026\\\",\\\"target_env\\\":\\\"production\\\",\\\"state\\\":\\\"visible\\\"}\"),\n            reportNavigation,\n            reportMarker,\n          },\n          devtools: JSON.parse(\"{\\\"track\\\":\\\"Navigation Phases ▲\\\",\\\"color\\\":\\\"primary-dark\\\",\\\"properties\\\":[[\\\"Navigation Type\\\",\\\"hard\\\"],[\\\"Phase\\\",\\\"content\\\"],[\\\"Label\\\",\\\"MarketingPageWrapper\\\"],[\\\"Route\\\",\\\"/precomputed/[experimentCode]/home/[homeFlagsCode]/redesign-2026\\\"],[\\\"From Route\\\",\\\"undefined\\\"],[\\\"Target Env\\\",\\\"production\\\"],[\\\"State\\\",\\\"visible\\\"]]}\")\n        }\n      });\n    } catch {}\n  });\n</script><script type=\"application/json\" data-flag-values=\"true\">\"eyJhbGciOiJFQ0RILUVTIiwiZW5jIjoiQTI1NkdDTSIsImtpZCI6ImZsYWctdmFsdWVzLTQ3MzM2OTkxMTgzYjI2OTgiLCJwcm9qZWN0SWRzIjpbInByal9uckp4dzdCZEJDaUdyZWRFemlDYjlxNjdtQlhJIl0sImVwayI6eyJ4IjoiQWU1SHRTaEVrUjROZmVqWnc5VF9wWHJZS2RzbGxnUHRjMWY4OUxtQTk4dyIsImNydiI6IlAtMjU2Iiwia3R5IjoiRUMiLCJ5IjoiTlNlVU5nMDdhYzJfY0JWbUFCVmJxckprYVluOWlROGV0TlVhX19qNWktTSJ9fQ..cDXNWXQHKA4enTqx.y6w5dq4DbBd82RNMxvtyyroY1FaTMdNpTGKe8HLMa6weTFg_pKrvQQgDLqHu1v9QipRFDWSSuuNhjfBLoGpXwCe_DV3qtlqua5un8UNeiw-OWoqSBw.l2xPQQF3nlRmnDc7i6lx-g\"</script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3o2chk8pyvfnz.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/21-xn0gn1uodv.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3irawiw-z6wqh.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/20hqxfeodq1u6.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1wraf-rd6-bf5.js\"></script><script src=\"/3628f7ea4ecd82e3/script.js\" defer=\"\" data-sdkn=\"@vercel/speed-insights/next\" data-sdkv=\"2.1.0\" data-route=\"/\" data-endpoint=\"/3628f7ea4ecd82e3/vitals\"></script><script src=\"/e62b3a9e28ed8bca/script.js\" data-sdkn=\"@vercel/analytics/next\" data-sdkv=\"2.1.0-canary.6\" data-disable-auto-track=\"1\" data-view-endpoint=\"/e62b3a9e28ed8bca/view\" data-event-endpoint=\"/e62b3a9e28ed8bca/event\" data-session-endpoint=\"/e62b3a9e28ed8bca/session\" defer=\"\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2mr0wig76lfa-.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2sb32r62fyh36.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2r3pev77uuw04.js\"></script><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3mrfb0hwmt4_6.css\" as=\"style\"><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1zh4mcf1ir6n9.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3_rfd0w3omcby.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/38aaqqtcknjmr.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0z47vgs_jnzgx.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1oq_31on-cjsw.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2ug-wxizl4hfv.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2x9aot4vlxe42.js\"></script><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1nbn_q_92lxwa.css\" as=\"style\"><link rel=\"preload\" href=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/009hpjdmzjf42.css\" as=\"style\"><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1_4tg_gew8-aq.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2nk468_ke6zir.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3-1e2eqp0fi3s.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3gkqjc35w0_2f.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0uvg76saaihv-.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2ewhx4fj2irv1.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/06wj_u3sseq_z.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1ywsrplu3n2_h.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1ph5xjqcyv_dp.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/25rs1isgb_-9x.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1y3onbag8qmb9.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3a_qttmh8jts0.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0bbscgud1fne2.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0sdtn45zyvxzc.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2ff85muyucx-r.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/0yv_2huj0jov1.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3rno4ho6ysjdh.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2mblnx5bwye_-.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1pbzzpvkz3txu.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/07ik0pym7r9ku.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/06-5quyqvr95w.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2aevxcoyyrxqu.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/2vr9utu-7jgpf.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/30k042fb6-qfa.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/23jv4qvicser4.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3qkza2n5t59q5.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/1r0_y2i0cl9_l.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3z6rj6ahv0ebc.js\"></script><script src=\"/vc-ap-vercel-marketing/_next/static/immutable/chunks/3tqx85_qzp-x3.js\"></script></head><body class=\"root isolate relative\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><!--/$--><!--$--><!--/$--><a data-testid=\"geistcn/skip-nav-link\" class=\"fixed -m-px overflow-hidden whitespace-nowrap border-0 top-16 left-12 z-[1000] flex items-center outline-none text-[var(--geist-link-color)] px-1 py-0 bg-[var(--geist-background)] shadow-[0_0_0_2px_var(--geist-background),0_0_0_4px_var(--geist-link-color)] rounded-[var(--geist-radius)] opacity-0 pointer-events-none focus:opacity-100 focus:[pointer-events:_all]\" href=\"#geist-skip-nav\" tabindex=\"0\">Skip to content</a><div class=\"flex min-w-0\"><div class=\"group/marketing-layout @container min-w-0 flex-1 has-[&gt;[data-back-to-basics]]:relative has-[&gt;[data-back-to-basics]]:[--concept-max-width:1512px] has-[&gt;[data-back-to-basics]]:[--concept-gutter:clamp(12px,2cqw,32px)] has-[&gt;[data-back-to-basics]]:[--concept-column-gap:24px]\"><header id=\"marketing-header\" data-exclude-from-llms=\"\" data-navigation-header=\"\" class=\"peer sticky top-0 z-(--header-zindex) h-(--header-height) w-full bg-transparent data-[scrolled]:bg-background-200 data-[scrolled]:shadow-[0_1px_0_0_var(--ds-gray-alpha-400)] data-[nav-open]:!shadow-none data-[nav-open]:bg-background-200 data-[mobile-open]:!bg-background-100 data-[mobile-open]:!shadow-none group-has-[&gt;[data-back-to-basics]]/marketing-layout:[--ds-page-width-with-margin:var(--concept-max-width)] group-has-[&gt;[data-back-to-basics]]/marketing-layout:[--geist-page-margin:var(--concept-gutter)]\" data-cdp-scope=\"{&quot;name&quot;:&quot;header&quot;}\"><div class=\"mx-auto flex h-full w-full items-center gap-3 px-(--geist-page-margin) max-w-(--ds-page-width-with-margin)\"><div style=\"display:contents\"><a id=\"marketing-header-logo\" aria-label=\"Vercel\" data-cdp-track=\"{&quot;event&quot;:&quot;header_logo_clicked&quot;}\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 inline-flex items-center p-2 -ml-2\" href=\"/home\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"logo-branding-menu\"><span style=\"display: contents;\"><svg aria-hidden=\"true\" fill=\"none\" height=\"18\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"-46.667 -40 93.334 80\" width=\"21\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display: block; overflow: visible;\"><defs><clipPath id=\"lil-pix-face-_r_0_\" clipPathUnits=\"userSpaceOnUse\"><rect x=\"-34\" y=\"-18\" width=\"68\" height=\"48\"></rect></clipPath><radialGradient id=\"lil-pix-light-_r_0_\" gradientUnits=\"userSpaceOnUse\" cx=\"34\" cy=\"-30\" r=\"105\"><stop offset=\"0\" stop-color=\"rgb(118 118 118)\" stop-opacity=\"0.5\"></stop><stop offset=\"1\" stop-color=\"rgb(82 82 82)\" stop-opacity=\"0.5\"></stop></radialGradient></defs><g data-name=\"Vercel Lil Pix\" transform=\"scale(1.222)\"><g transform=\"translate(0 0.57)\"><g data-name=\"Costume behind\" opacity=\"1\"><path d=\"M-15.42 -49.56L-18.20 -48.97L-19.51 -48.98ZM-18.20 -48.97L-16.70 -49.57L-15.42 -49.56ZM18.10 -41.03L22.77 -41.01L20.53 -39.32L16.33 -39.34ZM15.89 -41.04L18.10 -41.03L16.33 -39.34L14.33 -39.34ZM-14.29 -48.96L-7.18 -48.93L-7.94 -47.13L-15.78 -47.16ZM8.87 -44.06L16.64 -44.03L15.89 -41.04L8.46 -41.07ZM-7.94 -47.13L0.19 -47.10L0.18 -44.10L-8.22 -44.13Z\" fill=\"rgb(230 226 218)\" stroke=\"rgb(230 226 218)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M-21.53 -47.19L-20.09 -47.18L-20.76 -44.18L-22.25 -44.19ZM-20.09 -47.18L-19.59 -47.18L-20.24 -44.18L-20.76 -44.18ZM-19.59 -47.18L-15.78 -47.16L-16.30 -44.17L-20.24 -44.18ZM-15.58 -41.16L-7.86 -41.13L-7.07 -39.43L-14.03 -39.46Z\" fill=\"rgb(198 194 187)\" stroke=\"rgb(198 194 187)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M-22.25 -44.19L-20.76 -44.18L-19.83 -41.18L-21.26 -41.19ZM-21.26 -41.19L-19.83 -41.18L-17.87 -39.47L-19.15 -39.48ZM-19.83 -41.18L-19.34 -41.18L-17.42 -39.47L-17.87 -39.47ZM-20.76 -44.18L-20.24 -44.18L-19.34 -41.18L-19.83 -41.18Z\" fill=\"rgb(182 179 172)\" stroke=\"rgb(182 179 172)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M-19.51 -48.98L-18.20 -48.97L-20.09 -47.18L-21.53 -47.19ZM-18.20 -48.97L-17.75 -48.97L-19.59 -47.18L-20.09 -47.18ZM-17.75 -48.97L-14.29 -48.96L-15.78 -47.16L-19.59 -47.18ZM8.46 -41.07L15.89 -41.04L14.33 -39.34L7.64 -39.37ZM-15.78 -47.16L-7.94 -47.13L-8.22 -44.13L-16.30 -44.17ZM0.18 -44.10L8.87 -44.06L8.46 -41.07L0.16 -41.10Z\" fill=\"rgb(222 218 210)\" stroke=\"rgb(222 218 210)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M17.79 -70.30L17.87 -70.80L18.08 -72.14L18.34 -73.79L18.55 -75.12L18.63 -75.63L18.55 -75.12L18.34 -73.79L18.08 -72.14L17.87 -70.80ZM18.63 -75.63L14.59 -76.68L14.58 -77.42ZM18.63 -75.63L18.55 -75.12L14.59 -76.68ZM8.07 -68.90L10.46 -66.20L10.12 -62.89ZM8.07 -68.90L10.12 -62.89L6.01 -65.18ZM10.12 -62.89L10.74 -58.97L5.04 -60.49ZM6.01 -65.18L10.12 -62.89L5.04 -60.49ZM10.74 -58.97L11.95 -54.28L4.89 -55.03ZM5.04 -60.49L10.74 -58.97L4.89 -55.03ZM11.95 -54.28L13.45 -48.32L5.26 -48.74ZM4.89 -55.03L11.95 -54.28L5.26 -48.74Z\" fill=\"rgb(233 39 48)\" stroke=\"rgb(233 39 48)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M27.48 -66.53L28.32 -66.53L24.95 -65.72L24.95 -65.72ZM25.95 -66.54L27.48 -66.53L24.95 -65.72L24.95 -65.72ZM23.28 -68.80L26.69 -68.78L25.95 -66.54L23.98 -66.55ZM20.47 -74.95L23.30 -74.94L23.03 -71.87L19.76 -71.88Z\" fill=\"rgb(214 210 203)\" stroke=\"rgb(214 210 203)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M21.64 -66.56L22.34 -66.55L24.95 -65.72L24.95 -65.72ZM22.34 -66.55L23.98 -66.55L24.95 -65.72L24.95 -65.72ZM19.24 -74.96L20.47 -74.95L19.76 -71.88L18.34 -71.89ZM20.44 -68.81L23.28 -68.80L23.98 -66.55L22.34 -66.55ZM19.76 -71.88L23.03 -71.87L23.28 -68.80L20.44 -68.81Z\" fill=\"rgb(198 194 187)\" stroke=\"rgb(198 194 187)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M17.87 -70.80L17.79 -70.30L14.67 -69.63ZM17.87 -70.80L14.67 -69.63L14.66 -70.37ZM-4.75 -71.16L-3.18 -70.28L-9.89 -64.44ZM-3.18 -70.28L-7.72 -63.87L-9.89 -64.44ZM-10.89 -56.70L-3.83 -55.95L-13.05 -49.68ZM-3.83 -55.95L-4.87 -49.26L-13.05 -49.68Z\" fill=\"rgb(190 32 39)\" stroke=\"rgb(190 32 39)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M14.66 -70.37L14.67 -69.63L12.43 -67.81ZM14.66 -70.37L12.43 -67.81L12.07 -68.78ZM1.82 -75.95L-3.18 -70.28L-4.75 -71.16ZM14.64 -72.32L14.66 -70.37L12.07 -68.78ZM1.82 -75.95L2.73 -74.92L-3.18 -70.28ZM14.64 -72.32L12.07 -68.78L11.14 -71.31ZM2.73 -74.92L0.93 -68.00L-3.18 -70.28ZM2.73 -74.92L5.12 -72.23L0.93 -68.00ZM-3.18 -70.28L0.93 -68.00L-7.72 -63.87ZM0.93 -68.00L-2.01 -62.35L-7.72 -63.87ZM-3.83 -55.95L4.89 -55.03L-4.87 -49.26ZM4.89 -55.03L5.26 -48.74L-4.87 -49.26Z\" fill=\"rgb(204 34 42)\" stroke=\"rgb(204 34 42)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M14.58 -77.42L9.05 -76.98L8.69 -77.94ZM14.58 -77.42L14.59 -76.68L9.05 -76.98ZM18.55 -75.12L14.61 -74.73L14.59 -76.68ZM18.55 -75.12L18.34 -73.79L14.61 -74.73ZM14.59 -76.68L9.98 -74.44L9.05 -76.98ZM14.59 -76.68L14.61 -74.73L9.98 -74.44ZM11.14 -71.31L12.07 -68.78L10.46 -66.20ZM11.14 -71.31L10.46 -66.20L8.07 -68.90Z\" fill=\"rgb(225 38 46)\" stroke=\"rgb(225 38 46)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M12.07 -68.78L12.43 -67.81L11.37 -65.18ZM8.69 -77.94L2.73 -74.92L1.82 -75.95ZM8.69 -77.94L9.05 -76.98L2.73 -74.92ZM12.07 -68.78L11.37 -65.18L10.46 -66.20ZM18.34 -73.79L18.08 -72.14L14.64 -72.32ZM18.34 -73.79L14.64 -72.32L14.61 -74.73ZM9.05 -76.98L5.12 -72.23L2.73 -74.92ZM9.05 -76.98L9.98 -74.44L5.12 -72.23ZM-2.01 -62.35L5.04 -60.49L-3.83 -55.95ZM5.04 -60.49L4.89 -55.03L-3.83 -55.95Z\" fill=\"rgb(211 35 43)\" stroke=\"rgb(211 35 43)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M27.52 -77.17L28.37 -77.17L30.82 -74.91L29.36 -74.92ZM29.36 -74.92L30.82 -74.91L31.71 -71.84L30.02 -71.84Z\" fill=\"rgb(255 255 255)\" stroke=\"rgb(255 255 255)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M29.33 -68.77L30.80 -68.77L28.32 -66.53L27.48 -66.53ZM22.39 -77.19L24.02 -77.19L23.30 -74.94L20.47 -74.95ZM26.69 -68.78L29.33 -68.77L27.48 -66.53L25.95 -66.54ZM23.30 -74.94L26.72 -74.93L26.97 -71.86L23.03 -71.87Z\" fill=\"rgb(230 226 218)\" stroke=\"rgb(230 226 218)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M21.68 -77.20L22.39 -77.19L20.47 -74.95L19.24 -74.96ZM23.03 -71.87L26.97 -71.86L26.69 -68.78L23.28 -68.80Z\" fill=\"rgb(222 218 210)\" stroke=\"rgb(222 218 210)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M19.22 -68.81L20.44 -68.81L22.34 -66.55L21.64 -66.56Z\" fill=\"rgb(182 179 172)\" stroke=\"rgb(182 179 172)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M10.46 -66.20L11.37 -65.18L11.68 -62.02ZM11.68 -62.02L12.92 -58.40L10.74 -58.97ZM12.92 -58.40L14.65 -54.00L11.95 -54.28ZM14.65 -54.00L16.57 -48.16L13.45 -48.32ZM10.46 -66.20L11.68 -62.02L10.12 -62.89ZM10.12 -62.89L11.68 -62.02L10.74 -58.97ZM10.74 -58.97L12.92 -58.40L11.95 -54.28ZM11.95 -54.28L14.65 -54.00L13.45 -48.32Z\" fill=\"rgb(240 40 49)\" stroke=\"rgb(240 40 49)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M23.98 -66.55L25.95 -66.54L24.95 -65.72L24.95 -65.72Z\" fill=\"rgb(206 202 195)\" stroke=\"rgb(206 202 195)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M30.02 -71.84L31.71 -71.84L30.80 -68.77L29.33 -68.77Z\" fill=\"rgb(254 250 241)\" stroke=\"rgb(254 250 241)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M18.34 -71.89L19.76 -71.88L20.44 -68.81L19.22 -68.81Z\" fill=\"rgb(190 186 180)\" stroke=\"rgb(190 186 180)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M18.08 -72.14L17.87 -70.80L14.66 -70.37ZM18.08 -72.14L14.66 -70.37L14.64 -72.32ZM-7.72 -63.87L-2.01 -62.35L-10.89 -56.70ZM-2.01 -62.35L-3.83 -55.95L-10.89 -56.70Z\" fill=\"rgb(197 33 41)\" stroke=\"rgb(197 33 41)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M-16.70 -49.57L-15.42 -49.56L-18.20 -48.97ZM-15.42 -49.56L-17.75 -48.97L-18.20 -48.97ZM-15.42 -49.56L-11.75 -49.55L-17.75 -48.97ZM-11.75 -49.55L-14.29 -48.96L-17.75 -48.97ZM-11.75 -49.55L-7.18 -48.93L-14.29 -48.96ZM-11.75 -49.55L-6.27 -49.53L-7.18 -48.93ZM-6.27 -49.53L0.20 -49.50L0.20 -48.90ZM0.20 -49.50L6.67 -49.47L0.20 -48.90ZM-6.27 -49.53L0.20 -48.90L-7.18 -48.93ZM6.67 -49.47L7.83 -48.87L0.20 -48.90ZM-7.18 -48.93L0.20 -48.90L0.19 -47.10L-7.94 -47.13ZM0.19 -47.10L8.60 -47.07L8.87 -44.06L0.18 -44.10Z\" fill=\"rgb(238 234 226)\" stroke=\"rgb(238 234 226)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M17.10 -49.43L21.00 -48.82L16.70 -48.83ZM15.81 -49.44L17.10 -49.43L16.70 -48.83ZM7.83 -48.87L14.66 -48.84L16.13 -47.04L8.60 -47.07Z\" fill=\"rgb(255 255 249)\" stroke=\"rgb(255 255 249)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M-9.89 -64.44L-7.72 -63.87L-13.59 -56.99ZM-13.59 -56.99L-10.89 -56.70L-16.18 -49.84ZM-7.72 -63.87L-10.89 -56.70L-13.59 -56.99ZM-10.89 -56.70L-13.05 -49.68L-16.18 -49.84Z\" fill=\"rgb(183 30 38)\" stroke=\"rgb(183 30 38)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M25.99 -77.18L27.52 -77.17L29.36 -74.92L26.72 -74.93ZM26.72 -74.93L29.36 -74.92L30.02 -71.84L26.97 -71.86Z\" fill=\"rgb(255 255 249)\" stroke=\"rgb(255 255 249)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M16.70 -48.83L21.00 -48.82L23.11 -47.01L18.38 -47.03ZM18.38 -47.03L23.11 -47.01L23.84 -44.01L18.96 -44.02ZM12.15 -49.45L15.81 -49.44L16.70 -48.83ZM12.15 -49.45L16.70 -48.83L14.66 -48.84ZM14.66 -48.84L16.70 -48.83L18.38 -47.03L16.13 -47.04ZM16.13 -47.04L18.38 -47.03L18.96 -44.02L16.64 -44.03Z\" fill=\"rgb(255 255 255)\" stroke=\"rgb(255 255 255)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M18.96 -44.02L23.84 -44.01L22.77 -41.01L18.10 -41.03ZM16.64 -44.03L18.96 -44.02L18.10 -41.03L15.89 -41.04ZM12.15 -49.45L14.66 -48.84L7.83 -48.87ZM6.67 -49.47L12.15 -49.45L7.83 -48.87ZM8.60 -47.07L16.13 -47.04L16.64 -44.03L8.87 -44.06Z\" fill=\"rgb(254 250 241)\" stroke=\"rgb(254 250 241)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M24.02 -77.19L25.99 -77.18L26.72 -74.93L23.30 -74.94ZM26.97 -71.86L30.02 -71.84L29.33 -68.77L26.69 -68.78Z\" fill=\"rgb(238 234 226)\" stroke=\"rgb(238 234 226)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M14.61 -74.73L14.64 -72.32L11.14 -71.31ZM14.61 -74.73L11.14 -71.31L9.98 -74.44ZM9.98 -74.44L11.14 -71.31L8.07 -68.90ZM9.98 -74.44L8.07 -68.90L5.12 -72.23ZM5.12 -72.23L8.07 -68.90L6.01 -65.18ZM5.12 -72.23L6.01 -65.18L0.93 -68.00ZM0.93 -68.00L6.01 -65.18L-2.01 -62.35ZM6.01 -65.18L5.04 -60.49L-2.01 -62.35Z\" fill=\"rgb(218 36 45)\" stroke=\"rgb(218 36 45)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M-19.34 -41.18L-15.58 -41.16L-14.03 -39.46L-17.42 -39.47ZM-20.24 -44.18L-16.30 -44.17L-15.58 -41.16L-19.34 -41.18Z\" fill=\"rgb(190 186 180)\" stroke=\"rgb(190 186 180)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M-16.30 -44.17L-8.22 -44.13L-7.86 -41.13L-15.58 -41.16ZM-7.86 -41.13L0.16 -41.10L0.16 -39.40L-7.07 -39.43Z\" fill=\"rgb(206 202 195)\" stroke=\"rgb(206 202 195)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M0.16 -41.10L8.46 -41.07L7.64 -39.37L0.16 -39.40ZM-8.22 -44.13L0.18 -44.10L0.16 -41.10L-7.86 -41.13Z\" fill=\"rgb(214 210 203)\" stroke=\"rgb(214 210 203)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"M0.20 -48.90L7.83 -48.87L8.60 -47.07L0.19 -47.10Z\" fill=\"rgb(246 242 233)\" stroke=\"rgb(246 242 233)\" stroke-width=\"0.80\" opacity=\"1\"></path><path d=\"\" fill=\"rgb(246 242 233)\" stroke=\"rgb(246 242 233)\" stroke-width=\"0.80\" opacity=\"1\"></path></g><path data-name=\"Underlay\" fill=\"rgb(100 100 100)\" transform=\"scale(0.909)\" d=\"\"></path><path fill=\"rgb(82 82 82)\" d=\"\"></path><path fill=\"rgb(89 89 89)\" d=\"\"></path><path fill=\"rgb",
+  "text": "Skip to content\nProducts\nResources\nEnterprise\nPricing\nGet a Demo\nLog In\nSign Up\nNew\n\nThe State of Production AI in 2026\n\nRead the report\nDrop to deploy\nLoading\nAgentic Infrastructure\nDeploy now\nTalk to sales\nFor coding agents to deploy in their native language, with Vercel's API, CLI, MCP, and Skills.\nTo ship apps and agents in Sandboxed VMs, with durable backends, powered by 400+ models.\nAutomated by agents who autonomously investigate errors, plan fixes, and open PRs.\nBuild agents on infrastructure that thinks like them\n\nNotion powers millions of agent conversations daily on Vercel.\n\nFeatures\nDurable Orchestration\nSandboxed Environments\nAI Model Gateway\nFluid Compute",
+  "css": "@layer {\n  [data-react-aria-pressable] {\n    touch-action: pan-x pan-y pinch-zoom;\n  }\n}\n\nhtml[data-user-display=\"logged-in\"]  [data-user-display=\"logged-out\"],\nhtml[data-user-display=\"logged-out\"] [data-user-display=\"logged-in\"] {\n  display: none !important;\n}\n",
+  "scripts": [
+    "((a,b,c,d,e,f,g,h,i)=>{let j=document.documentElement,k=[\"light\",\"dark\"],l=a=>f?.[a]||a,m=Array.from(new Set([...e.map(a=>l(a)),...Object.values(f??{})]));function n(b){let c=Array.isArray(a)?a:[a],d=l(b);c.forEach(a=>{\"class\"===a?(j.classList.remove(...m),j.classList.add(d)):j.setAttribute(a,d)}),h&&k.includes(b)&&(j.style.colorScheme=b)}if(d)n(d);else try{let a=localStorage.getItem(b)||c,d=g&&\"system\"===a?window.matchMedia(\"(prefers-color-scheme: dark)\"):null,e=d?d.matches?\"dark\":\"light\":a;if(n(e),d){var o;let a=(o=a=>{try{let d=localStorage.getItem(b)||c;\"system\"===d&&n(a.matches?\"dark\":\"light\")}catch(a){}},d.addEventListener?(d.addEventListener(\"change\",o),()=>d.removeEventListener(\"change\",o)):(d.addListener(o),()=>d.removeListener(o)));window.addEventListener(i,a,{once:!0})}}catch(a){}})(\"class\",\"zeit-theme\",\"system\",null,[\"light\",\"dark\"],{\"light\":\"light-theme\",\"dark\":\"dark-theme\"},true,true,\"next-themes:zeit-theme:[\\\"class\\\"]:provider-mounted\")",
+    "(function c(){document.documentElement.dataset.userDisplay=document.cookie.split(\"; \").some(a=>\"isLoggedIn=1\"===a)?\"logged-in\":\"logged-out\"})();",
+    "(({protect:a})=>{function b(a){return new Promise((b,c)=>{if(document.querySelector(`script[src=\"${a}\"]`))return void b();let d=document.createElement(\"script\");d.src=a,d.async=!0,d.onload=()=>b(),d.onerror=a=>{console.error(\"Error loading script\",a),c(a)},document.head.appendChild(d)})}var c=class a{#a;#b;#c=0;constructor(){let{promise:b,resolve:c}=a.#d();this.#a=b,this.#b=c,this.#e(),window.addEventListener(\"online\",this.#f),window.addEventListener(\"visibilitychange\",this.#f)}getChallenge=async()=>(await this.#g(),await this.#a.then(a=>\"function\"==typeof a?a():a));#f=()=>{if(document.hidden)return;let{promise:b,resolve:c}=a.#d();this.#a=b,this.#b=c,window.V_C=[],window.V_C.push=c;let d=document.querySelector('script[src*=\"c.js\"]');d&&d.remove(),this.#c+=1};#e=()=>{if(window.V_C){let a=window.V_C.pop();a&&this.#b(a)}else window.V_C=[],window.V_C.push=this.#b};#g=()=>{let a=new URL(\"/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js\",window.location.o",
+    "\n  requestAnimationFrame(() => {\n    globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES = globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES || new Map();\n    const reportNavigation = \"critical\" === \"critical\" && !globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.has(\"content visible\");\n    const reportMarker = \"critical\" === \"performance\" && !globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.has(\"marker content visible MarketingPageWrapper\");\n    if (!reportNavigation && !reportMarker) {\n      \n      return;\n    }\n    if (reportNavigation) {\n      globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.set(\"content visible\", \"MarketingPageWrapper\");\n    }\n    if (reportMarker) {\n      globalThis.__VERCEL_NAVIGATION_METRICS_RECORDED_MEASURES.set(\"marker content visible MarketingPageWrapper\", \"MarketingPageWrapper\");\n    }\n\n    try {\n      performance.measure(\"content visible\", {\n        end: performance.now(),\n        detail: {\n          vercelNavigation: {\n ",
+    "\"eyJhbGciOiJFQ0RILUVTIiwiZW5jIjoiQTI1NkdDTSIsImtpZCI6ImZsYWctdmFsdWVzLTQ3MzM2OTkxMTgzYjI2OTgiLCJwcm9qZWN0SWRzIjpbInByal9uckp4dzdCZEJDaUdyZWRFemlDYjlxNjdtQlhJIl0sImVwayI6eyJ4IjoiQWU1SHRTaEVrUjROZmVqWnc5VF9wWHJZS2RzbGxnUHRjMWY4OUxtQTk4dyIsImNydiI6IlAtMjU2Iiwia3R5IjoiRUMiLCJ5IjoiTlNlVU5nMDdhYzJfY0JWbUFCVmJxckprYVluOWlROGV0TlVhX19qNWktTSJ9fQ..cDXNWXQHKA4enTqx.y6w5dq4DbBd82RNMxvtyyroY1FaTMdNpTGKe8HLMa6weTFg_pKrvQQgDLqHu1v9QipRFDWSSuuNhjfBLoGpXwCe_DV3qtlqua5un8UNeiw-OWoqSBw.l2xPQQF3nlRmnDc7i6lx-g\"",
+    "(function f(a){let b=document.cookie.split(\"; \").find(b=>b.startsWith(`${a}=`))?.slice(a.length+1);if(!b)return;let c=null;try{c=JSON.parse(decodeURIComponent(b))}catch{}if(!c?.username)return;let d=c.avatar&&/^[0-9a-f]{40}$/.test(c.avatar)?`/api/www/avatar/${c.avatar}?s=64`:`/api/www/avatar/?u=${encodeURIComponent(c.username)}&s=64`,e=`Avatar for ${c.username}`;document.querySelectorAll(\"img[data-user-display-cache-avatar]\").forEach(a=>{a.src=d,a.alt=e,a.title=e})})(\"userDisplayCache\");",
+    "(function g(){function a(){let a=document.getElementById(\"marketing-header\");a&&(window.scrollY>0?a.dataset.scrolled=\"true\":delete a.dataset.scrolled)}a(),requestAnimationFrame(a),window.addEventListener(\"scroll\",function b(){a(),window.removeEventListener(\"scroll\",b)},{passive:!0,once:!0})})()",
+    "(function j(a){if(\"u\"<typeof location)return;let b=location.pathname;for(let[c,d]of Object.entries(a))for(let a of d)if(a.startsWith(\"/\")&&(b===a||b.startsWith(`${a}/`))){let a=document.querySelector(`[data-nav-id=\"${CSS.escape(c)}\"]`);a&&a.setAttribute(\"data-highlighted\",\"\");return}})({\"products\":[\"/ai-sdk\",\"/ai-gateway\",\"/sandbox\",\"/passport\",\"/connect\",\"/eve\",\"/products/previews\",\"/ci\",\"/fluid\",\"/cdn\",\"/products/observability\",\"/workflows\",\"/security\",\"/frameworks/nextjs\",\"/agent\",\"/plugin\",\"/oss\"],\"resources\":[\"/docs\",\"/about\",\"/blog\",\"/changelog\",\"/kb\",\"/ai\",\"/for/web-apps\",\"/for/marketing-sites\",\"/for/platforms\",\"/for/retail\",\"/customers\",\"/marketplace\",\"/partners/solution-partners\",\"/partners/aws\"],\"enterprise\":[\"/enterprise\"],\"pricing\":[\"/pricing\"]})",
+    "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Vercel Inc.\",\"legalName\":\"Vercel Inc.\",\"url\":\"https://vercel.com/\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://lishhsx6kmthaacj.public.blob.vercel-storage.com/vercel-wordmark.svg\"},\"foundingDate\":\"2015-11-04\",\"founder\":{\"@type\":\"Person\",\"name\":\"Guillermo Rauch\",\"sameAs\":\"https://x.com/rauchg\"},\"description\":\"Vercel is the agentic infrastructure company. As the team behind Next.js, AI SDK and eve, Vercel is the platform where humans and AI agents build, deploy and run software together. Vercel is trusted by Meta, OpenAI, Ramp, and millions of developers worldwide to ship what’s next.\",\"knowsAbout\":[\"AI Gateway\",\"AI SDK\",\"Next.js\",\"Sandbox\",\"Fluid Compute\",\"Workflows\"],\"sameAs\":[\"https://www.facebook.com/VercelHQ/\",\"https://x.com/vercel\",\"https://www.linkedin.com/company/vercel/\",\"https://github.com/vercel\",\"https://en.wikipedia.org/wiki/Vercel\",\"https://www.wikidata.org/wiki/Q56069184\",\"https://www.youtube.com/@VercelHQ\",\"",
+    "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Vercel\",\"description\":\"Vercel is the agentic infrastructure company. As the team behind Next.js, AI SDK and eve, Vercel is the platform where humans and AI agents build, deploy and run software together. Vercel is trusted by Meta, OpenAI, Ramp, and millions of developers worldwide to ship what’s next.\",\"url\":\"https://vercel.com/\",\"serviceType\":\"Agentic infrastructure platform\",\"areaServed\":\"Worldwide\",\"provider\":{\"@type\":\"Organization\",\"name\":\"Vercel Inc.\",\"url\":\"https://vercel.com/\"}}"
+  ],
+  "scriptSrc": [
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0ffiw3hiyn2v5.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/17t1mhnzfp25y.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1ji29vrpo5l03.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1j-t2qx34yr3u.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1z838mlvkccj6.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0hro8qpjb52m-.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3zskhig21h04m.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/turbopack-2lvajv9cdv720.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3i0jkfn1_4iea.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2byossprcm7l-.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3g2p7vsajtun9.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/00coaos4kot3j.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/17e75-nv_xft6.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/309xpbn0sixk1.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1cecuyumjsg8z.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/34jg2_9e_v65b.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1htzwigmhs46k.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1qw9o0vrb73il.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1-_2x2tzu-68z.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1jyz454cxlvyp.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/214duvewif5xe.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0m5vyhzc9ujo4.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0balrzwxk79wt.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1osyl8kn17drj.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/41o7ek9w5iusa.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0iqnsjw5bq05a.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2inhwc3h8zm1_.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1c163z1aju5di.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0f9f7g73p2-8-.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/12tc85q-l7q93.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1z-jbz0g2bmqi.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/4078gmqxq7cbv.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/19itukvc5792s.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3qxqlarx2nce_.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0x8kg2wy9obbp.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3lwie4nruuleb.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0z-akr2ev47sv.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3i1rgfq_-pqa4.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2nv7rmj7gfj-d.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2o6w14l1zh-m7.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1, maximum-scale=1"
+    ],
+    "next-size-adjust": [
+      ""
+    ],
+    "theme-color": [
+      "#FAFAFA",
+      "#FAFAFA"
+    ],
+    "color-scheme": [
+      "dark light"
+    ],
+    "description": [
+      "The autonomous stack for every app and agent."
+    ],
+    "robots": [
+      "index, max-image-preview:large"
+    ],
+    "trace-attributes": [
+      "{\"next.appdir\":true}"
+    ],
+    "mobile-web-app-capable": [
+      "yes"
+    ],
+    "apple-mobile-web-app-title": [
+      "Vercel"
+    ],
+    "apple-mobile-web-app-status-bar-style": [
+      "default"
+    ],
+    "og:title": [
+      "Agentic Infrastructure - Vercel"
+    ],
+    "og:description": [
+      "The autonomous stack for every app and agent."
+    ],
+    "og:url": [
+      "https://vercel.com"
+    ],
+    "og:site_name": [
+      "Vercel"
+    ],
+    "og:locale": [
+      "en_US"
+    ],
+    "og:image": [
+      "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png"
+    ],
+    "og:type": [
+      "website"
+    ],
+    "twitter:card": [
+      "summary_large_image"
+    ],
+    "twitter:site": [
+      "@vercel"
+    ],
+    "twitter:title": [
+      "Agentic Infrastructure - Vercel"
+    ],
+    "twitter:description": [
+      "The autonomous stack for every app and agent."
+    ],
+    "twitter:image": [
+      "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-x.png"
+    ]
+  },
+  "js": {
+    "__SENTRY__": "[object Object]",
+    "_sift": "[object Object]",
+    "next.appDir": "true",
+    "next.version": "16.6.0-canary.10",
+    "si": "function(...a){window.siq=window.siq||[],window.siq.push(a)}",
+    "va": "function(...a){window.vaq||(window.vaq=[]),window.vaq.push(a)}"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "[class*='el-']": {
+      "attributes": {
+        "class": [
+          "flex min-w-0 flex-col gap-2 rounded-md p-2 text-left text-label-14 text-gray-1000 outline-none hover:bg-gray-alpha-100 focus-visible:shadow-focus-ring",
+          "flex min-w-0 flex-col gap-2 rounded-md p-2 text-left text-label-14 text-gray-1000 outline-none hover:bg-gray-alpha-100 focus-visible:shadow-focus-ring",
+          "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-label-14 text-gray-1000 hover:bg-gray-alpha-100 focus-visible:bg-gray-alpha-100 outline-none focus-visible:outline-none",
+          "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-label-14 text-gray-1000 hover:bg-gray-alpha-100 focus-visible:bg-gray-alpha-100 outline-none focus-visible:outline-none",
+          "text-label-14 text-gray-900",
+          "inline-flex items-center gap-1 text-label-20 text-gray-1000 group-focus-visible:![box-shadow:var(--ds-focus-ring)]",
+          "inline-flex items-center gap-1 text-label-20 text-gray-1000 group-focus-visible:![box-shadow:var(--ds-focus-ring)]",
+          "inline-flex items-center gap-1 text-label-20 text-gray-1000 group-focus-visible:![box-shadow:var(--ds-focus-ring)]",
+          "inline-flex items-center gap-1 text-label-20 text-gray-1000 group-focus-visible:![box-shadow:var(--ds-focus-ring)]",
+          "inline-flex items-center gap-1 text-label-20 text-gray-1000 group-focus-visible:![box-shadow:var(--ds-focus-ring)]"
+        ]
+      }
+    },
+    "[class*='fa']": {
+      "attributes": {
+        "class": [
+          "relative group z-10 m-0 flex w-full items-start text-left text-copy-16 text-pretty transition-[height] duration-200 ease-out overflow-hidden cursor-default h-6",
+          "relative group z-10 m-0 flex w-full items-start text-left text-copy-16 text-pretty transition-[height] duration-200 ease-out overflow-hidden cursor-default h-6",
+          "relative group z-10 m-0 flex w-full items-start text-left text-copy-16 text-pretty transition-[height] duration-200 ease-out overflow-hidden cursor-default h-6"
+        ]
+      }
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "Copy Wordmark",
+        "Copy Logo",
+        "Download Brand Assets",
+        "Brand Guidelines",
+        "Products",
+        "Resources",
+        "Ask AI",
+        "",
+        "Onboard your agentPaste to your agent",
+        "Cookie Preferences"
+      ],
+      "attributes": {
+        "id": [
+          "fides-modal-link"
+        ]
+      }
+    },
+    "div": {
+      "text": [
+        "",
+        "Copy WordmarkCopy LogoDownload Brand AssetsBrand GuidelinesProductsAgent StackAI SDKAI GatewaySandboxPassportConnecteveCore PlatformBuild and deployVercel CIFluid ComputeContent DeliveryObservabilityWorkflowsSecurityToolsNext.jsVercel AgentVercel PluginOpen SourceDomains↗v0↗ResourcesLearnDocsAboutBlogChangelogKnowledge BaseBuildAI AppsWeb AppsMarketing SitesPlatformsCommerceExploreCustomersMarketplacePartner FinderAWSCommunity↗EnterprisePricingGet a DemoLog InSign UpAsk AIDashboard(function f(a)",
+        "Copy WordmarkCopy LogoDownload Brand AssetsBrand GuidelinesProductsAgent StackAI SDKAI GatewaySandboxPassportConnecteveCore PlatformBuild and deployVercel CIFluid ComputeContent DeliveryObservabilityWorkflowsSecurityToolsNext.jsVercel AgentVercel PluginOpen SourceDomains↗v0↗ResourcesLearnDocsAboutBlogChangelogKnowledge BaseBuildAI AppsWeb AppsMarketing SitesPlatformsCommerceExploreCustomersMarketplacePartner FinderAWSCommunity↗EnterprisePricingGet a DemoLog InSign UpAsk AIDashboard(function f(a)",
+        "Copy WordmarkCopy LogoDownload Brand AssetsBrand GuidelinesProductsAgent StackAI SDKAI GatewaySandboxPassportConnecteveCore PlatformBuild and deployVercel CIFluid ComputeContent DeliveryObservabilityWorkflowsSecurityToolsNext.jsVercel AgentVercel PluginOpen SourceDomains↗v0↗ResourcesLearnDocsAboutBlogChangelogKnowledge BaseBuildAI AppsWeb AppsMarketing SitesPlatformsCommerceExploreCustomersMarketplacePartner FinderAWSCommunity↗EnterprisePricingGet a DemoLog InSign UpAsk AIDashboard(function f(a)",
+        "",
+        "Copy WordmarkCopy LogoDownload Brand AssetsBrand Guidelines",
+        "Copy WordmarkCopy Logo",
+        "Download Brand AssetsBrand Guidelines",
+        "ProductsAgent StackAI SDKAI GatewaySandboxPassportConnecteveCore PlatformBuild and deployVercel CIFluid ComputeContent DeliveryObservabilityWorkflowsSecurityToolsNext.jsVercel AgentVercel PluginOpen SourceDomains↗v0↗ResourcesLearnDocsAboutBlogChangelogKnowledge BaseBuildAI AppsWeb AppsMarketing SitesPlatformsCommerceExploreCustomersMarketplacePartner FinderAWSCommunity↗EnterprisePricing",
+        "Agent StackAI SDKAI GatewaySandboxPassportConnecteveCore PlatformBuild and deployVercel CIFluid ComputeContent DeliveryObservabilityWorkflowsSecurityToolsNext.jsVercel AgentVercel PluginOpen SourceDomains↗v0↗"
+      ],
+      "attributes": {
+        "id": [
+          "logo-branding-menu",
+          "nav-panel-products"
+        ]
+      }
+    },
+    "footer > div": {
+      "text": [
+        "Loading status…Select a display theme:systemlightdark"
+      ]
+    },
+    "h2": {
+      "text": [
+        "Build agents on infrastructure that thinks like them",
+        "Ship apps that scale from zero to millions instantly",
+        "Host platforms that serve every customer",
+        "Recently shipped",
+        "Built by you, or your agents",
+        "Agent Stack",
+        "Core Platform",
+        "Security",
+        "Tools",
+        "Frameworks"
+      ]
+    },
+    "head > title": {
+      "text": [
+        "Agentic Infrastructure - Vercel"
+      ]
+    },
+    "iframe[fetchpriority], img[fetchpriority], script[fetchpriority], link[fetchpriority]": {},
+    "link": {
+      "attributes": {
+        "href": [
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/07a39a8a4660cc7c.p.1v5bejj26fx9h.woff2",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Circle.p.33ptqjycga8_k.woff2",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Grid.p.2u9udzfirdsy9.woff2",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Line.p.2mkbez_3692ug.woff2",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Square.p.3i-voztpvqxl2.woff2",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Triangle.p.2yt1keahkoo6c.woff2",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/Geist_Variable-s.p.2wz-lhd5-5z0-.woff2",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/vercel-light.3_gxxexgi1nmy.svg",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/vercel-dark.1f3cgy23m5_jy.svg",
+          "/vc-ap-vercel-marketing/_next/static/immutable/media/logo-claude-color-light.44opgk1h22zu1.svg"
+        ]
+      }
+    },
+    "link[rel='manifest']": {},
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/vc-ap-vercel-marketing/_next/static/immutable/chunks/0g59ubfa6hrx_.css",
+          "/vc-ap-vercel-marketing/_next/static/immutable/chunks/29vn9uggkwta8.css",
+          "/vc-ap-vercel-marketing/_next/static/immutable/chunks/3u82rwmj_1n8p.css"
+        ]
+      }
+    },
+    "meta[property*='og:']": {},
+    "script": {
+      "text": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "script[data-sdkn='@vercel/speed-insights/next']": {
+      "attributes": {
+        "data-sdkv": [
+          "2.1.0"
+        ]
+      }
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style": {
+      "text": [
+        "@layer {\n  [data-react-aria-pressable] {\n    touch-action: pan-x pan-y pinch-zoom;\n  }\n}",
+        "\nhtml[data-user-display=\"logged-in\"]  [data-user-display=\"logged-out\"],\nhtml[data-user-display=\"logged-out\"] [data-user-display=\"logged-in\"] {\n  display: none !important;\n}\n"
+      ]
+    },
+    "style, script": {
+      "text": [
+        "@layer {\n  [data-react-aria-pressable] {\n    touch-action: pan-x pan-y pinch-zoom;\n  }\n}",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "title": {
+      "text": [
+        "Agentic Infrastructure - Vercel"
+      ]
+    }
+  }
+}

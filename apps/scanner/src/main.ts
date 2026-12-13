@@ -1,5 +1,6 @@
 // Scanner entry point. Env: DATABASE_URL (required), SCAN_CONCURRENCY (default 3, PLAN §9).
 import postgres from 'postgres';
+import { type AsnDb, loadAsnFile, refreshAsnFile } from './collectors/asn.ts';
 import { defaultCollectors } from './collectors/index.ts';
 import { closeBrowser } from './page/collector.ts';
 import { reap } from './queue.ts';
@@ -16,7 +17,19 @@ if (!Number.isInteger(concurrency) || concurrency < 1) {
   process.exit(1);
 }
 
-const collectors = defaultCollectors();
+// IP ownership data: loaded in the background at start, refreshed weekly (section B is unavailable until then).
+const asnPath = process.env.ASN_DATA_PATH ?? '/tmp/glimstack/ip2asn-combined.tsv.gz';
+let asnDb: AsnDb | null = null;
+const loadAsn = () =>
+  refreshAsnFile(asnPath)
+    .then(() => loadAsnFile(asnPath))
+    .then((db) => {
+      asnDb = db;
+    })
+    .catch((error) => console.error('ASN data load failed', error));
+void loadAsn();
+const asnTimer = setInterval(loadAsn, 7 * 86_400_000);
+const collectors = defaultCollectors(() => asnDb);
 
 const sql = postgres(url, { max: concurrency + 1, onnotice: () => {} });
 const worker = startWorker(sql, { concurrency, collectors });
@@ -30,6 +43,7 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, async () => {
     console.log(`${signal}: finishing running scans`);
     clearInterval(reaper);
+    clearInterval(asnTimer);
     await worker.stop();
     await closeBrowser();
     await sql.end();

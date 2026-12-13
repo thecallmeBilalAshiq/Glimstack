@@ -6,7 +6,11 @@ export type RecordType = 'A' | 'AAAA' | 'CNAME' | 'MX' | 'NS' | 'TXT' | 'CAA';
 /** One DNS question. Injectable, so tests replay recorded answers and never touch real DNS. */
 export type DnsQuery = (name: string, type: RecordType) => Promise<unknown[]>;
 
-export function systemQuery(timeoutMs = 3_000): DnsQuery {
+/**
+ * c-ares doubles the timeout per try, so 2 s × 2 tries ends by ~6 s: one slow record type (large TXT
+ * answers through some home routers) then comes back empty instead of timing out the whole section.
+ */
+export function systemQuery(timeoutMs = 2_000): DnsQuery {
   const resolver = new Resolver({ timeout: timeoutMs, tries: 2 });
   return (name, type) => resolver.resolve(name, type) as Promise<unknown[]>;
 }

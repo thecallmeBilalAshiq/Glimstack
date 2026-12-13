@@ -1,0 +1,161 @@
+{
+  "url": "https://righteous-launch-ready-now.base44.app/",
+  "headers": {
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "cache-control": "private, no-store",
+    "cf-cache-status": "DYNAMIC",
+    "cf-ray": "a6950f274e96abcf-LHE",
+    "content-encoding": "br",
+    "content-length": "3422",
+    "content-security-policy": "frame-ancestors https://base44.com https://app.base44.com https://superagent.base44.com",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Sun, 13 Dec 2026 12:44:16 GMT",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "rndr-id": "804e3aab-ab90-4900",
+    "server": "cloudflare",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "via": "1.1 Caddy",
+    "x-content-type-options": "nosniff",
+    "x-render-origin-server": "uvicorn",
+    "x-request-id": "de5167c1-ab11-4887-828f-5968ff741c00"
+  },
+  "cookies": {},
+  "xhr": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "righteous-launch-ready-now.base44.app"
+  ],
+  "html": "<html lang=\"en\"><head>\n  <script>\n   (function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();\n  </script>\n  <meta charset=\"utf-8\">\n  <link href=\"/favicon.svg?v=19\" rel=\"icon\" type=\"image/svg+xml\">\n  <meta content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\" name=\"viewport\">\n  <link href=\"/manifest.json\" rel=\"manifest\">\n  <title>\n   Coming Soon\n  </title>\n  <script crossorigin=\"\" src=\"/assets/index-C7bMNGE6.js\" type=\"module\">\n  </script>\n  <link crossorigin=\"\" href=\"/assets/index-D0j0dUKY.css\" rel=\"stylesheet\">\n  <script type=\"module\">\n   if (window.self === window.top) {\n  let lastPath = \"\";\n  function getPageNameFromPath(path) {\n    const segments = path.split(\"/\").filter(Boolean);\n    return segments[0] || null;\n  }\n  function trackPageView() {\n    const path = window.location.pathname;\n    if (path === lastPath) return;\n    lastPath = path;\n    const pageName = getPageNameFromPath(path) || \"home\";\n    const appId = \"6a8d437da004dbe708e676a7\";\n    if (!appId) return;\n    fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, {\n      method: \"POST\",\n    }).catch(() => {});\n  }\n  const originalPushState = history.pushState.bind(history);\n  history.pushState = function (...args) {\n    originalPushState(...args);\n    trackPageView();\n  };\n  const originalReplaceState = history.replaceState.bind(history);\n  history.replaceState = function (...args) {\n    originalReplaceState(...args);\n    trackPageView();\n  };\n  window.addEventListener(\"popstate\", trackPageView);\n  trackPageView();\n}\n  </script>\n  <script>\n   (function () {\n  var CLOSED_KEY = 'b44_demo_banner_closed';\n  var token = null;\n  try {\n    // The first load still carries the token in the URL: the SDK stores it after this runs.\n    token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');\n  } catch (e) {}\n  var claims = null;\n  try {\n    var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');\n    claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));\n  } catch (e) {}\n  if (!claims || claims.synthetic_origin !== 'demo' || !(claims.exp * 1000 > Date.now())) return;\n  try { if (sessionStorage.getItem(CLOSED_KEY)) return; } catch (e) {}\n\n  var show = function () {\n    var bar = document.createElement('div');\n    bar.setAttribute('role', 'status');\n    bar.setAttribute('data-testid', 'b44-demo-banner');\n    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;z-index:2147483647;'\n      + 'display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#18181b;color:#fafafa;'\n      + 'font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';\n    var text = document.createElement('span');\n    text.style.flex = '1';\n    text.textContent = \"This is a demo. File uploads, generating text or images, and payments work once you use the template.\";\n    var cta = document.createElement('a');\n    cta.href = \"https://app.base44.com/remix-app/6a8d437da004dbe708e676a7\";\n    cta.target = '_top';\n    cta.setAttribute('data-testid', 'b44-demo-banner-use-template');\n    cta.textContent = \"Use template\";\n    cta.style.cssText = 'flex:none;padding:6px 12px;border-radius:8px;background:#fafafa;color:#18181b;font-weight:600;text-decoration:none;white-space:nowrap';\n    var close = document.createElement('button');\n    close.type = 'button';\n    close.setAttribute('aria-label', 'Close');\n    close.textContent = '\\u00d7';\n    close.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 4px';\n    var dismiss = function () {\n      bar.remove();\n      observer.disconnect();\n      window.removeEventListener('resize', place);\n      try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (e) {}\n    };\n    close.onclick = dismiss;\n    bar.appendChild(text);\n    bar.appendChild(cta);\n    bar.appendChild(close);\n    document.body.appendChild(bar);\n    // The \"Edit with Base44\" badge sits in the same corner on narrow screens: stand above it while it shows.\n    var place = function () {\n      var badge = document.getElementById('base44-edit-badge');\n      var b = badge && badge.getBoundingClientRect();\n      var r = bar.getBoundingClientRect();\n      var overlaps = b && b.height && b.left < r.right && b.right > r.left;\n      bar.style.bottom = (overlaps ? Math.max(16, window.innerHeight - b.top + 8) : 16) + 'px';\n    };\n    place();\n    var observer = new MutationObserver(place);\n    observer.observe(document.body, { childList: true });\n    window.addEventListener('resize', place);\n    // On a phone it covers the app's own bottom controls (a nav bar, an add button): show it once, then step aside.\n    if (window.innerWidth <= 640) setTimeout(dismiss, 10000);\n  };\n  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);\n})();\n  </script>\n  <meta content=\"on\" name=\"base44-analytics\">\n  <script id=\"b44-consent-listener\">\n   (function () {\n  if (window.__b44Consent) return;\n  var state = {};\n  var listeners = [];\n  function notify(listener) {\n    try {\n      (state[listener.category] === \"granted\" ? listener.grant : listener.revoke)();\n    } catch (e) {}\n  }\n  function read(entry) {\n    if (!entry || entry[0] !== \"consent\" || entry[1] !== \"update\" || !entry[2]) return;\n    for (var category in entry[2]) {\n      state[category] = entry[2][category];\n      for (var i = 0; i < listeners.length; i++) {\n        if (listeners[i].category === category) notify(listeners[i]);\n      }\n    }\n  }\n  var dataLayer = (window.dataLayer = window.dataLayer || []);\n  // The banner may have restored the visitor's saved choice before this script ran.\n  for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);\n  var push = dataLayer.push;\n  dataLayer.push = function () {\n    var result = push.apply(dataLayer, arguments);\n    for (var j = 0; j < arguments.length; j++) read(arguments[j]);\n    return result;\n  };\n  window.__b44Consent = {\n    on: function (category, grant, revoke) {\n      var listener = { category: category, grant: grant, revoke: revoke };\n      listeners.push(listener);\n      if (category in state) notify(listener);\n    },\n  };\n})();\n  </script>\n  <meta content=\"on\" data-source=\"default\" name=\"base44-visitor-tracking\">\n  <script id=\"b44-visitor-tracking\">\n   (function () {\n  try {\n    if (window.top !== window) return;\n    var CONSENT_CATEGORY = \"analytics_storage\";\n    var attributes = \"; Path=/; Secure; SameSite=Lax\";\n    var keep = \"; Max-Age=2592000\" + attributes;\n    // Read now: the app's router may drop ?ref= before the visitor consents.\n    var referrerId = new URLSearchParams(window.location.search).get(\"ref\");\n    var referrerOrigin = document.referrer && new URL(document.referrer).origin;\n    function write() {\n      if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {\n        document.cookie = \"base44_referrer_id=\" + referrerId + keep;\n      }\n      // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.\n      var hasOrigin = /(?:^|;\\s*)base44_referrer_origin=/.test(document.cookie);\n      if (!hasOrigin && /^https?:\\/\\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {\n        document.cookie = \"base44_referrer_origin=\" + referrerOrigin + keep;\n      }\n    }\n    function clear() {\n      document.cookie = \"base44_referrer_id=; Max-Age=0\" + attributes;\n      document.cookie = \"base44_referrer_origin=; Max-Age=0\" + attributes;\n    }\n    var meta = document.querySelector('meta[name=\"base44-visitor-tracking\"]');\n    var signal = navigator.globalPrivacyControl;\n    // Global Privacy Control opts the visitor out of tracking Base44 turned on by default.\n    var optOut = meta && meta.getAttribute(\"data-source\") === \"default\" && signal;\n    if (meta && meta.getAttribute(\"data-privacy-signals\") === \"honor\") {\n      optOut = signal || navigator.doNotTrack === \"1\";\n    }\n    if (optOut) {\n      clear();\n    } else if (meta && meta.content === \"consent\") {\n      window.__b44Consent.on(CONSENT_CATEGORY, write, clear);\n    } else {\n      write();\n    }\n  } catch (e) {}\n})();\n  </script>\n  <meta content=\"yes\" name=\"mobile-web-app-capable\">\n  <meta content=\"black\" name=\"apple-mobile-web-app-status-bar-style\">\n  <meta content=\"Coming Soon\" name=\"apple-mobile-web-app-title\">\n </head>\n <body>\n  <div id=\"root\"><div style=\"background: rgb(255, 255, 255); height: 100vh; overflow: hidden; position: relative;\"><nav style=\"position: fixed; top: 0px; left: 0px; right: 0px; z-index: 200; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0px 20px; background: none;\"><a href=\"/\" style=\"display: flex; align-items: center; height: 100%; padding-top: 8px; text-decoration: none;\"><div style=\"display: flex; align-items: center; gap: 9px; user-select: none;\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display: block; flex-shrink: 0;\"><rect x=\"7\" y=\"0\" width=\"10\" height=\"2\" fill=\"#0A0A0A\"></rect><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"2\" fill=\"#0A0A0A\"></rect><rect x=\"2\" y=\"7\" width=\"20\" height=\"2\" fill=\"#0A0A0A\"></rect><rect x=\"1\" y=\"10.5\" width=\"22\" height=\"2\" fill=\"#0A0A0A\"></rect><rect x=\"2\" y=\"14\" width=\"20\" height=\"2\" fill=\"#0A0A0A\"></rect><rect x=\"4\" y=\"17.5\" width=\"16\" height=\"2\" fill=\"#0A0A0A\"></rect><rect x=\"7\" y=\"21\" width=\"10\" height=\"2\" fill=\"#0A0A0A\"></rect></svg><span style=\"font-family: &quot;DM Sans&quot;, sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.22em; color: rgb(10, 10, 10); line-height: 1;\">VANTUS</span></div></a></nav><div style=\"position: fixed; top: 0px; left: 0px; width: 98.2812%; height: 100vh; overflow: hidden; z-index: 1; will-change: width;\"><canvas width=\"1280\" height=\"720\" style=\"position: absolute; top: 0px; left: 0px; width: 1280px; height: 720px; display: block;\"></canvas></div><div id=\"newsletter\" style=\"position: fixed; top: 0px; right: -19.2812%; width: 21%; height: 100vh; z-index: 201; overflow: hidden; will-change: right; pointer-events: auto;\"><div style=\"position: absolute; left: 0px; top: 0px; width: 22px; height: 100%; cursor: pointer; z-index: 10; display: flex; flex-direction: column; align-items: center; background: none; pointer-events: auto;\"><div style=\"width: 100%; flex: 0 0 56px; background: rgb(254, 70, 0);\"></div><div style=\"width: 100%; flex: 0 0 424px; background: rgb(254, 70, 0); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8px; gap: 7px;\"><span style=\"font-family: &quot;DM Sans&quot;, sans-serif; font-size: 0.9rem; font-weight: 400; letter-spacing: 0.04em; color: rgb(10, 10, 10); writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); user-select: none;\">Subscribe</span><div style=\"width: 11px; height: 11px; border-radius: 50%; background: rgb(10, 10, 10); flex-shrink: 0;\"></div></div><div style=\"width: 100%; flex: 1 1 0%; background: rgb(255, 65, 231);\"></div><div style=\"width: 100%; flex: 0 0 56px; background: rgb(10, 10, 10);\"></div></div><div style=\"height: 100vh; display: flex; flex-direction: column; font-family: &quot;DM Sans&quot;, sans-serif; position: relative;\"><div style=\"flex: 0 0 56px; background: rgb(254, 70, 0); position: relative;\"><div style=\"position: absolute; top: 16px; right: 16px; cursor: pointer; opacity: 0; pointer-events: none;\"><svg width=\"46\" height=\"46\" viewBox=\"0 0 26 26\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"5\" y1=\"5\" x2=\"21\" y2=\"21\" stroke=\"#0A0A0A\" stroke-width=\"1.2\" stroke-linecap=\"butt\"></line><line x1=\"21\" y1=\"5\" x2=\"5\" y2=\"21\" stroke=\"#0A0A0A\" stroke-width=\"1.2\" stroke-linecap=\"butt\"></line></svg></div></div><div style=\"flex: 0 0 424px; background: rgb(254, 70, 0); padding: 28px 24px 24px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: visible;\"><div style=\"transform: translateY(10px); opacity: 0; transition: none;\"><h1 style=\"font-family: &quot;DM Sans&quot;, sans-serif; font-weight: 700; font-size: clamp(2.4rem, 3.4vw, 5rem); line-height: 0.95; letter-spacing: -0.03em; color: rgb(10, 10, 10); margin-bottom: 16px;\">Keep<br>your eyes<br>open.</h1><p style=\"font-size: 1rem; font-weight: 500; color: rgb(10, 10, 10); line-height: 1.3; opacity: 0.75;\">Subscribe and be the first to hear about our launch.</p></div></div><div style=\"flex: 1 1 0%; background: rgb(255, 65, 231); padding: 28px 24px 0px; display: flex; flex-direction: column;\"><div style=\"flex: 1 1 0%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 28px;\"><form style=\"display: flex; flex-direction: column; gap: 12px;\"><div style=\"display: flex; flex-direction: column; gap: 6px;\"><div style=\"display: flex; border-bottom: 2px solid rgba(0, 0, 0, 0.35); transition: border-color 0.3s;\"><input type=\"email\" placeholder=\"Email *\" value=\"\" style=\"flex: 1 1 0%; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; color: rgb(10, 10, 10); font-family: &quot;DM Sans&quot;, sans-serif; font-size: 16px; padding: 10px 0px; letter-spacing: 0.02em;\"><button type=\"submit\" style=\"background: none; color: rgba(0, 0, 0, 0.6); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 10px 0px 10px 16px; font-family: &quot;DM Sans&quot;, sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: color 0.2s; white-space: nowrap;\">Notify me →</button></div></div><label style=\"display: flex; align-items: flex-start; gap: 10px; cursor: pointer;\"><input type=\"checkbox\" required=\"\" style=\"margin-top: 2px; width: 13px; height: 13px; flex-shrink: 0; accent-color: rgb(10, 10, 10); cursor: pointer;\"><span style=\"font-size: 0.95rem; font-weight: 500; color: rgba(0, 0, 0, 0.7); line-height: 1.5;\">Yes, subscribe me to your newsletter.</span></label></form></div><div style=\"background: rgb(10, 10, 10); margin: 0px -28px; padding: 0px 28px; height: 56px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px;\"><div style=\"display: flex; gap: 16px;\"><a href=\"/privacy\" style=\"font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.6); text-decoration: none;\">Privacy</a><a href=\"/accessibility\" style=\"font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.6); text-decoration: none;\">Accessibility</a></div><span style=\"font-size: 0.7rem; font-weight: 500; color: rgba(255, 255, 255, 0.6); letter-spacing: 0.02em; white-space: nowrap;\">© 2035 Vantus · Built by Base44</span></div></div><style>input::placeholder { color: rgba(0,0,0,0.4) !important; }</style></div></div></div><div role=\"region\" aria-label=\"Notifications (F8)\" tabindex=\"-1\" style=\"pointer-events: none;\"><ol tabindex=\"-1\" class=\"fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]\"></ol></div></div>\n \n\n</body></html>",
+  "text": "VANTUS\nSubscribe\nKeep\nyour eyes\nopen.\n\nSubscribe and be the first to hear about our launch.\n\nNotify me →\nYes, subscribe me to your newsletter.\nPrivacy\nAccessibility\n© 2035 Vantus · Built by Base44",
+  "css": "input::placeholder { color: rgba(0,0,0,0.4) !important; }",
+  "scripts": [
+    "\n   (function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();\n  ",
+    "\n   if (window.self === window.top) {\n  let lastPath = \"\";\n  function getPageNameFromPath(path) {\n    const segments = path.split(\"/\").filter(Boolean);\n    return segments[0] || null;\n  }\n  function trackPageView() {\n    const path = window.location.pathname;\n    if (path === lastPath) return;\n    lastPath = path;\n    const pageName = getPageNameFromPath(path) || \"home\";\n    const appId = \"6a8d437da004dbe708e676a7\";\n    if (!appId) return;\n    fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, {\n      method: \"POST\",\n    }).catch(() => {});\n  }\n  const originalPushState = history.pushState.bind(history);\n  history.pushState = function (...args) {\n    originalPushState(...args);\n    trackPageView();\n  };\n  const originalReplaceState = history.replaceState.bind(history);\n  history.replaceState = function (...args) {\n    originalReplaceState(...args);\n    trackPageView();\n  };\n  window.addEventListener(\"popstate\", trackPageView);\n  trackPageView();\n}\n  ",
+    "\n   (function () {\n  var CLOSED_KEY = 'b44_demo_banner_closed';\n  var token = null;\n  try {\n    // The first load still carries the token in the URL: the SDK stores it after this runs.\n    token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');\n  } catch (e) {}\n  var claims = null;\n  try {\n    var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');\n    claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));\n  } catch (e) {}\n  if (!claims || claims.synthetic_origin !== 'demo' || !(claims.exp * 1000 > Date.now())) return;\n  try { if (sessionStorage.getItem(CLOSED_KEY)) return; } catch (e) {}\n\n  var show = function () {\n    var bar = document.createElement('div');\n    bar.setAttribute('role', 'status');\n    bar.setAttribute('data-testid', 'b44-demo-banner');\n    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;z-index:2147483647;'\n      + 'display:flex;ali",
+    "\n   (function () {\n  if (window.__b44Consent) return;\n  var state = {};\n  var listeners = [];\n  function notify(listener) {\n    try {\n      (state[listener.category] === \"granted\" ? listener.grant : listener.revoke)();\n    } catch (e) {}\n  }\n  function read(entry) {\n    if (!entry || entry[0] !== \"consent\" || entry[1] !== \"update\" || !entry[2]) return;\n    for (var category in entry[2]) {\n      state[category] = entry[2][category];\n      for (var i = 0; i < listeners.length; i++) {\n        if (listeners[i].category === category) notify(listeners[i]);\n      }\n    }\n  }\n  var dataLayer = (window.dataLayer = window.dataLayer || []);\n  // The banner may have restored the visitor's saved choice before this script ran.\n  for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);\n  var push = dataLayer.push;\n  dataLayer.push = function () {\n    var result = push.apply(dataLayer, arguments);\n    for (var j = 0; j < arguments.length; j++) read(arguments[j]);\n    return result;\n  };\n  window",
+    "\n   (function () {\n  try {\n    if (window.top !== window) return;\n    var CONSENT_CATEGORY = \"analytics_storage\";\n    var attributes = \"; Path=/; Secure; SameSite=Lax\";\n    var keep = \"; Max-Age=2592000\" + attributes;\n    // Read now: the app's router may drop ?ref= before the visitor consents.\n    var referrerId = new URLSearchParams(window.location.search).get(\"ref\");\n    var referrerOrigin = document.referrer && new URL(document.referrer).origin;\n    function write() {\n      if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {\n        document.cookie = \"base44_referrer_id=\" + referrerId + keep;\n      }\n      // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.\n      var hasOrigin = /(?:^|;\\s*)base44_referrer_origin=/.test(document.cookie);\n      if (!hasOrigin && /^https?:\\/\\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {\n        document.cookie = \"base44_referrer_origin=\" + referrerOrigin + keep;\n      }\n    }\n  "
+  ],
+  "scriptSrc": [
+    "https://righteous-launch-ready-now.base44.app/assets/index-C7bMNGE6.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    ],
+    "base44-analytics": [
+      "on"
+    ],
+    "base44-visitor-tracking": [
+      "on"
+    ],
+    "mobile-web-app-capable": [
+      "yes"
+    ],
+    "apple-mobile-web-app-status-bar-style": [
+      "black"
+    ],
+    "apple-mobile-web-app-title": [
+      "Coming Soon"
+    ]
+  },
+  "js": {
+    "__reactRouterVersion": "6"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "Notify me →"
+      ],
+      "attributes": {}
+    },
+    "div": {
+      "text": [
+        "VANTUSSubscribeKeepyour eyesopen.Subscribe and be the first to hear about our launch.Notify me →Yes, subscribe me to your newsletter.PrivacyAccessibility© 2035 Vantus · Built by Base44input::placeholder { color: rgba(0,0,0,0.4) !important; }",
+        "VANTUSSubscribeKeepyour eyesopen.Subscribe and be the first to hear about our launch.Notify me →Yes, subscribe me to your newsletter.PrivacyAccessibility© 2035 Vantus · Built by Base44input::placeholder { color: rgba(0,0,0,0.4) !important; }",
+        "VANTUS",
+        "",
+        "SubscribeKeepyour eyesopen.Subscribe and be the first to hear about our launch.Notify me →Yes, subscribe me to your newsletter.PrivacyAccessibility© 2035 Vantus · Built by Base44input::placeholder { color: rgba(0,0,0,0.4) !important; }",
+        "Subscribe",
+        "",
+        "Subscribe",
+        "",
+        ""
+      ],
+      "attributes": {
+        "id": [
+          "root",
+          "newsletter"
+        ]
+      }
+    },
+    "head > title": {
+      "text": [
+        "\n   Coming Soon\n  "
+      ]
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "/favicon.svg?v=19",
+          "/manifest.json",
+          "/assets/index-D0j0dUKY.css"
+        ]
+      }
+    },
+    "link[rel='manifest']": {},
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/assets/index-D0j0dUKY.css"
+        ]
+      }
+    },
+    "script": {
+      "text": [
+        "\n   (function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();\n  ",
+        "\n  ",
+        "\n   if (window.self === window.top) {\n  let lastPath = \"\";\n  function getPageNameFromPath(path) {\n    const segments = path.split(\"/\").filter(Boolean);\n    return segments[0] || null;\n  }\n  function trackPageView() {\n    const path = window.location.pathname;\n    if (path === lastPath) return;\n    lastPath = path;\n    const pageName = getPageNameFromPath(path) || \"home\";\n    const appId = \"6a8d437da004dbe708e676a7\";\n    if (!appId) return;\n    fetch(`/api/app-logs/${appId}/log-user-in-app/${page",
+        "\n   (function () {\n  var CLOSED_KEY = 'b44_demo_banner_closed';\n  var token = null;\n  try {\n    // The first load still carries the token in the URL: the SDK stores it after this runs.\n    token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');\n  } catch (e) {}\n  var claims = null;\n  try {\n    var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');\n    claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));\n  } ",
+        "\n   (function () {\n  if (window.__b44Consent) return;\n  var state = {};\n  var listeners = [];\n  function notify(listener) {\n    try {\n      (state[listener.category] === \"granted\" ? listener.grant : listener.revoke)();\n    } catch (e) {}\n  }\n  function read(entry) {\n    if (!entry || entry[0] !== \"consent\" || entry[1] !== \"update\" || !entry[2]) return;\n    for (var category in entry[2]) {\n      state[category] = entry[2][category];\n      for (var i = 0; i < listeners.length; i++) {\n        if (l",
+        "\n   (function () {\n  try {\n    if (window.top !== window) return;\n    var CONSENT_CATEGORY = \"analytics_storage\";\n    var attributes = \"; Path=/; Secure; SameSite=Lax\";\n    var keep = \"; Max-Age=2592000\" + attributes;\n    // Read now: the app's router may drop ?ref= before the visitor consents.\n    var referrerId = new URLSearchParams(window.location.search).get(\"ref\");\n    var referrerOrigin = document.referrer && new URL(document.referrer).origin;\n    function write() {\n      if (referrerId &&"
+      ]
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style": {
+      "text": [
+        "input::placeholder { color: rgba(0,0,0,0.4) !important; }"
+      ]
+    },
+    "style, script": {
+      "text": [
+        "\n   (function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();\n  ",
+        "\n  ",
+        "\n   if (window.self === window.top) {\n  let lastPath = \"\";\n  function getPageNameFromPath(path) {\n    const segments = path.split(\"/\").filter(Boolean);\n    return segments[0] || null;\n  }\n  function trackPageView() {\n    const path = window.location.pathname;\n    if (path === lastPath) return;\n    lastPath = path;\n    const pageName = getPageNameFromPath(path) || \"home\";\n    const appId = \"6a8d437da004dbe708e676a7\";\n    if (!appId) return;\n    fetch(`/api/app-logs/${appId}/log-user-in-app/${page",
+        "\n   (function () {\n  var CLOSED_KEY = 'b44_demo_banner_closed';\n  var token = null;\n  try {\n    // The first load still carries the token in the URL: the SDK stores it after this runs.\n    token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');\n  } catch (e) {}\n  var claims = null;\n  try {\n    var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');\n    claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));\n  } ",
+        "\n   (function () {\n  if (window.__b44Consent) return;\n  var state = {};\n  var listeners = [];\n  function notify(listener) {\n    try {\n      (state[listener.category] === \"granted\" ? listener.grant : listener.revoke)();\n    } catch (e) {}\n  }\n  function read(entry) {\n    if (!entry || entry[0] !== \"consent\" || entry[1] !== \"update\" || !entry[2]) return;\n    for (var category in entry[2]) {\n      state[category] = entry[2][category];\n      for (var i = 0; i < listeners.length; i++) {\n        if (l",
+        "\n   (function () {\n  try {\n    if (window.top !== window) return;\n    var CONSENT_CATEGORY = \"analytics_storage\";\n    var attributes = \"; Path=/; Secure; SameSite=Lax\";\n    var keep = \"; Max-Age=2592000\" + attributes;\n    // Read now: the app's router may drop ?ref= before the visitor consents.\n    var referrerId = new URLSearchParams(window.location.search).get(\"ref\");\n    var referrerOrigin = document.referrer && new URL(document.referrer).origin;\n    function write() {\n      if (referrerId &&",
+        "input::placeholder { color: rgba(0,0,0,0.4) !important; }"
+      ]
+    },
+    "title": {
+      "text": [
+        "\n   Coming Soon\n  "
+      ]
+    }
+  }
+}

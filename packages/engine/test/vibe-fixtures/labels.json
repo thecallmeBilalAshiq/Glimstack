@@ -1,0 +1,362 @@
+[
+  {
+    "name": "lovable-therapist",
+    "url": "https://therapist-website-d842da90.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "lovable-food-truck",
+    "url": "https://food-truck-website-58939cf5.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "lovable-real-estate",
+    "url": "https://real-estate-website-712a771f.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "lovable-florist",
+    "url": "https://florist-storefront-4407484d.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "lovable-car-dealership",
+    "url": "https://car-dealership-website-460b5bdb.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "lovable-waitlist",
+    "url": "https://launch-waitlist-3d-51aed23f.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "v0-img-playground",
+    "url": "https://v0-imgplaygroundtemplate.vercel.app/",
+    "label": "ai",
+    "source": "v0.app/templates (v0 community templates)"
+  },
+  {
+    "name": "v0-astryx",
+    "url": "https://astryx-9301.vercel.app/",
+    "label": "ai",
+    "source": "v0.app/templates (v0 community templates)"
+  },
+  {
+    "name": "v0-neon-db-init",
+    "url": "https://v0-neon-db-init.vercel.app/",
+    "label": "ai",
+    "source": "v0.app/templates (v0 community templates)"
+  },
+  {
+    "name": "v0-sign-in-with-vercel",
+    "url": "https://v0-sign-in-with-vercel-template.vercel.app/",
+    "label": "ai",
+    "source": "v0.app/templates (v0 community templates)"
+  },
+  {
+    "name": "base44-product-landing",
+    "url": "https://product-landing-page.base44.app/",
+    "label": "ai",
+    "source": "base44.com/templates (Base44 template gallery)"
+  },
+  {
+    "name": "base44-fitness-studio",
+    "url": "https://fitness-studio.base44.app/",
+    "label": "ai",
+    "source": "base44.com/templates (Base44 template gallery)"
+  },
+  {
+    "name": "base44-nola-soda",
+    "url": "https://nola-soda-soul.base44.app/",
+    "label": "ai",
+    "source": "base44.com/templates (Base44 template gallery)"
+  },
+  {
+    "name": "base44-designer-portfolio",
+    "url": "https://designer-portfolio.base44.app/",
+    "label": "ai",
+    "source": "base44.com/templates (Base44 template gallery)"
+  },
+  {
+    "name": "bolt-glittery-blini",
+    "url": "https://glittery-blini-4413ef.netlify.app/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-bright-fairy",
+    "url": "https://bright-fairy-d9ba10.netlify.app/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-sell-me-this-pen",
+    "url": "https://sell-me-this-pen.netlify.app/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-zingy-cannoli",
+    "url": "https://zingy-cannoli-9cacce.netlify.app/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-prilo",
+    "url": "https://prilo.ai/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-dachly",
+    "url": "https://www.dachly.com/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-openmark",
+    "url": "https://www.openmark.co/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-coupleshub",
+    "url": "https://coupleshub.io/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-tetdle",
+    "url": "https://tetdle.com/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-toolsapp",
+    "url": "https://toolsapp.work/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-fluxr",
+    "url": "https://www.fluxr.ai/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "bolt-promptbuilder",
+    "url": "https://promptbuilder.cloud/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "lovable-pediatrician",
+    "url": "https://pediatrician-website-8715b8ba.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "lovable-medical-landing",
+    "url": "https://medical-landing-page-48d80f5f.lovable.app/",
+    "label": "ai",
+    "source": "lovable.dev/templates (Lovable template gallery)"
+  },
+  {
+    "name": "base44-launch-ready",
+    "url": "https://righteous-launch-ready-now.base44.app/",
+    "label": "ai",
+    "source": "base44.com/templates (Base44 template gallery)"
+  },
+  {
+    "name": "bolt-kidtime",
+    "url": "https://www.kidtime.club/",
+    "label": "ai",
+    "source": "madewithbolt.com (Bolt showcase)"
+  },
+  {
+    "name": "craigslist",
+    "url": "https://www.craigslist.org/about/sites",
+    "label": "hand",
+    "source": "hand-coded classifieds site, predates AI builders (1995)"
+  },
+  {
+    "name": "hacker-news",
+    "url": "https://news.ycombinator.com/",
+    "label": "hand",
+    "source": "hand-coded in Arc, predates AI builders (2007)"
+  },
+  {
+    "name": "python-org",
+    "url": "https://www.python.org/",
+    "label": "hand",
+    "source": "Django site, open source (python/pythondotorg)"
+  },
+  {
+    "name": "postgresql-org",
+    "url": "https://www.postgresql.org/",
+    "label": "hand",
+    "source": "Django site, open source (pgweb)"
+  },
+  {
+    "name": "sqlite-org",
+    "url": "https://www.sqlite.org/",
+    "label": "hand",
+    "source": "hand-written static pages generated by the SQLite team"
+  },
+  {
+    "name": "kernel-org",
+    "url": "https://www.kernel.org/",
+    "label": "hand",
+    "source": "Pelican static site, open source"
+  },
+  {
+    "name": "debian-org",
+    "url": "https://www.debian.org/",
+    "label": "hand",
+    "source": "WML-generated static site, open source (webwml)"
+  },
+  {
+    "name": "w3-org",
+    "url": "https://www.w3.org/",
+    "label": "hand",
+    "source": "W3C hand-maintained site"
+  },
+  {
+    "name": "apache-org",
+    "url": "https://www.apache.org/",
+    "label": "hand",
+    "source": "Pelican static site, open source (apache/www-site)"
+  },
+  {
+    "name": "php-net",
+    "url": "https://www.php.net/",
+    "label": "hand",
+    "source": "hand-coded PHP, open source (php/web-php)"
+  },
+  {
+    "name": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Main_Page",
+    "label": "hand",
+    "source": "MediaWiki, open source"
+  },
+  {
+    "name": "archive-org",
+    "url": "https://archive.org/about/",
+    "label": "hand",
+    "source": "Internet Archive in-house site"
+  },
+  {
+    "name": "bbc",
+    "url": "https://www.bbc.co.uk/",
+    "label": "hand",
+    "source": "BBC in-house engineering"
+  },
+  {
+    "name": "guardian",
+    "url": "https://www.theguardian.com/international",
+    "label": "hand",
+    "source": "Guardian in-house, open source (guardian/dotcom-rendering)"
+  },
+  {
+    "name": "npr",
+    "url": "https://www.npr.org/",
+    "label": "hand",
+    "source": "NPR in-house CMS"
+  },
+  {
+    "name": "gov-uk",
+    "url": "https://www.gov.uk/",
+    "label": "hand",
+    "source": "GDS in-house, open source (alphagov)"
+  },
+  {
+    "name": "mozilla",
+    "url": "https://www.mozilla.org/en-US/",
+    "label": "hand",
+    "source": "Django site, open source (mozilla/bedrock)"
+  },
+  {
+    "name": "github",
+    "url": "https://github.com/about",
+    "label": "hand",
+    "source": "GitHub in-house engineering"
+  },
+  {
+    "name": "basecamp",
+    "url": "https://basecamp.com/",
+    "label": "hand",
+    "source": "37signals in-house (Rails)"
+  },
+  {
+    "name": "wordpress-org",
+    "url": "https://wordpress.org/",
+    "label": "hand",
+    "source": "WordPress, open source (wordpress.org theme)"
+  },
+  {
+    "name": "rust-lang",
+    "url": "https://www.rust-lang.org/",
+    "label": "hand",
+    "source": "open source (rust-lang/www.rust-lang.org)"
+  },
+  {
+    "name": "nodejs",
+    "url": "https://nodejs.org/en",
+    "label": "hand",
+    "source": "open source (nodejs/nodejs.org)"
+  },
+  {
+    "name": "djangoproject",
+    "url": "https://www.djangoproject.com/",
+    "label": "hand",
+    "source": "Django site, open source (django/djangoproject.com)"
+  },
+  {
+    "name": "ruby-lang",
+    "url": "https://www.ruby-lang.org/en/",
+    "label": "hand",
+    "source": "Jekyll site, open source (ruby/www.ruby-lang.org)"
+  },
+  {
+    "name": "tailwindcss",
+    "url": "https://tailwindcss.com/",
+    "label": "hand",
+    "source": "Tailwind Labs in-house, Tailwind + React stack (hard negative)"
+  },
+  {
+    "name": "shadcn-ui",
+    "url": "https://ui.shadcn.com/",
+    "label": "hand",
+    "source": "open source (shadcn-ui/ui), shadcn + Radix + lucide stack (hard negative)"
+  },
+  {
+    "name": "supabase",
+    "url": "https://supabase.com/",
+    "label": "hand",
+    "source": "open source (supabase/supabase www), Supabase + Tailwind stack (hard negative)"
+  },
+  {
+    "name": "vite-dev",
+    "url": "https://vite.dev/",
+    "label": "hand",
+    "source": "open source (vitejs/vite docs), Vite stack (hard negative)"
+  },
+  {
+    "name": "linear",
+    "url": "https://linear.app/",
+    "label": "hand",
+    "source": "Linear in-house engineering"
+  },
+  {
+    "name": "vercel",
+    "url": "https://vercel.com/",
+    "label": "hand",
+    "source": "Vercel in-house engineering, Next.js + Tailwind (hard negative)"
+  }
+]

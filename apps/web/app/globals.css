@@ -130,3 +130,41 @@ pre {
   border: 1px solid var(--line);
   border-radius: 6px;
 }
+
+/* Report page (GS-22) */
+.fields div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.fields dt {
+  flex: 0 0 9rem;
+  font-weight: 600;
+}
+
+.fields dd {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fields ul,
+.techs {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,6 +1,7 @@
 // Sections A (technologies, finished by detect() in worker.ts) and O (screenshot). PLAN §9, D-009.
 import { getProbes, type Signals } from '@glimstack/engine';
 import { defaultDb } from '@glimstack/engine/fingerprints';
+import type { Sitemap } from '@glimstack/engine/sections';
 import { resolvePublic, safeFetch } from '@glimstack/url-safety';
 import { type Browser, chromium } from 'playwright';
 import type { Collected, Collector, Sections } from '../runner.ts';
@@ -24,6 +25,29 @@ export function isBotChallenge(
       title,
     )
   );
+}
+
+/** The sitemap named in robots.txt, else /sitemap.xml: whether it exists and how many URLs it lists. */
+export async function fetchSitemap(url: string, robots: string): Promise<Sitemap | null> {
+  const named = robots.match(/^\s*sitemap\s*:\s*(\S+)/im)?.[1];
+  const target = named && /^https?:\/\//i.test(named) ? named : new URL('/sitemap.xml', url).href;
+  try {
+    const r = await safeFetch(target, {
+      userAgent: USER_AGENT,
+      maxBytes: 5 * 1024 * 1024,
+      timeoutMs: 5_000,
+    });
+    const xml = new TextDecoder().decode(r.body);
+    const found = r.status === 200 && /<(urlset|sitemapindex)\b/i.test(xml);
+    return {
+      url: target,
+      found,
+      urls: found ? (xml.match(/<loc>/gi)?.length ?? 0) : 0,
+      index: /<sitemapindex\b/i.test(xml),
+    };
+  } catch {
+    return null; // too big, too slow or unreachable: reported as unknown, not as missing
+  }
 }
 
 let browser: Promise<Browser> | undefined;
@@ -83,7 +107,7 @@ export function pageCollector(storage: StorageConfig | null = storageFromEnv()):
           return (await ok) ? route.continue() : route.abort('blockedbyclient');
         });
         const page = await context.newPage();
-        const { signals, status, title } = await collectPage(page, url, probes);
+        const { signals, status, title, timings } = await collectPage(page, url, probes);
         if (isBotChallenge(status, signals.headers ?? {}, title)) {
           const reason = 'blocked by the site (bot challenge)';
           return {
@@ -101,7 +125,12 @@ export function pageCollector(storage: StorageConfig | null = storageFromEnv()):
           sections.O = { status: 'unavailable', reason: 'screenshot storage is not configured' };
         const out: Partial<Signals> = { ...signals };
         if (robots) out.robots = robots;
-        return { sections, signals: out }; // section A is filled by detect() once all signals are in
+        // Sections A and C, H–K are built by worker.ts once every collector's signals are in.
+        return {
+          sections,
+          signals: out,
+          facts: { timings, sitemap: await fetchSitemap(url, robots) },
+        };
       } finally {
         await context.close().catch(() => {});
       }

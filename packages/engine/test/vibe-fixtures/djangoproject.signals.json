@@ -1,0 +1,240 @@
+{
+  "url": "https://www.djangoproject.com/",
+  "headers": {
+    "accept-ranges": "bytes",
+    "access-control-allow-origin": "https://code.djangoproject.com",
+    "age": "135",
+    "cache-control": "max-age=300",
+    "content-encoding": "gzip",
+    "content-language": "en",
+    "content-length": "5984",
+    "content-type": "text/html; charset=utf-8",
+    "cross-origin-opener-policy": "same-origin",
+    "date": "Sun, 13 Dec 2026 12:44:44 GMT",
+    "expires": "Sun, 13 Dec 2026 12:47:29 GMT",
+    "permissions-policy": "interest-cohort=()",
+    "referrer-policy": "same-origin",
+    "server": "nginx",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "vary": "Accept-Language, Accept-Encoding",
+    "via": "1.1 varnish, 1.1 varnish",
+    "x-cache": "HIT, MISS",
+    "x-cache-hits": "15, 0",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "SAMEORIGIN",
+    "x-served-by": "cache-fra-eddf8230069-FRA, cache-mrs1530068-MRS",
+    "x-timer": "S1797165884.368526,VS0,VE18",
+    "x-xss-protection": "1; mode=block"
+  },
+  "cookies": {
+    "theme": ""
+  },
+  "xhr": [
+    "analytics.python.org",
+    "static.djangoproject.com",
+    "www.djangoproject.com"
+  ],
+  "html": "<html lang=\"en\" data-theme=\"auto\"><head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"ROBOTS\" content=\"ALL\">\n    <meta name=\"MSSmartTagsPreventParsing\" content=\"true\">\n    <meta name=\"Copyright\" content=\"Django Software Foundation\">\n    <meta name=\"keywords\" content=\"Python, Django, framework, open-source\">\n    <meta name=\"description\" content=\"\">\n    <meta name=\"fediverse:creator\" content=\"@redacted@fosstodon.org\">\n    \n    <!-- Favicons -->\n    <link rel=\"apple-touch-icon\" href=\"https://static.djangoproject.com/img/icon-touch.e4872c4da341.png\">\n    <link rel=\"icon\" sizes=\"192x192\" href=\"https://static.djangoproject.com/img/icon-touch.e4872c4da341.png\">\n    <link rel=\"shortcut icon\" href=\"https://static.djangoproject.com/img/favicon.6dbf28c0650e.ico\">\n    <meta name=\"msapplication-TileColor\" content=\"#113228\">\n    <meta name=\"msapplication-TileImage\" content=\"https://static.djangoproject.com/img/icon-tile.b01ac0ef9f67.png\">\n    <meta name=\"theme-color\" content=\"#0C4B33\">\n\n    \n      <meta property=\"og:title\" content=\"Django\">\n      <meta property=\"og:description\" content=\"The web framework for perfectionists with deadlines.\">\n      <meta property=\"og:image\" content=\"https://static.djangoproject.com/img/logos/django-logo-negative.1d528e2cb5fb.png\">\n      <meta property=\"og:image:alt\" content=\"Django logo\">\n      <meta property=\"og:image:width\" content=\"1200\">\n      <meta property=\"og:image:height\" content=\"546\">\n      <meta property=\"og:image:type\" content=\"image/png\">\n      <meta property=\"og:url\" content=\"https://www.djangoproject.com/\">\n      <meta property=\"og:site_name\" content=\"Django Project\">\n\n      <meta property=\"twitter:creator\" content=\"djangoproject\">\n      <meta property=\"twitter:site\" content=\"djangoproject\">\n      <meta property=\"twitter:card\" content=\"summary\">\n    \n\n    \n      <!-- Privacy-friendly analytics by Plausible -->\n      <script async=\"\" src=\"https://analytics.python.org/js/pa-vpHLG0R-txTE4LicNIQU7.js\"></script>\n      <script>\n        window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};\n        plausible.init()\n      </script>\n    \n\n    <title>The web framework for perfectionists with deadlines | Django</title>\n\n    <link rel=\"stylesheet\" href=\"https://static.djangoproject.com/css/output.3bc08a372066.css\">\n\n    <script src=\"https://static.djangoproject.com/js/mod/switch-dark-mode.139625c684db.js\"></script>\n    \n  <script type=\"text/javascript\" charset=\"utf-8\" async=\"\" data-requirecontext=\"_\" data-requiremodule=\"main.8677b21133eb\" src=\"https://static.djangoproject.com/js/main.8677b21133eb.js\"></script></head>\n\n  <body id=\"homepage\" class=\"homepage\">\n    \n\n    <a href=\"#main-content\" class=\"skip-link\">Skip to main content</a>\n    \n\n<header id=\"top\">\n  <div class=\"container container--flex--wrap--mobile\">\n    <a class=\"logo\" href=\"https://www.djangoproject.com/\">Django</a>\n    <p class=\"meta\">The web framework for perfectionists with deadlines.</p>\n    <button class=\"menu-button\">\n      <i class=\"icon icon-reorder\" aria-hidden=\"true\"></i>\n      <span class=\"visuallyhidden\">Menu</span>\n    </button>\n    <nav aria-labelledby=\"navigation-header\">\n      <span id=\"navigation-header\" class=\"visuallyhidden\">Main navigation</span>\n      <ul>\n        <li>\n          <a href=\"https://www.djangoproject.com/start/overview/\">Overview</a>\n        </li>\n        <li>\n          <a href=\"https://www.djangoproject.com/download/\">Download</a>\n        </li>\n        <li>\n          <a href=\"https://docs.djangoproject.com/\">Documentation</a>\n        </li>\n        <li>\n          <a href=\"https://www.djangoproject.com/weblog/\">News</a>\n        </li>\n        <li>\n          <a href=\"https://github.com/django/django\" target=\"_blank\" rel=\"noopener\">Code</a>\n        </li>\n        <li>\n          <a href=\"https://code.djangoproject.com/\">Issues</a>\n        </li>\n        <li>\n          <a href=\"https://www.djangoproject.com/community/\">Community</a>\n        </li>\n        <li>\n          <a href=\"https://www.djangoproject.com/foundation/\">Foundation</a>\n        </li>\n        <li>\n          <a href=\"https://www.djangoproject.com/fundraising/\">♥ Donate</a>\n        </li>\n        <li>\n          <a href=\"https://www.djangoproject.com/sponsor/\">Sponsor</a>\n        </li>\n      </ul>\n    </nav>\n    <div class=\"header-tools\">\n      \n<search class=\"search form-input\" aria-labelledby=\"docs-search-label\">\n  <form action=\"https://docs.djangoproject.com/en/6.1/search/\">\n    <label id=\"docs-search-label\" class=\"visuallyhidden\" for=\"id_q\">Search</label>\n    <input type=\"search\" name=\"q\" placeholder=\"Search (⌘ K)\" id=\"id_q\">\n    <input type=\"hidden\" name=\"category\" value=\"\">\n\n    <button type=\"submit\">\n      <i class=\"icon icon-search\" aria-hidden=\"true\"></i>\n      <span class=\"visuallyhidden\">Search</span>\n    </button>\n  </form>\n</search>\n\n      \n\n<button class=\"theme-toggle\">\n  <div class=\"visually-hidden theme-label-when-auto\">Toggle theme (current theme: auto)</div>\n  <div class=\"visually-hidden theme-label-when-light\">Toggle theme (current theme: light)</div>\n  <div class=\"visually-hidden theme-label-when-dark\">Toggle theme (current theme: dark)</div>\n\n  <div class=\"visually-hidden\">Toggle Light / Dark / Auto color theme</div>\n  <i aria-hidden=\"true\" class=\"theme-icon-when-auto icon icon-adjust\"></i>\n  <i aria-hidden=\"true\" class=\"theme-icon-when-dark icon icon-moon-o\"></i>\n  <i aria-hidden=\"true\" class=\"theme-icon-when-light icon icon-sun-o\"></i>\n</button>\n\n    </div>\n  </div>\n</header>\n\n    \n\n    <div id=\"billboard\">\n      \n\n\n    </div>\n\n    <section class=\"copy-banner\">\n      <div class=\"container \">\n        \n  <p>\n    <em>Django makes it easier to build better web apps more quickly and with less code.</em>\n  </p>\n  <p>\n    <a href=\"https://www.djangoproject.com/start/\" class=\"cta\">Get started with Django</a>\n  </p>\n\n      </div>\n    </section>\n\n    <div class=\"container column-container sidebar-right\">\n      <main id=\"main-content\">\n\n        \n          \n        \n\n        \n  <div class=\"section\">\n    <h1>Meet Django</h1>\n    <p>\n      Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers, it takes care of much of the hassle of web development, so you can focus on writing your app without needing to reinvent the wheel. It’s free and open source.\n    </p>\n    <dl class=\"list-features\">\n      <dt><i class=\"icon icon-bolt\"></i> Ridiculously fast.</dt>\n      <dd>\n        <p>Django was designed to help developers take applications from concept to completion as quickly as possible.</p>\n      </dd>\n\n      <dt><i class=\"icon icon-lock\"></i> Reassuringly secure.</dt>\n      <dd>\n        <p>Django takes security seriously and helps developers avoid many common security mistakes.</p>\n      </dd>\n\n      <dt><i class=\"icon icon-dashboard\"></i> Exceedingly scalable.</dt>\n      <dd>\n        <p>Some of the busiest sites on the web leverage Django’s ability to quickly and flexibly scale.</p>\n      </dd>\n    </dl>\n\n    <a href=\"https://www.djangoproject.com/start/overview/\" class=\"cta outline\">Learn more about Django</a>\n  </div>\n\n  <div class=\"section\">\n    <h2>Join the Community</h2>\n    <div class=\"community-cta-wrapper\">\n      <a href=\"https://forum.djangoproject.com/\" class=\"community-cta-a\">\n        <div class=\"community-cta\">\n          <div>\n            \n<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"150\" width=\"150\" viewBox=\"0 0 48 48\"><path d=\"M4 34V6.1q0-.7.65-1.4T6 4h25.95q.75 0 1.4.675Q34 5.35 34 6.1v17.8q0 .7-.65 1.4t-1.4.7H12Zm10.05 2q-.7 0-1.375-.7T12 33.9V29h25V12h5q.7 0 1.35.7.65.7.65 1.45v29.8L36.05 36ZM31 7H7v19.75L10.75 23H31ZM7 7v19.75Z\" fill=\"currentColor\"></path></svg>\n\n          </div>\n          <h3>Forum - Post a question</h3>\n        </div>\n      </a>\n      <a href=\"https://chat.djangoproject.com\" class=\"community-cta-a\">\n        <div class=\"community-cta\">\n          <div>\n            <svg width=\"150\" height=\"150\" viewBox=\"0 0 256 293\" xmlns=\"http://www.w3.org/2000/svg\" preserveAspectRatio=\"xMidYMid\"><path d=\"M226.011 0H29.99C13.459 0 0 13.458 0 30.135v197.778c0 16.677 13.458 30.135 29.989 30.135h165.888l-7.754-27.063 18.725 17.408 17.7 16.384L256 292.571V30.135C256 13.458 242.542 0 226.011 0zm-56.466 191.05s-5.266-6.291-9.655-11.85c19.164-5.413 26.478-17.408 26.478-17.408-5.998 3.95-11.703 6.73-16.823 8.63-7.314 3.073-14.336 5.12-21.211 6.291-14.044 2.633-26.917 1.902-37.888-.146-8.339-1.61-15.507-3.95-21.504-6.29-3.365-1.317-7.022-2.926-10.68-4.974-.438-.293-.877-.439-1.316-.732-.292-.146-.439-.292-.585-.438-2.633-1.463-4.096-2.487-4.096-2.487s7.022 11.703 25.6 17.261c-4.388 5.56-9.801 12.142-9.801 12.142-32.33-1.024-44.617-22.235-44.617-22.235 0-47.104 21.065-85.285 21.065-85.285 21.065-15.799 41.106-15.36 41.106-15.36l1.463 1.756C80.75 77.53 68.608 89.088 68.608 89.088s3.218-1.755 8.63-4.242c15.653-6.876 28.088-8.777 33.208-9.216.877-.147 1.609-.293 2.487-.293a123.776 123.776 0 0 1 29.55-.292c13.896 1.609 28.818 5.705 44.031 14.043 0 0-11.556-10.971-36.425-18.578l2.048-2.34s20.041-.44 41.106 15.36c0 0 21.066 38.18 21.066 85.284 0 0-12.435 21.211-44.764 22.235zm-68.023-68.316c-8.338 0-14.92 7.314-14.92 16.237 0 8.924 6.728 16.238 14.92 16.238 8.339 0 14.921-7.314 14.921-16.238.147-8.923-6.582-16.237-14.92-16.237m53.394 0c-8.339 0-14.922 7.314-14.922 16.237 0 8.924 6.73 16.238 14.922 16.238 8.338 0 14.92-7.314 14.92-16.238 0-8.923-6.582-16.237-14.92-16.237\" fill=\"currentColor\"></path></svg>\n\n          </div>\n          <h3>Discord - Chat with us</h3>\n        </div>\n      </a>\n    </div>\n  </div>\n\n    \n\n    <!-- END #content-secondary -->\n\n        <a href=\"#top\" class=\"backtotop\"><i class=\"icon icon-chevron-up\"></i> Back to Top</a>\n      </main>\n\n      \n  <h2 class=\"visuallyhidden\" id=\"aside-header\">Additional Information</h2>\n  <div role=\"complementary\">\n    <h2 class=\"visuallyhidden\" id=\"aside-header\">Additional Information</h2>\n    <a href=\"https://www.djangoproject.com/download/\" class=\"cta\">\n      Download <em>latest release: 6.1.4</em>\n    </a>\n    <a href=\"https://docs.djangoproject.com/\" class=\"link-readmore\">Django documentation</a>\n\n    \n\n\n  <div class=\"fundraising-sidebar\">\n    <h3>Support Django!</h3>\n\n    <div class=\"small-heart\">\n      <img src=\"https://static.djangoproject.com/img/fundraising-heart.cd6bb84ffd33.svg\" alt=\"Support Django!\">\n    </div>\n\n    <div class=\"small-cta\">\n      <ul class=\"list-links-small\">\n        <li><a href=\"https://www.djangoproject.com/fundraising/\">\n          Mike Urbanski donated to the Django Software Foundation to support Django development. Donate today!\n        </a></li>\n      </ul>\n    </div>\n  </div>\n\n\n\n    <h3>Latest news</h3>\n    <ul class=\"list-news\">\n    \n        \n\n<li>\n  <h4>\n  <a href=\"https://www.djangoproject.com/weblog/2026/dec/10/2027-dsf-board-candidates/\">2027 DSF Board Candidates</a>\n</h4>\n\n  The 2027 DSF Board election has 18 candidates standing for five open seats. Their statements, submitted as part of the 2027 DSF Board Nominations, are published on this page. We thank everyone who put their name forward.\n\n<span class=\"meta\">\n  \n    <span class=\"featured\">Featured</span>\n    <span aria-hidden=\"true\">|</span>\n  \n  Posted by <strong>Priya Pahwa and Ryan Cheley</strong> on Dec. 10, 2026\n</span>\n\n\n</li>\n\n    \n        \n\n<li>\n  <h4>\n  <a href=\"https://www.djangoproject.com/weblog/2026/dec/10/voting-in-the-2027-dsf-board-election/\">Voting in the 2027 DSF Board Election</a>\n</h4>\n\n  <p>Voting for the 2027 DSF Board is open until 23:59 on December 20, 2026 (AoE).</p>\n\n<span class=\"meta\">\n  \n  Posted by <strong>Priya Pahwa and the DSF Board</strong> on Dec. 10, 2026\n</span>\n\n\n</li>\n\n    \n        \n\n<li>\n  <h4>\n  <a href=\"https://www.djangoproject.com/weblog/2026/dec/03/gsoc-2027-call-for-mentors-and-projects/\">GSoC 2027 with Django: Call for Mentors and Projects</a>\n</h4>\n\n  <p>If you'd like to mentor, or maintain a project that could host a GSoC contributor, we want to hear from you.</p>\n\n<span class=\"meta\">\n  \n  Posted by <strong>Bhuvnesh</strong> on Dec. 3, 2026\n</span>\n\n\n</li>\n\n    \n</ul>\n\n    <a href=\"https://www.djangoproject.com/weblog/\" class=\"link-readmore\">More news</a>\n\n    <h3>New to Django?</h3>\n    <ul class=\"list-links-small docs-list\">\n      <li><a href=\"https://docs.djangoproject.com/en/stable/intro/install/\">Installation guide</a></li>\n      <li><a href=\"https://docs.djangoproject.com/en/stable/intro/tutorial01/\">Write your first Django app</a></li>\n    </ul>\n    <a href=\"https://www.djangoproject.com/start/\" class=\"link-readmore\">Getting started with Django</a>\n\n    <h3>The power of Django</h3>\n    <ul class=\"list-links-small docs-list\">\n      <li><a href=\"https://docs.djangoproject.com/en/stable/topics/db/models/\">Object-relational mapper</a></li>\n      <li><a href=\"https://docs.djangoproject.com/en/stable/intro/tutorial02/\">Automatic admin interface</a></li>\n      <li><a href=\"https://docs.djangoproject.com/en/stable/topics/templates/\">Robust template system</a></li>\n      <li><a href=\"https://docs.djangoproject.com/en/stable/topics/i18n/\">Quick internationalization</a></li>\n    </ul>\n    <a href=\"https://www.djangoproject.com/start/overview/\" class=\"link-readmore\">Explore more features</a>\n\n    <h3>Get involved</h3>\n    <dl class=\"list-links-small\">\n      <dt><a href=\"https://code.djangoproject.com/\">Ticket system</a></dt>\n      <dd>\n        Report bugs and make feature requests\n      </dd>\n      <dt><a href=\"https://dashboard.djangoproject.com/\">Development dashboard</a></dt>\n      <dd>\n        see what's currently being worked on\n      </dd>\n    </dl>\n    <a href=\"https://www.djangoproject.com/community/\" class=\"link-readmore\">Inside the Django community</a>\n\n    <h3>Get Help</h3>\n    <dl class=\"list-links-small\">\n      <dt><a href=\"https://chat.djangoproject.com\" target=\"_blank\">Django Discord Server</a></dt>\n      <dd>\n        Join the Django Discord Community\n      </dd>\n\n      <dt><a href=\"https://forum.djangoproject.com/\" target=\"_blank\">Official Django Forum</a></dt>\n      <dd>\n        Join the community on the Django Forum.\n      </dd>\n    </dl>\n\n    <h3>The Django Software Foundation</h3>\n    <dl class=\"list-links-small\">\n      <dt><a href=\"https://www.djangoproject.com/foundation/\">About the Foundation</a></dt>\n      <dd>\n        Our non-profit supports the project\n      </dd>\n\n      <dt><a href=\"https://www.djangoproject.com/fundraising/\">Support Django</a></dt>\n      <dd>\n        Your contribution makes Django stronger\n      </dd>\n\n      <dt><a href=\"https://www.djangoproject.com/contact/foundation/\">Contact the Django Software Foundation</a></dt>\n      <dd></dd>\n    </dl>\n    <a href=\"https://www.djangoproject.com/foundation/\" class=\"link-readmore\">More about the DSF</a>\n      \n  </div>\n\n\n      \n\n    </div>\n\n     \n     \n\n    \n    \n  \n\n\n    \n      \n\n<footer>\n  <div class=\"subfooter\">\n    <div class=\"container\">\n      <h2 class=\"visuallyhidden\">Django Links</h2>\n      <div class=\"column-container\">\n        <div class=\"col-learn-more\">\n          <h3>Learn More</h3>\n          <ul>\n            <li><a href=\"https://www.djangoproject.com/start/overview/\">About Django</a></li>\n            \n            <li><a href=\"https://www.djangoproject.com/start/\">Getting Started with Django</a></li>\n            <li><a href=\"https://www.djangoproject.com/foundation/teams/\">Team Organization</a></li>\n            <li><a href=\"https://www.djangoproject.com/foundation/\">Django Software Foundation</a></li>\n            <li><a href=\"https://www.djangoproject.com/conduct/\">Code of Conduct</a></li>\n            <li><a href=\"https://www.djangoproject.com/diversity/\">Diversity Statement</a></li>\n          </ul>\n        </div>\n\n        <div class=\"col-get-involved\">\n          <h3>Get Involved</h3>\n          <ul>\n            <li><a href=\"https://www.djangoproject.com/community/\">Join a Group</a></li>\n            <li><a href=\"https://docs.djangoproject.com/en/dev/internals/contributing/\">Contribute\n              to Django</a></li>\n            <li><a href=\"https://docs.djangoproject.com/en/dev/internals/contributing/bugs-and-features/\">Submit\n              a Bug</a></li>\n            <li><a href=\"https://docs.djangoproject.com/en/dev/internals/security/#reporting-security-issues\">Report\n              a Security Issue</a></li>\n            <li><a href=\"https://www.djangoproject.com/foundation/individual-members/\">Individual membership</a></li>\n          </ul>\n        </div>\n\n        <div class=\"col-get-help\">\n          <h3>Get Help</h3>\n          <ul>\n            <li><a href=\"https://docs.djangoproject.com/en/stable/faq/\">Getting Help FAQ</a>\n            </li>\n            <li><a href=\"https://chat.djangoproject.com\" target=\"_blank\">Django Discord</a></li>\n            <li><a href=\"https://forum.djangoproject.com/\" target=\"_blank\">Official Django Forum</a></li>\n          </ul>\n        </div>\n\n        <div class=\"col-follow-us\">\n          <h3>Follow Us</h3>\n          <ul>\n            <li><a href=\"https://github.com/django\">GitHub</a></li>\n            <li><a href=\"https://x.com/djangoproject\">X</a></li>\n            <li><a href=\"https://fosstodon.org/@django\" rel=\"me\">Fediverse (Mastodon)</a></li>\n            <li><a href=\"https://bsky.app/profile/djangoproject.com\">Bluesky</a></li>\n            <li><a href=\"https://www.linkedin.com/company/django-software-foundation\">LinkedIn</a></li>\n            <li><a href=\"https://www.djangoproject.com/rss/weblog/\">News RSS</a></li>\n          </ul>\n        </div>\n\n        <div class=\"col-support-us\">\n          <h3>Support Us</h3>\n          <ul>\n            <li><a href=\"https://www.djangoproject.com/sponsor/\">Sponsor Django</a></li>\n            <li><a href=\"https://www.djangoproject.com/fundraising/\">Donate to Django</a></li>\n            <li><a href=\"https://www.djangoproject.com/foundation/corporate-members/\">Corporate membership</a></li>\n            <li><a href=\"https://django.threadless.com/\" target=\"_blank\">Official merchandise store</a></li>\n            <li><a href=\"https://www.djangoproject.com/foundation/donate/#benevity-giving\">Benevity Workplace Giving Program</a></li>\n            <li><a href=\"https://github.com/sponsors/django\" target=\"_blank\" rel=\"noopener\">GitHub Sponsors</a></li>\n          </ul>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"footer\">\n    <div class=\"container\">\n      <div class=\"footer-logo\">\n        <a class=\"logo\" href=\"https://www.djangoproject.com/\">Django</a>\n      </div>\n      <ul class=\"thanks\">\n        <li>\n          <span>Hosting by</span> <a class=\"in-kind-donors\" href=\"https://www.djangoproject.com/fundraising/#in-kind-donors\">In-kind\n            donors</a>\n        </li>\n        <li class=\"design\"><span>Design by</span> <a class=\"threespot\" href=\"https://www.threespot.com\">Threespot</a>\n          <span class=\"ampersand\">&amp;</span> <a class=\"andrevv\" href=\"http://andrevv.com/\">andrevv</a></li>\n      </ul>\n      <p class=\"copyright\">© 2005-2026\n        <a href=\"https://www.djangoproject.com/foundation/\"> Django Software\n          Foundation</a> and individual contributors. Django is a\n        <a href=\"https://www.djangoproject.com/trademarks/\">registered\n          trademark</a> of the Django Software Foundation.\n      </p>\n    </div>\n  </div>\n\n</footer>\n\n    \n\n    \n      \n      <script>\n        function extless(input) {\n          return input.replace(/(.*)\\.[^.]+$/, '$1');\n        }\n        var require = {\n          shim: {\n            'jquery': [],\n            'stripe': {\n              exports: 'Stripe'\n            }\n          },\n          paths: {\n            \"jquery\": extless(\"https://static.djangoproject.com/js/lib/jquery.min.5790ead7ad3b.js\"),\n            \"mod/list-collapsing\": extless(\"https://static.djangoproject.com/js/mod/list-collapsing.2d844151b2ec.js\"),\n            \"mod/stripe-change-card\": extless(\"https://static.djangoproject.com/js/mod/stripe-change-card.fb7229cdd9b0.js\"),\n            \"mod/switch-dark-mode\": extless(\"https://static.djangoproject.com/js/mod/switch-dark-mode.139625c684db.js\"),\n            \"stripe-checkout\": \"https://checkout.stripe.com/checkout\",\n            \"stripe\": \"https://js.stripe.com/v3/?\" // ? needed due to require.js\n          }\n        };\n      </script>\n      <script data-main=\"https://static.djangoproject.com/js/main.8677b21133eb.js\" src=\"https://static.djangoproject.com/js/lib/require.177879fbe7dd.js\"></script>\n      <script src=\"https://static.djangoproject.com/js/djangoproject.ae16178f2b1f.js\"></script>\n    \n  \n\n</body></html>",
+  "text": "Skip to main content\nDjango\nMain navigation\nOVERVIEW\nDOWNLOAD\nDOCUMENTATION\nNEWS\nCODE\nISSUES\nCOMMUNITY\nFOUNDATION\n♥ DONATE\nSPONSOR\nSearch\nSearch\nToggle theme (current theme: auto)\n\nDjango makes it easier to build better web apps more quickly and with less code.\n\nGet started with Django\n\nMeet Django\n\nDjango is a high-level Python web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers, it takes care of much of the hassle of web development, so you can focus on writing your app without needing to reinvent the wheel. It’s free and open source.\n\nRidiculously fast.\n\nDjango was designed to help developers take applications from concept to completion as quickly as possible.\n\nReassuringly secure.\n\nDjango takes security seriously and helps developers avoid many common security mistakes.\n\nExceedingly scalable.\n\nSome of the busiest sites on the web leverage Django’s ability to quickly and flexibly scale.\n\nLearn more about Django\nJoin the Community\nForum - Post a question\nDiscord - Chat with us\nAdditional Information\nAdditional Information\nDownload latest release: 6.1.4\nDJANGO DOCUMENTATION\nSupport Django!\nMike Urbanski donated to the Django Software Foundation to support Django development. Donate today!\nLatest news\n2027 DSF Board Candidates\nThe 2027 DSF Board election has 18 candidates standing for five open seats. Their statements, submitted as part of the 2027 DSF Board Nominations, are published on this page. We thank everyone who put their name forward.\nFEATURED | Posted by Priya Pahwa and Ryan Cheley on Dec. 10, 2026\nVoting in the 2027 DSF Board Election\n\nVoting for the 2027 DSF Board is open until 23:59 on December 20, 2026 (AoE).\n\nPosted by Priya Pahwa and the DSF Board on Dec. 10, 2026\nGSoC 2027 with Django: Call for Mentors and Projects\n\nIf you'd like to mentor, or maintain a project that could host a GSoC contributor, we want to hear from you.\n\nPosted by Bhuvnesh on Dec. 3, 2026\nMORE NEWS\nNew to Django?\nInstallation guide\nWrite your first Django app\nGETTING STARTED WITH DJANGO\nThe power of Django\nObject-relational mapper\nAutomatic admin interface\nRobust template system\nQuick internationalization\nEXPLORE MORE FEATURES\nGet involved\nTicket system\nReport bugs and make feature requests\nDevelopment dashboard\nsee what's currently being worked on\nINSIDE THE DJANGO COMMUNITY\nGet Help\nDjango Discord Server\nJoin the Django Discord Community\nOfficial Django Forum\nJoin the community on the Django Forum.\nThe Django Software Foundation\nAbout the Foundation\nOur non-profit supports the project\nSupport Django\nYour contribution makes Django stronger\nContact the Django Software Foundation\nMORE ABOUT THE DSF\nDjango Links\nLearn More\nAbout Django\nGetting Started with Django\nTeam Organization\nDjango Software Foundation\nCode of Conduct\nDiversity Statement\nGet Involved\nJoin a Group\nContribute to Django\nSubmit a Bug\nReport a Security Issue\nIndividual membership\nGet Help\nGetting Help FAQ\nDjango Discord\nOfficial Django Forum\nFollow Us\nGitHub\nX\nFediverse (Mastodon)\nBluesky\nLinkedIn\nNews RSS\nSupport Us\nSponsor Django\nDonate to Django\nCorporate membership\nOfficial merchandise store\nBenevity Workplace Giving Program\nGitHub Sponsors\nDjango\nHosting by\nIn-kind donors\nDesign by\nThreespot & andrevv\n\n© 2005-2026 Django Software Foundation and individual contributors. Django is a registered trademark of the Django Software Foundation.",
+  "css": "",
+  "scripts": [
+    "\n        window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};\n        plausible.init()\n      ",
+    "\n        function extless(input) {\n          return input.replace(/(.*)\\.[^.]+$/, '$1');\n        }\n        var require = {\n          shim: {\n            'jquery': [],\n            'stripe': {\n              exports: 'Stripe'\n            }\n          },\n          paths: {\n            \"jquery\": extless(\"https://static.djangoproject.com/js/lib/jquery.min.5790ead7ad3b.js\"),\n            \"mod/list-collapsing\": extless(\"https://static.djangoproject.com/js/mod/list-collapsing.2d844151b2ec.js\"),\n            \"mod/stripe-change-card\": extless(\"https://static.djangoproject.com/js/mod/stripe-change-card.fb7229cdd9b0.js\"),\n            \"mod/switch-dark-mode\": extless(\"https://static.djangoproject.com/js/mod/switch-dark-mode.139625c684db.js\"),\n            \"stripe-checkout\": \"https://checkout.stripe.com/checkout\",\n            \"stripe\": \"https://js.stripe.com/v3/?\" // ? needed due to require.js\n          }\n        };\n      "
+  ],
+  "scriptSrc": [
+    "https://analytics.python.org/js/pa-vpHLG0R-txTE4LicNIQU7.js",
+    "https://static.djangoproject.com/js/mod/switch-dark-mode.139625c684db.js",
+    "https://static.djangoproject.com/js/main.8677b21133eb.js",
+    "https://static.djangoproject.com/js/lib/require.177879fbe7dd.js",
+    "https://static.djangoproject.com/js/djangoproject.ae16178f2b1f.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1"
+    ],
+    "robots": [
+      "ALL"
+    ],
+    "mssmarttagspreventparsing": [
+      "true"
+    ],
+    "copyright": [
+      "Django Software Foundation"
+    ],
+    "keywords": [
+      "Python, Django, framework, open-source"
+    ],
+    "description": [
+      ""
+    ],
+    "fediverse:creator": [
+      "@redacted@fosstodon.org"
+    ],
+    "msapplication-tilecolor": [
+      "#113228"
+    ],
+    "msapplication-tileimage": [
+      "https://static.djangoproject.com/img/icon-tile.b01ac0ef9f67.png"
+    ],
+    "theme-color": [
+      "#0C4B33"
+    ],
+    "og:title": [
+      "Django"
+    ],
+    "og:description": [
+      "The web framework for perfectionists with deadlines."
+    ],
+    "og:image": [
+      "https://static.djangoproject.com/img/logos/django-logo-negative.1d528e2cb5fb.png"
+    ],
+    "og:image:alt": [
+      "Django logo"
+    ],
+    "og:image:width": [
+      "1200"
+    ],
+    "og:image:height": [
+      "546"
+    ],
+    "og:image:type": [
+      "image/png"
+    ],
+    "og:url": [
+      "https://www.djangoproject.com/"
+    ],
+    "og:site_name": [
+      "Django Project"
+    ],
+    "twitter:creator": [
+      "djangoproject"
+    ],
+    "twitter:site": [
+      "djangoproject"
+    ],
+    "twitter:card": [
+      "summary"
+    ]
+  },
+  "js": {
+    "plausible": "function m(f,m){var h,b,y=\"pageview\"===f;if(y&&a&&(d(),t=v(),n=w()),!i.captureOnLocalhost){if(/^localhost$|^127(\\.[0-9]+){0,2}\\.[0-9]+$|^\\[::1?\\]$/.test(location.hostname)||\"file:\"===location.protocol)return g(f,m,\"localhost\");if((window._phantom||window.__nightmare||window.navigator.webdriver||window.Cypress)&&!window.__plausible)return g(f,m)}try{if(\"true\"===window.localStorage.plausible_ignore)return g(f,m,\"localStorage flag\")}catch(e){}var L={};L.n=f,L.v=33;var k=m&&(m.u||m.url);if(L.u=k||lo",
+    "requirejs.version": "2.1.15"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "[class*='el-']": {
+      "attributes": {
+        "class": [
+          "visually-hidden theme-label-when-auto",
+          "visually-hidden theme-label-when-light",
+          "visually-hidden theme-label-when-dark"
+        ]
+      }
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "\n      \n      Menu\n    ",
+        "\n      \n      Search\n    ",
+        "\n  Toggle theme (current theme: auto)\n  Toggle theme (current theme: light)\n  Toggle theme (current theme: dark)\n\n  Toggle Light / Dark / Auto color theme\n  \n  \n  \n"
+      ],
+      "attributes": {}
+    },
+    "div": {
+      "text": [
+        "\n    Django\n    The web framework for perfectionists with deadlines.\n    \n      \n      Menu\n    \n    \n      Main navigation\n      \n        \n          Overview\n        \n        \n          Download\n        \n        \n          Documentation\n        \n        \n          News\n        \n        \n          Code\n        \n        \n          Issues\n        \n        \n          Community\n        \n        \n          Foundation\n        \n        \n          ♥ Donate\n        \n        \n          Sponsor\n        \n  ",
+        "\n      \n\n  \n    Search\n    \n    \n\n    \n      \n      Search\n    \n  \n\n\n      \n\n\n  Toggle theme (current theme: auto)\n  Toggle theme (current theme: light)\n  Toggle theme (current theme: dark)\n\n  Toggle Light / Dark / Auto color theme\n  \n  \n  \n\n\n    ",
+        "Toggle theme (current theme: auto)",
+        "Toggle theme (current theme: light)",
+        "Toggle theme (current theme: dark)",
+        "Toggle Light / Dark / Auto color theme",
+        "\n      \n\n\n    ",
+        "\n        \n  \n    Django makes it easier to build better web apps more quickly and with less code.\n  \n  \n    Get started with Django\n  \n\n      ",
+        "\n      \n\n        \n          \n        \n\n        \n  \n    Meet Django\n    \n      Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers, it takes care of much of the hassle of web development, so you can focus on writing your app without needing to reinvent the wheel. It’s free and open source.\n    \n    \n       Ridiculously fast.\n      \n        Django was designed to help developers take applications from concept to",
+        "\n    Meet Django\n    \n      Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers, it takes care of much of the hassle of web development, so you can focus on writing your app without needing to reinvent the wheel. It’s free and open source.\n    \n    \n       Ridiculously fast.\n      \n        Django was designed to help developers take applications from concept to completion as quickly as possible.\n      \n\n      "
+      ],
+      "attributes": {
+        "id": [
+          "billboard"
+        ]
+      }
+    },
+    "footer > div": {
+      "text": [
+        "\n    \n      Django Links\n      \n        \n          Learn More\n          \n            About Django\n            \n            Getting Started with Django\n            Team Organization\n            Django Software Foundation\n            Code of Conduct\n            Diversity Statement\n          \n        \n\n        \n          Get Involved\n          \n            Join a Group\n            Contribute\n              to Django\n            Submit\n              a Bug\n            Report\n              a Security I",
+        "\n    \n      \n        Django\n      \n      \n        \n          Hosting by In-kind\n            donors\n        \n        Design by Threespot\n          & andrevv\n      \n      © 2005-2026\n         Django Software\n          Foundation and individual contributors. Django is a\n        registered\n          trademark of the Django Software Foundation.\n      \n    \n  "
+      ]
+    },
+    "h2": {
+      "text": [
+        "Join the Community",
+        "Additional Information",
+        "Additional Information",
+        "Django Links"
+      ]
+    },
+    "head > title": {
+      "text": [
+        "The web framework for perfectionists with deadlines | Django"
+      ]
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "https://static.djangoproject.com/img/icon-touch.e4872c4da341.png",
+          "https://static.djangoproject.com/img/icon-touch.e4872c4da341.png",
+          "https://static.djangoproject.com/img/favicon.6dbf28c0650e.ico",
+          "https://static.djangoproject.com/css/output.3bc08a372066.css"
+        ]
+      }
+    },
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "https://static.djangoproject.com/css/output.3bc08a372066.css"
+        ]
+      }
+    },
+    "meta[property*='og:']": {},
+    "script": {
+      "text": [
+        "",
+        "\n        window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};\n        plausible.init()\n      ",
+        "",
+        "",
+        "\n        function extless(input) {\n          return input.replace(/(.*)\\.[^.]+$/, '$1');\n        }\n        var require = {\n          shim: {\n            'jquery': [],\n            'stripe': {\n              exports: 'Stripe'\n            }\n          },\n          paths: {\n            \"jquery\": extless(\"https://static.djangoproject.com/js/lib/jquery.min.5790ead7ad3b.js\"),\n            \"mod/list-collapsing\": extless(\"https://static.djangoproject.com/js/mod/list-collapsing.2d844151b2ec.js\"),\n           ",
+        "",
+        ""
+      ]
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style, script": {
+      "text": [
+        "",
+        "\n        window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};\n        plausible.init()\n      ",
+        "",
+        "",
+        "\n        function extless(input) {\n          return input.replace(/(.*)\\.[^.]+$/, '$1');\n        }\n        var require = {\n          shim: {\n            'jquery': [],\n            'stripe': {\n              exports: 'Stripe'\n            }\n          },\n          paths: {\n            \"jquery\": extless(\"https://static.djangoproject.com/js/lib/jquery.min.5790ead7ad3b.js\"),\n            \"mod/list-collapsing\": extless(\"https://static.djangoproject.com/js/mod/list-collapsing.2d844151b2ec.js\"),\n           ",
+        "",
+        ""
+      ]
+    },
+    "title": {
+      "text": [
+        "The web framework for perfectionists with deadlines | Django"
+      ]
+    }
+  }
+}

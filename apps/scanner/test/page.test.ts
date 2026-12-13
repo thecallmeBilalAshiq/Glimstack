@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { detectInWorker } from '../src/detect.ts';
 import { isBotChallenge } from '../src/page/collector.ts';
 import { robotsBlocks } from '../src/page/robots.ts';
+import { pageSections } from '../src/worker.ts';
 
 describe('robotsBlocks', () => {
   test('our own group with Disallow: / blocks', () => {
@@ -67,5 +68,33 @@ describe('detectInWorker', () => {
     ).rejects.toThrow('detection timed out after 200 ms');
     await new Promise((r) => setTimeout(r, 100));
     expect(exited).toBe(true);
+  });
+});
+
+describe('pageSections', () => {
+  test('a blocked page passes its status to C and H–K; no page means no sections', () => {
+    const blocked = { status: 'blocked', reason: 'bot challenge' } as const;
+    const out = pageSections(blocked, {}, {});
+    expect(Object.keys(out).sort()).toEqual(['C', 'H', 'I', 'J', 'K']);
+    expect(out.H).toEqual(blocked);
+    expect(pageSections(undefined, {}, {})).toEqual({});
+  });
+
+  test('an ok page builds every section; missing timings make only J unavailable', () => {
+    const out = pageSections(
+      { status: 'ok', data: [] },
+      {
+        url: 'https://x.test/',
+        headers: { 'x-content-type-options': 'nosniff' },
+        html: '<title>T</title>',
+        dns: { cname: ['a.cloudfront.net'] },
+      },
+      {},
+    );
+    expect(out.H?.status === 'ok' && out.H.data).toMatchObject({ score: 15, grade: 'F' });
+    expect(out.I?.status === 'ok' && out.I.data).toMatchObject({ title: 'T' });
+    expect(out.C?.status === 'ok' && out.C.data).toMatchObject({ cdn: ['Amazon CloudFront'] });
+    expect(out.J).toEqual({ status: 'unavailable', reason: 'no page timings' });
+    expect(out.K?.status).toBe('ok');
   });
 });

@@ -17,7 +17,8 @@
     "test:fixtures": "vitest run packages/engine/test/fixtures.test.ts",
     "fixture:record": "node scripts/record-fixture.ts",
     "db:up": "docker compose up -d --wait",
-    "db:migrate": "node scripts/db-migrate.ts"
+    "db:migrate": "node scripts/db-migrate.ts",
+    "fixture:vibe": "node scripts/record-vibe-fixture.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

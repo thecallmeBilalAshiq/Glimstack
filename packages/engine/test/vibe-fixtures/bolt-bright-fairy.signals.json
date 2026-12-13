@@ -1,0 +1,146 @@
+{
+  "url": "https://bright-fairy-d9ba10.netlify.app/",
+  "headers": {
+    "accept-ranges": "bytes",
+    "age": "2",
+    "cache-control": "public,max-age=0,must-revalidate",
+    "cache-status": "\"Netlify Edge\"; fwd=miss; fwd-status=200; stored",
+    "content-length": "784",
+    "content-type": "text/html; charset=UTF-8",
+    "date": "Sun, 13 Dec 2026 12:43:53 GMT",
+    "etag": "\"60a0f247b8d58751c9335beb84a3ffde-ssl\"",
+    "server": "Netlify",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "x-nf-request-id": "01M9QPWPBC613C7JQNTJ7DMR1F"
+  },
+  "cookies": {},
+  "xhr": [
+    "bright-fairy-d9ba10.netlify.app",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+  ],
+  "html": "<html lang=\"en\"><head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/vite.svg\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin=\"\">\n    <link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Poppins:wght@300;400;500;600&amp;display=swap\" rel=\"stylesheet\">\n    <title>LoveLetter - Express Your Heart</title>\n    <script type=\"module\" crossorigin=\"\" src=\"/assets/index-CncVxEHd.js\"></script>\n    <link rel=\"stylesheet\" crossorigin=\"\" href=\"/assets/index-Cz6uqzNh.css\">\n  </head>\n  <body>\n    <div id=\"root\"><div class=\"min-h-screen flex flex-col bg-gradient-to-br from-rose-50 to-pink-50\"><header class=\"py-6 px-4 bg-white/80 backdrop-blur-sm shadow-sm\"><div class=\"container mx-auto\"><div class=\"flex items-center gap-2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-heart text-rose-500\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path></svg><h1 class=\"text-2xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent\">LoveLetter</h1></div></div></header><main class=\"flex-grow container mx-auto px-4 py-8\"><div class=\"max-w-3xl mx-auto\"><section class=\"mb-10 text-center\"><h2 class=\"text-3xl font-bold text-gray-800 mb-3\">Express Your Feelings</h2><p class=\"text-gray-600 max-w-2xl mx-auto\">Find the perfect words to tell someone special how much they mean to you. Generate heartfelt love letter ideas and craft your own personal message.</p></section><div class=\"bg-white p-4 rounded-lg shadow-md\"><h3 class=\"text-lg font-medium text-gray-700 mb-3\">Choose a Tone</h3><div class=\"flex flex-wrap gap-2\"><button class=\"px-4 py-2 rounded-full text-sm font-medium text-white transition-all duration-200\n            bg-gradient-to-r from-rose-500 to-pink-500 shadow-md scale-105\">All Tones</button><button class=\"px-4 py-2 rounded-full text-sm font-medium transition-all duration-200\n              bg-gray-200 text-gray-700 hover:bg-gray-300\">Romantic</button><button class=\"px-4 py-2 rounded-full text-sm font-medium transition-all duration-200\n              bg-gray-200 text-gray-700 hover:bg-gray-300\">Poetic</button><button class=\"px-4 py-2 rounded-full text-sm font-medium transition-all duration-200\n              bg-gray-200 text-gray-700 hover:bg-gray-300\">Funny</button><button class=\"px-4 py-2 rounded-full text-sm font-medium transition-all duration-200\n              bg-gray-200 text-gray-700 hover:bg-gray-300\">Nostalgic</button><button class=\"px-4 py-2 rounded-full text-sm font-medium transition-all duration-200\n              bg-gray-200 text-gray-700 hover:bg-gray-300\">Playful</button><button class=\"px-4 py-2 rounded-full text-sm font-medium transition-all duration-200\n              bg-gray-200 text-gray-700 hover:bg-gray-300\">Passionate</button></div></div><div class=\"mt-8 relative\"><div id=\"letter-card\" class=\"bg-white rounded-2xl shadow-lg p-6 transition-all duration-300 ease-in-out border border-pink-100\"><div class=\"flex justify-between items-start mb-4\"><span class=\"text-sm font-medium px-3 py-1 rounded-full text-red-500 bg-red-50\">Passionate</span><div class=\"flex gap-2\"><button class=\"text-gray-500 hover:text-gray-700 transition-colors p-1 rounded-full hover:bg-gray-100\" title=\"Copy to clipboard\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-copy \"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path></svg></button><button class=\"transition-colors p-1 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-700\" title=\"Save this idea\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bookmark \"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"></path></svg></button></div></div><div class=\"min-h-[180px] mb-6\"><p class=\"text-gray-700 italic font-serif leading-relaxed text-lg\">\"My love for you consumes me completely. When we're together, time stands still, the world fades away, and all that exists is the heat between us, the rhythm of our hearts beating as one.\"</p></div><div class=\"flex justify-center\"><button class=\"flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-800 \n            font-medium py-2 px-4 rounded-full transition-all duration-200\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pen \"><path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"></path></svg> ✍️ Write Letter</button></div></div><div class=\"flex justify-center mt-8\"><button class=\"bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 \n              text-white font-semibold py-3 px-6 rounded-full shadow-md \n              flex items-center gap-2 transform transition-all duration-200 hover:scale-105\">💌 Generate Love Letter Idea</button></div></div></div></main><footer class=\"py-6 px-4 bg-white/80 backdrop-blur-sm border-t border-pink-100\"><div class=\"container mx-auto text-center\"><div class=\"flex items-center justify-center gap-1 mb-2\"><span class=\"text-gray-600\">Made with</span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-heart text-rose-500\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path></svg><span class=\"text-gray-600\">in 2025</span></div><p class=\"text-sm text-gray-500\">Express your feelings with beautiful, heartfelt love letters</p></div></footer></div></div>\n  \n</body></html>",
+  "text": "LoveLetter\nExpress Your Feelings\n\nFind the perfect words to tell someone special how much they mean to you. Generate heartfelt love letter ideas and craft your own personal message.\n\nChoose a Tone\nAll Tones\nRomantic\nPoetic\nFunny\nNostalgic\nPlayful\nPassionate\nPassionate\n\n\"My love for you consumes me completely. When we're together, time stands still, the world fades away, and all that exists is the heat between us, the rhythm of our hearts beating as one.\"\n\n✍️ Write Letter\n💌 Generate Love Letter Idea\nMade with\nin 2025\n\nExpress your feelings with beautiful, heartfelt love letters",
+  "css": "",
+  "scripts": [],
+  "scriptSrc": [
+    "https://bright-fairy-d9ba10.netlify.app/assets/index-CncVxEHd.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1.0"
+    ]
+  },
+  "js": {},
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "All Tones",
+        "Romantic",
+        "Poetic",
+        "Funny",
+        "Nostalgic",
+        "Playful",
+        "Passionate",
+        "",
+        "",
+        " ✍️ Write Letter"
+      ],
+      "attributes": {}
+    },
+    "div": {
+      "text": [
+        "LoveLetterExpress Your FeelingsFind the perfect words to tell someone special how much they mean to you. Generate heartfelt love letter ideas and craft your own personal message.Choose a ToneAll TonesRomanticPoeticFunnyNostalgicPlayfulPassionatePassionate\"My love for you consumes me completely. When we're together, time stands still, the world fades away, and all that exists is the heat between us, the rhythm of our hearts beating as one.\" ✍️ Write Letter💌 Generate Love Letter IdeaMade within 2",
+        "LoveLetterExpress Your FeelingsFind the perfect words to tell someone special how much they mean to you. Generate heartfelt love letter ideas and craft your own personal message.Choose a ToneAll TonesRomanticPoeticFunnyNostalgicPlayfulPassionatePassionate\"My love for you consumes me completely. When we're together, time stands still, the world fades away, and all that exists is the heat between us, the rhythm of our hearts beating as one.\" ✍️ Write Letter💌 Generate Love Letter IdeaMade within 2",
+        "LoveLetter",
+        "LoveLetter",
+        "Express Your FeelingsFind the perfect words to tell someone special how much they mean to you. Generate heartfelt love letter ideas and craft your own personal message.Choose a ToneAll TonesRomanticPoeticFunnyNostalgicPlayfulPassionatePassionate\"My love for you consumes me completely. When we're together, time stands still, the world fades away, and all that exists is the heat between us, the rhythm of our hearts beating as one.\" ✍️ Write Letter💌 Generate Love Letter Idea",
+        "Choose a ToneAll TonesRomanticPoeticFunnyNostalgicPlayfulPassionate",
+        "All TonesRomanticPoeticFunnyNostalgicPlayfulPassionate",
+        "Passionate\"My love for you consumes me completely. When we're together, time stands still, the world fades away, and all that exists is the heat between us, the rhythm of our hearts beating as one.\" ✍️ Write Letter💌 Generate Love Letter Idea",
+        "Passionate\"My love for you consumes me completely. When we're together, time stands still, the world fades away, and all that exists is the heat between us, the rhythm of our hearts beating as one.\" ✍️ Write Letter",
+        "Passionate"
+      ],
+      "attributes": {
+        "id": [
+          "root",
+          "letter-card"
+        ]
+      }
+    },
+    "footer > div": {
+      "text": [
+        "Made within 2025Express your feelings with beautiful, heartfelt love letters"
+      ]
+    },
+    "h2": {
+      "text": [
+        "Express Your Feelings"
+      ]
+    },
+    "head > title": {
+      "text": [
+        "LoveLetter - Express Your Heart"
+      ]
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "/vite.svg",
+          "https://fonts.googleapis.com",
+          "https://fonts.gstatic.com",
+          "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap",
+          "/assets/index-Cz6uqzNh.css"
+        ]
+      }
+    },
+    "link[href*='fonts.g']": {
+      "attributes": {
+        "href": [
+          "https://fonts.googleapis.com",
+          "https://fonts.gstatic.com",
+          "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        ]
+      }
+    },
+    "link[href*='vite.svg'][rel='icon']": {},
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/assets/index-Cz6uqzNh.css"
+        ]
+      }
+    },
+    "script": {
+      "text": [
+        ""
+      ]
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style, script": {
+      "text": [
+        ""
+      ]
+    },
+    "svg.lucide": {},
+    "title": {
+      "text": [
+        "LoveLetter - Express Your Heart"
+      ]
+    }
+  }
+}

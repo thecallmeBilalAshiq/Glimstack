@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./fingerprints": "./src/fingerprints.ts"
+    "./fingerprints": "./src/fingerprints.ts",
+    "./sections": "./src/sections/index.ts"
   },
   "scripts": {
     "typecheck": "tsc"

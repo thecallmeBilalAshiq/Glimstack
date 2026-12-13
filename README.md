@@ -28,17 +28,18 @@ No accounts, no sign-up, no paid plans.
 
 Glimstack is not in the Chrome Web Store. Each release is a zip you load into Chrome yourself.
 
-> [!IMPORTANT]
-> The first release, `v0.1.0`, ships with GS-11. Until then there is nothing to download.
-
 1. Download `glimstack-<version>.zip` from the [latest release](https://github.com/thecallmeBilalAshiq/Glimstack/releases/latest).
-2. Unzip it into a folder you'll keep. Chrome loads the extension from that folder, and it can't install a `.zip` directly.
+2. Unzip it into a folder you'll keep (for example `Documents/glimstack`). Chrome loads the extension from that folder, and it can't install a `.zip` directly. The folder you pick must contain `manifest.json`.
 3. Open `chrome://extensions` and turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the unzipped folder.
+4. Click **Load unpacked** and select that folder.
 5. Pin Glimstack from the puzzle-piece menu, then click its icon on any website.
 
-**Update:** download the new zip, replace the files in the same folder, then click **Reload** on the Glimstack card in `chrome://extensions`. There are no automatic updates.<br>
-**Remove:** click **Remove** on the same card.
+Chrome may show a reminder about developer-mode extensions. That's expected for any extension installed this way.
+
+**Update:** download the new zip, delete the old files in your Glimstack folder, unzip the new files into the same folder, then click **Reload** on the Glimstack card in `chrome://extensions`. Keep the same folder so Chrome keeps your settings. There are no automatic updates.<br>
+**Remove:** click **Remove** on the same card, then delete the folder.
+
+**Auto-detect (optional, off by default):** in the popup, turn on **Detect automatically on every site** to see a tech count on the icon for every page. Chrome asks for access to all sites. Turn it off to give that access back.
 
 Edge, Brave and other Chromium browsers have the same **Load unpacked** option.
 
@@ -117,10 +118,11 @@ pnpm install
 | `pnpm fixture:record <url> <name>` | Records a real page into `packages/engine/test/fixtures/<name>.signals.json` (needs `pnpm exec playwright install chromium` once) |
 | `pnpm db:up` | Starts the local Postgres from `compose.yaml` (needs Docker). Then `export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres` so `pnpm test` runs the schema tests (they skip without it) |
 | `pnpm --filter @glimstack/extension build` | Builds the extension into `apps/extension/.output/chrome-mv3` (load it with Load unpacked). `dev` runs it with live reload; `zip` makes the release zip |
-| `pnpm --filter @glimstack/web dev` | Runs the website locally (`build` then `start` for the production build) |
+| `pnpm --filter @glimstack/web dev` | Runs the website locally. Needs `pnpm db:up && pnpm db:migrate` and `DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres IP_HASH_SALT=dev TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` (Cloudflare's always-pass test keys). Scans stay queued until the scanner runs |
 | `pnpm --filter @glimstack/scanner start` | Runs the scanner worker (needs `DATABASE_URL`; optional `SCAN_CONCURRENCY`, `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` for screenshots) |
 | `docker build -f apps/scanner/Dockerfile -t glimstack-scanner .` | Builds the scanner image from the repo root |
 | `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once) |
+| `pnpm fixture:vibe [name…]` | Re-records the vibe scorer's labelled sites into `packages/engine/test/vibe-fixtures/` (trimmed, secrets masked, emails redacted) |
 | `pnpm test:fixtures --update` | Rewrites the golden `*.expected.json` files. Review that diff by hand before committing |
 
 Before you open a PR, run `pnpm typecheck && pnpm lint && pnpm test`.
