@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "fastly",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "github-pages",
+    "categories": [
+      "PaaS"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "plausible",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "rss",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "varnish",
+    "categories": [
+      "Caching"
+    ]
+  }
+]

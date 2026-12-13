@@ -130,6 +130,8 @@ export type Pattern = {
   version?: string;
   /** 0–100, default 100. */
   confidence: number;
+  /** Lowercase texts: every match contains at least one. The matcher skips the regex when the value has none. */
+  literals?: string[];
 };
 
 /** Patterns for a keyed field (headers, cookies, meta, js, dns). */

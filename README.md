@@ -114,6 +114,8 @@ pnpm install
 | `pnpm test` | Runs every package's Vitest tests in one run |
 | `pnpm build` | Builds every package that has a `build` script (none yet) |
 | `pnpm fingerprints:update <sha>` | Re-pins the fingerprint data to an enthec/webappanalyzer commit (see `packages/engine/fingerprints/SOURCE.md`) |
+| `pnpm fixture:record <url> <name>` | Records a real page into `packages/engine/test/fixtures/<name>.signals.json` (needs `pnpm exec playwright install chromium` once) |
+| `pnpm test:fixtures --update` | Rewrites the golden `*.expected.json` files. Review that diff by hand before committing |
 
 Before you open a PR, run `pnpm typecheck && pnpm lint && pnpm test`.
 

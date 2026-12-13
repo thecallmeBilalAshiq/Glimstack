@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "nuxt-js",
+    "categories": [
+      "JavaScript frameworks",
+      "Web frameworks",
+      "Static site generator"
+    ]
+  },
+  {
+    "slug": "nuxt-ui",
+    "categories": [
+      "UI frameworks"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "vercel",
+    "categories": [
+      "PaaS"
+    ]
+  },
+  {
+    "slug": "vercel-analytics",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "vercel-speed-insights",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "vue-js",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  }
+]

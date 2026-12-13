@@ -37,7 +37,7 @@ or just: **"do the next card"**.
 | GS-04 | Engine types and pattern parser | `feat/engine-patterns` | GS-03 | done | [#15](https://github.com/thecallmeBilalAshiq/Glimstack/issues/15) |
 | GS-05 | Matchers and `getProbes` | `feat/engine-match` | GS-04 | done | [#16](https://github.com/thecallmeBilalAshiq/Glimstack/issues/16) |
 | GS-06 | Resolver and `detect()` | `feat/engine-resolve` | GS-05 | done | [#17](https://github.com/thecallmeBilalAshiq/Glimstack/issues/17) |
-| GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | todo | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
+| GS-07 | Fixture recorder and golden tests | `test/engine-fixtures` | GS-06 | in progress | [#18](https://github.com/thecallmeBilalAshiq/Glimstack/issues/18) |
 | **Phase 2: Extension** | | | | | |
 | GS-08 | Extension scaffold | `feat/extension-scaffold` | GS-01 | todo | [#19](https://github.com/thecallmeBilalAshiq/Glimstack/issues/19) |
 | GS-09 | Extension collectors and detection | `feat/extension-collect` | GS-06, GS-08 | todo | [#20](https://github.com/thecallmeBilalAshiq/Glimstack/issues/20) |
@@ -215,7 +215,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] `detect()` returns `[]` for empty or partial `Signals`. A test feeds every subset shape.
 
 ### GS-07 · Fixture recorder and golden tests
-`test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007
+`test/engine-fixtures` · Depends on: GS-06 · PLAN §6 Tests, §17 Phase 1 · Decision D-007 · Status: in progress (11 of 20 fixtures; median detect() 25 ms)
 
 **Goal:** prove the engine on real sites, so any fingerprint update shows an exact diff.
 - [ ] `scripts/record-fixture.ts <url> <name>` (local only, Playwright) saves `packages/engine/test/fixtures/<name>.signals.json`.

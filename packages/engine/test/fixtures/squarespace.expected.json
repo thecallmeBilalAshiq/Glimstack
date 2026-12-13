@@ -1,0 +1,197 @@
+[
+  {
+    "slug": "ahrefs",
+    "categories": [
+      "SEO",
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "amazon-advertising",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "amazon-alb",
+    "categories": [
+      "Load balancers"
+    ]
+  },
+  {
+    "slug": "amazon-web-services",
+    "categories": [
+      "PaaS"
+    ]
+  },
+  {
+    "slug": "amazon-webstore",
+    "categories": [
+      "Ecommerce"
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "cloudflare-bot-management",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "core-js",
+    "version": "3.26.0",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "doubleclick-floodlight",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "facebook-pixel",
+    "version": "2.9.447",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "framer-motion",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "impact",
+    "categories": [
+      "Affiliate programs"
+    ]
+  },
+  {
+    "slug": "microsoft-advertising",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "pinterest-ads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "pinterest-conversion-tag",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "pubmatic",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "reddit-ads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "rubicon-project",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "sentry",
+    "categories": [
+      "Issue trackers"
+    ]
+  },
+  {
+    "slug": "snowplow-analytics",
+    "categories": [
+      "Analytics",
+      "IaaS"
+    ]
+  },
+  {
+    "slug": "squarespace",
+    "version": "7",
+    "categories": [
+      "CMS"
+    ]
+  },
+  {
+    "slug": "squarespace-commerce",
+    "version": "7",
+    "categories": [
+      "Ecommerce"
+    ]
+  },
+  {
+    "slug": "statsig",
+    "version": "3.33.8",
+    "categories": [
+      "Analytics",
+      "Feature management"
+    ]
+  },
+  {
+    "slug": "teads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "thetradedesk",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "trustarc",
+    "categories": [
+      "Cookie compliance"
+    ]
+  }
+]

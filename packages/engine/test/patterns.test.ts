@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { parsePattern, resolveVersion, splitTags } from '../src/patterns.ts';
+import { parsePattern, requiredLiterals, resolveVersion, splitTags } from '../src/patterns.ts';
 
 /** Runs a pattern against input and resolves its version, the way the matcher does. */
 function versionOf(raw: string, input: string): string | undefined {
@@ -84,5 +84,44 @@ describe('splitTags', () => {
       confidence: 100,
     });
     expect(splitTags('C++')).toEqual({ head: 'C++', confidence: 100 });
+  });
+});
+
+describe('requiredLiterals', () => {
+  test.each([
+    ['wp-content/themes', ['wp-content/themes']],
+    ['/wp-includes/js/jquery\\.js', ['/wp-includes/js/jquery.js']],
+    ['Shopify\\.theme', ['shopify.theme']],
+    ['cdn\\.shopify\\.com/s/files/([\\d.]+)', ['cdn.shopify.com/s/files/']],
+    ['jquery-?([\\d.]+)\\.min\\.js', ['.min.js']], // `-` is optional, so the run stops before it
+    ['react(?:-dom)?\\.production', ['.production']],
+    ['https?://ab', ['://ab']],
+    ['ab+cd', ['ab']],
+    ['x{2}abc', ['abc']],
+    ['[a-z]+wix\\d', ['wix']],
+    ['^nginx(?:/([\\d.]+))?', ['nginx']],
+    ['caf\u00e9-bar', ['-bar']], // non-ASCII never joins a run
+    ['foo|barbaz', ['foo', 'barbaz']],
+    ['<[^>]+class="(?:uk-container|uk-section)', ['uk-container', 'uk-section']],
+    ['<[^>]+(?:id|class)="livefyre', ['="livefyre']],
+    ['a[|]bcd', ['bcd']], // `|` inside a class is not an alternation
+    ['ab\\|cd', ['ab|cd']],
+    ['(?:<title>SQL Buddy</title>|onclick="side)', ['<title>sql buddy</title>', 'onclick="side']],
+  ])('%s → %j', (source, literals) => {
+    expect(requiredLiterals(source)).toEqual(literals);
+  });
+
+  test.each(['', 'a|', '(?:abc)?', '(?=abc)', '[abc]', '\\d+', '.*', 'abc|\\d'])(
+    '%s has no required literal',
+    (source) => {
+      expect(requiredLiterals(source)).toBeUndefined();
+    },
+  );
+
+  test('a case-insensitive match still passes the lowercase prefilter', () => {
+    const p = parsePattern('Powered by EXAMPLE CMS', 't', []);
+    const value = 'xx POWERED BY example cms xx';
+    expect(p?.regex.test(value)).toBe(true);
+    expect(p?.literals?.some((l) => value.toLowerCase().includes(l))).toBe(true);
   });
 });
