@@ -44,7 +44,7 @@ or just: **"do the next card"**.
 | GS-10 | Popup UI | `feat/extension-popup` | GS-09 | todo | [#21](https://github.com/thecallmeBilalAshiq/Glimstack/issues/21) |
 | GS-11 | Release v0.1.0 (zip for manual install) | `chore/extension-release` | GS-10 | todo | [#22](https://github.com/thecallmeBilalAshiq/Glimstack/issues/22) |
 | **Phase 3: Website** | | | | | |
-| GS-12 | Database schema | `feat/db-schema` | GS-01 | todo | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
+| GS-12 | Database schema | `feat/db-schema` | GS-01 | in review | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
 | GS-13 | URL safety (SSRF guard) | `feat/url-safety` | GS-01 | done | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
 | GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | todo | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
 | GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | todo | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
@@ -303,16 +303,16 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 3: Website
 
 ### GS-12 · Database schema
-`feat/db-schema` · Depends on: GS-01 · PLAN §10
+`feat/db-schema` · Depends on: GS-01 · PLAN §10 · Decision D-037 · Status: in review
 
 **Goal:** the three tables, locked down.
-- [ ] `supabase/migrations/0001_init.sql`: `domains`, `scans`, `domain_technologies`, and the indexes from §10.
-- [ ] RLS enabled on all tables, with no policies.
-- [ ] A local Postgres (`compose.yaml`) for tests, with migrations applied by a script.
+- [x] `supabase/migrations/0001_init.sql`: `domains`, `scans`, `domain_technologies`, and the indexes from §10.
+- [x] RLS enabled on all tables, with no policies.
+- [x] A local Postgres (`compose.yaml`) for tests, with migrations applied by a script (`pnpm db:up`, `pnpm db:migrate`).
 
 **Done when**
-- [ ] The migration applies to a clean Postgres.
-- [ ] A test asserts RLS is on and no policies exist on every table.
+- [x] The migration applies to a clean Postgres. (Each test run creates and drops a fresh database.)
+- [x] A test asserts RLS is on and no policies exist on every table.
 
 ### GS-13 · URL safety (SSRF guard)
 `feat/url-safety` · Depends on: GS-01 · PLAN §9 "SSRF" · Decision D-006 · Status: done ([PR #54](https://github.com/thecallmeBilalAshiq/Glimstack/pull/54))

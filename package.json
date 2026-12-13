@@ -15,13 +15,16 @@
     "format": "biome check --write .",
     "fingerprints:update": "node scripts/update-fingerprints.ts",
     "test:fixtures": "vitest run packages/engine/test/fixtures.test.ts",
-    "fixture:record": "node scripts/record-fixture.ts"
+    "fixture:record": "node scripts/record-fixture.ts",
+    "db:up": "docker compose up -d --wait",
+    "db:migrate": "node scripts/db-migrate.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@glimstack/engine": "workspace:*",
     "@types/node": "^26.6.12",
     "playwright": "^1.66.0",
+    "postgres": "3.4.10",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   }
