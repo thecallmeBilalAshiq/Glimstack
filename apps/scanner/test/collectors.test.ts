@@ -2,7 +2,7 @@
 // LIVE=1 also runs a smoke test against real DNS and TLS (never in CI).
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { type DnsQuery, lookupDns } from '../src/collectors/dns.ts';
+import { type DnsQuery, lookupDns, withFallback } from '../src/collectors/dns.ts';
 import { emailSetup } from '../src/collectors/email.ts';
 import { dnsCollector, tlsCollector } from '../src/collectors/index.ts';
 import { summarizeTls, type TlsInfo } from '../src/collectors/tls.ts';
@@ -28,6 +28,8 @@ describe('DNS and email (recorded github.com)', () => {
     expect(r.mx).toEqual([{ exchange: 'github-com.mail.protection.outlook.com', priority: 0 }]);
     expect(r.caa).toContain('0 issue "letsencrypt.org"');
     expect(r.txt).toEqual([]); // this recording's TXT query really timed out (a large answer)
+    expect(r.unanswered).toEqual(['TXT github.com']);
+    expect(emailSetup(r)).toMatchObject({ spf: null, unknown: ['SPF'] }); // unknown, not "no SPF"
     expect(r.dmarc[0]).toMatch(/^v=DMARC1/i);
   });
 
@@ -66,6 +68,43 @@ describe('DNS and email (recorded github.com)', () => {
   });
 });
 
+describe('withFallback (GS-36)', () => {
+  const fail =
+    (code: string): DnsQuery =>
+    async () =>
+      Promise.reject(Object.assign(new Error(code), { code }));
+  const answer: DnsQuery = async () => [['v=spf1 -all']];
+
+  test('a timeout or SERVFAIL asks the backup resolver', async () => {
+    expect(await withFallback(fail('ETIMEOUT'), answer)('example.com', 'TXT')).toEqual([
+      ['v=spf1 -all'],
+    ]);
+    expect(await withFallback(fail('ESERVFAIL'), answer)('example.com', 'TXT')).toEqual([
+      ['v=spf1 -all'],
+    ]);
+  });
+
+  test('"no such record" is an answer: the backup is not asked', async () => {
+    let asked = false;
+    const backup: DnsQuery = async () => {
+      asked = true;
+      return [];
+    };
+    await expect(withFallback(fail('ENODATA'), backup)('example.com', 'TXT')).rejects.toThrow(
+      'ENODATA',
+    );
+    expect(asked).toBe(false);
+  });
+
+  test('when both fail, the question lands in unanswered and DMARC/SPF become unknown', async () => {
+    const q = withFallback(fail('ETIMEOUT'), fail('ETIMEOUT'));
+    const onlyTxt: DnsQuery = async (name, type) => (type === 'TXT' ? q(name, type) : []);
+    const r = await lookupDns('example.com', onlyTxt);
+    expect(r.unanswered).toEqual(['TXT _dmarc.example.com', 'TXT example.com']);
+    expect(emailSetup(r)).toMatchObject({ spf: null, dmarc: null, unknown: ['SPF', 'DMARC'] });
+  });
+});
+
 describe('emailSetup', () => {
   test('provider from MX, SPF includes mapped to services, DMARC policy', () => {
     expect(
@@ -78,6 +117,7 @@ describe('emailSetup', () => {
         dmarc: ['v=DMARC1; p=quarantine; rua=mailto:d@example.com'],
       }),
     ).toEqual({
+      unknown: [],
       provider: 'Google Workspace',
       spf: {
         record: 'v=spf1 include:_spf.google.com include:sendgrid.net include:x.example ~all',
@@ -95,6 +135,7 @@ describe('emailSetup', () => {
 
   test('no MX, no SPF, no DMARC', () => {
     expect(emailSetup({ mx: [], txt: ['hello'], dmarc: [] })).toEqual({
+      unknown: [],
       provider: null,
       spf: null,
       sendingServices: [],

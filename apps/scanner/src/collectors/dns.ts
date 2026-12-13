@@ -6,13 +6,36 @@ export type RecordType = 'A' | 'AAAA' | 'CNAME' | 'MX' | 'NS' | 'TXT' | 'CAA';
 /** One DNS question. Injectable, so tests replay recorded answers and never touch real DNS. */
 export type DnsQuery = (name: string, type: RecordType) => Promise<unknown[]>;
 
+/** Errors that mean "this resolver didn't answer", as opposed to "no such record". */
+const NO_ANSWER = new Set(['ETIMEOUT', 'ESERVFAIL', 'ECONNREFUSED', 'EREFUSED', 'EBADRESP']);
+const PUBLIC_RESOLVERS = ['1.1.1.1', '8.8.8.8'];
+
 /**
- * c-ares doubles the timeout per try, so 2 s × 2 tries ends by ~6 s: one slow record type (large TXT
- * answers through some home routers) then comes back empty instead of timing out the whole section.
+ * The system resolver, with one retry through public resolvers when it doesn't answer: some routers
+ * drop large UDP answers (long TXT/SPF records), and the public resolvers answer them over TCP.
+ * One quick try each (1.5 s, then 2 s) keeps the worst case near 3.5 s, well inside the collector's 10 s.
  */
-export function systemQuery(timeoutMs = 2_000): DnsQuery {
-  const resolver = new Resolver({ timeout: timeoutMs, tries: 2 });
-  return (name, type) => resolver.resolve(name, type) as Promise<unknown[]>;
+export function systemQuery(timeoutMs = 1_500, fallback = PUBLIC_RESOLVERS): DnsQuery {
+  const resolver = new Resolver({ timeout: timeoutMs, tries: 1 });
+  const backup = new Resolver({ timeout: 2_000, tries: 1 });
+  backup.setServers(fallback);
+  const ask =
+    (r: Resolver): DnsQuery =>
+    (name, type) =>
+      r.resolve(name, type) as Promise<unknown[]>;
+  return withFallback(ask(resolver), ask(backup));
+}
+
+/** Asks `backup` only when `primary` gave no answer at all ("no such record" is an answer). */
+export function withFallback(primary: DnsQuery, backup: DnsQuery): DnsQuery {
+  return async (name, type) => {
+    try {
+      return await primary(name, type);
+    } catch (error) {
+      if (!NO_ANSWER.has((error as { code?: string }).code ?? '')) throw error;
+      return backup(name, type);
+    }
+  };
 }
 
 export type DnsRecords = {
@@ -25,6 +48,8 @@ export type DnsRecords = {
   caa: string[];
   /** TXT at `_dmarc.<domain>`. */
   dmarc: string[];
+  /** Questions DNS never answered (`TYPE name`): their lists above are unknown, not empty. */
+  unanswered: string[];
 };
 
 const host = (s: string) => s.toLowerCase().replace(/\.$/, '');
@@ -39,12 +64,12 @@ export async function lookupDns(hostname: string, query: DnsQuery): Promise<DnsR
   // shortcut: email records are read from the hostname minus a leading "www."; a public-suffix
   // lookup would find the registrable domain for other subdomains too. Upgrade when reports need it.
   const mailDomain = hostname.replace(/^www\./, '');
-  let failures = 0;
+  const unanswered: string[] = [];
   const ask = async (name: string, type: RecordType) => {
     try {
       return await query(name, type);
     } catch (error) {
-      if (!EMPTY.has((error as { code?: string }).code ?? '')) failures++;
+      if (!EMPTY.has((error as { code?: string }).code ?? '')) unanswered.push(`${type} ${name}`);
       return [];
     }
   };
@@ -58,7 +83,7 @@ export async function lookupDns(hostname: string, query: DnsQuery): Promise<DnsR
     ask(mailDomain, 'CAA'),
     ask(`_dmarc.${mailDomain}`, 'TXT'),
   ]);
-  if (failures === 8) throw new Error('DNS did not answer');
+  if (unanswered.length === 8) throw new Error('DNS did not answer');
   const texts = (rows: unknown[]) => (rows as string[][]).map((chunks) => chunks.join(''));
   return {
     a: a as string[],
@@ -74,6 +99,7 @@ export async function lookupDns(hostname: string, query: DnsQuery): Promise<DnsR
       return `${r.critical ?? 0} ${tag} "${r[tag]}"`;
     }),
     dmarc: texts(dmarc).filter((t) => /^v=dmarc1/i.test(t)),
+    unanswered: unanswered.sort(),
   };
 }
 

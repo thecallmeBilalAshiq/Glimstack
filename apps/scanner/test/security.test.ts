@@ -1,7 +1,14 @@
 // Section R end to end (GS-29, GS-30) with recorded OSV.dev answers and no network (D-030).
 // Planted keys are built at runtime, so no token-shaped string sits in the repo.
 import { readFileSync } from 'node:fs';
-import { type Detection, detect, type Security, type Signals } from '@glimstack/engine';
+import {
+  type Detection,
+  detect,
+  gradeReport,
+  type Report,
+  type Security,
+  type Signals,
+} from '@glimstack/engine';
 import { defaultDb } from '@glimstack/engine/fingerprints';
 import { buildSecurityHeaders } from '@glimstack/engine/sections';
 import type { SafeFetchResponse } from '@glimstack/url-safety';
@@ -127,13 +134,20 @@ describe('security check on a planted test page', () => {
   });
 });
 
-test('no TXT records at all (often a DNS timeout) is not reported as "no SPF"', async () => {
-  const r = await securityCheck(site())('https://example.com/', signals, {
-    ...sections(),
-    D: { status: 'ok', data: { txt: [] } },
-  });
-  const spoof = (r as { data: Security }).data.findings.find((f) => f.check === 'email-spoofing');
-  expect(spoof?.details).toEqual(['DMARC policy is p=none']);
+test('SPF/DMARC that DNS never answered are unknown, not reported missing (GS-36)', async () => {
+  const base = sections();
+  const e = (base.E as { status: 'ok'; data: Record<string, unknown> }).data;
+  const run = (data: Record<string, unknown>) =>
+    securityCheck(site())('https://example.com/', signals, { ...base, E: { status: 'ok', data } });
+  const spoof = async (data: Record<string, unknown>) =>
+    ((await run(data)) as { data: Security }).data.findings.find(
+      (f) => f.check === 'email-spoofing',
+    )?.details;
+  expect(await spoof({ ...e, spf: null, unknown: ['SPF'] })).toEqual(['DMARC policy is p=none']);
+  expect(await spoof({ ...e, spf: null, unknown: [] })).toContain('No SPF record');
+  expect(
+    await spoof({ ...e, spf: { record: 'v=spf1 -all' }, dmarc: null, unknown: ['DMARC'] }),
+  ).toBeUndefined();
 });
 
 describe('vulnerable libraries (OSV.dev)', () => {
@@ -193,6 +207,10 @@ describe.skipIf(!adminUrl)('no raw secret reaches the database (real Postgres)',
     expect(row?.report).toContain('sk_live_••••wxyz');
     expect(row?.report).toMatch(/"hash": ?"[0-9a-f]{64}"/);
     for (const raw of Object.values(KEYS)) expect(row?.report).not.toContain(raw);
+    // The overall grade (GS-33) is stored with the report, computed from its sections.
+    const { grade, ...rest } = JSON.parse(row?.report ?? '{}') as Report;
+    expect(grade?.subScores.find((s) => s.id === 'security')?.reasons[0]).toMatch(/critical/);
+    expect(grade).toEqual(gradeReport(rest));
     // Nothing else in the database holds them either.
     const dump = await sql`select (select json_agg(t)::text from scans t) as s,
                                   (select json_agg(t)::text from domain_technologies t) as t`;

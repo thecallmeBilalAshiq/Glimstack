@@ -69,7 +69,7 @@ There are two products:
 | 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 ✅ (PR #54), GS-07 ✅ (PR #57, #59) |
 | 2 · Extension | GS-08 → GS-11, GS-24 | GS-09, GS-24 ✅. GS-08, GS-10 wait for one 👤 check each. GS-11: 👤 pushes tag `v0.1.0` |
 | 3 · Website | GS-12 → GS-23 | GS-12, GS-13, GS-14, GS-16 ✅. GS-15, GS-20 wait for one 👤 check each. GS-17 → GS-19, GS-21, GS-22 ✅ (PR #62). GS-23 code built (deploy compose, egress firewall + in-container check, hourly retention); Sentry and production checks need 👤 H-8, H-9 |
-| 4–8 | GS-24 → GS-35 | GS-24, GS-27 ✅ (PR #62). GS-25, GS-26, GS-29, GS-30, GS-32 in progress |
+| 4–8 | GS-24 → GS-35 | GS-24, GS-27 ✅ (PR #62); GS-25, GS-26, GS-29, GS-30, GS-32 ✅ (PR #64). GS-33 → GS-35 in progress; GS-28, GS-31 wait for 👤 H-10 #5, #6 |
 
 What works today, concretely:
 
@@ -454,7 +454,6 @@ Every `// shortcut:` in the code is listed here, with when to fix it.
 | `apps/web/app/sitemap.ts` | One sitemap file, capped at 50,000 URLs | Near the cap: `generateSitemaps` + an index |
 | `apps/scanner/src/osv.ts` | In-process cache; unrated advisories count as medium; no paging past 1,000 results | Multiple workers or big advisory lists |
 | `apps/scanner/src/security.ts` | JS files over 2 MB skipped; a 404 page over 64 KB reads as a public source map; "no SPF" requires other TXT answers | False positives reported |
-| `apps/scanner/src/collectors/dns.ts` | Large TXT answers can time out (UDP, no TCP retry) and come back empty | GS-36 |
 | `apps/scanner/src/collectors/pagespeed.ts` | Daily PageSpeed cap is per process | Several workers: keep the count in the database |
 | `packages/engine/src/sections/third-parties.ts` | Registrable domain by a 2-label/ccTLD heuristic (`google.com.pk` stays separate from Google) | Add a public-suffix list |
 | Fingerprints | 643 icons (9%) dropped for size; those technologies show a placeholder | A UI review finds a common technology without an icon. Fix: add a small icon in `custom/icons/` |
@@ -559,6 +558,7 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-062 | 2026-12-13 | Section N stores company data only: social links from a known-network table (LinkedIn only `/company/`, `/school/`, `/showcase/`; share/login paths dropped); emails only from `mailto:` role mailboxes (info@, sales@, support@…) on the site's own domain; phones only from `tel:` links (≤ 3). Shown as text, never as links | CLAUDE.md: no data about people. A role mailbox on the company's domain is company data by definition |
 | D-063 | 2026-12-13 | Core Web Vitals come only from PageSpeed Insights with a key (per-process daily cap, stops for the day on 429), showing CrUX p75 and lab values with Google's thresholds. F merges our token list with engine TXT evidence. L groups by an owner table, else registrable domain | Measuring vitals ourselves in one headless run would be noisy and unrepresentative |
 | D-064 | 2026-12-13 | Broken = 404, 410, 5xx or an unresolvable host; 401/403/429, timeouts and SSRF-refused links are not reported. Link checks and axe-core run after detection with their own deadlines (12 s, 8 s), outside the 45 s collector budget. `safeFetch` gains `HEAD`. axe-core 4.14.1 (named in PLAN §26), injected over CDP so page CSP can't block it | Avoid false alarms; a slow check only drops its own part of S |
+| D-065 | 2026-12-13 | DNS: one quick try on the system resolver (1.5 s), then one retry through public resolvers (1.1.1.1, 8.8.8.8; 2 s) only when it gave no answer. Questions that still fail are listed in D's `unanswered`, and E marks SPF/DMARC `unknown`; R never reports "no SPF/DMARC" from an unknown | Some routers drop large UDP answers; worst case ~3.5 s, inside the 10 s collector limit. Replaces the GS-29 "other TXT came back" heuristic |
 
 ## 18. Changelog
 
@@ -566,6 +566,7 @@ Newest first. One row per PR.
 
 | Date | Card | Change |
 |---|---|---|
+| 2026-12-13 | GS-36 | DNS retries unanswered questions through public resolvers; `unanswered` in D, `unknown` in E; R and the report show "unknown" instead of "none". Live: github.com, drupal.org, joomla.org TXT now answered in ≤ 3.6 s. D-065 |
 | 2026-12-13 | GS-26, GS-32 | Sections F (verified services), L (third parties by owner), N (social + company contact, company-only rule), J Core Web Vitals via PageSpeed (needs key), S common errors with fix tips incl. axe-core accessibility and broken links. CI installs Chromium so real-browser tests run. Recorder drops links/console data from fixtures. Decisions D-062 → D-064 |
 | 2026-12-13 | GS-29, GS-30 | Section R: passive security checks (secrets masked + hashed, headers, cookies, mixed content, HTTPS, certificate, email, source maps, SRI, version leaks) and OSV.dev vulnerable libraries (batched, cached); critical details withheld on every report read; `safeFetch` POST. Planted-key end-to-end test proves no raw secret is stored. Live scans of 9 sites. Decisions D-059 → D-061 |
 | 2026-12-13 | GS-23 (code), GS-25 | **Ops:** `apps/scanner/deploy/` (compose with limits, read-only, no capabilities), `firewall.sh` (DOCKER-USER egress drops), `check-egress.ts` (in-container proof), hourly retention. **Pages:** technology and category pages, icon route, sitemap.xml, robots.txt; tests on real Postgres, sitemap XSD-valid. Decisions D-055 → D-058 |
