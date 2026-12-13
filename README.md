@@ -115,6 +115,8 @@ pnpm install
 | `pnpm build` | Builds every package that has a `build` script (none yet) |
 | `pnpm fingerprints:update <sha>` | Re-pins the fingerprint data to an enthec/webappanalyzer commit (see `packages/engine/fingerprints/SOURCE.md`) |
 | `pnpm fixture:record <url> <name>` | Records a real page into `packages/engine/test/fixtures/<name>.signals.json` (needs `pnpm exec playwright install chromium` once) |
+| `pnpm db:up` | Starts the local Postgres from `compose.yaml` (needs Docker). Then `export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres` so `pnpm test` runs the schema tests (they skip without it) |
+| `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once) |
 | `pnpm test:fixtures --update` | Rewrites the golden `*.expected.json` files. Review that diff by hand before committing |
 
 Before you open a PR, run `pnpm typecheck && pnpm lint && pnpm test`.

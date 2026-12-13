@@ -68,7 +68,7 @@ There are two products:
 | 0 · Setup | GS-00 docs ✅, GS-01 monorepo ✅ (PR #53), GS-02 CI | GS-02 merged (PR #54); waits only for 👤 H-3 branch protection |
 | 1 · Detection engine | GS-03 fingerprints, GS-04 parser, GS-05 matchers, GS-06 resolver, GS-07 golden fixtures | GS-03 → GS-06 ✅ (PR #54). GS-07 in review (20 fixtures) |
 | 2 · Extension | GS-08 → GS-11 | not started (GS-08 waits for H-10 #4, extension mode) |
-| 3 · Website | GS-12 → GS-23 | GS-13 (SSRF guard) ✅ (PR #54). GS-12 next (needs Docker running) |
+| 3 · Website | GS-12 → GS-23 | GS-13 (SSRF guard) ✅ (PR #54). GS-12 (schema) in review. GS-14 next |
 | 4–8 | GS-24 → GS-35 | not started |
 
 What works today, concretely:
@@ -90,7 +90,7 @@ What works today, concretely:
 | Detection engine | `packages/engine/src` | in progress | GS-04 → GS-07 | Pure TS. Loader + parser (GS-04), matchers + probes (GS-05), resolver + `detect()` (GS-06) built. Golden tests on 20 real-site fixtures (GS-07, §8) |
 | URL safety (SSRF guard) | `packages/url-safety` | working | GS-13 | `normalizeTarget`, `resolvePublic`, `safeFetch` with pinned IPs and re-checked redirects. Deps `ipaddr.js`, `undici` (§9) |
 | Chrome extension | `apps/extension` | not started | GS-08 → GS-11 | WXT + React, MV3, on-click mode (PLAN §7). Ships as a release zip for Load unpacked (D-015) |
-| Database | `supabase/migrations` | not started | GS-12 | 3 tables; `scans` is also the job queue (PLAN §10) |
+| Database | `supabase/migrations` | working (local) | GS-12 | `0001_init.sql`: 3 tables + 4 indexes from PLAN §10, RLS on, no policies; `scans` is also the job queue. Local Postgres 17 via `compose.yaml`; `pnpm db:migrate` (`scripts/db-migrate.ts`, D-037). Not yet applied to Supabase (👤 H-4) |
 | Scanner worker | `apps/scanner` | not started | GS-14 → GS-19, GS-23 | Node + Playwright in Docker on a VPS (PLAN §9). Will use `url-safety` and the engine |
 | Web app + API | `apps/web` | not started | GS-20 → GS-22 | Next.js on Vercel (PLAN §8, §11). Will use `url-safety` for the scan API |
 
@@ -117,7 +117,7 @@ Target shape. Each box shows its status. Change a box when its status changes.
    └───────────────────────────────┬───────────────────────────────────┘
                                    │
                          ┌─────────▼──────────┐
-                         │ Postgres (Supabase)│  [not started]
+                         │ Postgres (Supabase)│  [schema built]
                          │ scans = job queue  │
                          └────────────────────┘
 
@@ -412,6 +412,7 @@ Layer 4, the network firewall on the scanner VPS, comes in GS-23. It is the real
 
 | Name | Used by | Purpose | Added in |
 |---|---|---|---|
+| `DATABASE_URL` | `scripts/db-migrate.ts`, schema tests | Postgres to migrate or test against. Tests skip when unset; CI sets it to a service container. Local: `postgres://postgres:postgres@127.0.0.1:54329/postgres` (`compose.yaml`) | GS-12 |
 | `GITHUB_TOKEN` (optional) | `scripts/update-fingerprints.ts` | Raises the GitHub API rate limit when reading the pinned commit's date. Works without it | GS-03 |
 | codeload.github.com, api.github.com | `scripts/update-fingerprints.ts` (developer machine only) | Download the pinned upstream tarball and commit date | GS-03 |
 
@@ -433,8 +434,7 @@ Every `// shortcut:` in the code is listed here, with when to fix it.
 
 | Card | Why it's next | Blocked on |
 |---|---|---|
-| GS-07 golden fixtures | Proves the engine on 20 real sites; every future fingerprint update shows an exact diff | nothing (needs Playwright locally) |
-| GS-12 database schema | Unblocks the scanner core | Docker running locally for the Postgres test |
+| GS-14 scanner core | Claim loop, reaper and partial reports on the GS-12 tables | nothing (Docker for tests) |
 | GS-20 web scaffold | The public site shell | 👤 H-5 Vercel project (H-1 domain for the final URL) |
 | GS-08 extension scaffold | First user-visible product | 👤 H-10 #4 extension default mode |
 | H-3 branch protection | Make CI mandatory | 👤 after this batch merges |
@@ -500,6 +500,7 @@ Proposed decisions become Decided when their PR merges. Open decisions need the 
 | D-032 | 2026-12-12 | Dependabot PRs skip the doc gate (`if: … pull_request.user.login != 'dependabot[bot]'`). Dependabot ignores TypeScript major bumps | A bot can't write this doc, so every Dependabot PR would fail forever. The TS ignore enforces D-016 instead of closing a PR every week | Decided |
 | D-035 | 2026-12-13 | A technology whose total confidence is 0 is not reported (also when implied with `confidence:0`). Its version still counts once another pattern hits | Upstream uses `confidence:0` for version-only patterns (16 of them). Counting them as proof made excalidraw.com "use" Fourthwall | Decided |
 | D-036 | 2026-12-13 | Upstream false positives are fixed by a whole-entry override in `custom/technologies.json`: PyScript without its `_mkto_trk` cookie (a Marketo cookie), Amazon Webstore with no patterns (product discontinued; `window.amzn` is Amazon's ad script) | Keeps the upstream copy pristine, so updates stay one clean diff. Both fixes should also go upstream | Decided |
+| D-037 | 2026-12-13 | Postgres client is `postgres` (postgres.js) 3.4.10. Migrations are plain SQL in `supabase/migrations/`: production applies them with the Supabase CLI, local and test databases with `scripts/db-migrate.ts`, which records applied files in its own `migrations` schema | No client named in PLAN. postgres.js has no dependencies and handles multi-statement files; GS-14 reuses it. Pinned to 3.4.x because 4.0 was 5 days old. A separate schema keeps `public` all app tables, all RLS-locked | Decided |
 
 ## 18. Changelog
 
@@ -507,6 +508,7 @@ Newest first. One row per PR.
 
 | Date | Card | Change |
 |---|---|---|
+| 2026-12-13 | GS-12 | `supabase/migrations/0001_init.sql` (domains, scans, domain_technologies, §10 indexes, RLS on, no policies). `compose.yaml` (Postgres 17, 127.0.0.1:54329), `pnpm db:up`, `pnpm db:migrate`. Schema tests on a throwaway database: applies clean and re-runs as a no-op, RLS on and no policies on every public table, indexes, constraints. CI `check` job gets a Postgres service and `DATABASE_URL`. Dependency `postgres` (D-037). 215 tests |
 | 2026-12-13 | GS-07 | Finished: 20 fixtures (re-recorded ghost → troyhunt.com and rails → dev.to, which detected Hugo and GitHub Pages before). Median `detect()` 20 ms, worst 73 ms. Every `expected.json` checked by hand: resolver drops confidence-0 detections (D-035); `custom/` overrides for PyScript and Amazon Webstore (D-036). Collector no longer crashes on JS globals that `String()` can't convert (woocommerce.com). 211 tests |
 | 2026-12-13 | GS-07 | WIP: `scripts/lib/collect-page.ts` (Playwright → Signals), `pnpm fixture:record`, golden test via `toMatchFileSnapshot` (`pnpm test:fixtures --update` rewrites), 11 fixtures. Playwright added (card names it). Literal prefilter in the matcher (D-033): median `detect()` 143 ms → 25 ms, golden outputs unchanged. The recorder masks token-shaped strings (`scripts/lib/mask-secrets.ts`); a test fails if any fixture holds an unmasked one |
 | 2026-12-12 | GS-02 follow-up | PR #54 merged: GS-03 → GS-06 and GS-13 set to `done`; GS-02 waits only for H-3. Doc gate proven (pass on #54, fail on #55). Dependabot PRs now skip the doc gate, and TypeScript major bumps are ignored (D-032, enforcing D-016); PR #55 (TS 7) is closed. D-006, D-022 to D-031 marked decided |

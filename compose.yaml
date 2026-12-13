@@ -1,0 +1,14 @@
+# Local Postgres for tests and development (GS-12). Start it with `pnpm db:up`, then:
+#   DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres pnpm test
+# Bound to 127.0.0.1 only. The password is a local-only default, not a secret.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - 127.0.0.1:54329:5432
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres]
+      interval: 1s
+      retries: 30

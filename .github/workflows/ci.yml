@@ -18,6 +18,17 @@ jobs:
     name: typecheck, lint, test, audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      # Throwaway Postgres for the schema tests (GS-12). Same major version as compose.yaml.
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6 # reads the pnpm version from package.json "packageManager"
