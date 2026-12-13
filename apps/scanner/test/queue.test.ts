@@ -96,6 +96,7 @@ describe.skipIf(!adminUrl)('queue and worker (real Postgres)', () => {
     expect(row?.engine_version).toBe('0.1.0');
     expect(row?.report.sections).toEqual({
       D: { status: 'ok', data: ['1.2.3.4'] },
+      F: { status: 'ok', data: { services: [] } }, // built from D's TXT records (none here)
       G: { status: 'unavailable', reason: 'boom' },
       M: { status: 'unavailable', reason: 'timed out after 100 ms' },
     });

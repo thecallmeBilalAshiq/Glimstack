@@ -1,12 +1,14 @@
 /// <reference lib="dom" />
 // Loads one page in Playwright and returns the engine's Signals for it (PLAN §6). Used by the scanner's
 // page collector (behind url-safety, see collector.ts) and by `pnpm fixture:record` (GS-07).
-import type { Probes, Signals } from '@glimstack/engine';
+import type { FailedRequest, Probes, Signals } from '@glimstack/engine';
 import type { PageTimings } from '@glimstack/engine/sections';
 import type { Page } from 'playwright';
 
 const MAX_ELEMENTS = 10;
 const MAX_VALUE = 500;
+const MAX_ERRORS = 50;
+const MAX_LINKS = 500;
 
 /**
  * Navigates `page` to `url`, waits for the network to settle, and reads every signal the probes ask
@@ -23,6 +25,33 @@ export async function collectPage(
       hosts.add(new URL(r.url()).hostname);
     } catch {}
   });
+  // Common errors (PLAN §26). Capped: a page can log thousands.
+  const consoleErrors: string[] = [];
+  const failedRequests: FailedRequest[] = [];
+  const logError = (m: string) =>
+    consoleErrors.length < MAX_ERRORS && consoleErrors.push(m.slice(0, MAX_VALUE));
+  const logFailed = (f: FailedRequest) =>
+    failedRequests.length < MAX_ERRORS &&
+    failedRequests.push({ ...f, url: f.url.slice(0, MAX_VALUE) });
+  page.on('pageerror', (e) => logError(e.message));
+  page.on('console', (m) => {
+    const text = m.text();
+    // "Failed to load resource" repeats a failed request, which is listed on its own.
+    if (m.type() === 'error' && !text.startsWith('Failed to load resource')) {
+      const at = m.location().url;
+      logError(at ? `${text} (${at}:${m.location().lineNumber + 1})` : text);
+    } else if (m.type() === 'warning' && /mixed content/i.test(text)) logError(text);
+  });
+  page.on('response', (r) => {
+    if (r.status() >= 400)
+      logFailed({ url: r.url(), status: r.status(), type: r.request().resourceType() });
+  });
+  page.on('requestfailed', (r) => {
+    const error = r.failure()?.errorText ?? 'failed';
+    // ABORTED: cancelled by the page or navigation; BLOCKED_BY_CLIENT: our own private-host guard.
+    if (!/ERR_ABORTED|ERR_BLOCKED_BY_CLIENT/.test(error))
+      logFailed({ url: r.url(), error, type: r.resourceType() });
+  });
   const response = await page.goto(url, { waitUntil: 'load', timeout: 30_000 });
   await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
 
@@ -36,7 +65,7 @@ export async function collectPage(
   for (const c of await page.context().cookies()) cookies[c.name] = '';
 
   const inPage = await page.evaluate(
-    ({ probes, maxEl, maxVal }) => {
+    ({ probes, maxEl, maxVal, maxLinks }) => {
       const cap = (s: string) => s.slice(0, maxVal);
       // String() throws on objects without a usable toString (null prototype, odd Symbol.toPrimitive).
       const str = (x: unknown) => {
@@ -112,9 +141,16 @@ export async function collectPage(
         meta,
         js,
         dom,
+        links: [
+          ...new Set(
+            [...document.querySelectorAll('a[href]')].map((a) => (a as HTMLAnchorElement).href),
+          ),
+        ]
+          .slice(0, maxLinks)
+          .map(cap),
       };
     },
-    { probes, maxEl: MAX_ELEMENTS, maxVal: MAX_VALUE },
+    { probes, maxEl: MAX_ELEMENTS, maxVal: MAX_VALUE, maxLinks: MAX_LINKS },
   );
 
   const perf = await page.evaluate(() => {
@@ -139,14 +175,25 @@ export async function collectPage(
       return false;
     }
   }).length;
+  let redirects = 0;
+  for (let r = response?.request().redirectedFrom(); r; r = r.redirectedFrom()) redirects++;
   return {
     timings: {
       loadMs: perf.loadMs,
       bytes: perf.bytes,
       requests: perf.urls.length + 1,
       thirdPartyRequests: third,
+      redirects,
     },
-    signals: { url: page.url(), headers, cookies, xhr: [...hosts].sort(), ...inPage },
+    signals: {
+      url: page.url(),
+      headers,
+      cookies,
+      xhr: [...hosts].sort(),
+      ...inPage,
+      consoleErrors,
+      failedRequests,
+    },
     status: response?.status() ?? null,
     title: await page.title().catch(() => ''),
   };

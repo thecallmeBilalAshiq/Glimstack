@@ -2,12 +2,14 @@
 // collector that throws, hangs or overruns marks its sections `unavailable`: one bad collector never
 // costs the rest of the report (PLAN §9 step 4).
 import type { Section, SectionId, Signals } from '@glimstack/engine';
-import type { PageTimings, Sitemap } from '@glimstack/engine/sections';
+import type { PageTimings, Sitemap, Vitals } from '@glimstack/engine/sections';
+import type { A11y } from './page/axe.ts';
 
 export type Sections = Partial<Record<SectionId, Section>>;
 
 /** Page measurements the post-detection section builders need (J, I). */
-export type Facts = { timings: PageTimings; sitemap: Sitemap | null };
+/** `a11y`: axe-core violations; undefined when the check didn't run. */
+export type Facts = { timings: PageTimings; sitemap: Sitemap | null; vitals: Vitals; a11y: A11y[] };
 
 /** What a collector found: report sections, facts for the engine (e.g. DNS records), page facts. */
 export type Collected = { sections: Sections; signals?: Partial<Signals>; facts?: Partial<Facts> };

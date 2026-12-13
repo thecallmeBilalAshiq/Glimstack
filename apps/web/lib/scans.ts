@@ -1,7 +1,10 @@
 // Scan queries for the API (PLAN §11) and the report page (§8). Server-only, like lib/db.ts.
 import { createHash } from 'node:crypto';
-import type { Report } from '@glimstack/engine';
+import { type Report, withholdCritical } from '@glimstack/engine';
 import type postgres from 'postgres';
+
+/** Every report leaves the server through this: critical security details stay with owners (PLAN §25). */
+const shown = (report: Report | null) => report && withholdCritical(report);
 
 /** New scans per IP hash per 24 h (PLAN §12). */
 export const DAILY_LIMIT = 20;
@@ -33,7 +36,7 @@ export async function findReusable(sql: postgres.Sql, hostname: string) {
             or (s.status = 'done' and s.finished_at > now() - interval '24 hours'))
      order by s.status = 'done' desc, s.created_at desc
      limit 1`;
-  return row ?? null;
+  return row ? { ...row, report: shown(row.report) } : null;
 }
 
 /** Scans this IP hash started in the last 24 h, and seconds until the oldest one stops counting. */
@@ -74,7 +77,7 @@ export async function getScan(sql: postgres.Sql, id: string) {
   if (!row) return null;
   return {
     status: row.status,
-    ...(row.status === 'done' && { report: row.report }),
+    ...(row.status === 'done' && { report: shown(row.report) }),
     ...(row.pos !== null && { queuePosition: row.pos }),
   };
 }
@@ -104,7 +107,7 @@ export async function loadSite(sql: postgres.Sql, hostname: string) {
        order by t.removed_at desc nulls first, t.first_seen desc, t.technology`,
   ]);
   return {
-    report: done?.report ?? null,
+    report: shown(done?.report ?? null),
     finishedAt: done?.finished_at ?? null,
     pendingId: last && (last.status === 'queued' || last.status === 'running') ? last.id : null,
     lastFailed: last?.status === 'failed',

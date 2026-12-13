@@ -47,7 +47,16 @@ export type Signals = {
   dns?: Partial<Record<DnsType, string[]>>;
   certIssuer?: string;
   robots?: string;
+  /** Uncaught errors and `console.error` messages during load, plus mixed-content warnings (PLAN §26). */
+  consoleErrors?: string[];
+  /** Requests that failed or answered with a status ≥ 400. */
+  failedRequests?: FailedRequest[];
+  /** Absolute `href` of every link on the page, including `mailto:` and `tel:`. */
+  links?: string[];
 };
+
+/** A request (or checked link) that failed: `status` when the server answered, `error` when it didn't. */
+export type FailedRequest = { url: string; status?: number; error?: string; type?: string };
 
 // ---------------------------------------------------------------- Output
 

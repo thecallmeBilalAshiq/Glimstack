@@ -20,6 +20,8 @@ export const SECTION_IDS = [
   'M',
   'N',
   'O',
+  'R',
+  'S',
 ] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 

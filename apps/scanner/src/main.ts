@@ -4,6 +4,7 @@ import { type AsnDb, loadAsnFile, refreshAsnFile } from './collectors/asn.ts';
 import { defaultCollectors } from './collectors/index.ts';
 import { closeBrowser } from './page/collector.ts';
 import { reap } from './queue.ts';
+import { pruneScans } from './retention.ts';
 import { startWorker } from './worker.ts';
 
 const url = process.env.DATABASE_URL;
@@ -36,6 +37,11 @@ const worker = startWorker(sql, { concurrency, collectors });
 const reaper = setInterval(() => {
   reap(sql).catch((error) => console.error('reaper failed', error));
 }, 60_000);
+const retention = setInterval(() => {
+  pruneScans(sql)
+    .then((n) => n > 0 && console.log(`retention: deleted ${n} old scans`))
+    .catch((error) => console.error('retention failed', error));
+}, 3_600_000);
 console.log(`scanner up: concurrency ${concurrency}`);
 
 // Docker sends SIGTERM on stop: finish running scans, then exit (the reaper requeues any we lose).
@@ -43,6 +49,7 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, async () => {
     console.log(`${signal}: finishing running scans`);
     clearInterval(reaper);
+    clearInterval(retention);
     clearInterval(asnTimer);
     await worker.stop();
     await closeBrowser();
