@@ -1,0 +1,120 @@
+{
+  "url": "https://www.sqlite.org/",
+  "headers": {
+    "cache-control": "max-age=120",
+    "connection": "keep-alive",
+    "content-length": "9196",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Sun, 13 Dec 2026 12:44:22 GMT",
+    "etag": "\"m6b1ae7aas23ec\"",
+    "last-modified": "Thu, 10 Dec 2026 17:55:54 GMT"
+  },
+  "cookies": {},
+  "xhr": [
+    "www.sqlite.org"
+  ],
+  "html": "<html><head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n<link href=\"sqlite.css\" rel=\"stylesheet\">\n<title>SQLite Home Page</title>\n<!-- path= -->\n</head>\n<body>\n<div class=\"nosearch\">\n<a href=\"index.html\">\n<img class=\"logo\" src=\"images/sqlite370_banner.svg\" alt=\"SQLite\" border=\"0\">\n</a>\n<div><!-- IE hack to prevent disappearing logo --></div>\n<div class=\"tagline desktoponly\">\nSmall. Fast. Reliable.<br>Choose any three.\n</div>\n<div class=\"menu mainmenu\">\n<ul>\n<li><a href=\"index.html\">Home</a>\n</li><li class=\"mobileonly\"><a href=\"javascript:void(0)\" onclick=\"toggle_div(&quot;submenu&quot;)\">Menu</a>\n</li><li class=\"wideonly\"><a href=\"about.html\">About</a>\n</li><li class=\"desktoponly\"><a href=\"docs.html\">Documentation</a>\n</li><li class=\"desktoponly\"><a href=\"download.html\">Download</a>\n</li><li class=\"wideonly\"><a href=\"copyright.html\">License</a>\n</li><li class=\"desktoponly\"><a href=\"support.html\">Support</a>\n</li><li class=\"desktoponly\"><a href=\"prosupport.html\">Purchase</a>\n</li><li class=\"search\" id=\"search_menubutton\">\n<a href=\"javascript:void(0)\" onclick=\"toggle_search()\">Search</a>\n</li></ul>\n</div>\n<div class=\"menu submenu\" id=\"submenu\">\n<ul>\n<li><a href=\"about.html\">About</a>\n</li><li><a href=\"docs.html\">Documentation</a>\n</li><li><a href=\"download.html\">Download</a>\n</li><li><a href=\"support.html\">Support</a>\n</li><li><a href=\"prosupport.html\">Purchase</a>\n</li></ul>\n</div>\n<div class=\"searchmenu\" id=\"searchmenu\">\n<form method=\"GET\" action=\"search\">\n<select name=\"s\" id=\"searchtype\">\n<option value=\"d\">Search Documentation</option>\n<option value=\"c\">Search Changelog</option>\n</select>\n<input type=\"text\" name=\"q\" id=\"searchbox\" value=\"\">\n<input type=\"submit\" value=\"Go\">\n</form>\n</div>\n</div>\n<script>\nfunction toggle_div(nm) {\nvar w = document.getElementById(nm);\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n}else{\nw.style.display = \"block\";\n}\n}\nfunction toggle_search() {\nvar w = document.getElementById(\"searchmenu\");\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n} else {\nw.style.display = \"block\";\nsetTimeout(function(){\ndocument.getElementById(\"searchbox\").focus()\n}, 30);\n}\n}\nfunction div_off(nm){document.getElementById(nm).style.display=\"none\";}\nwindow.onbeforeunload = function(e){div_off(\"submenu\");}\n/* Disable the Search feature if we are not operating from CGI, since */\n/* Search is accomplished using CGI and will not work without it. */\nif( !location.origin || !location.origin.match || !location.origin.match(/http/) ){\ndocument.getElementById(\"search_menubutton\").style.display = \"none\";\n}\n/* Used by the Hide/Show button beside syntax diagrams, to toggle the */\nfunction hideorshow(btn,obj){\nvar x = document.getElementById(obj);\nvar b = document.getElementById(btn);\nif( x.style.display!='none' ){\nx.style.display = 'none';\nb.innerHTML='show';\n}else{\nx.style.display = '';\nb.innerHTML='hide';\n}\nreturn false;\n}\nvar antiRobot = 0;\nfunction antiRobotGo(){\nif( antiRobot!=3 ) return;\nantiRobot = 7;\nvar j = document.getElementById(\"mtimelink\");\nif(j && j.hasAttribute(\"data-href\")) j.href=j.getAttribute(\"data-href\");\n}\nfunction antiRobotDefense(){\ndocument.body.onmousedown=function(){\nantiRobot |= 2;\nantiRobotGo();\ndocument.body.onmousedown=null;\n}\ndocument.body.onmousemove=function(){\nantiRobot |= 2;\nantiRobotGo();\ndocument.body.onmousemove=null;\n}\nsetTimeout(function(){\nantiRobot |= 1;\nantiRobotGo();\n}, 100)\nantiRobotGo();\n}\nantiRobotDefense();\n</script>\n\n\n<div class=\"rightsidebar desktoponly border2px\">\n<h3 align=\"center\">Common Links</h3>\n<ul class=\"nounderline\">\n<li> <a href=\"features.html\">Features</a> </li>\n<li> <a href=\"whentouse.html\">When to use SQLite</a> </li>\n<li> <a href=\"quickstart.html\">Getting Started</a> </li>\n<li> <a href=\"https://sqlite.org/fiddle\">Try it live!</a></li><a href=\"https://sqlite.org/fiddle\">\n</a><li><a href=\"https://sqlite.org/fiddle\"> </a><a href=\"lang.html\">SQL Syntax</a>\n<ul>\n<li> <a href=\"pragma.html#toc\">Pragmas</a>\n</li><li> <a href=\"lang_corefunc.html\">SQL functions</a>\n</li><li> <a href=\"lang_datefunc.html\">Date &amp; time functions</a>\n</li><li> <a href=\"lang_aggfunc.html#aggfunclist\">Aggregate functions</a>\n</li><li> <a href=\"windowfunctions.html#biwinfunc\">Window functions</a>\n</li><li> <a href=\"lang_mathfunc.html\">Math functions</a>\n</li><li> <a href=\"json1.html\">JSON functions</a>\n</li></ul>\n</li>\n<li> <a href=\"c3ref/intro.html\">C/C++ Interface Spec</a>\n<ul>\n<li> <a href=\"cintro.html\">Introduction</a></li>\n<li> <a href=\"c3ref/funclist.html\">List of C-language APIs</a></li>\n</ul>\n</li>\n<li> Other bindings:\n<ul>\n<li> <a href=\"tclsqlite.html\">Tcl</a>\n</li><li> <a href=\"https://sqlite.org/android\">Android</a>\n</li><li> <a href=\"https://system.data.sqlite.org\">C#</a>\n</li><li> <a href=\"https://sqlite.org/wasm\">JavaScript/WASM</a>\n</li></ul>\n</li>\n<li> <a href=\"cli.html\">The CLI (Command-Line Interface)</a></li>\n<li> <a href=\"quirks.html\">Quirks and Gotchas</a> </li>\n<li> <a href=\"faq.html\">Frequently Asked Questions</a> </li>\n<li> <a href=\"https://www.sqlite.org/src/timeline\">Commit History</a> </li>\n<li> <a href=\"chronology.html\">Prior Releases</a>\n</li><li> <a href=\"https://www.sqlite.org/src/wiki?name=Bug+Reports\">Bugs</a> </li>\n<li> <a href=\"news.html\">News</a> </li>\n</ul>\n\n</div>\n\n<p>SQLite is a C-language library that implements a\n<a href=\"footprint.html\">small</a>,\n<a href=\"fasterthanfs.html\">fast</a>,\n<a href=\"selfcontained.html\">self-contained</a>,\n<a href=\"hirely.html\">high-reliability</a>,\n<a href=\"fullsql.html\">full-featured</a>,\nSQL database engine.\nSQLite is the <a href=\"mostdeployed.html\">most used</a> database engine in the world.\nSQLite is built into all mobile phones and most computers and\ncomes bundled inside countless other applications that people\nuse every day.\n<a href=\"about.html\">More Information...</a>\n\n</p><p>\nSQLite <a href=\"https://sqlite.org/src\">source code</a>\nis in the <a href=\"copyright.html\">public-domain</a> and is free to\neveryone to use for any purpose.\n\n</p><h3>Latest Release</h3>\n<a href=\"releaselog/3_55_0.html\">Version 3.55.0</a> (2026-12-07).\n<a class=\"button\" href=\"download.html\">Download</a>\n<a class=\"button\" href=\"chronology.html\">Prior Releases</a>\n\n<div class=\"mobileonly\">\n<h3>Common Links</h3>\n<ul class=\"nounderline\">\n<li> <a href=\"features.html\">Features</a> </li>\n<li> <a href=\"whentouse.html\">When to use SQLite</a> </li>\n<li> <a href=\"quickstart.html\">Getting Started</a> </li>\n<li> <a href=\"https://sqlite.org/fiddle\">Try it live!</a></li><a href=\"https://sqlite.org/fiddle\">\n</a><li><a href=\"https://sqlite.org/fiddle\"> </a><a href=\"lang.html\">SQL Syntax</a>\n<ul>\n<li> <a href=\"pragma.html#toc\">Pragmas</a>\n</li><li> <a href=\"lang_corefunc.html\">SQL functions</a>\n</li><li> <a href=\"lang_datefunc.html\">Date &amp; time functions</a>\n</li><li> <a href=\"lang_aggfunc.html#aggfunclist\">Aggregate functions</a>\n</li><li> <a href=\"windowfunctions.html#biwinfunc\">Window functions</a>\n</li><li> <a href=\"lang_mathfunc.html\">Math functions</a>\n</li><li> <a href=\"json1.html\">JSON functions</a>\n</li></ul>\n</li>\n<li> <a href=\"c3ref/intro.html\">C/C++ Interface Spec</a>\n<ul>\n<li> <a href=\"cintro.html\">Introduction</a></li>\n<li> <a href=\"c3ref/funclist.html\">List of C-language APIs</a></li>\n</ul>\n</li>\n<li> Other bindings:\n<ul>\n<li> <a href=\"tclsqlite.html\">Tcl</a>\n</li><li> <a href=\"https://sqlite.org/android\">Android</a>\n</li><li> <a href=\"https://system.data.sqlite.org\">C#</a>\n</li><li> <a href=\"https://sqlite.org/wasm\">JavaScript/WASM</a>\n</li></ul>\n</li>\n<li> <a href=\"cli.html\">The CLI (Command-Line Interface)</a></li>\n<li> <a href=\"quirks.html\">Quirks and Gotchas</a> </li>\n<li> <a href=\"faq.html\">Frequently Asked Questions</a> </li>\n<li> <a href=\"https://www.sqlite.org/src/timeline\">Commit History</a> </li>\n<li> <a href=\"chronology.html\">Prior Releases</a>\n</li><li> <a href=\"https://www.sqlite.org/src/wiki?name=Bug+Reports\">Bugs</a> </li>\n<li> <a href=\"news.html\">News</a> </li>\n</ul>\n\n</div>\n\n<h3>Sponsors</h3>\n\n<p>SQLite is made possible in part by sponsors and\n<a href=\"consortium.html\">SQLite Consortium</a> members, including:</p>\n<a name=\"sponsors\"></a>\n<style>\n#sponsors {\n  margin:auto;\n  width:80%;\n}\n.onesponsor a img {\n  width:200px;\n  max-width:200px;\n  padding:1ex;\n}\n</style>\n<div id=\"sponsors\"><span class=\"onesponsor\"><a href=\"https://www.expensify.com/\"><img src=\"images/foreignlogos/expensify.png\" alt=\"Expensify\"></a></span>\n<span class=\"onesponsor\"><a href=\"http://www.nds-association.org/\"><img src=\"images/foreignlogos/nds.png\" alt=\"NDS\"></a></span>\n<br>\n<span class=\"onesponsor\"><a href=\"https://www.bentley.com/\"><img src=\"images/foreignlogos/bentley.gif\" alt=\"Bentley\"></a></span>\n<span class=\"onesponsor\"><a href=\"https://www.techatbloomberg.com/\"><img src=\"images/foreignlogos/bloomberg.png\" alt=\"Bloomberg\"></a></span>\n</div>\n<script>\n  var sponsors = [{\n    \"name\":\"Bloomberg\",\n    \"href\":\"https://www.techatbloomberg.com/\",\n    \"src\":\"bloomberg.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Bentley\",\n    \"href\":\"https://www.bentley.com/\",\n    \"src\":\"bentley.gif\",\n    \"wx\":0\n  },{\n    \"name\":\"NDS\",\n    \"href\":\"http://www.nds-association.org/\",\n    \"src\":\"nds.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Expensify\",\n    \"href\":\"https://www.expensify.com/\",\n    \"src\":\"expensify.png\",\n    \"wx\":225,\n    \"hx\":32\n  }];\n\n  for(var i=0; i<sponsors.length; i++){sponsors[i].idx = Math.random();}\n  sponsors.sort(function(a,b){return a.idx-b.idx});\n  var h = \"\";\n  for(var i=0; i<sponsors.length; i++){\n    h += \"<span class='onesponsor'><a href='\";\n    h += sponsors[i].href;\n    h += \"'><img src='images/foreignlogos/\";\n    h += sponsors[i].src + \"'\";\n    var altText = sponsors[i].name;\n    if( altText ){\n      h += \" alt='\" + altText + \"'\";\n    }\n    h += \">\";\n    if( sponsors[i].text ){\n      h += \"<span class='sponsor-text'>\" + sponsors[i].text + \"</span>\";\n    }\n    h += \"</a></span>\\n\";\n    if( (i%2)==1 && i<sponsors.length-1 ){\n      h += \"<br>\\n\";\n    }\n  }\n  document.getElementById(\"sponsors\").innerHTML = h;\n\n</script>\n<br clear=\"both\">\n\n\n</body></html>",
+  "text": "Small. Fast. Reliable.\nChoose any three.\nHome\nAbout\nDocumentation\nDownload\nLicense\nSupport\nPurchase\nSearch\nCommon Links\nFeatures\nWhen to use SQLite\nGetting Started\nTry it live!\nSQL Syntax\nPragmas\nSQL functions\nDate & time functions\nAggregate functions\nWindow functions\nMath functions\nJSON functions\nC/C++ Interface Spec\nIntroduction\nList of C-language APIs\nOther bindings:\nTcl\nAndroid\nC#\nJavaScript/WASM\nThe CLI (Command-Line Interface)\nQuirks and Gotchas\nFrequently Asked Questions\nCommit History\nPrior Releases\nBugs\nNews\n\nSQLite is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine. SQLite is the most used database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. More Information...\n\nSQLite source code is in the public-domain and is free to everyone to use for any purpose.\n\nLatest Release\nVersion 3.55.0 (2026-12-07). Download Prior Releases\nSponsors\n\nSQLite is made possible in part by sponsors and SQLite Consortium members, including:\n\n \n \n\n",
+  "css": "\n#sponsors {\n  margin:auto;\n  width:80%;\n}\n.onesponsor a img {\n  width:200px;\n  max-width:200px;\n  padding:1ex;\n}\n",
+  "scripts": [
+    "\nfunction toggle_div(nm) {\nvar w = document.getElementById(nm);\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n}else{\nw.style.display = \"block\";\n}\n}\nfunction toggle_search() {\nvar w = document.getElementById(\"searchmenu\");\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n} else {\nw.style.display = \"block\";\nsetTimeout(function(){\ndocument.getElementById(\"searchbox\").focus()\n}, 30);\n}\n}\nfunction div_off(nm){document.getElementById(nm).style.display=\"none\";}\nwindow.onbeforeunload = function(e){div_off(\"submenu\");}\n/* Disable the Search feature if we are not operating from CGI, since */\n/* Search is accomplished using CGI and will not work without it. */\nif( !location.origin || !location.origin.match || !location.origin.match(/http/) ){\ndocument.getElementById(\"search_menubutton\").style.display = \"none\";\n}\n/* Used by the Hide/Show button beside syntax diagrams, to toggle the */\nfunction hideorshow(btn,obj){\nvar x = document.getElementById(obj);\nvar b = document.getEleme",
+    "\n  var sponsors = [{\n    \"name\":\"Bloomberg\",\n    \"href\":\"https://www.techatbloomberg.com/\",\n    \"src\":\"bloomberg.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Bentley\",\n    \"href\":\"https://www.bentley.com/\",\n    \"src\":\"bentley.gif\",\n    \"wx\":0\n  },{\n    \"name\":\"NDS\",\n    \"href\":\"http://www.nds-association.org/\",\n    \"src\":\"nds.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Expensify\",\n    \"href\":\"https://www.expensify.com/\",\n    \"src\":\"expensify.png\",\n    \"wx\":225,\n    \"hx\":32\n  }];\n\n  for(var i=0; i<sponsors.length; i++){sponsors[i].idx = Math.random();}\n  sponsors.sort(function(a,b){return a.idx-b.idx});\n  var h = \"\";\n  for(var i=0; i<sponsors.length; i++){\n    h += \"<span class='onesponsor'><a href='\";\n    h += sponsors[i].href;\n    h += \"'><img src='images/foreignlogos/\";\n    h += sponsors[i].src + \"'\";\n    var altText = sponsors[i].name;\n    if( altText ){\n      h += \" alt='\" + altText + \"'\";\n    }\n    h += \">\";\n    if( sponsors[i].text ){\n      h += \"<span class='sponsor-text'>\" + sponsors[i].text + \"<"
+  ],
+  "scriptSrc": [],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1.0"
+    ]
+  },
+  "js": {},
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "div": {
+      "text": [
+        "\n\n\n\n\n\nSmall. Fast. Reliable.Choose any three.\n\n\n\nHome\nMenu\nAbout\nDocumentation\nDownload\nLicense\nSupport\nPurchase\n\nSearch\n\n\n\n\nAbout\nDocumentation\nDownload\nSupport\nPurchase\n\n\n\n\n\nSearch Documentation\nSearch Changelog\n\n\n\n\n\n",
+        "",
+        "\nSmall. Fast. Reliable.Choose any three.\n",
+        "\n\nHome\nMenu\nAbout\nDocumentation\nDownload\nLicense\nSupport\nPurchase\n\nSearch\n\n",
+        "\n\nAbout\nDocumentation\nDownload\nSupport\nPurchase\n\n",
+        "\n\n\nSearch Documentation\nSearch Changelog\n\n\n\n\n",
+        "\nCommon Links\n\n Features \n When to use SQLite \n Getting Started \n Try it live!\n SQL Syntax\n\n Pragmas\n SQL functions\n Date & time functions\n Aggregate functions\n Window functions\n Math functions\n JSON functions\n\n\n C/C++ Interface Spec\n\n Introduction\n List of C-language APIs\n\n\n Other bindings:\n\n Tcl\n Android\n C#\n JavaScript/WASM\n\n\n The CLI (Command-Line Interface)\n Quirks and Gotchas \n Frequently Asked Questions \n Commit History \n Prior Releases\n Bugs \n News \n\n\n",
+        "\nCommon Links\n\n Features \n When to use SQLite \n Getting Started \n Try it live!\n SQL Syntax\n\n Pragmas\n SQL functions\n Date & time functions\n Aggregate functions\n Window functions\n Math functions\n JSON functions\n\n\n C/C++ Interface Spec\n\n Introduction\n List of C-language APIs\n\n\n Other bindings:\n\n Tcl\n Android\n C#\n JavaScript/WASM\n\n\n The CLI (Command-Line Interface)\n Quirks and Gotchas \n Frequently Asked Questions \n Commit History \n Prior Releases\n Bugs \n News \n\n\n",
+        "\n\n\n\n\n"
+      ],
+      "attributes": {
+        "id": [
+          "submenu",
+          "searchmenu",
+          "sponsors"
+        ]
+      }
+    },
+    "head > title": {
+      "text": [
+        "SQLite Home Page"
+      ]
+    },
+    "img[src*='images/']": {
+      "attributes": {
+        "src": [
+          "images/sqlite370_banner.svg",
+          "images/foreignlogos/expensify.png",
+          "images/foreignlogos/nds.png",
+          "images/foreignlogos/bentley.gif",
+          "images/foreignlogos/bloomberg.png"
+        ]
+      }
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "sqlite.css"
+        ]
+      }
+    },
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "sqlite.css"
+        ]
+      }
+    },
+    "script": {
+      "text": [
+        "\nfunction toggle_div(nm) {\nvar w = document.getElementById(nm);\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n}else{\nw.style.display = \"block\";\n}\n}\nfunction toggle_search() {\nvar w = document.getElementById(\"searchmenu\");\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n} else {\nw.style.display = \"block\";\nsetTimeout(function(){\ndocument.getElementById(\"searchbox\").focus()\n}, 30);\n}\n}\nfunction div_off(nm){document.getElementById(nm).style.display=\"none\";}\nwindow.onbeforeunloa",
+        "\n  var sponsors = [{\n    \"name\":\"Bloomberg\",\n    \"href\":\"https://www.techatbloomberg.com/\",\n    \"src\":\"bloomberg.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Bentley\",\n    \"href\":\"https://www.bentley.com/\",\n    \"src\":\"bentley.gif\",\n    \"wx\":0\n  },{\n    \"name\":\"NDS\",\n    \"href\":\"http://www.nds-association.org/\",\n    \"src\":\"nds.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Expensify\",\n    \"href\":\"https://www.expensify.com/\",\n    \"src\":\"expensify.png\",\n    \"wx\":225,\n    \"hx\":32\n  }];\n\n  for(var i=0; i<sponsors.length; "
+      ]
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style": {
+      "text": [
+        "\n#sponsors {\n  margin:auto;\n  width:80%;\n}\n.onesponsor a img {\n  width:200px;\n  max-width:200px;\n  padding:1ex;\n}\n"
+      ]
+    },
+    "style, script": {
+      "text": [
+        "\nfunction toggle_div(nm) {\nvar w = document.getElementById(nm);\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n}else{\nw.style.display = \"block\";\n}\n}\nfunction toggle_search() {\nvar w = document.getElementById(\"searchmenu\");\nif( w.style.display==\"block\" ){\nw.style.display = \"none\";\n} else {\nw.style.display = \"block\";\nsetTimeout(function(){\ndocument.getElementById(\"searchbox\").focus()\n}, 30);\n}\n}\nfunction div_off(nm){document.getElementById(nm).style.display=\"none\";}\nwindow.onbeforeunloa",
+        "\n#sponsors {\n  margin:auto;\n  width:80%;\n}\n.onesponsor a img {\n  width:200px;\n  max-width:200px;\n  padding:1ex;\n}\n",
+        "\n  var sponsors = [{\n    \"name\":\"Bloomberg\",\n    \"href\":\"https://www.techatbloomberg.com/\",\n    \"src\":\"bloomberg.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Bentley\",\n    \"href\":\"https://www.bentley.com/\",\n    \"src\":\"bentley.gif\",\n    \"wx\":0\n  },{\n    \"name\":\"NDS\",\n    \"href\":\"http://www.nds-association.org/\",\n    \"src\":\"nds.png\",\n    \"wx\":0\n  },{\n    \"name\":\"Expensify\",\n    \"href\":\"https://www.expensify.com/\",\n    \"src\":\"expensify.png\",\n    \"wx\":225,\n    \"hx\":32\n  }];\n\n  for(var i=0; i<sponsors.length; "
+      ]
+    },
+    "title": {
+      "text": [
+        "SQLite Home Page"
+      ]
+    }
+  }
+}

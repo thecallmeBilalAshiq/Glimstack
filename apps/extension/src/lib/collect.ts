@@ -34,6 +34,7 @@ export type MainResult = {
 export async function collectIsolated(
   probes: Pick<Probes, 'domSelectors' | 'dom'>,
   lim: Limits,
+  fetchHeaders = true,
 ): Promise<IsolatedResult> {
   const cap = (s: string, n = lim.value) => s.slice(0, n);
   const meta: Record<string, string[]> = {};
@@ -71,12 +72,14 @@ export async function collectIsolated(
     } catch {}
   }
   // One same-origin request (PLAN §7); the content script shares the page's origin.
+  // Skipped when auto-detect already captured the real headers (GS-24).
   let headers: Record<string, string> | null = null;
-  try {
-    const r = await fetch(location.href, { signal: AbortSignal.timeout(5000) });
-    headers = Object.fromEntries(r.headers);
-    r.body?.cancel().catch(() => {});
-  } catch {}
+  if (fetchHeaders)
+    try {
+      const r = await fetch(location.href, { signal: AbortSignal.timeout(5000) });
+      headers = Object.fromEntries(r.headers);
+      r.body?.cancel().catch(() => {});
+    } catch {}
   const scripts = [...document.scripts];
   return {
     url: location.href,

@@ -1,0 +1,127 @@
+{
+  "url": "https://archive.org/about/",
+  "headers": {
+    "cache-control": "max-age=900",
+    "connection": "keep-alive",
+    "content-encoding": "gzip",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Sun, 13 Dec 2026 12:44:29 GMT",
+    "expires": "Sun, 13 Dec 2026 12:59:29 GMT",
+    "onion-location": "https://archivep75mbjunhxc6x4j5mwjmomyxb573v42baldlqu56ruil2oiad.onion/about/",
+    "referrer-policy": "no-referrer-when-downgrade",
+    "server": "nginx/1.26.3",
+    "strict-transport-security": "max-age=15724800",
+    "transfer-encoding": "chunked",
+    "content-security-policy": "report-uri https://archive.org/services/csp-report; base-uri 'self'; default-src *; img-src * data: blob:; object-src 'none'; media-src * blob:; connect-src * data: blob:; worker-src 'self' blob:; script-src https://archive.org/offshoot_assets/ https://*.archive.org/offshoot_assets/ https://offshoot.prod.archive.org/offshoot_assets/ https://archive.org/includes/ https://*.archive.org/includes/ https://offshoot.prod.archive.org/includes/ https://archive.org/components/ https://*.archive.org/components/ https://offshoot.prod.archive.org/components/ https://archive.org/v/ https://offshoot.prod.archive.org/v/ https://offshoot.prod.archive.org/upload/app/ https://av.archive.org/ https://av.archive.org/js/ https://av.prod.archive.org/js/ https://av.dev.archive.org/ https://esm.archive.org/ https://esm.ext.archive.org/ https://polyfill.archive.org/v3/polyfill.min.js https://offshoot.prod.archive.org/ https://www.google.com/recaptcha/ https://www.recaptcha.net/recaptcha/ https://www.gstatic.com/recaptcha/ 'sha256-CoX53XgCdkM1zegYEEpMUeYIZnv663inNm8bQv2VRbM=' https://apollo.archive.org/ https://auth.bookshare.org/ https://openlibrary.org/query.json https://emularity-engine.ux-b.archive.org/ https://emularity-config.ux-b.archive.org/ https://emularity-bios.ux-b.archive.org/ https://archive.org/services/emularity/ https://offshoot.prod.archive.org/services/emularity/ 'wasm-unsafe-eval' https://apis.google.com/ https://accounts.google.com/ https://accounts.google.com/gsi/ https://workforcenow.adp.com/ https://synerg.adp.com/ https://*.zdassets.com/ https://*.zendesk.com/; style-src 'unsafe-inline' https://archive.org/ https://*.archive.org/ https://offshoot.prod.archive.org/ https://esm.archive.org/ https://esm.ext.archive.org/ https://offshoot.prod.archive.org/ https://av.archive.org/css/ https://av.dev.archive.org/css/ https://accounts.google.com/gsi/ https://synerg.adp.com/;",
+    "last-modified": "Fri, 11 Dec 2026 18:02:08 GMT",
+    "vary": "Accept-Encoding"
+  },
+  "cookies": {
+    "donation-identifier": "",
+    "abtest-identifier": ""
+  },
+  "xhr": [
+    "apollo.archive.org",
+    "archive.org",
+    "athena.archive.org",
+    "dn710905.ca.archive.org",
+    "dn720700.ca.archive.org",
+    "ia801505.us.archive.org",
+    "sink.archive.org"
+  ],
+  "html": "<html lang=\"en\"><head>\n  <base href=\"/\">\n  <meta charset=\"utf-8\">\n  <link rel=\"icon\" href=\"/offshoot_assets/favicon.ico\">\n  <link rel=\"apple-touch-icon\" href=\"/offshoot_assets/apple-touch-icon.png\">\n  <link rel=\"preconnect\" href=\"https://archive.org\" crossorigin=\"\">\n  <link rel=\"preconnect\" href=\"https://analytics.archive.org\">\n  <link rel=\"dns-prefetch\" href=\"https://apollo.archive.org\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"google-site-verification\" content=\"Q2YSouphkkgHkFNP7FgAkc4TmBs1Gmag3uGNndb53B8\">\n  <meta name=\"google-site-verification\" content=\"bpjKvUvsX0lxfmjg19TLblckWkDpnptZEYsBntApxUk\">\n  <meta http-equiv=\"Pragma\" content=\"no-cache\">\n  <meta http-equiv=\"cache-control\" content=\"no-cache, no-store, must-revalidate\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"/offshoot_assets/index.css\">\n  <title>About IA</title>\n  <script async=\"\" src=\"//apollo.archive.org/js/container_ZUUaFed2.js\"></script><script defer=\"\" src=\"/offshoot_assets/vendor/lit/polyfill-support.js\"></script>\n  <script defer=\"\" src=\"/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/webcomponents-loader.js\"></script>\n  <script type=\"module\" crossorigin=\"\" src=\"/offshoot_assets/main-BDPPcIIw.js\"></script>\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/rolldown-runtime-QTnfLwEv.js\">\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/vendor-lit-D4uKa83D.js\">\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/build-app-config-zAFzewC6.js\">\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/vendor-shared-B353IDoU.js\">\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/vendor-topnav-B47q9hmE.js\">\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/dist-Bi1qQNt8.js\">\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/vendor-router-BJcn_WPh.js\">\n  <link rel=\"modulepreload\" crossorigin=\"\" href=\"/offshoot_assets/localization-manager-C9WzqiQu.js\">\n<link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/psa-banners-BXWStMab.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/alert-banner-Bo13aruL.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/ia-dropdown-search-bar-r3-Vn68X.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/ia-clearable-text-input-FDzE6NBh.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/ia-dropdown-C5iGsrs6.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/ia-status-indicator-DV1PRKjm.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/icon-box-fZdGpUed.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/models-CWEHxNkA.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-BFF3FcSI.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-Brya_Pqt.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-CF8Z7Dri.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/esm-BbioY2YY.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-B5it5F17.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-CSOWEgzM.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-C6bfFXTa.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/purify.es-RmFZhtLI.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/language-picker-DloS2lXy.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/localization-experiment-ONxs0zwW.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/app-footer-fmKqaXuU.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/app-services-CLBetEmL.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/item-data-BaxRE0Zb.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/donation-banner-handler-V-XIJDeC.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/sentry-CaoHwJ_a.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/esm-P6y68Ezh.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/key-value-store-manager-DKsVROJn.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-DgLuovJH.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/theme-manager-gH_8Ohvw.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/theme-option-BP5-K2Y3.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-DRIhDsfp.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-BXj6lZRz2.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/static-page-8tiNRXx5.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/edit-BYjEX3eL.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/ia-forum-C736bbdI.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/email-link-DbmrSSqK.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/rss-ogHre5Wb.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/ia-icon-BPPsHhkn.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-DlEFsrQL2.js\"><style data-manager=\"theme-manager\"><!----><!---->\n      :root {\n        --ia-theme-primary-background-color: #fbfbfd;\n        --ia-theme-secondary-background-color: #fff;\n        --ia-theme-primary-text-color: #2c2c2c;\n        --ia-theme-secondary-text-color: #666;\n        --ia-theme-link-color: #4b64ff;\n\n        --ia-theme-primary-cta-fill: #194880;\n        --ia-theme-primary-cta-text-color: #fff;\n        --ia-theme-primary-cta-border: #c5d1df;\n        --ia-theme-secondary-cta-fill: #333333;\n        --ia-theme-secondary-cta-text-color: #fff;\n        --ia-theme-secondary-cta-border: #666666;\n        --ia-theme-danger-cta-fill: #d9534f;\n        --ia-theme-danger-cta-text-color: #fff;\n        --ia-theme-danger-cta-border: #d43f3a;\n        --ia-theme-warning-cta-fill: #ee8950;\n        --ia-theme-warning-cta-text-color: #fff;\n        --ia-theme-warning-cta-border: #ec7939;\n        --ia-theme-disabled-cta-fill: #666;\n        --ia-theme-disabled-cta-text-color: #fff;\n        --ia-theme-disabled-cta-border: #999;\n\n        --ia-theme-color-danger: #e51c23;\n        --ia-theme-color-success: #31a481;\n\n        --ia-theme-color-danger-text: #c62828;\n        --ia-theme-color-success-text: #267326;\n        --ia-theme-tertiary-background-color: #efefef;\n        --ia-theme-border-color: #ccc;\n        --ia-theme-field-border-color: #767676;\n      }\n    <!----><!---->\n        :root {\n          --ia-theme-base-font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-monospace-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-font-size-standard: 1.4rem;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-font-size-lg: 3.6rem;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-padding-sm: 5px;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-combo-box-width: auto;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-button-padding: 0 3rem;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-button-height: 3.6rem;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-button-border-radius: 0.4rem;\n        }\n      <!----><!---->\n        :root {\n          --ia-theme-icon-width: 20px;\n        }\n      <!----></style><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/light-4uLmBvE_.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/shared-D5ZmAk3a.js\"><link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/offshoot_assets/dist-DHw0tkaa.js\"></head>\n<body>\n  <app-root></app-root>\n  <noscript>\n    <h2>Javascript is required for this site. Consider enabling Javascript or upgrading to a modern browser.</h2>\n  </noscript>\n\n\n</body></html>",
+  "text": "",
+  "css": "\n      :root {\n        --ia-theme-primary-background-color: #fbfbfd;\n        --ia-theme-secondary-background-color: #fff;\n        --ia-theme-primary-text-color: #2c2c2c;\n        --ia-theme-secondary-text-color: #666;\n        --ia-theme-link-color: #4b64ff;\n\n        --ia-theme-primary-cta-fill: #194880;\n        --ia-theme-primary-cta-text-color: #fff;\n        --ia-theme-primary-cta-border: #c5d1df;\n        --ia-theme-secondary-cta-fill: #333333;\n        --ia-theme-secondary-cta-text-color: #fff;\n        --ia-theme-secondary-cta-border: #666666;\n        --ia-theme-danger-cta-fill: #d9534f;\n        --ia-theme-danger-cta-text-color: #fff;\n        --ia-theme-danger-cta-border: #d43f3a;\n        --ia-theme-warning-cta-fill: #ee8950;\n        --ia-theme-warning-cta-text-color: #fff;\n        --ia-theme-warning-cta-border: #ec7939;\n        --ia-theme-disabled-cta-fill: #666;\n        --ia-theme-disabled-cta-text-color: #fff;\n        --ia-theme-disabled-cta-border: #999;\n\n        --ia-theme-color-danger: #e51c23;\n        --ia-theme-color-success: #31a481;\n\n        --ia-theme-color-danger-text: #c62828;\n        --ia-theme-color-success-text: #267326;\n        --ia-theme-tertiary-background-color: #efefef;\n        --ia-theme-border-color: #ccc;\n        --ia-theme-field-border-color: #767676;\n      }\n    \n        :root {\n          --ia-theme-base-font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n        }\n      \n        :root {\n          --ia-theme-monospace-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;\n        }\n      \n        :root {\n          --ia-theme-font-size-standard: 1.4rem;\n        }\n      \n        :root {\n          --ia-theme-font-size-lg: 3.6rem;\n        }\n      \n        :root {\n          --ia-theme-padding-sm: 5px;\n        }\n      \n        :root {\n          --ia-theme-combo-box-width: auto;\n        }\n      \n        :root {\n          --ia-theme-button-padding: 0 3rem;\n        }\n      \n        :root {\n          --ia-theme-button-height: 3.6rem;\n        }\n      \n        :root {\n          --ia-theme-button-border-radius: 0.4rem;\n        }\n      \n        :root {\n          --ia-theme-icon-width: 20px;\n        }\n      ",
+  "scripts": [],
+  "scriptSrc": [
+    "https://apollo.archive.org/js/container_ZUUaFed2.js",
+    "https://archive.org/offshoot_assets/vendor/lit/polyfill-support.js",
+    "https://archive.org/offshoot_assets/vendor/@webcomponents/webcomponentsjs@2.6.0/webcomponents-loader.js",
+    "https://archive.org/offshoot_assets/main-BDPPcIIw.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1"
+    ],
+    "google-site-verification": [
+      "Q2YSouphkkgHkFNP7FgAkc4TmBs1Gmag3uGNndb53B8",
+      "bpjKvUvsX0lxfmjg19TLblckWkDpnptZEYsBntApxUk"
+    ]
+  },
+  "js": {
+    "__SENTRY__": "[object Object]",
+    "litElementVersions.0": "4.2.2",
+    "litHtmlVersions.0": "3.3.3"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "head > title": {
+      "text": [
+        "About IA"
+      ]
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "/offshoot_assets/favicon.ico",
+          "/offshoot_assets/apple-touch-icon.png",
+          "https://archive.org",
+          "https://analytics.archive.org",
+          "https://apollo.archive.org",
+          "/offshoot_assets/index.css",
+          "/offshoot_assets/rolldown-runtime-QTnfLwEv.js",
+          "/offshoot_assets/vendor-lit-D4uKa83D.js",
+          "/offshoot_assets/build-app-config-zAFzewC6.js",
+          "/offshoot_assets/vendor-shared-B353IDoU.js"
+        ]
+      }
+    },
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/offshoot_assets/index.css"
+        ]
+      }
+    },
+    "noscript": {
+      "text": [
+        "\n    <h2>Javascript is required for this site. Consider enabling Javascript or upgrading to a modern browser.</h2>\n  "
+      ]
+    },
+    "script": {
+      "text": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "style": {
+      "text": [
+        "\n      :root {\n        --ia-theme-primary-background-color: #fbfbfd;\n        --ia-theme-secondary-background-color: #fff;\n        --ia-theme-primary-text-color: #2c2c2c;\n        --ia-theme-secondary-text-color: #666;\n        --ia-theme-link-color: #4b64ff;\n\n        --ia-theme-primary-cta-fill: #194880;\n        --ia-theme-primary-cta-text-color: #fff;\n        --ia-theme-primary-cta-border: #c5d1df;\n        --ia-theme-secondary-cta-fill: #333333;\n        --ia-theme-secondary-cta-text-color: #fff;\n"
+      ]
+    },
+    "style, script": {
+      "text": [
+        "",
+        "",
+        "",
+        "",
+        "\n      :root {\n        --ia-theme-primary-background-color: #fbfbfd;\n        --ia-theme-secondary-background-color: #fff;\n        --ia-theme-primary-text-color: #2c2c2c;\n        --ia-theme-secondary-text-color: #666;\n        --ia-theme-link-color: #4b64ff;\n\n        --ia-theme-primary-cta-fill: #194880;\n        --ia-theme-primary-cta-text-color: #fff;\n        --ia-theme-primary-cta-border: #c5d1df;\n        --ia-theme-secondary-cta-fill: #333333;\n        --ia-theme-secondary-cta-text-color: #fff;\n"
+      ]
+    },
+    "title": {
+      "text": [
+        "About IA"
+      ]
+    }
+  }
+}

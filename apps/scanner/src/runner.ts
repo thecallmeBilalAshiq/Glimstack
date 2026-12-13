@@ -2,11 +2,15 @@
 // collector that throws, hangs or overruns marks its sections `unavailable`: one bad collector never
 // costs the rest of the report (PLAN §9 step 4).
 import type { Section, SectionId, Signals } from '@glimstack/engine';
+import type { PageTimings, Sitemap } from '@glimstack/engine/sections';
 
 export type Sections = Partial<Record<SectionId, Section>>;
 
-/** What a collector found: report sections, plus facts for the engine (e.g. DNS records). */
-export type Collected = { sections: Sections; signals?: Partial<Signals> };
+/** Page measurements the post-detection section builders need (J, I). */
+export type Facts = { timings: PageTimings; sitemap: Sitemap | null };
+
+/** What a collector found: report sections, facts for the engine (e.g. DNS records), page facts. */
+export type Collected = { sections: Sections; signals?: Partial<Signals>; facts?: Partial<Facts> };
 
 export type Collector = {
   /** The sections it fills, so a failure can mark each one unavailable. */
@@ -48,9 +52,11 @@ export async function runCollectors(
   );
   const sections: Sections = {};
   const signals: Partial<Signals> = {};
+  const facts: Partial<Facts> = {};
   for (const r of results) {
     Object.assign(sections, r.sections);
     Object.assign(signals, r.signals);
+    Object.assign(facts, r.facts);
   }
-  return { sections, signals };
+  return { sections, signals, facts };
 }

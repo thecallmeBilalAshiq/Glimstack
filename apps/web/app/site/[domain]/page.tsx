@@ -1,0 +1,79 @@
+// /site/[domain]: the A–Z report people share (PLAN §8), server-rendered from the latest finished scan.
+import { normalizeTarget } from '@glimstack/url-safety';
+import type { Metadata } from 'next';
+import { notFound, redirect } from 'next/navigation';
+import { cache } from 'react';
+import { db } from '../../../lib/db.ts';
+import { loadSite } from '../../../lib/scans.ts';
+import { ExportButtons, ScanControls } from './controls.tsx';
+import { date, detectionsOf, ReportView } from './report.tsx';
+
+type Props = {
+  params: Promise<{ domain: string }>;
+  searchParams: Promise<{ scan?: string | string[] }>;
+};
+
+// generateMetadata and the page share one load per request.
+const load = cache((hostname: string) => loadSite(db(), hostname));
+
+/** The canonical hostname, or null when the path isn't a public domain. */
+async function hostnameOf(params: Props['params']) {
+  const target = normalizeTarget((await params).domain);
+  return target.ok ? target.hostname : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const hostname = await hostnameOf(params);
+  if (!hostname) return {};
+  const names = detectionsOf((await load(hostname)).report).map((d) => d.name);
+  return {
+    title: `${hostname} tech stack`,
+    description: names.length
+      ? `${hostname} uses ${names.slice(0, 8).join(', ')}${names.length > 8 ? ' and more' : ''}. Free A–Z report by Glimstack.`
+      : `What ${hostname} is built with: technologies, hosting, DNS, SSL and more.`,
+    alternates: { canonical: `/site/${hostname}` },
+    // Failed, missing or empty scans stay out of search results (PLAN §8 SEO).
+    ...(names.length === 0 && { robots: { index: false } }),
+  };
+}
+
+export default async function SitePage({ params, searchParams }: Props) {
+  const hostname = await hostnameOf(params);
+  if (!hostname) notFound();
+  if (hostname !== (await params).domain) redirect(`/site/${hostname}`);
+
+  const site = await load(hostname);
+  const fresh = site.finishedAt && Date.now() - site.finishedAt.getTime() < 86_400_000;
+  return (
+    <>
+      <h1>{hostname}</h1>
+      {site.report ? (
+        <p className="muted">
+          Scanned{' '}
+          <time dateTime={site.finishedAt?.toISOString()}>{date(site.finishedAt ?? '')}</time>
+        </p>
+      ) : (
+        <p>No report for this site yet.</p>
+      )}
+      {site.lastFailed && <p role="alert">The last scan of this site failed.</p>}
+      {fresh && !site.pendingId ? (
+        <p className="muted">
+          Reports are cached for 24 hours, so a rescan opens a day after the last one.
+        </p>
+      ) : (
+        <ScanControls
+          domain={hostname}
+          label={site.report ? 'Rescan' : 'Scan now'}
+          pendingId={site.pendingId}
+          autoStart={(await searchParams).scan === '1'}
+        />
+      )}
+      {site.report && (
+        <>
+          <ExportButtons report={site.report} domain={hostname} />
+          <ReportView report={site.report} history={site.history} />
+        </>
+      )}
+    </>
+  );
+}

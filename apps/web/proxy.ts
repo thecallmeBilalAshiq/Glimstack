@@ -7,8 +7,10 @@ export function proxy(request: NextRequest) {
   const dev = process.env.NODE_ENV === 'development'; // React's dev overlay needs eval and inline styles
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
+    // challenges.cloudflare.com: the Turnstile widget (GS-21). CSP3 browsers trust it via 'strict-dynamic'; older ones via the host.
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com${dev ? " 'unsafe-eval'" : ''}`,
     `style-src 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
+    'frame-src https://challenges.cloudflare.com',
     "img-src 'self'",
     "font-src 'self'",
     "object-src 'none'",

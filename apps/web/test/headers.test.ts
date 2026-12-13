@@ -28,6 +28,8 @@ describe('security headers', () => {
     const csp = cspOf();
     expect(csp).toMatch(/script-src 'self' 'nonce-[\w+/=]+' 'strict-dynamic'/);
     expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).toContain('frame-src https://challenges.cloudflare.com;'); // Turnstile widget only
+    expect(csp).toMatch(/script-src [^;]*https:\/\/challenges\.cloudflare\.com/);
     expect(csp).toContain("object-src 'none'");
     expect(csp).not.toContain('unsafe-eval');
     expect(csp).not.toContain('unsafe-inline');

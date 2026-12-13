@@ -60,6 +60,7 @@ describe('runCollectors', () => {
     expect(await runCollectors('https://example.com/', [page, dns])).toEqual({
       sections: { A: { status: 'blocked', reason: 'bot challenge' } },
       signals: { dns: { mx: ['mx.example.com'] } },
+      facts: {},
     });
   });
 });

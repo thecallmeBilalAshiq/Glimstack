@@ -1,4 +1,6 @@
+import { normalizeTarget } from '@glimstack/url-safety';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
 const EXAMPLES = ['github.com', 'stripe.com', 'vercel.com', 'wikipedia.org'];
 
@@ -8,6 +10,9 @@ export default async function Home({
   searchParams: Promise<{ url?: string | string[] }>;
 }) {
   const { url } = await searchParams;
+  // The form lands here; a valid URL goes on to its report page, which scans behind Turnstile.
+  const target = typeof url === 'string' && url ? normalizeTarget(url.slice(0, 2048)) : null;
+  if (target?.ok) redirect(`/site/${target.hostname}?scan=1`);
   return (
     <>
       <h1>See what any website is built with</h1>
@@ -16,7 +21,6 @@ export default async function Home({
         and more.
       </p>
 
-      {/* shortcut: plain GET back to this page until the Scan API (GS-21) exists, then POST /api/scans */}
       <form className="scan" action="/" method="get">
         <label htmlFor="url">Website URL</label>
         <input
@@ -33,17 +37,13 @@ export default async function Home({
         <button type="submit">Scan</button>
       </form>
 
-      {typeof url === 'string' && url && (
-        <p role="status">
-          Scanning opens soon. We will report on <strong>{url.slice(0, 200)}</strong> here.
-        </p>
-      )}
+      {target && !target.ok && <p role="alert">{target.message}</p>}
 
       <h2>Try an example</h2>
       <ul>
         {EXAMPLES.map((site) => (
           <li key={site}>
-            <Link href={{ pathname: '/', query: { url: site } }}>{site}</Link>
+            <Link href={`/site/${site}`}>{site}</Link>
           </li>
         ))}
       </ul>

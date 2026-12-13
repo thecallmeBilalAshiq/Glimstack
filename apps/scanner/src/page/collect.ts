@@ -2,6 +2,7 @@
 // Loads one page in Playwright and returns the engine's Signals for it (PLAN §6). Used by the scanner's
 // page collector (behind url-safety, see collector.ts) and by `pnpm fixture:record` (GS-07).
 import type { Probes, Signals } from '@glimstack/engine';
+import type { PageTimings } from '@glimstack/engine/sections';
 import type { Page } from 'playwright';
 
 const MAX_ELEMENTS = 10;
@@ -15,7 +16,7 @@ export async function collectPage(
   page: Page,
   url: string,
   probes: Probes,
-): Promise<{ signals: Signals; status: number | null; title: string }> {
+): Promise<{ signals: Signals; status: number | null; title: string; timings: PageTimings }> {
   const hosts = new Set<string>();
   page.on('request', (r) => {
     try {
@@ -116,7 +117,35 @@ export async function collectPage(
     { probes, maxEl: MAX_ELEMENTS, maxVal: MAX_VALUE },
   );
 
+  const perf = await page.evaluate(() => {
+    const nav = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const res = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    return {
+      loadMs: nav && nav.loadEventEnd > 0 ? Math.round(nav.loadEventEnd - nav.startTime) : null,
+      bytes: (nav?.transferSize ?? 0) + res.reduce((n, r) => n + r.transferSize, 0),
+      urls: res.map((r) => r.name),
+    };
+  });
+  // shortcut: "own site" = the page host minus www. and its subdomains; static.example-cdn.com
+  // counts as third party. Upgrade with a public-suffix list.
+  const site = new URL(page.url()).hostname.replace(/^www\./, '');
+  const third = perf.urls.filter((u) => {
+    try {
+      const h = new URL(u).hostname;
+      return h !== site && !h.endsWith(`.${site}`);
+    } catch {
+      return false;
+    }
+  }).length;
   return {
+    timings: {
+      loadMs: perf.loadMs,
+      bytes: perf.bytes,
+      requests: perf.urls.length + 1,
+      thirdPartyRequests: third,
+    },
     signals: { url: page.url(), headers, cookies, xhr: [...hosts].sort(), ...inPage },
     status: response?.status() ?? null,
     title: await page.title().catch(() => ''),

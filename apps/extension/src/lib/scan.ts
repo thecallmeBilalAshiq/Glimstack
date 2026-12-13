@@ -2,6 +2,7 @@
 import { CAPS, type Detection, detect, getProbes } from '@glimstack/engine';
 import { defaultDb } from '@glimstack/engine/fingerprints';
 import { browser } from 'wxt/browser';
+import { documentUrl, headersKey, type StoredHeaders } from './auto.ts';
 import {
   buildSignals,
   collectIsolated,
@@ -52,6 +53,12 @@ export async function scanTab(tabId: number, url: string): Promise<ScanResult> {
   const cached = (await browser.storage.session.get(key))[key] as ScanResult | undefined;
   if (cached) return cached;
 
+  // Auto-detect mode: the real headers of this document, when the service worker saw them.
+  // A bfcache or in-page navigation has no new response, so a URL mismatch falls back to the fetch.
+  const hk = headersKey(tabId);
+  const stored = (await browser.storage.session.get(hk))[hk] as StoredHeaders | undefined;
+  const realHeaders = stored?.url === documentUrl(url) ? stored.headers : undefined;
+
   const db = defaultDb();
   const probes = getProbes(db);
   const [[iso], [main]] = await Promise.all([
@@ -59,7 +66,7 @@ export async function scanTab(tabId: number, url: string): Promise<ScanResult> {
       target: { tabId },
       world: 'ISOLATED',
       func: collectIsolated,
-      args: [{ domSelectors: probes.domSelectors, dom: probes.dom }, LIMITS],
+      args: [{ domSelectors: probes.domSelectors, dom: probes.dom }, LIMITS, !realHeaders],
     }),
     browser.scripting.executeScript({
       target: { tabId },
@@ -69,12 +76,13 @@ export async function scanTab(tabId: number, url: string): Promise<ScanResult> {
     }),
   ]);
   if (!iso?.result) throw new Error('The page returned nothing.');
-  const signals = buildSignals(iso.result, main?.result);
-  const result = {
-    url: signals.url,
-    detections: detect(signals, db),
-    headersOk: iso.result.headers !== null,
-  };
+  const headers = realHeaders ?? iso.result.headers;
+  const signals = buildSignals({ ...iso.result, headers }, main?.result);
+  // chrome.cookies exists only while auto-detect's optional permission is granted. It adds the
+  // HttpOnly cookies document.cookie hides; names only, their values are often session secrets.
+  for (const c of (await browser.cookies?.getAll({ url })) ?? [])
+    if (c.httpOnly && signals.cookies) signals.cookies[c.name] ??= '';
+  const result = { url: signals.url, detections: detect(signals, db), headersOk: headers !== null };
   await browser.storage.session.set({ [key]: result });
   return result;
 }

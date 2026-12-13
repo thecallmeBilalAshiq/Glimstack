@@ -24,8 +24,8 @@ test('leaves ordinary text alone', () => {
   expect(maskSecrets(s)).toBe(s);
 });
 
-test('committed fixtures hold no unmasked tokens', () => {
-  const dir = new URL('../../packages/engine/test/fixtures/', import.meta.url);
+test.each(['fixtures', 'vibe-fixtures'])('committed %s hold no unmasked tokens', (sub) => {
+  const dir = new URL(`../../packages/engine/test/${sub}/`, import.meta.url);
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
     const text = readFileSync(new URL(f, dir), 'utf8');
     expect(maskSecrets(text), f).toBe(text);

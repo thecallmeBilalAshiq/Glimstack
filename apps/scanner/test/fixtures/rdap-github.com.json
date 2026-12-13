@@ -1,0 +1,53 @@
+{
+  "bootstrap": {
+    "services": [
+      [
+        [
+          "charity",
+          "foundation",
+          "gives",
+          "giving",
+          "ngo",
+          "ong",
+          "org",
+          "xn--c1avg",
+          "xn--i1b6b1a6a2e",
+          "xn--nqv7f",
+          "xn--nqv7fs00ema"
+        ],
+        ["https://rdap.publicinterestregistry.org/rdap/"]
+      ],
+      [["com"], ["https://rdap.verisign.com/com/v1/"]]
+    ]
+  },
+  "status": 200,
+  "domain": {
+    "events": [
+      {
+        "eventAction": "registration",
+        "eventDate": "2007-10-09T18:20:50Z"
+      },
+      {
+        "eventAction": "expiration",
+        "eventDate": "2028-10-09T18:20:50Z"
+      },
+      {
+        "eventAction": "last changed",
+        "eventDate": "2026-09-07T09:22:52Z"
+      },
+      {
+        "eventAction": "last update of RDAP database",
+        "eventDate": "2026-12-13T12:37:29Z"
+      }
+    ],
+    "entities": [
+      {
+        "roles": ["registrar"],
+        "vcardArray": [
+          "vcard",
+          [["version", {}, "text", "4.0"], ["fn", {}, "text", "MarkMonitor Inc."]]
+        ]
+      }
+    ]
+  }
+}

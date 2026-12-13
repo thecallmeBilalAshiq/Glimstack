@@ -1,0 +1,144 @@
+{
+  "url": "https://v0-sign-in-with-vercel-template.vercel.app/",
+  "headers": {
+    "access-control-allow-origin": "*",
+    "age": "1622824",
+    "cache-control": "public, max-age=0, must-revalidate",
+    "content-disposition": "inline",
+    "content-encoding": "br",
+    "content-type": "text/html; charset=utf-8",
+    "date": "Sun, 13 Dec 2026 12:43:45 GMT",
+    "etag": "W/\"3762742ba4fec22b961922b96108af9b\"",
+    "server": "Vercel",
+    "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "x-matched-path": "/",
+    "x-nextjs-prerender": "1",
+    "x-nextjs-stale-time": "300",
+    "x-vercel-cache": "HIT",
+    "x-vercel-id": "cdg1::nlfxl-1797165825801-bee7b6ab348e"
+  },
+  "cookies": {},
+  "xhr": [
+    "v0-sign-in-with-vercel-template.vercel.app"
+  ],
+  "html": "<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><link rel=\"preload\" as=\"image\" href=\"/vercel.svg\"><link rel=\"stylesheet\" href=\"/_next/static/chunks/d19d592e07f3e991.css\" data-precedence=\"next\"><link rel=\"preload\" as=\"script\" fetchpriority=\"low\" href=\"/_next/static/chunks/203a4571910a74c2.js\"><script src=\"/_next/static/chunks/0549d7fedde05124.js\" async=\"\"></script><script src=\"/_next/static/chunks/ee495d04da23e614.js\" async=\"\"></script><script src=\"/_next/static/chunks/1b1cc1adb7063ad3.js\" async=\"\"></script><script src=\"/_next/static/chunks/bfffc7ec77d3b06a.js\" async=\"\"></script><script src=\"/_next/static/chunks/turbopack-cbcde4880d549ba5.js\" async=\"\"></script><script src=\"/_next/static/chunks/26ca110782d86623.js\" async=\"\"></script><script src=\"/_next/static/chunks/81f0f13d25d49d65.js\" async=\"\"></script><script src=\"/_next/static/chunks/fb436ef4df759175.js\" async=\"\"></script><title>Sign in with Vercel - Template</title><meta name=\"description\" content=\"Reference implementation for a Sign in with Vercel button\"><script src=\"/_next/static/chunks/a6dad97d9634a72d.js\" nomodule=\"\"></script></head><body class=\"font-sans antialiased flex flex-col min-h-screen\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"flex-1 flex flex-col\"><div class=\"flex items-center justify-center min-h-0 flex-1\"><div class=\"flex flex-col items-center justify-center gap-4\"><button type=\"button\" class=\"flex items-center justify-center p-3 rounded-lg border bg-black text-white text-md focus:outline-hidden focus:ring-0 cursor-pointer hover:opacity-70\"><img alt=\"Vercel Logo\" loading=\"eager\" width=\"20\" height=\"20\" decoding=\"async\" data-nimg=\"1\" class=\"mr-2\" style=\"color:transparent\" src=\"/vercel.svg\">Sign in with Vercel</button></div></div><!--$--><!--/$--></div><script src=\"/_next/static/chunks/203a4571910a74c2.js\" id=\"_R_\" async=\"\"></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,\"1:\\\"$Sreact.fragment\\\"\\n2:I[45121,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"default\\\"]\\n3:I[60512,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"default\\\"]\\n4:I[16893,[\\\"/_next/static/chunks/fb436ef4df759175.js\\\"],\\\"default\\\"]\\n5:I[35417,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"OutletBoundary\\\"]\\n6:\\\"$Sreact.suspense\\\"\\n8:I[35417,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"ViewportBoundary\\\"]\\na:I[35417,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"MetadataBoundary\\\"]\\nc:I[50025,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"default\\\"]\\n:HL[\\\"/_next/static/chunks/d19d592e07f3e991.css\\\",\\\"style\\\"]\\n\"])</script><script>self.__next_f.push([1,\"0:{\\\"P\\\":null,\\\"b\\\":\\\"Yo3r4Xq9QMbLuKS4-urWN\\\",\\\"c\\\":[\\\"\\\",\\\"\\\"],\\\"q\\\":\\\"\\\",\\\"i\\\":false,\\\"f\\\":[[[\\\"\\\",{\\\"children\\\":[\\\"__PAGE__\\\",{}]},\\\"$undefined\\\",\\\"$undefined\\\",true],[[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[[[\\\"$\\\",\\\"link\\\",\\\"0\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/chunks/d19d592e07f3e991.css\\\",\\\"precedence\\\":\\\"next\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"}]],[\\\"$\\\",\\\"html\\\",null,{\\\"lang\\\":\\\"en\\\",\\\"children\\\":[\\\"$\\\",\\\"body\\\",null,{\\\"className\\\":\\\"font-sans antialiased flex flex-col min-h-screen\\\",\\\"children\\\":[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\"flex-1 flex flex-col\\\",\\\"children\\\":[\\\"$\\\",\\\"$L2\\\",null,{\\\"parallelRouterKey\\\":\\\"children\\\",\\\"error\\\":\\\"$undefined\\\",\\\"errorStyles\\\":\\\"$undefined\\\",\\\"errorScripts\\\":\\\"$undefined\\\",\\\"template\\\":[\\\"$\\\",\\\"$L3\\\",null,{}],\\\"templateStyles\\\":\\\"$undefined\\\",\\\"templateScripts\\\":\\\"$undefined\\\",\\\"notFound\\\":[[[\\\"$\\\",\\\"title\\\",null,{\\\"children\\\":\\\"404: This page could not be found.\\\"}],[\\\"$\\\",\\\"div\\\",null,{\\\"style\\\":{\\\"fontFamily\\\":\\\"system-ui,\\\\\\\"Segoe UI\\\\\\\",Roboto,Helvetica,Arial,sans-serif,\\\\\\\"Apple Color Emoji\\\\\\\",\\\\\\\"Segoe UI Emoji\\\\\\\"\\\",\\\"height\\\":\\\"100vh\\\",\\\"textAlign\\\":\\\"center\\\",\\\"display\\\":\\\"flex\\\",\\\"flexDirection\\\":\\\"column\\\",\\\"alignItems\\\":\\\"center\\\",\\\"justifyContent\\\":\\\"center\\\"},\\\"children\\\":[\\\"$\\\",\\\"div\\\",null,{\\\"children\\\":[[\\\"$\\\",\\\"style\\\",null,{\\\"dangerouslySetInnerHTML\\\":{\\\"__html\\\":\\\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\\\"}}],[\\\"$\\\",\\\"h1\\\",null,{\\\"className\\\":\\\"next-error-h1\\\",\\\"style\\\":{\\\"display\\\":\\\"inline-block\\\",\\\"margin\\\":\\\"0 20px 0 0\\\",\\\"padding\\\":\\\"0 23px 0 0\\\",\\\"fontSize\\\":24,\\\"fontWeight\\\":500,\\\"verticalAlign\\\":\\\"top\\\",\\\"lineHeight\\\":\\\"49px\\\"},\\\"children\\\":404}],[\\\"$\\\",\\\"div\\\",null,{\\\"style\\\":{\\\"display\\\":\\\"inline-block\\\"},\\\"children\\\":[\\\"$\\\",\\\"h2\\\",null,{\\\"style\\\":{\\\"fontSize\\\":14,\\\"fontWeight\\\":400,\\\"lineHeight\\\":\\\"49px\\\",\\\"margin\\\":0},\\\"children\\\":\\\"This page could not be found.\\\"}]}]]}]}]],[]],\\\"forbidden\\\":\\\"$undefined\\\",\\\"unauthorized\\\":\\\"$undefined\\\"}]}]}]}]]}],{\\\"children\\\":[[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\"flex items-center justify-center min-h-0 flex-1\\\",\\\"children\\\":[\\\"$\\\",\\\"$L4\\\",null,{}]}],[[\\\"$\\\",\\\"script\\\",\\\"script-0\\\",{\\\"src\\\":\\\"/_next/static/chunks/fb436ef4df759175.js\\\",\\\"async\\\":true,\\\"nonce\\\":\\\"$undefined\\\"}]],[\\\"$\\\",\\\"$L5\\\",null,{\\\"children\\\":[\\\"$\\\",\\\"$6\\\",null,{\\\"name\\\":\\\"Next.MetadataOutlet\\\",\\\"children\\\":\\\"$@7\\\"}]}]]}],{},null,false,false]},null,false,false],[\\\"$\\\",\\\"$1\\\",\\\"h\\\",{\\\"children\\\":[null,[\\\"$\\\",\\\"$L8\\\",null,{\\\"children\\\":\\\"$L9\\\"}],[\\\"$\\\",\\\"div\\\",null,{\\\"hidden\\\":true,\\\"children\\\":[\\\"$\\\",\\\"$La\\\",null,{\\\"children\\\":[\\\"$\\\",\\\"$6\\\",null,{\\\"name\\\":\\\"Next.Metadata\\\",\\\"children\\\":\\\"$Lb\\\"}]}]}],null]}],false]],\\\"m\\\":\\\"$undefined\\\",\\\"G\\\":[\\\"$c\\\",[]],\\\"S\\\":true}\\n\"])</script><script>self.__next_f.push([1,\"9:[[\\\"$\\\",\\\"meta\\\",\\\"0\\\",{\\\"charSet\\\":\\\"utf-8\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"viewport\\\",\\\"content\\\":\\\"width=device-width, initial-scale=1\\\"}]]\\n\"])</script><script>self.__next_f.push([1,\"7:null\\nb:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"Sign in with Vercel - Template\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"Reference implementation for a Sign in with Vercel button\\\"}]]\\n\"])</script><next-route-announcer style=\"position: absolute;\"></next-route-announcer></body></html>",
+  "text": "Sign in with Vercel",
+  "css": "",
+  "scripts": [
+    "(self.__next_f=self.__next_f||[]).push([0])",
+    "self.__next_f.push([1,\"1:\\\"$Sreact.fragment\\\"\\n2:I[45121,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"default\\\"]\\n3:I[60512,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"default\\\"]\\n4:I[16893,[\\\"/_next/static/chunks/fb436ef4df759175.js\\\"],\\\"default\\\"]\\n5:I[35417,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"OutletBoundary\\\"]\\n6:\\\"$Sreact.suspense\\\"\\n8:I[35417,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"ViewportBoundary\\\"]\\na:I[35417,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"MetadataBoundary\\\"]\\nc:I[50025,[\\\"/_next/static/chunks/26ca110782d86623.js\\\",\\\"/_next/static/chunks/81f0f13d25d49d65.js\\\"],\\\"default\\\"]\\n:HL[\\\"/_next/static/chunks/d19d592e07f3e991.css\\\",\\\"style\\\"]\\n\"])",
+    "self.__next_f.push([1,\"0:{\\\"P\\\":null,\\\"b\\\":\\\"Yo3r4Xq9QMbLuKS4-urWN\\\",\\\"c\\\":[\\\"\\\",\\\"\\\"],\\\"q\\\":\\\"\\\",\\\"i\\\":false,\\\"f\\\":[[[\\\"\\\",{\\\"children\\\":[\\\"__PAGE__\\\",{}]},\\\"$undefined\\\",\\\"$undefined\\\",true],[[\\\"$\\\",\\\"$1\\\",\\\"c\\\",{\\\"children\\\":[[[\\\"$\\\",\\\"link\\\",\\\"0\\\",{\\\"rel\\\":\\\"stylesheet\\\",\\\"href\\\":\\\"/_next/static/chunks/d19d592e07f3e991.css\\\",\\\"precedence\\\":\\\"next\\\",\\\"crossOrigin\\\":\\\"$undefined\\\",\\\"nonce\\\":\\\"$undefined\\\"}]],[\\\"$\\\",\\\"html\\\",null,{\\\"lang\\\":\\\"en\\\",\\\"children\\\":[\\\"$\\\",\\\"body\\\",null,{\\\"className\\\":\\\"font-sans antialiased flex flex-col min-h-screen\\\",\\\"children\\\":[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\"flex-1 flex flex-col\\\",\\\"children\\\":[\\\"$\\\",\\\"$L2\\\",null,{\\\"parallelRouterKey\\\":\\\"children\\\",\\\"error\\\":\\\"$undefined\\\",\\\"errorStyles\\\":\\\"$undefined\\\",\\\"errorScripts\\\":\\\"$undefined\\\",\\\"template\\\":[\\\"$\\\",\\\"$L3\\\",null,{}],\\\"templateStyles\\\":\\\"$undefined\\\",\\\"templateScripts\\\":\\\"$undefined\\\",\\\"notFound\\\":[[[\\\"$\\\",\\\"title\\\",null,{\\\"children\\\":\\\"404: This page could not be found.\\\"}],[\\\"$\\\",\\\"div\\\",nul",
+    "self.__next_f.push([1,\"9:[[\\\"$\\\",\\\"meta\\\",\\\"0\\\",{\\\"charSet\\\":\\\"utf-8\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"viewport\\\",\\\"content\\\":\\\"width=device-width, initial-scale=1\\\"}]]\\n\"])",
+    "self.__next_f.push([1,\"7:null\\nb:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"Sign in with Vercel - Template\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"Reference implementation for a Sign in with Vercel button\\\"}]]\\n\"])"
+  ],
+  "scriptSrc": [
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/0549d7fedde05124.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/ee495d04da23e614.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/1b1cc1adb7063ad3.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/bfffc7ec77d3b06a.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/turbopack-cbcde4880d549ba5.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/26ca110782d86623.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/81f0f13d25d49d65.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/fb436ef4df759175.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/a6dad97d9634a72d.js",
+    "https://v0-sign-in-with-vercel-template.vercel.app/_next/static/chunks/203a4571910a74c2.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1"
+    ],
+    "description": [
+      "Reference implementation for a Sign in with Vercel button"
+    ]
+  },
+  "js": {
+    "TURBOPACK.push": "function I(r){let n,o=function(e){if(\"string\"==typeof e)return e;let r=decodeURIComponent((\"u\">typeof TURBOPACK_NEXT_CHUNK_URLS?TURBOPACK_NEXT_CHUNK_URLS.pop():e.getAttribute(\"src\")).replace(/[?#].*$/,\"\"));return r.startsWith(t)?r.slice(t.length):r}(r[0]);return 2===r.length?n=r[1]:(n=void 0,!function(e,t,r,n){let o=1;for(;o<e.length;){let t=e[o],n=o+1;for(;n<e.length&&\"function\"!=typeof e[n];)n++;if(n===e.length)throw Error(\"malformed chunk format, expected a factory function\");if(!r.has(t)){le",
+    "next.appDir": "true",
+    "next.version": "16.1.6"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "Sign in with Vercel"
+      ],
+      "attributes": {}
+    },
+    "div": {
+      "text": [
+        "",
+        "Sign in with Vercel",
+        "Sign in with Vercel",
+        "Sign in with Vercel"
+      ],
+      "attributes": {}
+    },
+    "head > title": {
+      "text": [
+        "Sign in with Vercel - Template"
+      ]
+    },
+    "iframe[fetchpriority], img[fetchpriority], script[fetchpriority], link[fetchpriority]": {},
+    "link": {
+      "attributes": {
+        "href": [
+          "/vercel.svg",
+          "/_next/static/chunks/d19d592e07f3e991.css",
+          "/_next/static/chunks/203a4571910a74c2.js"
+        ]
+      }
+    },
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/_next/static/chunks/d19d592e07f3e991.css"
+        ]
+      }
+    },
+    "script": {
+      "text": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "style, script": {
+      "text": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "title": {
+      "text": [
+        "Sign in with Vercel - Template"
+      ]
+    }
+  }
+}

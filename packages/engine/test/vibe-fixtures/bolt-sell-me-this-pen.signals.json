@@ -1,0 +1,158 @@
+{
+  "url": "https://sell-me-this-pen.netlify.app/",
+  "headers": {
+    "accept-ranges": "bytes",
+    "age": "0",
+    "cache-control": "public,max-age=0,must-revalidate",
+    "cache-status": "\"Netlify Edge\"; fwd=miss; fwd-status=200; stored",
+    "content-encoding": "br",
+    "content-type": "text/html; charset=UTF-8",
+    "date": "Sun, 13 Dec 2026 12:43:54 GMT",
+    "etag": "W/\"479407b18f2f23b26549fb0e014f426c-ssl\"",
+    "server": "Netlify",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "vary": "Accept-Encoding",
+    "x-nf-request-id": "01M9QPWR01AT6C3TVHP8VR9MEZ"
+  },
+  "cookies": {},
+  "xhr": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "raw.githack.com",
+    "raw.githubusercontent.com",
+    "sell-me-this-pen.netlify.app"
+  ],
+  "html": "<html lang=\"en\"><head>\n    <meta charset=\"UTF-8\">\n<!-- This site is hosted on Netlify. Anyone can build and deploy a site\n     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=3caac90b-16a6-4ea1-8ac0-5fe6ef021185\n     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/vite.svg\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Sovereign | The Pen That Defines Excellence</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin=\"\">\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap\" rel=\"stylesheet\">\n    <meta name=\"description\" content=\"Discover the Sovereign pen - where craftsmanship meets excellence. A writing instrument that elevates your ideas and leaves a lasting impression.\">\n    <script type=\"module\" crossorigin=\"\" src=\"/assets/index-ByluxNY-.js\"></script>\n    <link rel=\"stylesheet\" crossorigin=\"\" href=\"/assets/index-cSbmzCe8.css\">\n  </head>\n  <body>\n    <div id=\"root\"><div class=\"min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 text-slate-900\"><div class=\"fixed bottom-6 right-6 z-50\"><button class=\"bg-white/10 backdrop-blur-lg hover:bg-white/20 text-white p-3 rounded-full transition-all duration-300 shadow-lg\" aria-label=\"Play music\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-volume-x \"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"></line><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"></line></svg></button><audio src=\"/elegant-music.mp3\" preload=\"auto\" loop=\"\"></audio></div><nav class=\"fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent py-5\"><div class=\"container mx-auto px-4 md:px-6 flex items-center justify-between\"><a href=\"#\" class=\"flex items-center gap-2 text-lg md:text-xl font-serif tracking-wide\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pen-tool h-6 w-6 text-amber-700\"><path d=\"m12 19 7-7 3 3-7 7-3-3z\"></path><path d=\"m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z\"></path><path d=\"m2 2 7.586 7.586\"></path><circle cx=\"11\" cy=\"11\" r=\"2\"></circle></svg><span class=\"font-medium text-white\">Sovereign</span></a><div class=\"hidden md:flex items-center space-x-8\"><a href=\"#features\" class=\"text-sm transition-colors hover:text-amber-700 text-white/90\">Craftsmanship</a><a href=\"#testimonials\" class=\"text-sm transition-colors hover:text-amber-700 text-white/90\">Testimonials</a><a href=\"#cta\" class=\"text-sm px-5 py-2 rounded-full bg-amber-700 text-white hover:bg-amber-800 transition-colors shadow-md\">Acquire Now</a></div><button class=\"md:hidden text-slate-900\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6h16M4 12h16M4 18h16\"></path></svg></button></div></nav><main><section class=\"relative min-h-screen flex items-center justify-center overflow-hidden\"><div class=\"absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 z-0\"></div><div class=\"absolute inset-0 z-10\"><div style=\"position: relative; width: 100%; height: 100%; overflow: hidden; pointer-events: auto; touch-action: none;\"><div style=\"width: 100%; height: 100%;\"><canvas data-engine=\"three.js r162\" width=\"1280\" height=\"720\" style=\"display: block; width: 1280px; height: 720px;\"></canvas></div></div></div><div class=\"container mx-auto px-4 md:px-6 z-20 text-center\" style=\"opacity: 1; transform: none;\"><h1 class=\"text-4xl md:text-5xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6\" style=\"opacity: 1; transform: none;\">Write Your <span class=\"text-amber-500\">Legacy</span></h1><p class=\"text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed\" style=\"opacity: 1; transform: none;\">Not merely a pen, but an instrument of intention. In your hands, it transforms thoughts into permanence, ideas into influence.</p><a href=\"#cta\" class=\"inline-block px-8 py-4 text-base font-medium bg-amber-700 text-white rounded-full hover:bg-amber-800 transition-all duration-300 shadow-lg hover:shadow-xl\" tabindex=\"0\" style=\"opacity: 1; transform: none;\">Claim Your Sovereign</a></div><div class=\"absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20\" style=\"opacity: 1;\"><div style=\"transform: translateY(9.12352px);\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-8 w-8 text-white/70\"><path d=\"m6 9 6 6 6-6\"></path></svg></div></div></section><section id=\"features\" class=\"py-32 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden\"><div class=\"absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.1),transparent_50%)]\"></div><div class=\"absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(251,146,60,0.05),transparent_50%)]\"></div><div class=\"container mx-auto px-4 md:px-6 relative\"><div class=\"text-center mb-20\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"inline-block mb-4\" style=\"opacity: 0; transform: scale(0.5);\"><div class=\"bg-amber-100/50 backdrop-blur-sm px-6 py-2 rounded-full\"><span class=\"text-amber-800 font-medium\">Masterful Design</span></div></div><h2 class=\"text-4xl md:text-5xl font-serif font-bold mb-6 bg-gradient-to-r from-slate-900 via-slate-800 to-amber-800 bg-clip-text text-transparent\" style=\"opacity: 0; transform: translateY(20px);\">Crafted for the <span class=\"text-amber-700\">Exceptional</span></h2><p class=\"max-w-2xl mx-auto text-slate-600 text-lg leading-relaxed\" style=\"opacity: 0; transform: translateY(20px);\">Every element of the Sovereign pen is designed with intention, precision, and an unwavering commitment to excellence.</p></div><div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8\"><div class=\"bg-white/80 backdrop-blur-lg rounded-2xl p-8 shadow-xl transition-all duration-500 border border-white/20\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"w-16 h-16 bg-gradient-to-br from-amber-100 to-amber-50 rounded-2xl flex items-center justify-center mb-6 shadow-inner\" style=\"transform: scale(0);\"><div class=\"text-amber-700\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-feather h-8 w-8\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"></path><line x1=\"16\" x2=\"2\" y1=\"8\" y2=\"22\"></line><line x1=\"17.5\" x2=\"9\" y1=\"15\" y2=\"15\"></line></svg></div></div><h3 class=\"text-2xl font-serif font-semibold mb-4 bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent\" style=\"opacity: 0; transform: translateX(-20px);\">Effortless Flow</h3><p class=\"text-slate-600 leading-relaxed\" style=\"opacity: 0;\">Experience writing as it should be—smooth, consistent, and without interruption. Your thoughts flow directly onto the page.</p><div class=\"h-0.5 w-12 bg-gradient-to-r from-amber-500 to-amber-300 mt-6\" style=\"transform: scaleX(0);\"></div></div><div class=\"bg-white/80 backdrop-blur-lg rounded-2xl p-8 shadow-xl transition-all duration-500 border border-white/20\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"w-16 h-16 bg-gradient-to-br from-amber-100 to-amber-50 rounded-2xl flex items-center justify-center mb-6 shadow-inner\" style=\"transform: scale(0);\"><div class=\"text-amber-700\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-award h-8 w-8\"><circle cx=\"12\" cy=\"8\" r=\"6\"></circle><path d=\"M15.477 12.89 17 22l-5-3-5 3 1.523-9.11\"></path></svg></div></div><h3 class=\"text-2xl font-serif font-semibold mb-4 bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent\" style=\"opacity: 0; transform: translateX(-20px);\">Premium Materials</h3><p class=\"text-slate-600 leading-relaxed\" style=\"opacity: 0;\">Hand-selected metals and precision engineering create a writing instrument that feels substantial and balanced in your hand.</p><div class=\"h-0.5 w-12 bg-gradient-to-r from-amber-500 to-amber-300 mt-6\" style=\"transform: scaleX(0);\"></div></div><div class=\"bg-white/80 backdrop-blur-lg rounded-2xl p-8 shadow-xl transition-all duration-500 border border-white/20\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"w-16 h-16 bg-gradient-to-br from-amber-100 to-amber-50 rounded-2xl flex items-center justify-center mb-6 shadow-inner\" style=\"transform: scale(0);\"><div class=\"text-amber-700\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock h-8 w-8\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg></div></div><h3 class=\"text-2xl font-serif font-semibold mb-4 bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent\" style=\"opacity: 0; transform: translateX(-20px);\">Lifetime Companion</h3><p class=\"text-slate-600 leading-relaxed\" style=\"opacity: 0;\">Unlike disposable options, the Sovereign is designed to age with grace, developing character with every use.</p><div class=\"h-0.5 w-12 bg-gradient-to-r from-amber-500 to-amber-300 mt-6\" style=\"transform: scaleX(0);\"></div></div><div class=\"bg-white/80 backdrop-blur-lg rounded-2xl p-8 shadow-xl transition-all duration-500 border border-white/20\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"w-16 h-16 bg-gradient-to-br from-amber-100 to-amber-50 rounded-2xl flex items-center justify-center mb-6 shadow-inner\" style=\"transform: scale(0);\"><div class=\"text-amber-700\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-shield h-8 w-8\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path></svg></div></div><h3 class=\"text-2xl font-serif font-semibold mb-4 bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent\" style=\"opacity: 0; transform: translateX(-20px);\">Legacy Guarantee</h3><p class=\"text-slate-600 leading-relaxed\" style=\"opacity: 0;\">Each Sovereign comes with our commitment to quality—a lifetime guarantee against manufacturing defects.</p><div class=\"h-0.5 w-12 bg-gradient-to-r from-amber-500 to-amber-300 mt-6\" style=\"transform: scaleX(0);\"></div></div></div></div></section><section id=\"testimonials\" class=\"py-32 bg-gradient-to-b from-slate-100 via-white to-slate-50 relative overflow-hidden\"><div class=\"absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.1),transparent_50%)]\"></div><div class=\"absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(251,146,60,0.05),transparent_50%)]\"></div><div class=\"container mx-auto px-4 md:px-6 relative\"><div class=\"text-center mb-20\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"inline-block mb-4\" style=\"opacity: 0; transform: scale(0.5);\"><div class=\"bg-amber-100/50 backdrop-blur-sm px-6 py-2 rounded-full\"><span class=\"text-amber-800 font-medium\">Testimonials</span></div></div><h2 class=\"text-4xl md:text-5xl font-serif font-bold mb-6 bg-gradient-to-r from-slate-900 via-slate-800 to-amber-800 bg-clip-text text-transparent\" style=\"opacity: 0; transform: translateY(20px);\">The <span class=\"text-amber-700\">Distinguished</span> Choice</h2><p class=\"max-w-2xl mx-auto text-slate-600 text-lg leading-relaxed\" style=\"opacity: 0; transform: translateY(20px);\">Join the ranks of leaders, creatives, and visionaries who understand that how you write reflects who you are.</p></div><div class=\"grid grid-cols-1 md:grid-cols-3 gap-8\"><div class=\"bg-white/80 backdrop-blur-lg rounded-2xl p-8 shadow-xl transition-all duration-500 border border-white/20 relative overflow-hidden group\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"absolute inset-0 bg-gradient-to-br from-amber-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500\"></div><div class=\"mb-6\" style=\"transform: scale(0);\"><div class=\"text-amber-500/20 text-6xl font-serif\">❝</div></div><blockquote class=\"text-slate-700 mb-6 relative z-10 text-lg italic leading-relaxed\" style=\"opacity: 0; transform: translateX(-20px);\">The moment I held the Sovereign, I understood its value. It's not merely a tool—it's a statement about how I approach my work and life.</blockquote><div class=\"relative z-10\" style=\"opacity: 0; transform: translateY(20px);\"><h4 class=\"font-serif font-semibold text-slate-900 mb-1\">Alexandra Chen</h4><p class=\"text-amber-700/80 text-sm\">Chief Executive Officer</p></div><div class=\"h-0.5 w-12 bg-gradient-to-r from-amber-500 to-amber-300 mt-6\" style=\"transform: scaleX(0);\"></div></div><div class=\"bg-white/80 backdrop-blur-lg rounded-2xl p-8 shadow-xl transition-all duration-500 border border-white/20 relative overflow-hidden group\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"absolute inset-0 bg-gradient-to-br from-amber-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500\"></div><div class=\"mb-6\" style=\"transform: scale(0);\"><div class=\"text-amber-500/20 text-6xl font-serif\">❝</div></div><blockquote class=\"text-slate-700 mb-6 relative z-10 text-lg italic leading-relaxed\" style=\"opacity: 0; transform: translateX(-20px);\">As a writer, my instruments matter. The Sovereign has become an extension of my creative process—reliable, distinctive, and worthy of my ideas.</blockquote><div class=\"relative z-10\" style=\"opacity: 0; transform: translateY(20px);\"><h4 class=\"font-serif font-semibold text-slate-900 mb-1\">Marcus Reynolds</h4><p class=\"text-amber-700/80 text-sm\">Award-winning Author</p></div><div class=\"h-0.5 w-12 bg-gradient-to-r from-amber-500 to-amber-300 mt-6\" style=\"transform: scaleX(0);\"></div></div><div class=\"bg-white/80 backdrop-blur-lg rounded-2xl p-8 shadow-xl transition-all duration-500 border border-white/20 relative overflow-hidden group\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"absolute inset-0 bg-gradient-to-br from-amber-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500\"></div><div class=\"mb-6\" style=\"transform: scale(0);\"><div class=\"text-amber-500/20 text-6xl font-serif\">❝</div></div><blockquote class=\"text-slate-700 mb-6 relative z-10 text-lg italic leading-relaxed\" style=\"opacity: 0; transform: translateX(-20px);\">I've signed every major deal of my career with my Sovereign. It's become my personal hallmark of success and commitment.</blockquote><div class=\"relative z-10\" style=\"opacity: 0; transform: translateY(20px);\"><h4 class=\"font-serif font-semibold text-slate-900 mb-1\">Jonathan Wallace</h4><p class=\"text-amber-700/80 text-sm\">Managing Partner</p></div><div class=\"h-0.5 w-12 bg-gradient-to-r from-amber-500 to-amber-300 mt-6\" style=\"transform: scaleX(0);\"></div></div></div></div></section><section id=\"cta\" class=\"py-20 bg-white\"><div class=\"container mx-auto px-4 md:px-6\"><div class=\"max-w-4xl mx-auto bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 shadow-xl\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"grid grid-cols-1 md:grid-cols-2 gap-8 items-center\"><div class=\"relative h-[400px] rounded-xl overflow-hidden bg-gradient-to-b from-slate-800 to-slate-900\"><div style=\"position: relative; width: 100%; height: 100%; overflow: hidden; pointer-events: auto; touch-action: none;\"><div style=\"width: 100%; height: 100%;\"><canvas data-engine=\"three.js r162\" width=\"384\" height=\"400\" style=\"display: block; width: 384px; height: 400px;\"></canvas></div></div><div class=\"absolute bottom-6 left-6 right-6\"><div class=\"text-white font-serif\" style=\"opacity: 0; transform: translateY(20px);\"><p class=\"text-amber-400 text-sm mb-1\">Limited Edition</p><h3 class=\"text-2xl font-semibold mb-2\">The Sovereign</h3><p class=\"text-white/80 text-sm\">Titanium barrel with gold accents</p></div></div></div><div class=\"text-white\"><h2 class=\"text-3xl md:text-4xl font-serif font-bold mb-4\" style=\"opacity: 0; transform: translateY(20px);\">Elevate Your <span class=\"text-amber-400\">Legacy</span></h2><p class=\"text-white/80 mb-6\" style=\"opacity: 0; transform: translateY(20px);\">More than a writing instrument, the Sovereign is a daily reminder of your commitment to excellence. Make it yours today with our exclusive offer.</p><div class=\"mb-8\" style=\"opacity: 0; transform: translateY(20px);\"><div class=\"flex items-baseline mb-2\"><span class=\"text-4xl font-bold\">$195</span><span class=\"text-white/60 ml-2 line-through\">$245</span></div><p class=\"text-amber-400 text-sm\">Includes custom engraving &amp; premium gift box</p></div><button class=\"w-full py-4 bg-amber-600 hover:bg-amber-700 text-white rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl\" tabindex=\"0\" style=\"opacity: 0; transform: translateY(20px);\">Acquire Your Sovereign</button><p class=\"text-white/60 text-xs mt-4 text-center\" style=\"opacity: 0;\">Limited availability. Free shipping worldwide.</p></div></div></div></div></section></main><footer class=\"bg-slate-900 text-white py-12\"><div class=\"container mx-auto px-4 md:px-6\"><div class=\"flex flex-col md:flex-row justify-between items-center mb-10\"><div class=\"flex items-center gap-2 text-xl font-serif tracking-wide mb-6 md:mb-0\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pen-tool h-6 w-6 text-amber-500\"><path d=\"m12 19 7-7 3 3-7 7-3-3z\"></path><path d=\"m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z\"></path><path d=\"m2 2 7.586 7.586\"></path><circle cx=\"11\" cy=\"11\" r=\"2\"></circle></svg><span>Sovereign</span></div><div class=\"flex space-x-6\"><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-instagram h-5 w-5\"><rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" rx=\"5\" ry=\"5\"></rect><path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\"></path><line x1=\"17.5\" x2=\"17.51\" y1=\"6.5\" y2=\"6.5\"></line></svg></a><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-twitter h-5 w-5\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></a><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-facebook h-5 w-5\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></a></div></div><hr class=\"border-white/10 mb-8\"><div class=\"grid grid-cols-1 md:grid-cols-4 gap-8 mb-10\"><div><h4 class=\"font-medium text-lg mb-4\">Shop</h4><ul class=\"space-y-2\"><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Collections</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Limited Editions</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Accessories</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Gift Sets</a></li></ul></div><div><h4 class=\"font-medium text-lg mb-4\">About</h4><ul class=\"space-y-2\"><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Our Story</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Craftsmanship</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Materials</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Press</a></li></ul></div><div><h4 class=\"font-medium text-lg mb-4\">Support</h4><ul class=\"space-y-2\"><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">FAQs</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Shipping</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Returns</a></li><li><a href=\"#\" class=\"text-white/70 hover:text-amber-500 transition-colors text-sm\">Contact</a></li></ul></div><div><h4 class=\"font-medium text-lg mb-4\">Subscribe</h4><p class=\"text-white/70 text-sm mb-4\">Join our community and be the first to know about new releases and exclusive offers.</p><div class=\"flex\"><input type=\"email\" placeholder=\"Your email\" class=\"bg-white/10 rounded-l-full px-4 py-2 text-sm w-full focus:outline-none focus:ring-1 focus:ring-amber-500\"><button class=\"bg-amber-600 hover:bg-amber-700 text-white rounded-r-full px-4 text-sm transition-colors\">Join</button></div></div></div><div class=\"text-center text-white/50 text-sm\"><p>© 2026 Sovereign. All rights reserved.</p><div class=\"mt-2 space-x-4\"><a href=\"#\" class=\"hover:text-amber-500 transition-colors\">Privacy Policy</a><a href=\"#\" class=\"hover:text-amber-500 transition-colors\">Terms of Service</a></div></div></div></footer></div></div>\n  \n</body></html>",
+  "text": "Sovereign\nCraftsmanship\nTestimonials\nAcquire Now\nWrite Your Legacy\n\nNot merely a pen, but an instrument of intention. In your hands, it transforms thoughts into permanence, ideas into influence.\n\nClaim Your Sovereign\nMasterful Design\nCrafted for the Exceptional\n\nEvery element of the Sovereign pen is designed with intention, precision, and an unwavering commitment to excellence.\n\nEffortless Flow\n\nExperience writing as it should be—smooth, consistent, and without interruption. Your thoughts flow directly onto the page.\n\nPremium Materials\n\nHand-selected metals and precision engineering create a writing instrument that feels substantial and balanced in your hand.\n\nLifetime Companion\n\nUnlike disposable options, the Sovereign is designed to age with grace, developing character with every use.\n\nLegacy Guarantee\n\nEach Sovereign comes with our commitment to quality—a lifetime guarantee against manufacturing defects.\n\nTestimonials\nThe Distinguished Choice\n\nJoin the ranks of leaders, creatives, and visionaries who understand that how you write reflects who you are.\n\n❝\nThe moment I held the Sovereign, I understood its value. It's not merely a tool—it's a statement about how I approach my work and life.\nAlexandra Chen\n\nChief Executive Officer\n\n❝\nAs a writer, my instruments matter. The Sovereign has become an extension of my creative process—reliable, distinctive, and worthy of my ideas.\nMarcus Reynolds\n\nAward-winning Author\n\n❝\nI've signed every major deal of my career with my Sovereign. It's become my personal hallmark of success and commitment.\nJonathan Wallace\n\nManaging Partner\n\nLimited Edition\n\nThe Sovereign\n\nTitanium barrel with gold accents\n\nElevate Your Legacy\n\nMore than a writing instrument, the Sovereign is a daily reminder of your commitment to excellence. Make it yours today with our exclusive offer.\n\n$195\n$245\n\nIncludes custom engraving & premium gift box\n\nAcquire Your Sovereign\n\nLimited availability. Free shipping worldwide.\n\nSovereign\nShop\nCollections\nLimited Editions\nAccessories\nGift Sets\nAbout\nOur Story\nCraftsmanship\nMaterials\nPress\nSupport\nFAQs\nShipping\nReturns\nContact\nSubscribe\n\nJoin our community and be the first to know about new releases and exclusive offers.\n\nJoin\n\n© 2026 Sovereign. All rights reserved.\n\nPrivacy PolicyTerms of Service",
+  "css": "",
+  "scripts": [],
+  "scriptSrc": [
+    "https://sell-me-this-pen.netlify.app/assets/index-ByluxNY-.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1.0"
+    ],
+    "description": [
+      "Discover the Sovereign pen - where craftsmanship meets excellence. A writing instrument that elevates your ideas and leaves a lasting impression."
+    ]
+  },
+  "js": {
+    "MotionIsMounted": "true",
+    "__THREE__": "162"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "[class*='fa']": {
+      "attributes": {
+        "class": [
+          "lucide lucide-facebook h-5 w-5"
+        ]
+      }
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "",
+        "",
+        "Acquire Your Sovereign",
+        "Join"
+      ],
+      "attributes": {}
+    },
+    "canvas[data-engine*='three.js']": {},
+    "div": {
+      "text": [
+        "SovereignCraftsmanshipTestimonialsAcquire NowWrite Your LegacyNot merely a pen, but an instrument of intention. In your hands, it transforms thoughts into permanence, ideas into influence.Claim Your SovereignMasterful DesignCrafted for the ExceptionalEvery element of the Sovereign pen is designed with intention, precision, and an unwavering commitment to excellence.Effortless FlowExperience writing as it should be—smooth, consistent, and without interruption. Your thoughts flow directly onto the",
+        "SovereignCraftsmanshipTestimonialsAcquire NowWrite Your LegacyNot merely a pen, but an instrument of intention. In your hands, it transforms thoughts into permanence, ideas into influence.Claim Your SovereignMasterful DesignCrafted for the ExceptionalEvery element of the Sovereign pen is designed with intention, precision, and an unwavering commitment to excellence.Effortless FlowExperience writing as it should be—smooth, consistent, and without interruption. Your thoughts flow directly onto the",
+        "",
+        "SovereignCraftsmanshipTestimonialsAcquire Now",
+        "CraftsmanshipTestimonialsAcquire Now",
+        "",
+        "",
+        "",
+        "",
+        "Write Your LegacyNot merely a pen, but an instrument of intention. In your hands, it transforms thoughts into permanence, ideas into influence.Claim Your Sovereign"
+      ],
+      "attributes": {
+        "id": [
+          "root"
+        ]
+      }
+    },
+    "footer > div": {
+      "text": [
+        "SovereignShopCollectionsLimited EditionsAccessoriesGift SetsAboutOur StoryCraftsmanshipMaterialsPressSupportFAQsShippingReturnsContactSubscribeJoin our community and be the first to know about new releases and exclusive offers.Join© 2026 Sovereign. All rights reserved.Privacy PolicyTerms of Service"
+      ]
+    },
+    "h2": {
+      "text": [
+        "Crafted for the Exceptional",
+        "The Distinguished Choice",
+        "Elevate Your Legacy"
+      ]
+    },
+    "head > title": {
+      "text": [
+        "Sovereign | The Pen That Defines Excellence"
+      ]
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "/vite.svg",
+          "https://fonts.googleapis.com",
+          "https://fonts.gstatic.com",
+          "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
+          "/assets/index-cSbmzCe8.css"
+        ]
+      }
+    },
+    "link[href*='fonts.g']": {
+      "attributes": {
+        "href": [
+          "https://fonts.googleapis.com",
+          "https://fonts.gstatic.com",
+          "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        ]
+      }
+    },
+    "link[href*='vite.svg'][rel='icon']": {},
+    "link[rel='stylesheet'][href*='.css']": {
+      "attributes": {
+        "href": [
+          "/assets/index-cSbmzCe8.css"
+        ]
+      }
+    },
+    "script": {
+      "text": [
+        ""
+      ]
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style, script": {
+      "text": [
+        ""
+      ]
+    },
+    "svg.lucide": {},
+    "title": {
+      "text": [
+        "Sovereign | The Pen That Defines Excellence"
+      ]
+    }
+  }
+}

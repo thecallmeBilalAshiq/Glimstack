@@ -1,0 +1,549 @@
+{
+  "url": "https://www.bbc.com/",
+  "headers": {
+    "accept-ranges": "bytes",
+    "alt-svc": "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400",
+    "belfrage-cache-status": "MISS",
+    "bid": "bruce",
+    "brequestid": "9612e0594e05478abe44ec6a4e041daa",
+    "bsig": "05acbe6ce2c3117a831bfc533510caa4",
+    "cache-control": "private, stale-if-error=90, stale-while-revalidate=30, max-age=0, must-revalidate",
+    "content-encoding": "gzip",
+    "content-length": "87256",
+    "content-security-policy": "default-src 'none'; script-src 'strict-dynamic' 'nonce-eck5ApdPZtvenRpY6bYok3eSp0+H6Ul69zuov95gY7AzSFIg9u' 'self' 'report-sample' 'unsafe-inline' cdn.syndication.twimg.com connect.facebook.net c.files.bbci.co.uk emp.bbci.co.uk mybbc-analytics.files.bbci.co.uk nav.files.bbci.co.uk news.files.bbci.co.uk platform.twitter.com public.flourish.studio static.bbc.co.uk static.bbci.co.uk static.chartbeat.com static2.chartbeat.com www.bbc.co.uk www.instagram.com www.ons.gov.uk gn-web-assets.api.bbc.com www.google-analytics.com bitesize.files.bbci.co.uk www.tiktok.com lf16-tiktok-web.ttwstatic.com static.files.bbci.co.uk; img-src 'self' https: data:; font-src c.files.bbci.co.uk gel.files.bbci.co.uk static.files.bbci.co.uk static.bbci.co.uk news.files.bbci.co.uk ws-downloads.files.bbci.co.uk bitesize.files.bbci.co.uk; style-src branding.files.bbci.co.uk cdn.riddle.com flo.uri.sh news.files.bbci.co.uk platform.twitter.com static.bbc.co.uk static.bbci.co.uk static.files.bbci.co.uk ton.twimg.com www.riddle.com 'unsafe-inline' lf16-tiktok-web.ttwstatic.com; frame-src 'self' bbc001.carto.com bbc003.carto.com bbc-maps.carto.com *.cdn.optimizely.com cdn.riddle.com chartbeat.com emp.bbc.co.uk emp.bbc.com flo.uri.sh graphics.reuters.com interactives.apelections.org www.reuters.com graphics.thomsonreuters.com dynamic.mc-cdn.io vapi.mc-cdn.io vapi.beta.mc-cdn.io elections.mapcreator.io elections.beta.mapcreator.io cdn.mapcreator.io m.facebook.com news.files.bbci.co.uk personaltaxcalculator2.deloittecloud.co.uk platform.twitter.com public.flourish.studio static2.chartbeat.com syndication.twitter.com web.facebook.com www.bbc.co.uk www.facebook.com www.instagram.com www.tiktok.com www.ons.gov.uk www.riddle.com www.youtube.com www.youtube-nocookie.com uk-script.dotmetrics.net ssp-app-uk.votenow.tv ssp-app-uktest.votenow.tv ssp-app-ukbench.votenow.tv session.test.bbc.co.uk session.bbc.co.uk session.stage.bbc.co.uk bitesize.files.bbci.co.uk; object-src 'none'; manifest-src static.files.bbci.co.uk bitesize.files.bbci.co.uk; media-src 'self' blob: https:; connect-src 'self' https:; child-src blob:; base-uri 'none'; form-action 'self' platform.twitter.com syndication.twitter.com uk-script.dotmetrics.net/DeviceInfo.dotmetrics account.bbc.com/auth/identifier/landing; frame-ancestors 'none'; upgrade-insecure-requests; report-to default; report-uri https://webcore.bbc-reporting-api.app/report-endpoint;",
+    "content-type": "text/html",
+    "date": "Sun, 13 Dec 2026 12:44:29 GMT",
+    "fastly-restarts": "1",
+    "feature-policy": "accelerometer 'none'; autoplay 'self' https://emp.bbc.com https://emp.bbc.co.uk http://emp.bbc.com http://emp.bbc.co.uk; camera 'none'; document-domain 'self' https://emp.bbc.com https://emp.bbc.co.uk http://emp.bbc.com http://emp.bbc.co.uk; encrypted-media 'none'; fullscreen 'self' https://emp.bbc.com https://emp.bbc.co.uk http://emp.bbc.com http://emp.bbc.co.uk; geolocation 'self'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; midi 'none'; payment 'none'; picture-in-picture 'self' https://emp.bbc.com https://emp.bbc.co.uk http://emp.bbc.com http://emp.bbc.co.uk; screen-wake-lock 'none'; sync-xhr 'self'; usb 'none'; xr-spatial-tracking 'none'",
+    "nel": "{\"report_to\":\"default\",\"max_age\":2592000,\"include_subdomains\":true,\"failure_fraction\":0.25}",
+    "origin-agent-cluster": "?0",
+    "permissions-policy": "accelerometer=(), autoplay=(self \"https://emp.bbc.com\" \"https://emp.bbc.co.uk\" \"http://emp.bbc.com\" \"http://emp.bbc.co.uk\"), camera=(), document-domain=(self \"https://emp.bbc.com\" \"https://emp.bbc.co.uk\" \"http://emp.bbc.com\" \"http://emp.bbc.co.uk\"), encrypted-media=(), fullscreen=(self \"https://emp.bbc.com\" \"https://emp.bbc.co.uk\" \"http://emp.bbc.com\" \"http://emp.bbc.co.uk\"), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self \"https://emp.bbc.com\" \"https://emp.bbc.co.uk\" \"http://emp.bbc.com\" \"http://emp.bbc.co.uk\"), screen-wake-lock=(), sync-xhr=(self), usb=(), xr-spatial-tracking=(), browsing-topics=(), join-ad-interest-group=(), run-ad-auction=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "report-to": "{\"group\":\"default\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://default.bbc-reporting-api.app/report-endpoint\",\"priority\":1}],\"include_subdomains\":true}",
+    "req-svc-chain": "FASTLY,GTM,BELFRAGE,WEBCORE",
+    "server": "BBC-GTM",
+    "strict-transport-security": "max-age=31536000; preload",
+    "vary": "X-BBC-Edge-Scheme,x-id-oidc-signedin,Accept-Encoding",
+    "via": "1.1 BBC-GTM, 1.1 Belfrage, 1.1 varnish",
+    "x-bbc-edge-cache-status": "EXPIRED",
+    "x-bbc-origin-response-status": "200",
+    "x-cache": "HIT",
+    "x-cache-age": "181",
+    "x-cache-hits": "0",
+    "x-content-type-options": "nosniff",
+    "x-fastly-cache-status": "HIT-STALE-CLUSTER",
+    "x-fastly-pre-flight-cache": "MISS, HIT",
+    "x-fastly-pre-flight-cache-status": "HIT-CLUSTER",
+    "x-frame-options": "DENY",
+    "x-lb-nocache": "true",
+    "x-robots-tag": "bingbot: noarchive",
+    "x-served-by": "cache-mrs1530047-MRS",
+    "x-timer": "S1797165869.057607,VS0,VE3",
+    "x-xss-protection": "1; mode=block"
+  },
+  "cookies": {
+    "ckns_mvt": "",
+    "__cf_bm": "",
+    "ckns_policy": "",
+    "ckns_explicit": "",
+    "ckns_echo_device_id": "",
+    "_sp_su": "",
+    "usnatUUID": "",
+    "__tbc": "",
+    "__pat": "",
+    "__pvi": "",
+    "xbc": "",
+    "_pprv": "",
+    "_pcus": "",
+    "_pctx": "",
+    "pa_vid": "",
+    "_pcid": "",
+    "optimizelyEndUserId": "",
+    "optimizelySession": "",
+    "https://www.bbc.com_oeu1797165877312r0.6010840357110585$$27302320011$$session_state": "",
+    "_cb": "",
+    "_chartbeat2": "",
+    "_cb_svref": "",
+    "permutive-id": "",
+    "pxid": "",
+    "lux_uid": "",
+    "UID": "",
+    "XID": "",
+    "cX_P": "",
+    "id5": "",
+    "cX_G": "",
+    "gckp": "",
+    "ecos.dt": ""
+  },
+  "xhr": [
+    "",
+    "a1.api.bbc.com",
+    "a4621041136.cdn.optimizely.com",
+    "analytics.id5-tech.io",
+    "api.permutive.app",
+    "buy-eu.piano.io",
+    "c.amazon-adsystem.com",
+    "c2-eu.piano.io",
+    "cdn.cxense.com",
+    "cdn.id5-sync.com",
+    "cdn.optimizely.com",
+    "cdn.permutive.app",
+    "cdn.privacy-mgmt.com",
+    "cdn.speedcurve.com",
+    "cdn.tinypass.com",
+    "comcluster.cxense.com",
+    "config.aps.amazon-adsystem.com",
+    "e488cdb0-e7cb-4d91-9648-60d437d8e491.prmutv.co",
+    "edigitalsurvey.com",
+    "emp.bbci.co.uk",
+    "federated-id.live.api.bbc.co.uk",
+    "gn-web-assets.api.bbc.com",
+    "ib.adnxs.com",
+    "ichef.bbc.co.uk",
+    "ichef.bbci.co.uk",
+    "id.cxense.com",
+    "id5-sync.com",
+    "idcta.api.bbc.co.uk",
+    "lb.eu-1-id5-sync.com",
+    "lbs.eu-1-id5-sync.com",
+    "logx.optimizely.com",
+    "mybbc-analytics.files.bbci.co.uk",
+    "nav.files.bbci.co.uk",
+    "pagead2.googlesyndication.com",
+    "ping.chartbeat.net",
+    "prebid.the-ozone-project.com",
+    "pub.doubleverify.com",
+    "sb.scorecardresearch.com",
+    "scripts.webcontentassessor.com",
+    "securepubads.g.doubleclick.net",
+    "static.bbci.co.uk",
+    "static.chartbeat.com",
+    "static.files.bbci.co.uk",
+    "www.bbc.co.uk",
+    "www.bbc.com"
+  ],
+  "html": "<html lang=\"en-GB\"><head><meta charset=\"utf-8\" data-next-head=\"\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" data-next-head=\"\"><title data-next-head=\"\">BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video &amp; Audio</title><meta name=\"description\" content=\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\" data-next-head=\"\"><link rel=\"canonical\" href=\"https://www.bbc.com\" data-next-head=\"\"><meta name=\"pagetype\" content=\"Home\" data-next-head=\"\"><meta name=\"page.section\" content=\"Home\" data-next-head=\"\"><meta property=\"og:title\" content=\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video &amp; Audio\" data-next-head=\"\"><meta property=\"og:type\" content=\"website\" data-next-head=\"\"><meta property=\"og:url\" content=\"https://www.bbc.com\" data-next-head=\"\"><meta name=\"twitter:title\" content=\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video &amp; Audio\" data-next-head=\"\"><meta property=\"og:description\" content=\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\" data-next-head=\"\"><meta name=\"twitter:description\" content=\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\" data-next-head=\"\"><meta property=\"og:image\" content=\"https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg\" data-next-head=\"\"><meta property=\"og:image:width\" content=\"1024\" data-next-head=\"\"><meta property=\"og:image:height\" content=\"576\" data-next-head=\"\"><meta name=\"twitter:image:src\" content=\"https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg\" data-next-head=\"\"><meta name=\"twitter:card\" content=\"summary_large_image\" data-next-head=\"\"><meta name=\"msapplication-TileColor\" content=\"#da532c\" data-next-head=\"\"><meta name=\"theme-color\" content=\"#ffffff\" data-next-head=\"\"><meta name=\"robots\" content=\"NOODP, NOYDIR, max-image-preview:large\" data-next-head=\"\"><meta name=\"apple-itunes-app\" content=\"app-id=364147881, app-argument=https://www.bbc.com\" data-next-head=\"\"><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/apple-touch-icon.png\" data-next-head=\"\"><link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/favicon-32x32.png\" data-next-head=\"\"><link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/favicon-16x16.png\" data-next-head=\"\"><link rel=\"alternate icon\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/favicon.ico\" data-next-head=\"\"><link rel=\"manifest\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/site.webmanifest\" data-next-head=\"\"><link rel=\"mask-icon\" href=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/safari-pinned-tab.svg\" color=\"#000000\" data-next-head=\"\"><link rel=\"canonical\" href=\"https://www.bbc.com\" data-next-head=\"\"><link data-testid=\"en-hreflang-tag\" rel=\"alternate\" hreflang=\"en\" href=\"https://www.bbc.com\" data-next-head=\"\"><link data-testid=\"en-gb-hreflang-tag\" rel=\"alternate\" hreflang=\"en-gb\" href=\"https://www.bbc.co.uk\" data-next-head=\"\"><meta name=\"version\" content=\"web-3.32.0-5\" data-next-head=\"\"><script type=\"text/javascript\" async=\"\" src=\"https://cdn.cxense.com/cx.js\"></script><script async=\"\" type=\"text/javascript\" src=\"https://cdn.cxense.com/cx.cce.js\"></script><script type=\"application/ld+json\" data-next-head=\"\">{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"description\":\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\",\"url\":\"https://www.bbc.com\",\"mainEntityOfPage\":\"https://www.bbc.com\",\"publisher\":{\"@type\":\"NewsMediaOrganization\",\"name\":\"BBC News\",\"logo\":\"https://m.files.bbci.co.uk/modules/bbc-morph-news-waf-page-meta/5.3.0/bbc_news_logo.png\",\"publishingPrinciples\":\"https://www.bbc.co.uk/news/help-41670342\",\"sameAs\":[\"https://www.facebook.com/BBCGlobalFB/\",\"https://twitter.com/bbc\",\"https://www.instagram.com/bbcglobal/\",\"https://www.youtube.com/@BBC_Global\"]},\"name\":\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio\"}</script><meta property=\"al:ios:url\" content=\"bbcx://home\" data-next-head=\"\"><meta property=\"al:ios:app_store_id\" content=\"364147881\" data-next-head=\"\"><meta property=\"al:ios:app_name\" content=\"BBC: World News &amp; Stories\" data-next-head=\"\"><meta property=\"al:android:url\" content=\"bbcx://home\" data-next-head=\"\"><meta property=\"al:android:app_name\" content=\"BBC: World News &amp; Stories\" data-next-head=\"\"><meta property=\"al:android:package\" content=\"bbc.mobile.news.ww\" data-next-head=\"\"><meta property=\"al:web:url\" content=\"https://bbc.com/\" data-next-head=\"\"><meta name=\"cXenseParse:pageclass\" content=\"frontpage\" data-next-head=\"\"><link data-next-font=\"\" rel=\"preconnect\" href=\"/\" crossorigin=\"anonymous\"><script async=\"\" data-nscript=\"beforeInteractive\">window.serverEnv = \"live\";</script><script id=\"inline-dotcom\" async=\"\" data-nscript=\"beforeInteractive\">window.dotcom = window.dotcom || { cmd: [], consent: {} };\n  window.dotcom.ads = window.dotcom.ads || {\n   resolves: {enabled: [], getAdTag: [], getAudioAdTag:[]},\n   enabled: () => new Promise(r => window.dotcom.ads.resolves.enabled.push(r)),\n   getAdTag: () => new Promise(r => window.dotcom.ads.resolves.getAdTag.push(r)),\n   getAudioAdTag: (stationId) => new Promise(r => window.dotcom.ads.resolves.getAudioAdTag.push({promiseResolve:r, stationId}))\n  };\n  setTimeout(() => {\n    if(window.dotcom.ads.resolves){\n      window.dotcom.ads.resolves.enabled.forEach(r => r(false));\n      window.dotcom.ads.resolves.getAdTag.forEach(r => r(\"\"));\n      window.dotcom.ads.resolves.getAudioAdTag.forEach(adObj => adObj.promiseResolve(\"\"));\n      window.dotcom.ads.enabled = () => new Promise(r => r(false));\n      window.dotcom.ads.getAdTag = () => new Promise(r => r(\"\"));\n      window.dotcom.ads.getAudioAdTag = () => new Promise(r => r(\"\"));\n      console.error(\"NGAS load timeout\");\n    }\n  }, 5000)</script><script id=\"inline-dotcom-config\" async=\"\" data-nscript=\"beforeInteractive\">window.dotcom = window.dotcom || { cmd: [] }; window.dotcomConfig = {\"gptRequested\":true,\"pageAds\":true,\"playerAds\":true,\"xPlatform\":true,\"allowAdvertising\":true,\"opsFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"31 Jul 24 08:19 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/gnlops\",\"FlagpoleIdentity\":\"gnlops\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"8dfe60a2-4322-411c-8a71-04dc7084fec4\",\"urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\"},\"Urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\",\"adverts\":\"true\",\"analytics\":\"true\",\"wwhp_feeds\":\"true\",\"wwhp_obituary\":\"false\",\"xproxy\":\"false\",\"zephr\":\"false\",\"zephrx\":\"true\"},\"ngasFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"13 Oct 26 13:59 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/ngas\",\"FlagpoleIdentity\":\"ngas\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"e229d810-0dcd-45f0-a61b-ff6a4178aff7\",\"urn\":\"urn:pubpipe:gnflagpoles:ngas:gn-flagpoles/ngas\"},\"Urn\":\"urn:pubpipe:gnflagpoles:ngas:gn-flagpoles/ngas\",\"admiral\":\"true\",\"aps\":\"true\",\"banner\":\"true\",\"beta\":\"true\",\"brandmetrics\":\"false\",\"cmp\":\"true\",\"comscoremmx\":\"true\",\"comscoremmxeea\":\"true\",\"content_rec\":\"true\",\"covatic\":\"false\",\"covatic_admeta\":\"false\",\"doubleverify\":\"true\",\"fedid\":\"true\",\"fedid_all\":\"true\",\"fedid_google\":\"true\",\"fedid_permutive\":\"true\",\"fedid_piano\":\"true\",\"fedid_sdk\":\"true\",\"fedid_signed\":\"true\",\"fluid_mid_slots\":\"true\",\"fpd\":\"true\",\"gpp\":\"true\",\"grapeshot\":\"false\",\"ias_publisher\":\"false\",\"load_gpt\":\"true\",\"name\":\"ngas\",\"native_size\":\"true\",\"newadunit\":\"true\",\"newkeys\":\"true\",\"nielsen\":\"true\",\"ozone\":\"true\",\"ozone_arabic\":\"true\",\"ozone_mundo\":\"true\",\"ozone_ws\":\"true\",\"permutive\":\"true\",\"permutive_cohort\":\"true\",\"piano\":\"true\",\"piano_ari\":\"true\",\"refresh_article_mid_slots\":\"true\",\"speedcurve\":\"true\",\"spo\":\"true\",\"survey\":\"true\",\"surveyx\":\"true\",\"tmt_media_filter\":\"true\",\"version\":\"1.28\"},\"pageData\":{\"pageProps\":{\"ad_enabled\":true,\"content_pillar\":\"Home\",\"content_type\":\"indexPage\",\"page\":\"home\",\"page_chapter1\":\"home\",\"content_id\":\"urn:bbc:xpress:page:8\",\"page_title\":\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio\",\"reader_mode_enabled\":false,\"referrer_url\":\"\"},\"urn\":\"urn:bbc:xpress:page:8\",\"type\":\"indexPage\"}};</script><script id=\"inline-piano\" async=\"\" data-nscript=\"beforeInteractive\">window.tp = window.tp || []; window.pdl = window.pdl || {}; window.pdl.requireConsent = 'v2';</script><script id=\"inline-googletag\" async=\"\" data-nscript=\"beforeInteractive\">window.googletag = window.googletag || { cmd: [] };</script><script id=\"inline-analytics\" async=\"\" data-nscript=\"beforeInteractive\">window.analytics = window.analytics || { echoClient: null, buffer:[], checkForAdBlocker:true, data: null };</script><noscript data-n-css=\"\"></noscript><script defer=\"\" nomodule=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/03~yq9q893hmn.js\"></script><script id=\"requirejs-script\" src=\"https://static.bbci.co.uk/frameworks/requirejs/0.13.0/sharedmodules/require.js\" async=\"\" type=\"text/javascript\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script id=\"piano-script\" src=\"https://cdn.tinypass.com/api/tinypass.min.js\" async=\"\" type=\"text/javascript\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script id=\"ads-service-script\" src=\"https://gn-web-assets.api.bbc.com/ngas/latest/dotcom-bootstrap.js\" async=\"\" type=\"module\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script id=\"bump-script\" src=\"https://emp.bbci.co.uk/emp/bump-4/bump-4.js\" async=\"\" type=\"text/javascript\" defer=\"\" data-nscript=\"beforeInteractive\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0b-tgv1_m1uo9.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0d9awe5d081.2.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0s_kjwmep8yf2.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0-a6nanpwqpag.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/178~uy1pz6ka4.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/02w2j6a0szhem.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/01ahds4cdfgmx.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/004vauwu48azs.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0u17oyz1d609w.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ogvtm3jmac~r.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0k530rgixl5kt.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0zpz-874su9ks.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/03ck.u7u51td4.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0jcf7ay9pl-s0.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0gmos.wajd.qx.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0fi49hn5~2abh.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0na6onp8uomzi.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0hdkqjur.lzan.js\"></script><script defer=\"\" src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0~~24znpk8vc1.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0wwzumtbptmor.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/16l9ajuruelh8.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/05el2iwpn3pyx.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ycfzl0mlx5wh.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ram5fz-_fo9..js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0wzhbxx_jget..js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0tu_w~zx55k.1.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/085kcdzz77wct.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/13ad5orspgznk.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ew~825imw1rb.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0a--~b-snp6to.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/15r9_5lb6p5un.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/12w5u9fluro3i.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0351ac0n6ubf6.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/10o_~49x4~yjo.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0n-kjrsnwe2tb.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0.ws-k_jzc8i2.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0sm_sfi0c1mq-.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0bt6d1rnkgau8.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/04x5sp.r4nv-6.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0uh7wiwlzaa8..js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/turbopack-08w85369x_16v.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0.2kqtk3c7s50.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/13lckzgg918t5.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/01xxkj.gy-f0..js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0n5v5rj9zjd0w.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/11.0cq7m2.x~s.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/137v0ph_.tdkp.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0tj0rs7r61qcu.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/00-2da-~hk28..js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0e_i3_15b69o1.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ba_blb8sq-hs.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ykzhwx2btyyg.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/turbopack-06kbf.nwrz5qd.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/UQ9TtCAt6-_WbtR8rVgtu/_buildManifest.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/UQ9TtCAt6-_WbtR8rVgtu/_ssgManifest.js\" defer=\"\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/UQ9TtCAt6-_WbtR8rVgtu/_clientMiddlewareManifest.js\" defer=\"\"></script><style>@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Lt.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Rg.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Md.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Bd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_ExBd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_LtIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_It.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_MdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_BdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_ExBdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:ReithSans;font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Lt.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Rg.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Md.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Bd.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_ExBd.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Lt.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Rg.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Md.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Bd.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_ExBd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Lt.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Rg.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Md.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Bd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_ExBd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_LtIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_It.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_MdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_BdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_ExBdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'Freight Disp Light';font-display:swap;src:url(/https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/Freight_Disp_Light.woff2) format('woff2')}@font-face{font-family:BBCReithSans-fallback;size-adjust:103%;ascent-override:normal;src:local('Arial')}@font-face{font-family:BBCReithSans-fallback;font-weight:500;size-adjust:96%;ascent-override:normal;src:local('Arial Bold')}@font-face{font-family:BBCReithSerif-fallback;size-adjust:120%;ascent-override:75%;src:local('Times New Roman')}@font-face{font-family:BBCReithSerif-fallback;font-weight:500;size-adjust:110%;ascent-override:75%;src:local('Times New Roman Bold')}</style><style data-styled=\"active\" data-styled-version=\"6.1.19\"></style><style type=\"text/css\">.tp-backdrop{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#121214;z-index:300000;opacity:0;transition:opacity .25s linear}.tp-backdrop.tp-active{opacity:.9}.tp-modal .tp-close.tp-square{background:#ccc;border-radius:0;border:0;top:0;right:-40px}.tp-modal .tp-close{pointer-events:none;position:absolute;top:-15px;right:-15px;width:30px;height:30px;background:#fff url(\"data:image/svg+xml,%3Csvg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.51 7.208l-.706-.708-2.798 2.798L7.207 6.5l-.707.707 2.798 2.799L6.503 12.8l.707.707 2.796-2.795 2.792 2.792.707-.707-2.792-2.792 2.798-2.798z' fill='%23000' fill-opacity='.4'/%3E%3C/svg%3E\") center center no-repeat;border:none;box-shadow:0 0 10px rgba(28,37,68,.15);outline:none;z-index:300100;border-radius:40px;opacity:0;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;transform:scale(1)}.tp-modal .tp-modal-title{position:absolute;padding:3px;top:5px;left:-200em}.tp-modal .tp-close:hover,.tp-modal .tp-close:focus{box-shadow:0 0 10px 2px rgba(28,37,68,.15)}.tp-modal .tp-close:focus{border:1px solid}.tp-modal .tp-close.tp-active{display:block;opacity:1;pointer-events:auto}.tp-modal .tp-iframe-wrapper[dir=rtl] .tp-close{right:initial;left:-20px}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close{top:0;right:0;width:64px;height:64px;box-shadow:none;outline:none;border-radius:0;border-left:1px solid rgba(15,15,21,.2);background:url(\"data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg %3E%3Cpath d='M3 3L13 13M13 3L3 13' stroke='%230F0F15' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A\") center center no-repeat}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active{opacity:.3}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:hover,.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:focus,.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:focus-visible{border:none;border-left:1px solid rgba(15,15,21,.06);opacity:1;box-shadow:none}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:focus-visible:after{content:\"\";width:24px;height:24px;border-radius:4px;border:1px solid #3b67b2;position:absolute;top:19px;left:18px;display:inline-block}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2[dir=rtl] .tp-close{right:auto;left:0;border-left:none;border-right:1px solid rgba(15,15,21,.2)}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2[dir=rtl] .tp-close:hover,.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2[dir=rtl] .tp-close:focus{border-left:none;border-right:1px solid rgba(15,15,21,.06)}.tp-modal{z-index:300050}@media screen and (max-width:650px){.tp-modal .tp-close{right:0}.tp-modal .tp-iframe-wrapper[dir=rtl] .tp-close{right:initial;left:0}}.tp-modal .tp-iframe-wrapper.tp-curtain{width:600px;height:480px}.tp-modal-open{overflow:hidden!important;height:100vh;-webkit-overflow-scrolling:touch}.tp-modal-open.tp-modal-resizing{-webkit-overflow-scrolling:auto}.tp-modal-close{overflow:auto}.tp-iframe-wrapper{position:relative;margin:50px auto;box-shadow:0 0 10px rgba(0,0,0,.21)}.tp-iframe-wrapper.no-shadow{box-shadow:unset}.tp-modal{overflow-x:hidden;overflow-y:scroll!important;display:none;position:fixed;top:0;bottom:0;left:0;right:0;transform:translateZ(0)}.tp-modal .tp-message{font-family:Graphik Web Regular,Helvetica,Arial,sans-serif;padding:10px}.tp-modal .tp-btn-container{padding-left:10px;padding-bottom:10px}.tp-cxense-placeholder-modal{width:100%;background-color:#fff;max-width:912px;display:block;overflow:hidden;height:auto;opacity:1}.tp-widget-placeholder>div:after{display:block;content:\"\";clear:both}.tp-btn{text-decoration:none;cursor:pointer;padding:0 18px;line-height:40px;border-collapse:separate;border-radius:4px;text-align:center;vertical-align:middle;display:inline-block;color:#fff;border:none;box-shadow:inset 0 -1px rgba(216,218,221,0);background:#3878d8;background-position:bottom;text-shadow:none;font-family:Graphik Web Regular,Helvetica,Arial,sans-serif;white-space:nowrap;outline:0}.tp-please-wait.tp-active{display:block;opacity:.9;transition:opacity .25s linear}.tp-please-wait{position:absolute;top:0;left:0;background-color:#999;opacity:0;width:100%;height:100%;display:none;text-align:center;color:#fff;font-weight:lighter;font-family:Open Sans,sans-serif;font-size:15px}.tp-please-wait.tp-overlap{position:fixed;z-index:300150}.tp-please-wait.tp-local-overlap{position:absolute}.tp-please-wait>.tp-icon{width:80px;height:80px;margin:100px auto 20px}.pn-spinner{color:gray;display:inline-block;position:relative;width:80px;height:80px}.pn-spinner div{transform-origin:40px 40px;animation:pn-spinner 1.2s linear infinite}.pn-spinner div:after{content:\" \";display:block;position:absolute;top:3px;left:37px;width:6px;height:18px;border-radius:20%;background:#fff}.pn-spinner div:nth-child(1){transform:rotate(0);animation-delay:-1.1s}.pn-spinner div:nth-child(2){transform:rotate(30deg);animation-delay:-1s}.pn-spinner div:nth-child(3){transform:rotate(60deg);animation-delay:-.9s}.pn-spinner div:nth-child(4){transform:rotate(90deg);animation-delay:-.8s}.pn-spinner div:nth-child(5){transform:rotate(120deg);animation-delay:-.7s}.pn-spinner div:nth-child(6){transform:rotate(150deg);animation-delay:-.6s}.pn-spinner div:nth-child(7){transform:rotate(180deg);animation-delay:-.5s}.pn-spinner div:nth-child(8){transform:rotate(210deg);animation-delay:-.4s}.pn-spinner div:nth-child(9){transform:rotate(240deg);animation-delay:-.3s}.pn-spinner div:nth-child(10){transform:rotate(270deg);animation-delay:-.2s}.pn-spinner div:nth-child(11){transform:rotate(300deg);animation-delay:-.1s}.pn-spinner div:nth-child(12){transform:rotate(330deg);animation-delay:0s}@keyframes pn-spinner{0%{opacity:1}to{opacity:0}}.tp-please-wait>.tp-icon.tp-centered{margin:0;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.tp-iframe-wrapper.no-width .tp-close,.tp-iframe-wrapper.no-height .tp-close,.tp-modal.no-width .tp-close,.tp-modal.no-height .tp-close{display:none}.tp-banner{position:fixed;bottom:0;left:0;width:100%}.tp-banner>.tp-container-inner,.tp-banner>.tp-container-inner>iframe{width:inherit!important}.tp-modal-overscroll-prevented{overscroll-behavior:contain;width:100%;overflow-x:unset;overflow-y:scroll}.tp-scroll-prevented{height:100vh;overflow:hidden;touch-action:none}.tp-body-scroll-prevented{touch-action:none}.piano-widget-container-fade{opacity:0;animation:piano-widget-fade .5s ease-in-out}@keyframes piano-widget-fade{0%{opacity:1}to{opacity:0}}\n</style><style>#ngasCookiePrompt #cookiePrompt.full-screen .orb-banner{padding:16px 0}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner{position:fixed;bottom:0;width:100%;z-index:1000;padding:16px 0}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner p{line-height:1.5em}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner .orb-banner-title{width:100%;line-height:2em}@media screen and (min-width: 600px){#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner .orb-banner-content{padding-left:0;flex-grow:2}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner .orb-banner-options{flex-grow:3}}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner .banner-button{font-size:18px}#ngasCookiePrompt #cookiePrompt.full-screen #bbccookies-settings{line-height:1.3em}#ngasCookiePrompt #cookiePrompt{font-weight:400;font-size:.625rem;font-family:Arial,Helvetica,freesans,sans-serif;line-height:1}#ngasCookiePrompt #cookiePrompt .b-r p,#ngasCookiePrompt #cookiePrompt .b-r div,#ngasCookiePrompt #cookiePrompt .b-r section,#ngasCookiePrompt #cookiePrompt .b-r a,#ngasCookiePrompt #cookiePrompt .b-r button{margin:0}#ngasCookiePrompt #cookiePrompt .b-g-p,#ngasCookiePrompt #cookiePrompt .b-r .b-g-p{padding:0 8px}#ngasCookiePrompt #cookiePrompt .b-g-m,#ngasCookiePrompt #cookiePrompt .b-r .b-g-m{margin:0 8px}@media screen and (min-width: 400px){#ngasCookiePrompt #cookiePrompt .b-g-p,#ngasCookiePrompt #cookiePrompt .b-r .b-g-p{padding:0 16px}#ngasCookiePrompt #cookiePrompt .b-g-m,#ngasCookiePrompt #cookiePrompt .b-r .b-g-m{margin:0 16px}}@media screen and (min-width: 1008px){#ngasCookiePrompt #cookiePrompt .b-g-p,#ngasCookiePrompt #cookiePrompt .b-r .b-g-p{max-width:976px;margin:0 auto;padding:0 16px}#ngasCookiePrompt #cookiePrompt .b-g-m,#ngasCookiePrompt #cookiePrompt .b-r .b-g-m{max-width:976px;margin:0 auto}}@media screen and (min-width: 1280px){#ngasCookiePrompt #cookiePrompt .b-pw-1280 .b-g-p,#ngasCookiePrompt #cookiePrompt .b-pw-1280 .b-r .b-g-p{max-width:1248px}#ngasCookiePrompt #cookiePrompt .b-pw-1280 .b-g-m,#ngasCookiePrompt #cookiePrompt .b-pw-1280 .b-r .b-g-m{max-width:1248px}}#ngasCookiePrompt .orb-banner{display:flex;flex-wrap:wrap;flex-direction:column;padding:16px 0;margin:0 auto}#ngasCookiePrompt .orb-banner ul{list-style-type:none;padding:0;margin:15px 0 0 0;font-weight:bold}#ngasCookiePrompt .orb-banner button{background:none;border:none}#ngasCookiePrompt .orb-banner h2{margin-bottom:15px;font-size:1.39em;font-weight:bold;line-height:1.11em}#ngasCookiePrompt .orb-banner p{line-height:1.231em;margin:0}#ngasCookiePrompt .orb-banner-wrapper{font-size:1.3em;line-height:1}#ngasCookiePrompt .bbccookies-banner{background-color:#323232;color:#bebebe}#ngasCookiePrompt .bbccookies-banner .orb-banner-title{color:#fff;margin-top:0}#ngasCookiePrompt .bbccookies-banner .banner-button{font-size:1.2em;width:100%}#ngasCookiePrompt .bbccookies-banner a,#ngasCookiePrompt .bbccookies-banner button{text-align:left;color:#f6a21d;text-decoration:none;cursor:pointer}#ngasCookiePrompt .bbccookies-banner a:hover,#ngasCookiePrompt .bbccookies-banner a:focus,#ngasCookiePrompt .bbccookies-banner button:hover,#ngasCookiePrompt .bbccookies-banner button:focus{color:#fff;text-decoration:none}#ngasCookiePrompt .bbccookies-banner .orb-banner-options li{padding-top:8px}#ngasCookiePrompt .bbccookies-banner .orb-banner-options li:first-child{padding-top:0}#ngasCookiePrompt .bbccookies-banner .orb-banner-options a,#ngasCookiePrompt .bbccookies-banner .orb-banner-options button{padding:0 0 0 24px;line-height:1.231em;background-color:rgba(0,0,0,0);background-repeat:no-repeat;background-position:0 -254px}#ngasCookiePrompt .bbccookies-banner .orb-banner-options a:hover,#ngasCookiePrompt .bbccookies-banner .orb-banner-options a:focus,#ngasCookiePrompt .bbccookies-banner .orb-banner-options button:hover,#ngasCookiePrompt .bbccookies-banner .orb-banner-options button:focus{background-position:0px -317px}#ngasCookiePrompt #bbccookies-continue-button{line-height:1em;font-weight:700}#ngasCookiePrompt #bbccookies-settings a{background-position:1px 3px}#ngasCookiePrompt #bbccookies-settings a:focus,#ngasCookiePrompt #bbccookies-settings a:hover{background-position:1px -60px}@media screen and (min-width: 600px){#ngasCookiePrompt .orb-banner{flex-direction:row}#ngasCookiePrompt .orb-banner .orb-banner-title{width:20%}#ngasCookiePrompt .orb-banner .orb-banner-content{width:60%;padding-left:3.5%;box-sizing:border-box}#ngasCookiePrompt .orb-banner .orb-banner-options{width:20%;margin-top:0}#ngasCookiePrompt .orb-banner h2{margin-bottom:0}}</style><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0-e.cy8zqdh4a.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0r-xplh.6.-03.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0_a80-qmpyc3s.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0w54l~99pq3b9.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/04x.wea_ofqc1.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0zm-lheg_tx40.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/02xyfoe1v.vkw.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/04_rrh.j6.wba.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0.gu_l8v2fg11.js\"></script><script src=\"https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0fufp61de_dnj.js\"></script><link href=\"https://securepubads.g.doubleclick.net\" rel=\"preconnect\"><link href=\"https://pagead2.googlesyndication.com\" rel=\"preconnect\"><link href=\"https://prebid.the-ozone-project.com\" rel=\"preconnect\"><link href=\"https://elb.the-ozone-project.com\" rel=\"preconnect\"><link href=\"https://bbc.gscontxt.net\" rel=\"preconnect\"><link href=\"https://cdn.permutive.app\" rel=\"preconnect\"><link href=\"https://api.permutive.app\" rel=\"preconnect\"><link href=\"https://cdn.adsafeprotected.com\" rel=\"preconnect\"><link href=\"https://static.adsafeprotected.com\" rel=\"preconnect\"><script>\"use strict\";function _typeof(t){return(_typeof=\"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&\"function\"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?\"symbol\":typeof t})(t)}!function(){var t=function(){var t,e,o=[],n=window,r=n;for(;r;){try{if(r.frames.__tcfapiLocator){t=r;break}}catch(t){}if(r===n.top)break;r=r.parent}t||(!function t(){var e=n.document,o=!!n.frames.__tcfapiLocator;if(!o)if(e.body){var r=e.createElement(\"iframe\");r.style.cssText=\"display:none\",r.name=\"__tcfapiLocator\",e.body.appendChild(r)}else setTimeout(t,5);return!o}(),n.__tcfapi=function(){for(var t=arguments.length,n=new Array(t),r=0;r<t;r++)n[r]=arguments[r];if(!n.length)return o;\"setGdprApplies\"===n[0]?n.length>3&&2===parseInt(n[1],10)&&\"boolean\"==typeof n[3]&&(e=n[3],\"function\"==typeof n[2]&&n[2](\"set\",!0)):\"ping\"===n[0]?\"function\"==typeof n[2]&&n[2]({gdprApplies:e,cmpLoaded:!1,cmpStatus:\"stub\"}):o.push(n)},n.addEventListener(\"message\",(function(t){var e=\"string\"==typeof t.data,o={};if(e)try{o=JSON.parse(t.data)}catch(t){}else o=t.data;var n=\"object\"===_typeof(o)&&null!==o?o.__tcfapiCall:null;n&&window.__tcfapi(n.command,n.version,(function(o,r){var a={__tcfapiReturn:{returnValue:o,success:r,callId:n.callId}};t&&t.source&&t.source.postMessage&&t.source.postMessage(e?JSON.stringify(a):a,\"*\")}),n.parameter)}),!1))};\"undefined\"!=typeof module?module.exports=t:t()}();</script><script type=\"text/javascript\" async=\"\" src=\"https://cdn.privacy-mgmt.com/unified/wrapperMessagingWithoutDetection.js\"><",
+  "text": "Skip to content\nRegister\nSign In\nHome\nNews\nSport\nBusiness\nTechnology\nHealth\nCulture\nArts\nTravel\nEarth\nAudio\nVideo\nLive\nLIVE\nSerbia's security council meets as locals told to avoid site of deadly explosives factory blast\n\nSaturday's explosion has killed 13 people and injured nearly 1,800 others as locals are told it is unsafe to return to their homes.\n\nSmoke rises from site of Serbia blast as cause remains unclear\n\nThe blast killed 13 people and injured almost 1,800 others, with residents still not allowed to return to their homes.\n\n2 hrs ago\nPalace warning over Andrew bankers' North Korea links\n\nThe Palace relayed information about ex-Prince Andrew's business associates to a foreign government.\n\n7 hrs ago\nUK\n500 applications and no luck: A top student's battle to find a job in China\n\nFor Chinese graduates, the belief that degrees will lead to a better life is crumbling in a slowing economy.\n\n14 hrs ago\nAsia\nEscaped tiger recaptured alive in India after a week on loose\n\nThe escaped tiger triggered an intensive search using elephants, armed commandos, thermal drones and even live goats.\n\n10 hrs ago\nIndia\nWhat we know about the deadly shooting at an Islamic centre in Milwaukee\n\nAuthorities say the shooter, who killed one victim and injured another, was motivated by hostility against Muslims.\n\n17 hrs ago\nUS & Canada\nMichael Palin 'not sure truce is possible' over John Cleese and Eric Idle feud\n\nThe comedians starred in the successful Monty Python troupe, but in recent years reports have emerged of a falling out.\n\n12 hrs ago\nCulture\nWEEKEND READS\nThere are cells from other humans living inside you, and they are shaping your health\n\nMany of us contain cells from our mothers, grandmothers, living siblings and \"vanished twins\" – with profound consequences for our health.\n\nThe US wilderness where people go to disappear\n\nLong a refuge for those seeking to escape the wider world, the Okefenokee Swamp – the US's newest Unesco World Heritage site – offers one of the country's wildest overnight adventures.\n\nBEST AUDIO OF THE WEEK\nGlobal News Podcast\nAre planned festive ceasefires in Ukraine just a gesture?\nSave\n\n27 mins\n\nThe Global Story\nWhy Jacky Liang’s death struck a nerve in China\nSave\n\n27 mins\n\nGood Bad Billionaire\nElizabeth Holmes: From CEO to criminal\nSave\n\n48 mins\n\nWitness History\nMaking the Lord of the Rings film series\nSave\n\n11 mins\n\nEvil Genius with Russell Kane\nCrocodiles\nSave\n\n37 mins\n\nThe Interface\nCryptography is cracking: is your data safe?\nSave\n\n27 mins\n\nComplex with Kimberley Wilson\nHow to feel better at work\nSave\n\n25 mins\n\nBBC Inside Science\n1.5 trillion dots of light\nSave\n\n26 mins\n\nThe Documentary Podcast\nRecommending: World of Secrets: Dr Skin\nSave\n\n26 mins\n\nWitness History\nThe quiz-winning football coach\nSave\n\n11 mins\n\nMore or Less\nIs the night sky getting lighter by 10% every year?\nSave\n\n9 mins\n\nThe Documentary Podcast\nLife at Europe’s border: 'It’s not controlled at all'\nSave\n\n24 mins\n\nARTS IN MOTION\nHow TIFF decides what the world watches next\nGo behind the scenes at TIFF, where thousands of films compete for a coveted place in the line-up.\nSee more\nMORE NEWS\nThe hunt for missing flight MH370 is back on - but will finding it solve the mystery?\n\nThe Malaysia Airlines plane disappeared in 2014. Even if the wreckage were found today, would it tell us anything about what happened?\n\n12 hrs ago\nBusiness\n'My world fell apart' - Cuban migrant deported by US to Central African Republic\n\nThe BBC's Tom Bateman looks at the impact of the Trump administration's so-called third country deportations programme, which deports migrants to countries they have no ties to.\n\n9 hrs ago\nUS & Canada\nSenate passes funding bill to avert US government shutdown\n\nPresident Trump confirms on Saturday the government would remain funded and that \"there'll be no shutdown\".\n\n18 hrs ago\nUS & Canada\nEx-Catalan president renews independence call after returning to Spain from exile\n\nCarles Puigdemont fled to Belgium to avoid arrest after his regional government organised an independence referendum in 2017.\n\n23 hrs ago\nEurope\nCanada and India will cut or eliminate most bilateral tariffs, Carney says\n\nLeaders for the two countries say they have successfully concluded negotiations on a trade deal.\n\n9 hrs ago\nUS & Canada\nBelgium's prime minister resigns after failed budget negotiations\n\nBart De Wever quits after months of failed negotiations over the country's budget.\n\n18 hrs ago\nEurope\nWife of The Killers guitarist says she jumped from a window carrying infant during burglary\n\nLos Angeles police confirmed a break-in at a Brentwood home but declined to identify the victims.\n\n10 hrs ago\nUS & Canada\nJK Rowling to skip Harry Potter premiere citing 'family stuff'\n\nThe author behind the massively popular series will not be on the red carpet at the Leicester Square premier as she has \"family stuff on\".\n\n4 hrs ago\nCulture\nWINTER WONDERS\nWalrus whiskers and frozen lily pads: Nine extraordinary images of nature in winter\n\nFrom a curious polar bear to alien-like slime moulds, see stunning images of the natural world gripped in ice, snow and frost.\n\nNine of the most terrifying figures from ancient winter folklore\n\nFather Christmas is the jolly face of the festive season for many. But there are many mythical characters of wintertime, derived from ancient traditions, who are truly fearsome.\n\nBear-leather shoes and Roman coins: The lost worlds emerging from glaciers\n\nAs glaciers and ice patches melt, they reveal untold stories of human skill, adventure, faith – and deadly conflict.\n\nEDITOR'S PICKS\nMeet Brazil's internet-famous giant rodents\n\nThe Travel Show meets Brazil's famously laid-back capybaras and discovers why they're such iconic animals.\n\nThe Travel Show\nThe symbolism stitched into Elizabeth II's Coronation gown\n\nElizabeth II's elaborate Coronation dress was more than fashion. It was a message of unity and identity.\n\nBBC Select\nThe 19th-Century French dressmaker who invented the aquarium\n\nJeanne Villepreux-Power's curiosity helped scientists observe sea creatures in ways never before possible.\n\nDiscover the World\nFlorence Pugh has always been able to nail an accent\n\nFlorence Pugh tells Graham Norton that, aged six, she played Mary in the nativity with a Grimsby accent.\n\nFilm & TV\nThe technology that could transform space travel\n\nEngineers are exploring whether fusion-powered rockets could make future space missions more efficient.\n\nTech Now\nVolunteers give mattresses and food to those displaced by Serbian blast\n\nThousands of people evacuated from the area around Barič were asked late on Saturday to stay away from their homes due to a potential risk of further explosions.\n\nWorld\nTRAVEL\nThe myth of the 'Spanish lisp': Why some Spaniards use a 'th' sound\n\nWhy does \"cerveza\" sound different in Madrid and Seville? The answer has nothing to do with a king's speech impediment – and everything to do with the history of Spain.\n\nKEEPING TABS\nThe AI 'hackpocalypse' is coming for you - here's how to get ready\n\nKeep cash, ditch passwords, trash your old router: AI is cracking open online security systems and it is getting worse. I asked security veterans how you can stay safe.\n\nUS & CANADA NEWS\nRepublicans win last two House seats of midterms following Louisiana runoffs\n\nSaturday's vote was triggered after no candidate won a majority in November's midterm elections.\n\nFamily of slain chef Liang Jie Cai calls for unity as rallies honour him across US\nOne person killed in 'targeted attack on Muslim community' at Milwaukee mosque\nMove over, James Bond: Canada finally gets its own real-life spies\nMORE WORLD NEWS\nWhat we know about the deadly Serbia factory blast\n\nAuthorities have not ruled out the possibility of sabotage triggering multiple explosions that killed 13 people and injured hundreds.\n\nNigeria immigration system breach - could your identity be at risk?\nBlast at Serbia explosives factory kills 11 and injures more than 1,700\nSerbia explosion survivors describe waking to screams and blasts rocking homes\nBUSINESS\n'Everything seems to be three times dearer' - how to keep Christmas affordable\n\nCharities say families with limited budgets are being creative and finding cheaper alternatives.\n\nWho is Time Person of The Year Dario Amodei?\nWhy packaging is becoming collectable\nAI firms want Australia to change copyright laws - artists are crying foul\nTECHNOLOGY\nJensen Huang was unsure if he had security clearance. How is that possible?\n\nThe Nvidia boss's testimony to US lawmakers has raised more questions over his approach to national security issues.\n\nFlaws exposed by an 'ethical hacker' highlight increasingly fragile-looking cyber systems\nAcorn Computers co-founder Chris Curry dies aged 80\nResearcher tells BBC why he wanted to expose security flaws in immigration systems\nLATEST SPORT AUDIO\nNot by the Playbook\nPerspective\nSave\n\n55 mins\n\nBBC Women's Football Weekly\nWorld Cup draw: Who awaits England and Republic of Ireland in Brazil?\nSave\n\n32 mins\n\nFootball Daily\nTCV: Inside the Man Utd delay & Robbo remembered\nSave\n\n53 mins\n\nFootball Daily\nUnai Emery’s Aston Villa dynasty continues\nSave\n\n40 mins\n\nTest Match Special\nNew Zealand battle back, Heather Knight retires and what to expect for England in South Africa\nSave\n\n51 mins\n\nFootball Daily\nShould Konsa be benched? And will Arsenal finish in the Top 8?\nSave\n\n32 mins\n\nTest Match Special\nCummins booed, a batting star is born, and Glenn McGrath on Australia’s bowling future\nSave\n\n35 mins\n\nMore than the Score\nAre pubs still the heart of darts?\nSave\n\n24 mins\n\nFootball Daily\nPSG snatch late draw at Villa & are Man Utd slowly improving?\nSave\n\n29 mins\n\nFootball Daily\nMNC: Is this the lowest quality title race in years?\nSave\n\n53 mins\n\nRugby Union Weekly\nA tale of two Baths\nSave\n\n57 mins\n\nBBC Women's Football Weekly\nWiegman’s evolving Lionesses & a new London rivalry in the WSL?\nSave\n\n43 mins\n\nSPORT\nHow fans versus owners battle gives Pochettino opportunity at Man Utd\n\nTony Pulis explains why Mauricio Pochettino's situation at",
+  "css": "@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Lt.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Rg.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Md.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Bd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_ExBd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_LtIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_It.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_MdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_BdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_ExBdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:ReithSans;font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Lt.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Rg.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Md.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Bd.woff2) format('woff2')}@font-face{font-family:ReithSans;font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_ExBd.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Lt.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Rg.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Md.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Bd.woff2) format('woff2')}@font-face{font-family:ReithSerif;font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_ExBd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Lt.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Rg.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Md.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_Bd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_ExBd.woff2) format('woff2')}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_LtIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_It.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_MdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:700;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_BdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'BBC Reith Serif';font-display:block;font-weight:900;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSerif_W_ExBdIt.woff2) format('woff2');font-style:italic}@font-face{font-family:'Freight Disp Light';font-display:swap;src:url(/https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/Freight_Disp_Light.woff2) format('woff2')}@font-face{font-family:BBCReithSans-fallback;size-adjust:103%;ascent-override:normal;src:local('Arial')}@font-face{font-family:BBCReithSans-fallback;font-weight:500;size-adjust:96%;ascent-override:normal;src:local('Arial Bold')}@font-face{font-family:BBCReithSerif-fallback;size-adjust:120%;ascent-override:75%;src:local('Times New Roman')}@font-face{font-family:BBCReithSerif-fallback;font-weight:500;size-adjust:110%;ascent-override:75%;src:local('Times New Roman Bold')}\n\n.tp-backdrop{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#121214;z-index:300000;opacity:0;transition:opacity .25s linear}.tp-backdrop.tp-active{opacity:.9}.tp-modal .tp-close.tp-square{background:#ccc;border-radius:0;border:0;top:0;right:-40px}.tp-modal .tp-close{pointer-events:none;position:absolute;top:-15px;right:-15px;width:30px;height:30px;background:#fff url(\"data:image/svg+xml,%3Csvg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.51 7.208l-.706-.708-2.798 2.798L7.207 6.5l-.707.707 2.798 2.799L6.503 12.8l.707.707 2.796-2.795 2.792 2.792.707-.707-2.792-2.792 2.798-2.798z' fill='%23000' fill-opacity='.4'/%3E%3C/svg%3E\") center center no-repeat;border:none;box-shadow:0 0 10px rgba(28,37,68,.15);outline:none;z-index:300100;border-radius:40px;opacity:0;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;transform:scale(1)}.tp-modal .tp-modal-title{position:absolute;padding:3px;top:5px;left:-200em}.tp-modal .tp-close:hover,.tp-modal .tp-close:focus{box-shadow:0 0 10px 2px rgba(28,37,68,.15)}.tp-modal .tp-close:focus{border:1px solid}.tp-modal .tp-close.tp-active{display:block;opacity:1;pointer-events:auto}.tp-modal .tp-iframe-wrapper[dir=rtl] .tp-close{right:initial;left:-20px}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close{top:0;right:0;width:64px;height:64px;box-shadow:none;outline:none;border-radius:0;border-left:1px solid rgba(15,15,21,.2);background:url(\"data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg %3E%3Cpath d='M3 3L13 13M13 3L3 13' stroke='%230F0F15' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A\") center center no-repeat}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active{opacity:.3}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:hover,.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:focus,.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:focus-visible{border:none;border-left:1px solid rgba(15,15,21,.06);opacity:1;box-shadow:none}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2 .tp-close.tp-active:focus-visible:after{content:\"\";width:24px;height:24px;border-radius:4px;border:1px solid #3b67b2;position:absolute;top:19px;left:18px;display:inline-block}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2[dir=rtl] .tp-close{right:auto;left:0;border-left:none;border-right:1px solid rgba(15,15,21,.2)}.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2[dir=rtl] .tp-close:hover,.tp-modal .tp-iframe-wrapper.piano-id-modal-ver-2[dir=rtl] .tp-close:focus{border-left:none;border-right:1px solid rgba(15,15,21,.06)}.tp-modal{z-index:300050}@media screen and (max-width:650px){.tp-modal .tp-close{right:0}.tp-modal .tp-iframe-wrapper[dir=rtl] .tp-close{right:initial;left:0}}.tp-modal .tp-iframe-wrapper.tp-curtain{width:600px;height:480px}.tp-modal-open{overflow:hidden!important;height:100vh;-webkit-overflow-scrolling:touch}.tp-modal-open.tp-modal-resizing{-webkit-overflow-scrolling:auto}.tp-modal-close{overflow:auto}.tp-iframe-wrapper{position:relative;margin:50px auto;box-shadow:0 0 10px rgba(0,0,0,.21)}.tp-iframe-wrapper.no-shadow{box-shadow:unset}.tp-modal{overflow-x:hidden;overflow-y:scroll!important;display:none;position:fixed;top:0;bottom:0;left:0;right:0;transform:translateZ(0)}.tp-modal .tp-message{font-family:Graphik Web Regular,Helvetica,Arial,sans-serif;padding:10px}.tp-modal .tp-btn-container{padding-left:10px;padding-bottom:10px}.tp-cxense-placeholder-modal{width:100%;background-color:#fff;max-width:912px;display:block;overflow:hidden;height:auto;opacity:1}.tp-widget-placeholder>div:after{display:block;content:\"\";clear:both}.tp-btn{text-decoration:none;cursor:pointer;padding:0 18px;line-height:40px;border-collapse:separate;border-radius:4px;text-align:center;vertical-align:middle;display:inline-block;color:#fff;bord",
+  "scripts": [
+    "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"description\":\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\",\"url\":\"https://www.bbc.com\",\"mainEntityOfPage\":\"https://www.bbc.com\",\"publisher\":{\"@type\":\"NewsMediaOrganization\",\"name\":\"BBC News\",\"logo\":\"https://m.files.bbci.co.uk/modules/bbc-morph-news-waf-page-meta/5.3.0/bbc_news_logo.png\",\"publishingPrinciples\":\"https://www.bbc.co.uk/news/help-41670342\",\"sameAs\":[\"https://www.facebook.com/BBCGlobalFB/\",\"https://twitter.com/bbc\",\"https://www.instagram.com/bbcglobal/\",\"https://www.youtube.com/@BBC_Global\"]},\"name\":\"BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio\"}",
+    "window.serverEnv = \"live\";",
+    "window.dotcom = window.dotcom || { cmd: [], consent: {} };\n  window.dotcom.ads = window.dotcom.ads || {\n   resolves: {enabled: [], getAdTag: [], getAudioAdTag:[]},\n   enabled: () => new Promise(r => window.dotcom.ads.resolves.enabled.push(r)),\n   getAdTag: () => new Promise(r => window.dotcom.ads.resolves.getAdTag.push(r)),\n   getAudioAdTag: (stationId) => new Promise(r => window.dotcom.ads.resolves.getAudioAdTag.push({promiseResolve:r, stationId}))\n  };\n  setTimeout(() => {\n    if(window.dotcom.ads.resolves){\n      window.dotcom.ads.resolves.enabled.forEach(r => r(false));\n      window.dotcom.ads.resolves.getAdTag.forEach(r => r(\"\"));\n      window.dotcom.ads.resolves.getAudioAdTag.forEach(adObj => adObj.promiseResolve(\"\"));\n      window.dotcom.ads.enabled = () => new Promise(r => r(false));\n      window.dotcom.ads.getAdTag = () => new Promise(r => r(\"\"));\n      window.dotcom.ads.getAudioAdTag = () => new Promise(r => r(\"\"));\n      console.error(\"NGAS load timeout\");\n    }\n  }, 5000)",
+    "window.dotcom = window.dotcom || { cmd: [] }; window.dotcomConfig = {\"gptRequested\":true,\"pageAds\":true,\"playerAds\":true,\"xPlatform\":true,\"allowAdvertising\":true,\"opsFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"31 Jul 24 08:19 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/gnlops\",\"FlagpoleIdentity\":\"gnlops\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"8dfe60a2-4322-411c-8a71-04dc7084fec4\",\"urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\"},\"Urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\",\"adverts\":\"true\",\"analytics\":\"true\",\"wwhp_feeds\":\"true\",\"wwhp_obituary\":\"false\",\"xproxy\":\"false\",\"zephr\":\"false\",\"zephrx\":\"true\"},\"ngasFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"13 Oct 26 13:59 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/ngas\",\"FlagpoleIdentity\":\"ngas\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"e229d810-0dcd-45f0-a61b-ff6a4178aff7\",\"urn\":\"urn:pubpipe:gnflagpoles:ngas:gn-flagpoles/ngas\"},\"Urn\":\"urn:pubpipe:gnflagpoles:ngas:gn-flagpoles/ngas\",\"admiral\":\"true\",",
+    "window.tp = window.tp || []; window.pdl = window.pdl || {}; window.pdl.requireConsent = 'v2';",
+    "window.googletag = window.googletag || { cmd: [] };",
+    "window.analytics = window.analytics || { echoClient: null, buffer:[], checkForAdBlocker:true, data: null };",
+    "\"use strict\";function _typeof(t){return(_typeof=\"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&\"function\"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?\"symbol\":typeof t})(t)}!function(){var t=function(){var t,e,o=[],n=window,r=n;for(;r;){try{if(r.frames.__tcfapiLocator){t=r;break}}catch(t){}if(r===n.top)break;r=r.parent}t||(!function t(){var e=n.document,o=!!n.frames.__tcfapiLocator;if(!o)if(e.body){var r=e.createElement(\"iframe\");r.style.cssText=\"display:none\",r.name=\"__tcfapiLocator\",e.body.appendChild(r)}else setTimeout(t,5);return!o}(),n.__tcfapi=function(){for(var t=arguments.length,n=new Array(t),r=0;r<t;r++)n[r]=arguments[r];if(!n.length)return o;\"setGdprApplies\"===n[0]?n.length>3&&2===parseInt(n[1],10)&&\"boolean\"==typeof n[3]&&(e=n[3],\"function\"==typeof n[2]&&n[2](\"set\",!0)):\"ping\"===n[0]?\"function\"==typeof n[2]&&n[2]({gdprApplies:e,cmpLoaded:!1,cmpStatus:\"stub\"}):o.push(n)},n.addEventListener(\"mess",
+    "{\"props\":{\"pageProps\":{\"state\":{\"serverEnv\":\"live\",\"country\":\"pk\",\"correlationId\":\"468050bc-9ebe-479b-a0a1-eebe80e4f6f3\",\"xIpIsUKCombined\":\"no\",\"experiments\":{},\"isMobileWebview\":false,\"worldNewsTvScheduleId\":null,\"worldNewsFullScheduleUrl\":null,\"worldNewsTvPath\":null,\"flagPoles\":{\"ops\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"31 Jul 24 08:19 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/gnlops\",\"FlagpoleIdentity\":\"gnlops\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"8dfe60a2-4322-411c-8a71-04dc7084fec4\",\"urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\"},\"Urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\",\"adverts\":\"true\",\"analytics\":\"true\",\"wwhp_feeds\":\"true\",\"wwhp_obituary\":\"false\",\"xproxy\":\"false\",\"zephr\":\"false\",\"zephrx\":\"true\"},\"ngas\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"13 Oct 26 13:59 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/ngas\",\"FlagpoleIdentity\":\"ngas\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"e229d810-0dcd-45f0-a61b-ff6a4178aff7\",\"urn\":\"urn:pubpipe",
+    "\n    window._sf_async_config = (window._sf_async_config || {\"uid\":50924,\"domain\":\"bbc.com\",\"useCanonical\":true,\"useCanonicalDomain\":true,\"title\":\"BBC Home Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio\",\"authors\":\"NewsMediaOrganization\",\"type\":\"indexPage\",\"idSync\":{}});\n    window._cbq = (window._cbq || [\"_acct\",\"anon\"]);\n  "
+  ],
+  "scriptSrc": [
+    "https://cdn.cxense.com/cx.js",
+    "https://cdn.cxense.com/cx.cce.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/03~yq9q893hmn.js",
+    "https://static.bbci.co.uk/frameworks/requirejs/0.13.0/sharedmodules/require.js",
+    "https://cdn.tinypass.com/api/tinypass.min.js",
+    "https://gn-web-assets.api.bbc.com/ngas/latest/dotcom-bootstrap.js",
+    "https://emp.bbci.co.uk/emp/bump-4/bump-4.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0b-tgv1_m1uo9.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0d9awe5d081.2.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0s_kjwmep8yf2.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0-a6nanpwqpag.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/178~uy1pz6ka4.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/02w2j6a0szhem.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/01ahds4cdfgmx.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/004vauwu48azs.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0u17oyz1d609w.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ogvtm3jmac~r.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0k530rgixl5kt.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0zpz-874su9ks.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/03ck.u7u51td4.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0jcf7ay9pl-s0.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0gmos.wajd.qx.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0fi49hn5~2abh.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0na6onp8uomzi.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0hdkqjur.lzan.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0~~24znpk8vc1.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0wwzumtbptmor.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/16l9ajuruelh8.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/05el2iwpn3pyx.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ycfzl0mlx5wh.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ram5fz-_fo9..js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0wzhbxx_jget..js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0tu_w~zx55k.1.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/085kcdzz77wct.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/13ad5orspgznk.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0ew~825imw1rb.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0a--~b-snp6to.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/15r9_5lb6p5un.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/12w5u9fluro3i.js",
+    "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/_next/static/chunks/0351ac0n6ubf6.js"
+  ],
+  "meta": {
+    "viewport": [
+      "width=device-width, initial-scale=1"
+    ],
+    "description": [
+      "Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more"
+    ],
+    "pagetype": [
+      "Home"
+    ],
+    "page.section": [
+      "Home"
+    ],
+    "og:title": [
+      "BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio"
+    ],
+    "og:type": [
+      "website"
+    ],
+    "og:url": [
+      "https://www.bbc.com"
+    ],
+    "twitter:title": [
+      "BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio"
+    ],
+    "og:description": [
+      "Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more"
+    ],
+    "twitter:description": [
+      "Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more"
+    ],
+    "og:image": [
+      "https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg"
+    ],
+    "og:image:width": [
+      "1024"
+    ],
+    "og:image:height": [
+      "576"
+    ],
+    "twitter:image:src": [
+      "https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg"
+    ],
+    "twitter:card": [
+      "summary_large_image"
+    ],
+    "msapplication-tilecolor": [
+      "#da532c"
+    ],
+    "theme-color": [
+      "#ffffff"
+    ],
+    "robots": [
+      "NOODP, NOYDIR, max-image-preview:large"
+    ],
+    "apple-itunes-app": [
+      "app-id=364147881, app-argument=https://www.bbc.com"
+    ],
+    "version": [
+      "web-3.32.0-5"
+    ],
+    "al:ios:url": [
+      "bbcx://home"
+    ],
+    "al:ios:app_store_id": [
+      "364147881"
+    ],
+    "al:ios:app_name": [
+      "BBC: World News & Stories"
+    ],
+    "al:android:url": [
+      "bbcx://home"
+    ],
+    "al:android:app_name": [
+      "BBC: World News & Stories"
+    ],
+    "al:android:package": [
+      "bbc.mobile.news.ww"
+    ],
+    "al:web:url": [
+      "https://bbc.com/"
+    ],
+    "cxenseparse:pageclass": [
+      "frontpage"
+    ],
+    "google-site-verification": [
+      "auTeTTwSt_KBY_4iDoR00Lwb7-qzx1IgzJy6ztaWgEI"
+    ]
+  },
+  "js": {
+    "COMSCORE": "[object Object]",
+    "ID5._version": "1.0.104",
+    "LUX.version": "4.5.3",
+    "PianoESPConfig": "[object Object]",
+    "TURBOPACK.push": "function W(t){let r,n=function(e){if(\"string\"==typeof e)return e;if(e)return{src:e.getAttribute(\"src\")};if(\"u\">typeof TURBOPACK_NEXT_CHUNK_URLS)return{src:TURBOPACK_NEXT_CHUNK_URLS.pop()};throw Error(\"chunk path empty but not in a worker\")}(t[0]);return 2===t.length?r=t[1]:(r=void 0,!function(e,t){let r=1;for(;r<e.length;){let n,o=r+1;for(;o<e.length&&\"function\"!=typeof e[o];)o++;if(o===e.length)throw Error(\"malformed chunk format, expected a factory function\");let s=e[o];for(let s=r;s<o;s++){le",
+    "__NEXT_DATA__": "[object Object]",
+    "__NEXT_DATA__.assetPrefix": "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5",
+    "__core-js_shared__": "[object Object]",
+    "__core-js_shared__.versions.0.version": "3.10.2",
+    "_sf_async_config": "[object Object]",
+    "_taboola": "[object Object]",
+    "google_tag_data": "[object Object]",
+    "googletag": "[object Object]",
+    "mParticle": "[object Object]",
+    "next.version": "16.2.6",
+    "optimizely": "[object Object]",
+    "permutive": "[object Object]",
+    "requirejs.version": "2.0.5"
+  },
+  "dom": {
+    "#app, .app, #root, .root, body, body > *, body > * > *, body > * > * > *": {
+      "properties": {}
+    },
+    "*": {
+      "attributes": {}
+    },
+    "[class*='el-']": {
+      "attributes": {
+        "class": [
+          "NavigationPanel-styles__DrawerContentStyled-sc-f752c3ab-0 gxmXUB",
+          "NavigationPanel-styles__SearchInputBoxedStyled-sc-f752c3ab-6 dOCkfL",
+          "NavigationPanel-styles__NavItemStyled-sc-f752c3ab-5 iCxKCw",
+          "NavigationPanel-styles__NavButtonStyled-sc-f752c3ab-2 XMAUE",
+          "NavigationPanel-styles__NavButtonTextStyled-sc-f752c3ab-3 iShgNH",
+          "NavigationPanel-styles__NavItemStyled-sc-f752c3ab-5 iCxKCw",
+          "NavigationPanel-styles__NavButtonStyled-sc-f752c3ab-2 kOrWbD",
+          "NavigationPanel-styles__NavButtonTextStyled-sc-f752c3ab-3 iShgNH",
+          "NavigationPanel-styles__IconWrapperStyled-sc-f752c3ab-1 jjXIVw",
+          "NavigationPanel-styles__NavItemStyled-sc-f752c3ab-5 iCxKCw"
+        ]
+      }
+    },
+    "[class*='fa']": {
+      "attributes": {
+        "class": [
+          "Navigation-styles__NavigationContainerStyled-sc-f1c1fa10-9 gUOgcu",
+          "Navigation-styles__NavigationSectionStyled-sc-f1c1fa10-0 hZiVmC",
+          "Navigation-styles__NavigationWrapper-sc-f1c1fa10-1 kidpOc",
+          "Navigation-styles__MainNavigationWrapper-sc-f1c1fa10-2 bMdVsj",
+          "Navigation-styles__MainNavigationItemStyled-sc-f1c1fa10-3 bKWmxy",
+          "Navigation-styles__MainNavigationLink-sc-f1c1fa10-4 guUEkx",
+          "Navigation-styles__MainNavigationItemStyled-sc-f1c1fa10-3 bMXHds",
+          "Navigation-styles__MainNavigationLink-sc-f1c1fa10-4 gkFqwf",
+          "Navigation-styles__MainNavigationItemStyled-sc-f1c1fa10-3 bMXHds",
+          "Navigation-styles__MainNavigationLink-sc-f1c1fa10-4 gkFqwf"
+        ]
+      }
+    },
+    "a,body": {
+      "attributes": {}
+    },
+    "body > div": {
+      "properties": {}
+    },
+    "button": {
+      "text": [
+        "",
+        "Register",
+        "Sign In",
+        "",
+        "",
+        "Home",
+        "News",
+        "Sport",
+        "Business",
+        "Technology"
+      ],
+      "attributes": {}
+    },
+    "div": {
+      "text": [
+        "",
+        "",
+        "<style>.hide-when-no-script { visibility: hidden; }</style>Skip to contentBritish Broadcasting CorporationRegisterSign InHomeNewsSportBusinessTechnologyHealthCultureArtsTravelEarthAudioVideoLive<details class=\"NoJsNavigation-styles__NoJsMenuStyled-sc-a2077f0f-0 gWJlXk\"><summary class=\"NoJsNavigation-styles__NoJsSummaryStyled-sc-a2077f0f-2 iPrFaU\"><svg viewBox=\"0 0 32 32\" width=\"20\" height=\"20\" category=\"actions\" icon=\"list-view-text\" class=\"Icon-styles__IconStyled-sc-4d91d42a-0 iosMJz\"><path d=\"",
+        "<style>.hide-when-no-script { visibility: hidden; }</style>Skip to contentBritish Broadcasting CorporationRegisterSign InHomeNewsSportBusinessTechnologyHealthCultureArtsTravelEarthAudioVideoLive<details class=\"NoJsNavigation-styles__NoJsMenuStyled-sc-a2077f0f-0 gWJlXk\"><summary class=\"NoJsNavigation-styles__NoJsSummaryStyled-sc-a2077f0f-2 iPrFaU\"><svg viewBox=\"0 0 32 32\" width=\"20\" height=\"20\" category=\"actions\" icon=\"list-view-text\" class=\"Icon-styles__IconStyled-sc-4d91d42a-0 iosMJz\"><path d=\"",
+        "",
+        "Skip to content",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "attributes": {
+        "id": [
+          "edr_survey",
+          "edr_lwrap_first",
+          "__next",
+          "dotcom-interstitial",
+          "dotcom-top"
+        ]
+      }
+    },
+    "footer > div": {
+      "text": [
+        "British Broadcasting Corporation",
+        "Follow BBC on:",
+        "Copyright 2026 BBC. All rights reserved. The BBC is not responsible for the content of external sites. Read about our approach to external linking. "
+      ]
+    },
+    "h2": {
+      "text": [
+        "Serbia's security council meets as locals told to avoid site of deadly explosives factory blast",
+        "Smoke rises from site of Serbia blast as cause remains unclear",
+        "Palace warning over Andrew bankers' North Korea links",
+        "500 applications and no luck: A top student's battle to find a job in China",
+        "Escaped tiger recaptured alive in India after a week on loose",
+        "What we know about the deadly shooting at an Islamic centre in Milwaukee",
+        "Michael Palin 'not sure truce is possible' over John Cleese and Eric Idle feud",
+        "Weekend Reads",
+        "There are cells from other humans living inside you, and they are shaping your health",
+        "The US wilderness where people go to disappear"
+      ]
+    },
+    "head > title": {
+      "text": [
+        "BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio"
+      ]
+    },
+    "iframe": {
+      "attributes": {
+        "id": [
+          "edr_l_first",
+          "1a08b06acd11f5"
+        ]
+      }
+    },
+    "iframe[fetchpriority], img[fetchpriority], script[fetchpriority], link[fetchpriority]": {},
+    "img[src*='images/']": {
+      "attributes": {
+        "src": [
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0pspmhx.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0psrrp8.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0psvfxn.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0psp9v9.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0mzhfdh.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0pmn1h4.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0nncpdz.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0ps9jhm.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0nk2v1v.jpg.webp",
+          "https://ichef.bbci.co.uk/images/ic/480x270/p0m1ww2j.jpg.webp"
+        ]
+      }
+    },
+    "img[srcset*='images/'], source[srcset*='images/']": {
+      "attributes": {
+        "srcset": [
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0pspmhx.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0pspmhx.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0pspmhx.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0pspmhx.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0pspmhx.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0pspmhx.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0pspmhx.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0psrrp8.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0psrrp8.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0psrrp8.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0psrrp8.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0psrrp8.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0psrrp8.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0psrrp8.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0psvfxn.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0psvfxn.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0psvfxn.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0psvfxn.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0psvfxn.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0psvfxn.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0psvfxn.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0psp9v9.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0psp9v9.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0psp9v9.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0psp9v9.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0psp9v9.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0psp9v9.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0psp9v9.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0mzhfdh.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0mzhfdh.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0mzhfdh.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0mzhfdh.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0mzhfdh.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0mzhfdh.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0mzhfdh.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0pmn1h4.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0pmn1h4.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0pmn1h4.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0pmn1h4.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0pmn1h4.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0pmn1h4.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0pmn1h4.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0nncpdz.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0nncpdz.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0nncpdz.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0nncpdz.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0nncpdz.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0nncpdz.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0nncpdz.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0ps9jhm.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0ps9jhm.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0ps9jhm.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0ps9jhm.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0ps9jhm.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0ps9jhm.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0ps9jhm.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0nk2v1v.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0nk2v1v.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0nk2v1v.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0nk2v1v.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0nk2v1v.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0nk2v1v.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0nk2v1v.jpg.webp 1024w, https://ichef.bbci.co.uk/image",
+          "https://ichef.bbci.co.uk/images/ic/160x90/p0m1ww2j.jpg.webp 160w, https://ichef.bbci.co.uk/images/ic/240x135/p0m1ww2j.jpg.webp 240w, https://ichef.bbci.co.uk/images/ic/320x180/p0m1ww2j.jpg.webp 320w, https://ichef.bbci.co.uk/images/ic/480x270/p0m1ww2j.jpg.webp 480w, https://ichef.bbci.co.uk/images/ic/640x360/p0m1ww2j.jpg.webp 640w, https://ichef.bbci.co.uk/images/ic/800x450/p0m1ww2j.jpg.webp 800w, https://ichef.bbci.co.uk/images/ic/1024x576/p0m1ww2j.jpg.webp 1024w, https://ichef.bbci.co.uk/image"
+        ]
+      }
+    },
+    "link": {
+      "attributes": {
+        "href": [
+          "https://www.bbc.com",
+          "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/apple-touch-icon.png",
+          "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/favicon-32x32.png",
+          "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/favicon-16x16.png",
+          "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/favicon.ico",
+          "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/site.webmanifest",
+          "https://static.files.bbci.co.uk/bbcdotcom/web/20261209-134231-91d48f6e06-web-3.32.0-5/safari-pinned-tab.svg",
+          "https://www.bbc.com",
+          "https://www.bbc.com",
+          "https://www.bbc.co.uk"
+        ]
+      }
+    },
+    "link[href*='.adsafeprotected.com']": {},
+    "link[rel='manifest']": {},
+    "meta[content*='images/']": {
+      "attributes": {
+        "content": [
+          "https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg",
+          "https://ichef.bbci.co.uk/images/ic/raw/p0pk35zn.jpg"
+        ]
+      }
+    },
+    "meta[property*='og:']": {},
+    "noscript": {
+      "text": [
+        "",
+        "<style>.hide-when-no-script { visibility: hidden; }</style>",
+        "<details class=\"NoJsNavigation-styles__NoJsMenuStyled-sc-a2077f0f-0 gWJlXk\"><summary class=\"NoJsNavigation-styles__NoJsSummaryStyled-sc-a2077f0f-2 iPrFaU\"><svg viewBox=\"0 0 32 32\" width=\"20\" height=\"20\" category=\"actions\" icon=\"list-view-text\" class=\"Icon-styles__IconStyled-sc-4d91d42a-0 iosMJz\"><path d=\"M1 7.5h30V1.9H1v5.6zm0 22.6h30v-5.6H1v5.6zm0-11.3h30v-5.6H1v5.6z\"></path></svg></summary><ul class=\"NoJsNavigation-styles__NoJsListStyled-sc-a2077f0f-1 dlnaUh\"><li class=\"NoJsNavigation-styles__"
+      ]
+    },
+    "script": {
+      "text": [
+        "",
+        "",
+        "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"description\":\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\",\"url\":\"https://www.bbc.com\",\"mainEntityOfPage\":\"https://www.bbc.com\",\"publisher\":{\"@type\":\"NewsMediaOrganization\",\"name\":\"BBC News\",\"logo\":\"https://m.files.bbci.co.uk/modules/bbc-morph-news-waf-page-meta/5.3.0/bbc_news_logo.png\",\"publishingPrinciples\":\"https://www.bbc.co.uk/news/help-41670342\",\"sameAs\":[\"h",
+        "window.serverEnv = \"live\";",
+        "window.dotcom = window.dotcom || { cmd: [], consent: {} };\n  window.dotcom.ads = window.dotcom.ads || {\n   resolves: {enabled: [], getAdTag: [], getAudioAdTag:[]},\n   enabled: () => new Promise(r => window.dotcom.ads.resolves.enabled.push(r)),\n   getAdTag: () => new Promise(r => window.dotcom.ads.resolves.getAdTag.push(r)),\n   getAudioAdTag: (stationId) => new Promise(r => window.dotcom.ads.resolves.getAudioAdTag.push({promiseResolve:r, stationId}))\n  };\n  setTimeout(() => {\n    if(window.dotcom",
+        "window.dotcom = window.dotcom || { cmd: [] }; window.dotcomConfig = {\"gptRequested\":true,\"pageAds\":true,\"playerAds\":true,\"xPlatform\":true,\"allowAdvertising\":true,\"opsFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"31 Jul 24 08:19 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/gnlops\",\"FlagpoleIdentity\":\"gnlops\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"8dfe60a2-4322-411c-8a71-04dc7084fec4\",\"urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\"},\"Urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagp",
+        "window.tp = window.tp || []; window.pdl = window.pdl || {}; window.pdl.requireConsent = 'v2';",
+        "window.googletag = window.googletag || { cmd: [] };",
+        "window.analytics = window.analytics || { echoClient: null, buffer:[], checkForAdBlocker:true, data: null };",
+        ""
+      ]
+    },
+    "script#__NEXT_DATA__": {
+      "text": [
+        "{\"props\":{\"pageProps\":{\"state\":{\"serverEnv\":\"live\",\"country\":\"pk\",\"correlationId\":\"468050bc-9ebe-479b-a0a1-eebe80e4f6f3\",\"xIpIsUKCombined\":\"no\",\"experiments\":{},\"isMobileWebview\":false,\"worldNewsTvScheduleId\":null,\"worldNewsFullScheduleUrl\":null,\"worldNewsTvPath\":null,\"flagPoles\":{\"ops\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"31 Jul 24 08:19 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/gnlops\",\"FlagpoleIdentity\":\"gnlops\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"8dfe60a2-4322-411c-8a71-04dc7"
+      ]
+    },
+    "span": {
+      "attributes": {}
+    },
+    "style": {
+      "text": [
+        "@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:300;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Lt.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:400;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Rg.woff2) format('woff2')}@font-face{font-family:'BBC Reith Sans';font-display:block;font-weight:500;src:url(https://static.files.bbci.co.uk/fonts/reith/2.512/BBCReithSans_W_Md.w",
+        "",
+        ".tp-backdrop{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#121214;z-index:300000;opacity:0;transition:opacity .25s linear}.tp-backdrop.tp-active{opacity:.9}.tp-modal .tp-close.tp-square{background:#ccc;border-radius:0;border:0;top:0;right:-40px}.tp-modal .tp-close{pointer-events:none;position:absolute;top:-15px;right:-15px;width:30px;height:30px;background:#fff url(\"data:image/svg+xml,%3Csvg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d",
+        "#ngasCookiePrompt #cookiePrompt.full-screen .orb-banner{padding:16px 0}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner{position:fixed;bottom:0;width:100%;z-index:1000;padding:16px 0}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner p{line-height:1.5em}#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner .orb-banner-title{width:100%;line-height:2em}@media screen and (min-width: 600px){#ngasCookiePrompt #cookiePrompt.full-screen .bbccookies-banner .orb-banner-",
+        ".dotcom-ad,.dotcom-ad.inactive{display:none}aside #dotcom-leaderboard.inactive,aside #dotcom-mpu.inactive{display:none}aside #dotcom-leaderboard,aside #dotcom-top,aside #dotcom-mpu{display:block}#orb-modules #dotcom-leaderboard.inactive{display:none}#orb-modules #dotcom-leaderboard{display:block}.dotcom-ad{margin:0 auto;padding:0;text-align:center;font-size:1rem}.dotcom-ad.lazy{display:block}.dotcom-ad.lazy div{display:none}.dotcom-ad.lazy.active div{display:block}.dotcom-ad-inner{display:inline",
+        "#edr_survey .edr_lwrap iframe {width:100%;height:100%;}#edr_survey .edr_go {opacity:0;display:block;filter:alpha(opacity = 0);position:absolute;font-size:0;background-color:#000;margin:0;padding:0;visibility:visible;z-index:1000000;}#edr_survey .edr_lb {position:fixed;top:0;left:0;right:0;bottom:0;z-index:999998;display:none;}",
+        "#edr_lwrap_first {position:absolute;left:-100000px;top:-100000px;width:100%;height:100%;}"
+      ]
+    },
+    "style, script": {
+      "text": [
+        "",
+        "",
+        "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"description\":\"Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more\",\"url\":\"https://www.bbc.com\",\"mainEntityOfPage\":\"https://www.bbc.com\",\"publisher\":{\"@type\":\"NewsMediaOrganization\",\"name\":\"BBC News\",\"logo\":\"https://m.files.bbci.co.uk/modules/bbc-morph-news-waf-page-meta/5.3.0/bbc_news_logo.png\",\"publishingPrinciples\":\"https://www.bbc.co.uk/news/help-41670342\",\"sameAs\":[\"h",
+        "window.serverEnv = \"live\";",
+        "window.dotcom = window.dotcom || { cmd: [], consent: {} };\n  window.dotcom.ads = window.dotcom.ads || {\n   resolves: {enabled: [], getAdTag: [], getAudioAdTag:[]},\n   enabled: () => new Promise(r => window.dotcom.ads.resolves.enabled.push(r)),\n   getAdTag: () => new Promise(r => window.dotcom.ads.resolves.getAdTag.push(r)),\n   getAudioAdTag: (stationId) => new Promise(r => window.dotcom.ads.resolves.getAudioAdTag.push({promiseResolve:r, stationId}))\n  };\n  setTimeout(() => {\n    if(window.dotcom",
+        "window.dotcom = window.dotcom || { cmd: [] }; window.dotcomConfig = {\"gptRequested\":true,\"pageAds\":true,\"playerAds\":true,\"xPlatform\":true,\"allowAdvertising\":true,\"opsFlags\":{\"Metadata\":{\"FlagpoleBucketPrefix\":\"\",\"FlagpoleDate\":\"31 Jul 24 08:19 UTC\",\"FlagpoleFileID\":\"gn-flagpoles/gnlops\",\"FlagpoleIdentity\":\"gnlops\",\"FlagpoleSystem\":\"gn-flagpoles\",\"Guid\":\"8dfe60a2-4322-411c-8a71-04dc7084fec4\",\"urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagpoles/gnlops\"},\"Urn\":\"urn:pubpipe:gnflagpoles:gnlops:gn-flagp",
+        "window.tp = window.tp || []; window.pdl = window.pdl || {}; window.pdl.requireConsent = 'v2';",
+        "window.googletag = window.googletag || { cmd: [] };",
+        "window.analytics = window.analytics || { echoClient: null, buffer:[], checkForAdBlocker:true, data: null };",
+        ""
+      ]
+    },
+    "style[data-styled-version]": {
+      "attributes": {
+        "data-styled-version": [
+          "6.1.19"
+        ]
+      }
+    },
+    "style[data-styled], style[data-styled-components], [sc-component-id]": {
+      "text": [
+        ""
+      ]
+    },
+    "style[type='text/css']": {
+      "text": [
+        ".tp-backdrop{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#121214;z-index:300000;opacity:0;transition:opacity .25s linear}.tp-backdrop.tp-active{opacity:.9}.tp-modal .tp-close.tp-square{background:#ccc;border-radius:0;border:0;top:0;right:-40px}.tp-modal .tp-close{pointer-events:none;position:absolute;top:-15px;right:-15px;width:30px;height:30px;background:#fff url(\"data:image/svg+xml,%3Csvg width='20' height='20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d",
+        "#edr_survey .edr_lwrap iframe {width:100%;height:100%;}#edr_survey .edr_go {opacity:0;display:block;filter:alpha(opacity = 0);position:absolute;font-size:0;background-color:#000;margin:0;padding:0;visibility:visible;z-index:1000000;}#edr_survey .edr_lb {position:fixed;top:0;left:0;right:0;bottom:0;z-index:999998;display:none;}",
+        "#edr_lwrap_first {position:absolute;left:-100000px;top:-100000px;width:100%;height:100%;}"
+      ]
+    },
+    "title": {
+      "text": [
+        "BBC Home | Breaking News, World News, US News, Sports, Business, Innovation, Climate, Culture, Travel, Video & Audio",
+        "British Broadcasting Corporation",
+        "British Broadcasting Corporation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+// The A–Z report body (PLAN §8). Server-rendered only. Almost everything here came from a stranger's
+// page, so it is rendered as React text, and links only when they are http(s) (PLAN §13).
+import { type Detection, groupByCategory, type Report, type SectionId } from '@glimstack/engine';
+import { defaultDb } from '@glimstack/engine/fingerprints';
+import type { ReactNode } from 'react';
+import type { HistoryRow } from '../../../lib/scans.ts';
+
+export const SECTIONS: [SectionId | 'P', string][] = [
+  ['A', 'Technologies'],
+  ['B', 'Hosting & network'],
+  ['C', 'CDN / WAF'],
+  ['D', 'DNS'],
+  ['E', 'Email setup'],
+  ['G', 'SSL/TLS'],
+  ['H', 'Security headers'],
+  ['I', 'SEO'],
+  ['J', 'Performance'],
+  ['K', 'Privacy & trackers'],
+  ['M', 'Domain'],
+  ['O', 'Screenshot'],
+  ['P', 'Stack history'],
+];
+
+/** Search engines index only reports with real content (PLAN §8 SEO): at least one detected technology. */
+export const detectionsOf = (report: Report | null): Detection[] => {
+  const a = report?.sections.A;
+  return a?.status === 'ok' && Array.isArray(a.data) ? (a.data as Detection[]) : [];
+};
+
+export const date = (d: Date | string) =>
+  `${new Date(d).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+
+/** A link only for http(s) URLs; anything else (javascript:, data:) renders as plain text. */
+export function SafeLink({ href, children }: { href: unknown; children: ReactNode }) {
+  const url = typeof href === 'string' ? URL.parse(href) : null;
+  if (url?.protocol !== 'http:' && url?.protocol !== 'https:') return <>{children}</>;
+  return (
+    <a href={url.href} rel="nofollow ugc noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+/** Generic view for any JSON: sections without their own renderer still display, safely. */
+export function Value({ v, depth = 0 }: { v: unknown; depth?: number }): ReactNode {
+  if (v === null || v === undefined || v === '') return <span className="muted">none</span>;
+  if (typeof v === 'boolean') return v ? 'yes' : 'no';
+  if (typeof v === 'string') return <SafeLink href={v}>{v}</SafeLink>;
+  if (typeof v !== 'object') return String(v);
+  if (depth > 5) return <code>{JSON.stringify(v)}</code>; // deeper than any real section shape
+  if (Array.isArray(v)) {
+    if (v.length === 0) return <span className="muted">none</span>;
+    return (
+      <ul>
+        {v.map((x, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: a static list, never reordered
+          <li key={i}>
+            <Value v={x} depth={depth + 1} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return <Fields rows={Object.entries(v)} depth={depth + 1} />;
+}
+
+function Fields({ rows, depth = 0 }: { rows: [string, unknown][]; depth?: number }) {
+  return (
+    <dl className="fields">
+      {rows.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>
+            <Value v={value} depth={depth} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+const obj = (v: unknown) =>
+  (v && typeof v === 'object' && !Array.isArray(v) ? v : {}) as Record<string, unknown>;
+const at = (v: unknown, key: string) => obj(v)[key];
+
+function Technologies({ detections }: { detections: Detection[] }) {
+  if (detections.length === 0) return <p className="muted">No technologies detected.</p>;
+  return groupByCategory(detections, defaultDb()).map((g) => (
+    <div key={g.category}>
+      <h3>{g.category}</h3>
+      <ul className="techs">
+        {g.technologies.map((d) => (
+          <li key={d.slug}>
+            <SafeLink href={d.website}>{d.name}</SafeLink>
+            {d.version && ` ${d.version}`}
+            {d.confidence < 100 && <span className="muted"> ({d.confidence}% sure)</span>}
+            <details>
+              <summary>Evidence</summary>
+              <Value v={[...new Set(d.evidence)]} />
+            </details>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ));
+}
+
+// Section shapes come from apps/scanner (collectors/dns.ts, email.ts, tls.ts); read loosely, so a
+// changed shape shows "none" instead of crashing the page.
+const RENDERERS: Partial<Record<SectionId, (data: unknown) => ReactNode>> = {
+  A: (data) => <Technologies detections={Array.isArray(data) ? data : []} />,
+  D: (d) => {
+    const mx = at(d, 'mx');
+    return (
+      <Fields
+        rows={[
+          ['A', at(d, 'a')],
+          ['AAAA', at(d, 'aaaa')],
+          ['CNAME', at(d, 'cname')],
+          [
+            'MX',
+            Array.isArray(mx) ? mx.map((m) => `${at(m, 'priority')} ${at(m, 'exchange')}`) : mx,
+          ],
+          ['NS', at(d, 'ns')],
+          ['TXT', at(d, 'txt')],
+          ['CAA', at(d, 'caa')],
+          ['DMARC', at(d, 'dmarc')],
+        ]}
+      />
+    );
+  },
+  E: (d) => (
+    <Fields
+      rows={[
+        ['Provider', at(d, 'provider')],
+        ['SPF', at(at(d, 'spf'), 'record')],
+        ['Sending services', at(d, 'sendingServices')],
+        ['DMARC policy', at(at(d, 'dmarc'), 'policy')],
+        ['DMARC record', at(at(d, 'dmarc'), 'record')],
+      ]}
+    />
+  ),
+  G: (d) => (
+    <Fields
+      rows={[
+        ['Issuer', at(d, 'issuer')],
+        ['Subject', at(d, 'subject')],
+        ['Valid from', at(d, 'validFrom')],
+        ['Valid to', at(d, 'validTo')],
+        ['Days left', at(d, 'daysLeft')],
+        ['Protocol', at(d, 'protocol')],
+        ['Certificate valid', at(d, 'valid')],
+        ['Error', at(d, 'error')],
+      ]}
+    />
+  ),
+  // shortcut: the `screenshots` Storage bucket isn't set up yet; show the image (signed URL + img-src in the CSP) once it is.
+  O: () => <p className="muted">Screenshots are coming soon.</p>,
+};
+
+function SectionBody({ id, report }: { id: SectionId; report: Report }) {
+  const s = report.sections[id];
+  if (!s) return <p className="muted">Not collected in this scan.</p>;
+  if (s.status !== 'ok') {
+    return (
+      <p className="muted">
+        {s.status === 'blocked' ? 'Blocked' : 'Unavailable'}: {s.reason}
+      </p>
+    );
+  }
+  return RENDERERS[id]?.(s.data) ?? <Value v={s.data} />;
+}
+
+function History({ rows }: { rows: HistoryRow[] }) {
+  if (rows.length === 0) {
+    return <p className="muted">No history yet. It builds up as the site is rescanned.</p>;
+  }
+  const names = defaultDb().bySlug;
+  return (
+    <ul>
+      {rows.map((h) => (
+        <li key={h.technology}>
+          {names.get(h.technology)?.name ?? h.technology}
+          {h.version && ` ${h.version}`}: added {date(h.first_seen)}
+          {h.removed_at ? `, removed ${date(h.removed_at)}` : `, last seen ${date(h.last_seen)}`}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ReportView({ report, history }: { report: Report; history: HistoryRow[] }) {
+  return SECTIONS.map(([id, title]) => (
+    <section key={id} aria-labelledby={`s-${id}`}>
+      <h2 id={`s-${id}`}>
+        {id}. {title}
+      </h2>
+      {id === 'P' ? <History rows={history} /> : <SectionBody id={id} report={report} />}
+    </section>
+  ));
+}

@@ -1,0 +1,43 @@
+# Pushing a v* tag builds the extension zip and publishes it as a GitHub release (GS-11, D-015).
+# The tag must match apps/extension/package.json "version", so the zip name and manifest agree.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # gh release create
+
+jobs:
+  release:
+    name: build zip, create release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # reads the pnpm version from package.json "packageManager"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Check the tag matches the extension version
+        run: |
+          version=$(node -p "require('./apps/extension/package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match apps/extension/package.json version $version. Push v$version, or bump the version first."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @glimstack/extension zip
+      - name: Create the GitHub release with the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: |
+            Glimstack Chrome extension. Download `glimstack-${{ env.VERSION }}.zip`, unzip it into a folder you keep, and load that folder with **Load unpacked** in `chrome://extensions` (Developer mode on).
+
+            Install, update and remove steps: https://github.com/${{ github.repository }}#install-the-extension
+        run: |
+          gh release create "$GITHUB_REF_NAME" "apps/extension/.output/glimstack-$VERSION.zip" \
+            --title "Glimstack $GITHUB_REF_NAME" --notes "$NOTES" --verify-tag
