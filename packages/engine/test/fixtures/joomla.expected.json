@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "awesomplete",
+    "categories": [
+      "Search engines"
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "cloudflare-browser-insights",
+    "categories": [
+      "Analytics",
+      "RUM"
+    ]
+  },
+  {
+    "slug": "font-awesome",
+    "categories": [
+      "Font scripts"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-font-api",
+    "categories": [
+      "Font scripts"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hcaptcha",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "joomla",
+    "categories": [
+      "CMS"
+    ]
+  },
+  {
+    "slug": "litespeed",
+    "categories": [
+      "Web servers"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "php",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "pingdom-rum",
+    "categories": [
+      "RUM"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "youtube",
+    "categories": [
+      "Video players"
+    ]
+  }
+]

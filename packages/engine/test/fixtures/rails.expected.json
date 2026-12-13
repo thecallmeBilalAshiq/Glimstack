@@ -1,14 +1,39 @@
 [
   {
-    "slug": "fastly",
+    "slug": "ahoy",
     "categories": [
-      "CDN"
+      "Analytics"
     ]
   },
   {
-    "slug": "github-pages",
+    "slug": "google-analytics",
     "categories": [
-      "PaaS"
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "honeybadger",
+    "categories": [
+      "Issue trackers"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "instantclick",
+    "categories": [
+      "JavaScript libraries",
+      "Performance"
     ]
   },
   {
@@ -18,15 +43,27 @@
     ]
   },
   {
-    "slug": "plausible",
+    "slug": "react",
     "categories": [
-      "Analytics"
+      "JavaScript frameworks"
     ]
   },
   {
     "slug": "rss",
     "categories": [
       "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "ruby",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "ruby-on-rails",
+    "categories": [
+      "Web frameworks"
     ]
   },
   {

@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "pwa",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "svelte",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "sveltekit",
+    "categories": [
+      "UI frameworks"
+    ]
+  },
+  {
+    "slug": "vercel",
+    "categories": [
+      "PaaS"
+    ]
+  },
+  {
+    "slug": "vercel-analytics",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "vercel-speed-insights",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "vite",
+    "categories": [
+      "Miscellaneous"
+    ]
+  }
+]

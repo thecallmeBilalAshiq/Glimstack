@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "google-font-api",
+    "categories": [
+      "Font scripts"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "pwa",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "sentry",
+    "categories": [
+      "Issue trackers"
+    ]
+  },
+  {
+    "slug": "simple-analytics",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "vercel",
+    "categories": [
+      "PaaS"
+    ]
+  }
+]

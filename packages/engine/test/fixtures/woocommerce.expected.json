@@ -1,0 +1,233 @@
+[
+  {
+    "slug": "adobe-audience-manager",
+    "categories": [
+      "Segmentation"
+    ]
+  },
+  {
+    "slug": "babel",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "cart-functionality",
+    "categories": [
+      "Ecommerce"
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "cloudflare-bot-management",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "core-js",
+    "version": "3.39.0",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "doubleclick-floodlight",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "facebook-pixel",
+    "version": "2.9.447",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "font-awesome",
+    "categories": [
+      "Font scripts"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "index-exchange",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "jquery",
+    "version": "3.7.1",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "klaviyo",
+    "categories": [
+      "Marketing automation"
+    ]
+  },
+  {
+    "slug": "linkedin-insight-tag",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "moment-js",
+    "version": "2.31.0",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "mysql",
+    "categories": [
+      "Databases"
+    ]
+  },
+  {
+    "slug": "nginx",
+    "categories": [
+      "Web servers",
+      "Reverse proxies"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "parse-ly",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "php",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "priority-hints",
+    "categories": [
+      "Performance"
+    ]
+  },
+  {
+    "slug": "pubmatic",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "qualified",
+    "categories": [
+      "Live chat",
+      "Marketing automation"
+    ]
+  },
+  {
+    "slug": "react",
+    "version": "18.3.1",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "reddit-ads",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "rubicon-project",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "thetradedesk",
+    "categories": [
+      "Advertising"
+    ]
+  },
+  {
+    "slug": "tiktok-pixel",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "woocommerce",
+    "version": "11.5.0",
+    "categories": [
+      "Ecommerce",
+      "WordPress plugins"
+    ]
+  },
+  {
+    "slug": "wordpress",
+    "version": "7.2",
+    "categories": [
+      "CMS",
+      "Blogs"
+    ]
+  },
+  {
+    "slug": "wordpress-block-editor",
+    "categories": [
+      "Page builders"
+    ]
+  },
+  {
+    "slug": "wordpress-vip",
+    "categories": [
+      "PaaS"
+    ]
+  },
+  {
+    "slug": "yoast-seo",
+    "version": "27.3",
+    "categories": [
+      "SEO",
+      "WordPress plugins"
+    ]
+  },
+  {
+    "slug": "yoast-seo-premium",
+    "version": "27.3",
+    "categories": [
+      "SEO"
+    ]
+  }
+]

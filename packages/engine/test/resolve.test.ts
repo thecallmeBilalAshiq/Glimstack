@@ -25,6 +25,13 @@ describe('confidence', () => {
     expect(resolve([hit('a', 50), hit('a', 30)], d)[0]?.confidence).toBe(80);
     expect(resolve([hit('a', 80), hit('a', 80)], d)[0]?.confidence).toBe(100);
   });
+
+  test('confidence 0 alone is no detection, but its version counts once something else hits', () => {
+    const d = db({ A: { cats: [1], implies: 'B\\;confidence:0' }, B: { cats: [1] } });
+    expect(resolve([hit('a', 0, '1.0')], d)).toEqual([]);
+    const out = resolve([hit('a', 0, '1.0'), hit('a', 50)], d);
+    expect(out.map((x) => [x.slug, x.version])).toEqual([['a', '1.0']]);
+  });
 });
 
 describe('implies', () => {
@@ -239,6 +246,17 @@ describe('detect()', () => {
     expect(bySlug.get('jquery')?.version).toBe('3.7.1');
     expect(bySlug.get('mysql')?.evidence).toContain('implied by WordPress');
     for (const d of out) expect(d.evidence.length).toBeGreaterThan(0);
+  });
+
+  test('custom overrides fix upstream false positives (Marketo cookie, Amazon ads global)', () => {
+    const noise = detect(
+      { url: 'https://a.example/', cookies: { _mkto_trk: '' }, js: { amzn: 'x' } },
+      real,
+    );
+    expect(slugs(noise)).not.toContain('pyscript');
+    expect(slugs(noise)).not.toContain('amazon-webstore');
+    const py = detect({ url: 'https://a.example/', dom: { 'py-script': {} } }, real);
+    expect(slugs(py)).toEqual(expect.arrayContaining(['pyscript', 'python']));
   });
 
   test('groupByCategory orders groups by category priority', () => {

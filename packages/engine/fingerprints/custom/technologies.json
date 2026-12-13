@@ -1,1 +1,19 @@
-{}
+{
+  "Amazon Webstore": {
+    "cats": [6],
+    "description": "Amazon Webstore is an all-in-one hosted ecommerce website solution.",
+    "icon": "Amazon Webstore.svg",
+    "saas": true,
+    "website": "https://aws.amazon.com/marketplace/pp/Amazon-Web-Services-Amazon-Webstore/B007NLVI2S"
+  },
+  "PyScript": {
+    "cats": [19],
+    "cpe": "cpe:2.3:a:pyscript:pyscript:*:*:*:*:*:*:*:*",
+    "description": "PyScript is a python script that can be run in the browser using a mix of Python and standard HTML.",
+    "dom": ["py-script"],
+    "icon": "PyScript.svg",
+    "implies": ["Python"],
+    "oss": true,
+    "website": "https://pyscript.net"
+  }
+}

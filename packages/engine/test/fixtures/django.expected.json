@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "cloudflare",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "django",
+    "categories": [
+      "Web frameworks"
+    ]
+  },
+  {
+    "slug": "google-analytics",
+    "version": "GA4",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "plausible",
+    "categories": [
+      "Analytics"
+    ]
+  },
+  {
+    "slug": "pwa",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "python",
+    "categories": [
+      "Programming languages"
+    ]
+  },
+  {
+    "slug": "rss",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "wagtail",
+    "categories": [
+      "CMS"
+    ]
+  }
+]

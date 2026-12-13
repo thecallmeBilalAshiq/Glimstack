@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "contentful",
+    "categories": [
+      "CMS"
+    ]
+  },
+  {
+    "slug": "core-js",
+    "version": "3.25.3",
+    "categories": [
+      "JavaScript libraries"
+    ]
+  },
+  {
+    "slug": "emotion",
+    "categories": [
+      "JavaScript frameworks",
+      "Development"
+    ]
+  },
+  {
+    "slug": "gatsby",
+    "version": "4.24.6",
+    "categories": [
+      "Static site generator",
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "gatsby-cloud-image-cdn",
+    "categories": [
+      "CDN"
+    ]
+  },
+  {
+    "slug": "google-tag-manager",
+    "categories": [
+      "Tag managers"
+    ]
+  },
+  {
+    "slug": "hsts",
+    "categories": [
+      "Security"
+    ]
+  },
+  {
+    "slug": "netlify",
+    "categories": [
+      "PaaS",
+      "CDN"
+    ]
+  },
+  {
+    "slug": "open-graph",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "pwa",
+    "categories": [
+      "Miscellaneous"
+    ]
+  },
+  {
+    "slug": "react",
+    "categories": [
+      "JavaScript frameworks"
+    ]
+  },
+  {
+    "slug": "segment",
+    "version": "4.1.0",
+    "categories": [
+      "Customer data platform"
+    ]
+  },
+  {
+    "slug": "sentry",
+    "version": "7.14.0",
+    "categories": [
+      "Issue trackers"
+    ]
+  },
+  {
+    "slug": "webpack",
+    "categories": [
+      "Miscellaneous"
+    ]
+  }
+]
