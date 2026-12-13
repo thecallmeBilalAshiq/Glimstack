@@ -18,9 +18,11 @@ import {
 } from '@glimstack/engine/sections';
 import type postgres from 'postgres';
 import { detectInWorker } from './detect.ts';
+import { extraSections } from './extras.ts';
 import { type Claimed, claim } from './queue.ts';
 import { type Collector, type Facts, runCollectors, type Sections } from './runner.ts';
 import { saveScan } from './save.ts';
+import { type SecurityCheck, securityCheck } from './security.ts';
 
 export type WorkerOptions = {
   concurrency: number;
@@ -58,13 +60,18 @@ export function pageSections(
     K: ok(buildPrivacy(detections, Object.keys(signals.cookies ?? {}))),
   };
   out.J = facts.timings
-    ? ok(buildPerformance(facts.timings))
+    ? ok(buildPerformance(facts.timings, facts.vitals))
     : { status: 'unavailable', reason: 'no page timings' };
   return out;
 }
 
 /** Runs the collectors, then detection, then stores the report and the stack history. */
-export async function runScan(sql: postgres.Sql, job: Claimed, collectors: readonly Collector[]) {
+export async function runScan(
+  sql: postgres.Sql,
+  job: Claimed,
+  collectors: readonly Collector[],
+  security: SecurityCheck = securityCheck(),
+) {
   const url = `https://${job.hostname}/`;
   const startedAt = new Date().toISOString();
   try {
@@ -78,6 +85,13 @@ export async function runScan(sql: postgres.Sql, job: Claimed, collectors: reado
       }
     }
     Object.assign(sections, pageSections(sections.A, signals, facts));
+    Object.assign(sections, await extraSections(url, sections, signals, facts));
+    // R reads A, E, G and H, so it runs last (PLAN §25). No page collector, no R (like C, H–K).
+    if (sections.A)
+      sections.R = await security(url, signals, sections).catch((error: Error) => ({
+        status: 'unavailable' as const,
+        reason: error.message,
+      }));
     const report: Report = {
       reportVersion: REPORT_VERSION,
       url,

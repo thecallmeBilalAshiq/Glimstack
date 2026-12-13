@@ -119,7 +119,7 @@ pnpm install
 | `pnpm db:up` | Starts the local Postgres from `compose.yaml` (needs Docker). Then `export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres` so `pnpm test` runs the schema tests (they skip without it) |
 | `pnpm --filter @glimstack/extension build` | Builds the extension into `apps/extension/.output/chrome-mv3` (load it with Load unpacked). `dev` runs it with live reload; `zip` makes the release zip |
 | `pnpm --filter @glimstack/web dev` | Runs the website locally. Needs `pnpm db:up && pnpm db:migrate` and `DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres IP_HASH_SALT=dev TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` (Cloudflare's always-pass test keys). Scans stay queued until the scanner runs |
-| `pnpm --filter @glimstack/scanner start` | Runs the scanner worker (needs `DATABASE_URL`; optional `SCAN_CONCURRENCY`, `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` for screenshots) |
+| `pnpm --filter @glimstack/scanner start` | Runs the scanner worker (needs `DATABASE_URL`; optional `SCAN_CONCURRENCY`, `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` for screenshots, `PAGESPEED_API_KEY` for Core Web Vitals) |
 | `docker build -f apps/scanner/Dockerfile -t glimstack-scanner .` | Builds the scanner image from the repo root |
 | `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once) |
 | `pnpm fixture:vibe [name…]` | Re-records the vibe scorer's labelled sites into `packages/engine/test/vibe-fixtures/` (trimmed, secrets masked, emails redacted) |

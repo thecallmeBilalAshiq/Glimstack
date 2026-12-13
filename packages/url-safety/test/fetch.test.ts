@@ -19,7 +19,13 @@ beforeAll(async () => {
     const path = req.url ?? '/';
     const redirect = (location: string) => res.writeHead(302, { location }).end();
     if (path === '/ok') res.end(`hello ${req.headers.host} ${req.headers['user-agent']}`);
-    else if (path === '/to-ip') redirect('http://10.0.0.1/');
+    else if (path === '/echo') {
+      let body = '';
+      req.on('data', (c) => {
+        body += c;
+      });
+      req.on('end', () => res.end(`${req.method} ${req.headers['content-type']} ${body}`));
+    } else if (path === '/to-ip') redirect('http://10.0.0.1/');
     else if (path === '/to-private-host') redirect('http://private.test/');
     else if (path === '/to-other') redirect('http://other.test/ok');
     else if (path.startsWith('/chain/')) {
@@ -60,6 +66,18 @@ describe('safeFetch', () => {
     expect(res.status).toBe(200);
     expect(new TextDecoder().decode(res.body)).toBe('hello site.test GlimstackBot/1.0');
     expect(res.redirects).toEqual([]);
+  });
+
+  it('POST sends a JSON body and never follows a redirect', async () => {
+    const res = await safeFetch('http://site.test/echo', {
+      ...options,
+      method: 'POST',
+      body: '{"a":1}',
+    });
+    expect(new TextDecoder().decode(res.body)).toBe('POST application/json {"a":1}');
+    await expect(
+      safeFetch('http://site.test/to-other', { ...options, method: 'POST', body: '{}' }),
+    ).rejects.toMatchObject({ code: 'too_many_redirects' });
   });
 
   it('re-resolves and re-pins on a redirect to another host', async () => {

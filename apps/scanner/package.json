@@ -11,8 +11,9 @@
   "dependencies": {
     "@glimstack/engine": "workspace:*",
     "@glimstack/url-safety": "workspace:*",
-    "postgres": "3.4.10",
-    "playwright": "^1.66.0"
+    "axe-core": "4.14.1",
+    "playwright": "^1.66.0",
+    "postgres": "3.4.10"
   },
   "devDependencies": {
     "@types/node": "^26.6.12"

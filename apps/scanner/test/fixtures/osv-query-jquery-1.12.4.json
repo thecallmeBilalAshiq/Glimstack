@@ -1,0 +1,69 @@
+{
+  "vulns": [
+    {
+      "id": "GHSA-6c3j-c64m-qhgq",
+      "summary": "XSS in jQuery as used in Drupal, Backdrop CMS, and other products",
+      "aliases": [
+        "CVE-2019-11358",
+        "DRUPAL-CORE-2019-006",
+        "PYSEC-2026-628",
+        "SNYK-JS-JQUERY-174006"
+      ],
+      "modified": "2026-07-08T05:56:09.047237467Z",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    {
+      "id": "GHSA-gxr4-xjj5-5px2",
+      "summary": "Potential XSS vulnerability in jQuery",
+      "aliases": ["BIT-drupal-2020-11022", "CVE-2020-11022"],
+      "modified": "2026-09-10T03:48:45.850954196Z",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    {
+      "id": "GHSA-jpcq-cgw6-v4j6",
+      "summary": "Potential XSS vulnerability in jQuery",
+      "aliases": ["BIT-drupal-2020-11023", "CVE-2020-11023"],
+      "modified": "2026-09-10T03:48:45.809517754Z",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N/E:H"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    {
+      "id": "GHSA-rmxg-73gg-4p98",
+      "summary": "Cross-Site Scripting (XSS) in jquery",
+      "aliases": ["CVE-2015-9251"],
+      "modified": "2024-03-10T05:18:22.438189Z",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    }
+  ]
+}

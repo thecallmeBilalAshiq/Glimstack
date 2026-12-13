@@ -5,6 +5,7 @@ import type { Sitemap } from '@glimstack/engine/sections';
 import { resolvePublic, safeFetch } from '@glimstack/url-safety';
 import { type Browser, chromium } from 'playwright';
 import type { Collected, Collector, Sections } from '../runner.ts';
+import { runAxe } from './axe.ts';
 import { collectPage } from './collect.ts';
 import { robotsBlocks } from './robots.ts';
 import { type StorageConfig, storageFromEnv, uploadScreenshot } from './screenshot.ts';
@@ -114,6 +115,8 @@ export function pageCollector(storage: StorageConfig | null = storageFromEnv()):
             sections: { A: { status: 'blocked', reason }, O: { status: 'blocked', reason } },
           };
         }
+        // A failed or slow accessibility run only drops that part of section S.
+        const a11y = await runAxe(page).catch(() => undefined);
         const sections: Sections = {};
         if (storage) {
           const jpeg = await page.screenshot({ type: 'jpeg', quality: 60 });
@@ -129,7 +132,7 @@ export function pageCollector(storage: StorageConfig | null = storageFromEnv()):
         return {
           sections,
           signals: out,
-          facts: { timings, sitemap: await fetchSitemap(url, robots) },
+          facts: { timings, sitemap: await fetchSitemap(url, robots), ...(a11y ? { a11y } : {}) },
         };
       } finally {
         await context.close().catch(() => {});

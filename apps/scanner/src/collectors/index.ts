@@ -6,6 +6,7 @@ import type { Collector } from '../runner.ts';
 import { type AsnDb, lookupAsn } from './asn.ts';
 import { type DnsQuery, lookupDns, systemQuery, toSignalsDns } from './dns.ts';
 import { emailSetup } from './email.ts';
+import { pageSpeedCollector } from './pagespeed.ts';
 import { type Fetch, lookupDomain, systemFetch } from './rdap.ts';
 import { fetchTls, summarizeTls } from './tls.ts';
 
@@ -85,4 +86,6 @@ export const defaultCollectors = (getAsnDb: () => AsnDb | null): Collector[] => 
   tlsCollector(),
   hostingCollector(getAsnDb),
   domainCollector(),
+  // Core Web Vitals for J only with a key: keyless PSI has a quota of 0.
+  ...(process.env.PAGESPEED_API_KEY ? [pageSpeedCollector(process.env.PAGESPEED_API_KEY)] : []),
 ];

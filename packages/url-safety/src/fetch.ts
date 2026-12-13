@@ -13,6 +13,9 @@ export interface SafeFetchOptions {
   maxBytes?: number;
   timeoutMs?: number;
   userAgent?: string;
+  /** POST is for fixed APIs (OSV.dev); it sends `body` as JSON and never follows a redirect. HEAD is for link checks. */
+  method?: 'GET' | 'HEAD' | 'POST';
+  body?: string;
   resolve?: Resolver;
   /**
    * Tests only, so a local test server on 127.0.0.1 can stand in for the internet.
@@ -42,6 +45,8 @@ export async function safeFetch(
     maxBytes = 5 * 1024 * 1024,
     timeoutMs = 15_000,
     userAgent = 'GlimstackBot/1.0',
+    method = 'GET',
+    body,
     resolve,
     testOnly,
   } = options;
@@ -61,13 +66,18 @@ export async function safeFetch(
     try {
       const res = await request(checked.url, {
         dispatcher: agent,
-        headers: { 'user-agent': userAgent },
+        method,
+        headers: {
+          'user-agent': userAgent,
+          ...(body !== undefined && { 'content-type': 'application/json' }),
+        },
+        body,
         signal,
       });
       const location = res.headers.location;
       if (REDIRECT_STATUSES.has(res.statusCode) && typeof location === 'string') {
         await res.body.dump();
-        if (redirects.length >= maxRedirects) {
+        if (redirects.length >= maxRedirects || method === 'POST') {
           throw new SafeFetchError('too_many_redirects', `More than ${maxRedirects} redirects.`);
         }
         const next = URL.parse(location, checked.url);

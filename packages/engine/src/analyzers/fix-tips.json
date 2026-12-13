@@ -1,0 +1,76 @@
+{
+  "frameworkWarnings": [
+    {
+      "framework": "react",
+      "name": "React",
+      "pattern": "hydrat|Minified React error #(418|419|421|422|423|425)\\b|Warning: (Each child in a list|Cannot update a component|validateDOMNesting)"
+    },
+    {
+      "framework": "vue-js",
+      "name": "Vue",
+      "pattern": "\\[Vue warn\\]|Hydration (node|children|text content) mismatch"
+    },
+    { "framework": "nuxt-js", "name": "Nuxt", "pattern": "\\[nuxt\\]" },
+    { "framework": "angular", "name": "Angular", "pattern": "\\bNG0\\d{3}\\b" },
+    { "framework": "svelte", "name": "Svelte", "pattern": "\\[svelte\\]|svelte_" }
+  ],
+  "tips": {
+    "js-error": {
+      "next-js": "These errors stop part of your page's scripts. Run `next build && next start` locally, open the browser console, and fix the file and line shown.",
+      "wordpress": "These errors stop part of your page's scripts, often from a plugin or theme. Turn plugins off one at a time to find which one throws, then update or replace it.",
+      "shopify": "These errors stop part of your page's scripts, often from an app or theme edit. Check recently installed apps and theme code changes.",
+      "default": "These errors stop part of your page's scripts. Open the browser console on your site and fix the file and line shown."
+    },
+    "framework-warning": {
+      "react": "React found a mismatch between the server HTML and what the browser rendered (hydration), or another dev warning. Make sure the first render doesn't depend on the time, random values or `window`.",
+      "vue-js": "Vue warned about your components. Check the component named in the message; hydration mismatches usually come from browser-only values in the first render.",
+      "nuxt-js": "Nuxt warned about your app. Check the message; wrap browser-only code in `<ClientOnly>` or `onMounted`.",
+      "angular": "Angular reported an NG error code. Look the code up at angular.dev/errors for the exact fix.",
+      "svelte": "Svelte warned about your components. Check the component named in the message.",
+      "default": "Your framework printed warnings while the page loaded. Check the browser console for the details."
+    },
+    "failed-request": {
+      "wordpress": "Files your page needs are missing or erroring. Check the paths in your theme and plugins, and re-upload missing media.",
+      "default": "Files your page needs are missing or erroring. Fix the paths or upload the missing files, or remove the references."
+    },
+    "mixed-content": {
+      "wordpress": "Your https page loads files over insecure http. Update the site URL to https in Settings → General and replace old http:// links in your content.",
+      "default": "Your https page loads files over insecure http. Change those URLs to https:// (or protocol-relative), and add `upgrade-insecure-requests` to your CSP."
+    },
+    "broken-link": {
+      "default": "These links lead to pages that don't exist or that error. Update them, or redirect the old address to the right page."
+    },
+    "slow-page": {
+      "next-js": "Next.js: use `next/image` for images, load third-party scripts with `next/script` and a lazy strategy, and check the bundle with `@next/bundle-analyzer`.",
+      "gatsby": "Gatsby: use `gatsby-plugin-image` for images and check large page queries.",
+      "nuxt-js": "Nuxt: use `@nuxt/image` for images and lazy-load heavy components.",
+      "astro": "Astro: use `astro:assets` `<Image>` for images and keep components static unless they need `client:` hydration.",
+      "wordpress": "WordPress: add a caching plugin, serve images in WebP/AVIF at the right size, and remove plugins you don't use.",
+      "shopify": "Shopify: compress theme images, remove apps you don't use (each adds scripts), and lazy-load images below the fold.",
+      "default": "Compress and resize images (WebP/AVIF), lazy-load what's below the fold, and remove scripts you don't need."
+    },
+    "redirect-chain": {
+      "default": "Visitors go through several redirects before the page loads. Redirect straight to the final URL (https and www or not, in one hop)."
+    },
+    "seo-blocked": {
+      "default": "robots.txt tells every search engine not to crawl the site (`Disallow: /` for `User-agent: *`). Remove that rule unless the site should stay hidden."
+    },
+    "seo-no-sitemap": {
+      "wordpress": "No sitemap found. WordPress makes one at /wp-sitemap.xml; make sure it's on and listed in robots.txt.",
+      "default": "No sitemap found. Publish /sitemap.xml listing your pages and add a `Sitemap:` line to robots.txt."
+    },
+    "seo-no-title": {
+      "default": "The page has no `<title>`. Add one: it's the headline search engines and browser tabs show."
+    },
+    "accessibility": {
+      "image-alt": "Images have no alt text, so screen readers can't describe them. Add a short `alt` to each (empty `alt=\"\"` for decoration).",
+      "color-contrast": "Some text has too little contrast with its background to read easily. Darken the text or lighten the background.",
+      "label": "Form fields have no label, so screen readers can't say what they're for. Add a `<label>` or `aria-label`.",
+      "link-name": "Some links have no text a screen reader can read. Add text or an `aria-label`.",
+      "button-name": "Some buttons have no text a screen reader can read. Add text or an `aria-label`.",
+      "html-has-lang": "The page doesn't say its language. Add `lang` to `<html>`, e.g. `<html lang=\"en\">`.",
+      "document-title": "The page has no title for screen readers. Add a `<title>`.",
+      "default": "An accessibility checker found a problem. Follow the description to fix the elements it names."
+    }
+  }
+}

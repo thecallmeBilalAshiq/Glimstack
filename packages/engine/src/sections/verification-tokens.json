@@ -1,0 +1,18 @@
+[
+  { "prefix": "google-site-verification=", "service": "Google Search Console" },
+  { "prefix": "google-gws-recovery-domain-verification=", "service": "Google Workspace" },
+  { "prefix": "apple-domain-verification=", "service": "Apple" },
+  { "prefix": "pinterest-site-verification=", "service": "Pinterest" },
+  { "prefix": "yandex-verification:", "service": "Yandex Webmaster" },
+  { "prefix": "brave-ledger-verification=", "service": "Brave Creators" },
+  { "prefix": "ahrefs-site-verification_", "service": "Ahrefs" },
+  { "prefix": "adobe-sign-verification=", "service": "Adobe Acrobat Sign" },
+  { "prefix": "knowbe4-site-verification=", "service": "KnowBe4" },
+  { "prefix": "tiktok-developers-site-verification=", "service": "TikTok for Developers" },
+  { "prefix": "webexdomainverification.", "service": "Webex" },
+  { "prefix": "citrix-verification-code=", "service": "Citrix" },
+  { "prefix": "duo_sso_verification=", "service": "Duo" },
+  { "prefix": "lastpass-verification-code=", "service": "LastPass" },
+  { "prefix": "gitlab-pages-verification-code=", "service": "GitLab Pages" },
+  { "prefix": "globalsign-smime-dv=", "service": "GlobalSign" }
+]

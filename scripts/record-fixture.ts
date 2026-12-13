@@ -18,6 +18,10 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   const { signals } = await collectPage(page, url, getProbes(defaultDb()));
+  // Golden detections don't use these, and links can hold personal mailto: addresses (CLAUDE.md).
+  delete signals.links;
+  delete signals.consoleErrors;
+  delete signals.failedRequests;
   const file = new URL(`../packages/engine/test/fixtures/${name}.signals.json`, import.meta.url);
   writeFileSync(file, maskSecrets(`${JSON.stringify(signals, null, 2)}\n`));
   console.log(`saved ${file.pathname}`);

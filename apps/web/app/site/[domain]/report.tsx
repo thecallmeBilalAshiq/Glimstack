@@ -4,6 +4,14 @@ import { type Detection, groupByCategory, type Report, type SectionId } from '@g
 import { defaultDb } from '@glimstack/engine/fingerprints';
 import type { ReactNode } from 'react';
 import type { HistoryRow } from '../../../lib/scans.ts';
+import {
+  ContactView,
+  ErrorsView,
+  PerformanceView,
+  ThirdPartiesView,
+  VerifiedView,
+} from './extras.tsx';
+import { SecurityView } from './security.tsx';
 
 export const SECTIONS: [SectionId | 'P', string][] = [
   ['A', 'Technologies'],
@@ -11,14 +19,19 @@ export const SECTIONS: [SectionId | 'P', string][] = [
   ['C', 'CDN / WAF'],
   ['D', 'DNS'],
   ['E', 'Email setup'],
+  ['F', 'Verified services'],
   ['G', 'SSL/TLS'],
   ['H', 'Security headers'],
   ['I', 'SEO'],
   ['J', 'Performance'],
   ['K', 'Privacy & trackers'],
+  ['L', 'Third parties'],
   ['M', 'Domain'],
+  ['N', 'Social & contact'],
   ['O', 'Screenshot'],
   ['P', 'Stack history'],
+  ['R', 'Security check'],
+  ['S', 'Common errors'],
 ];
 
 /** Search engines index only reports with real content (PLAN §8 SEO): at least one detected technology. */
@@ -91,7 +104,12 @@ function Technologies({ detections }: { detections: Detection[] }) {
       <ul className="techs">
         {g.technologies.map((d) => (
           <li key={d.slug}>
-            <SafeLink href={d.website}>{d.name}</SafeLink>
+            {/* Known technologies link to their own page (GS-25); that page links the website. */}
+            {defaultDb().bySlug.has(d.slug) ? (
+              <a href={`/technology/${d.slug}`}>{d.name}</a>
+            ) : (
+              <SafeLink href={d.website}>{d.name}</SafeLink>
+            )}
             {d.version && ` ${d.version}`}
             {d.confidence < 100 && <span className="muted"> ({d.confidence}% sure)</span>}
             <details>
@@ -156,6 +174,12 @@ const RENDERERS: Partial<Record<SectionId, (data: unknown) => ReactNode>> = {
   ),
   // shortcut: the `screenshots` Storage bucket isn't set up yet; show the image (signed URL + img-src in the CSP) once it is.
   O: () => <p className="muted">Screenshots are coming soon.</p>,
+  R: (d) => <SecurityView data={d} />,
+  F: (d) => <VerifiedView data={d} />,
+  J: (d) => <PerformanceView data={d} />,
+  L: (d) => <ThirdPartiesView data={d} />,
+  N: (d) => <ContactView data={d} />,
+  S: (d) => <ErrorsView data={d} />,
 };
 
 function SectionBody({ id, report }: { id: SectionId; report: Report }) {

@@ -27,10 +27,10 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Static files and link prefetches are not documents, so they need no CSP.
+  // Static files, icons (their route sets its own CSP) and link prefetches are not pages, so they need no page CSP.
   matcher: [
     {
-      source: '/((?!_next/static|_next/image|favicon.ico).*)',
+      source: '/((?!_next/static|_next/image|favicon.ico|icons/).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

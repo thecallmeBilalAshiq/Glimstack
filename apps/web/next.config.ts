@@ -16,6 +16,10 @@ export const securityHeaders = [
 const config: NextConfig = {
   poweredByHeader: false,
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
+  // app/icons/[name]/route.ts reads these at run time from the engine package (GS-25).
+  outputFileTracingIncludes: {
+    '/icons/[name]': ['../../packages/engine/fingerprints/upstream/icons/*'],
+  },
 };
 
 export default config;

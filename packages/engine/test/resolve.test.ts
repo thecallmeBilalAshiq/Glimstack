@@ -169,7 +169,8 @@ describe('detect()', () => {
     'certIssuer',
     'robots',
   ] as const;
-  const empty: Required<Omit<Signals, 'url'>> = {
+  // Error and link fields feed the common-errors analyzer, never fingerprints.
+  const empty: Required<Omit<Signals, 'url' | 'consoleErrors' | 'failedRequests' | 'links'>> = {
     html: '',
     text: '',
     css: '',
