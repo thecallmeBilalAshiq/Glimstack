@@ -1,0 +1,18 @@
+{
+  "weights": { "security": 30, "performance": 20, "seo": 20, "privacy": 15, "freshness": 15 },
+  "severityPenalty": { "critical": 40, "high": 20, "medium": 8, "low": 3, "info": 0 },
+  "minimumVersion": {
+    "jquery": "3",
+    "jquery-ui": "1.13",
+    "bootstrap": "5",
+    "vue-js": "3",
+    "react": "18",
+    "php": "8.2",
+    "python": "3.10",
+    "wordpress": "6",
+    "drupal": "10",
+    "joomla": "5",
+    "magento": "2.4"
+  },
+  "endOfLife": ["angularjs", "swfobject", "prototype", "mootools", "yui"]
+}

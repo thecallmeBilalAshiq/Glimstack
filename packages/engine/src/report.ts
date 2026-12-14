@@ -1,4 +1,5 @@
 // The A–Z report a scan produces (PLAN §8). Pure types: the scanner fills it, web renders it (D-008).
+import type { Grade } from './analyzers/grade.ts';
 
 /** Bump when the shape changes in a way old readers can't handle. Stored inside every report. */
 export const REPORT_VERSION = 1;
@@ -42,4 +43,6 @@ export type Report = {
   startedAt: string;
   finishedAt: string;
   sections: Partial<Record<SectionId, Section>>;
+  /** Overall A–F grade, set by the scanner (GS-33). Older reports lack it: web grades them on the fly. */
+  grade?: Grade;
 };

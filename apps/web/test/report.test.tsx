@@ -7,7 +7,9 @@ import type { ReactElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { freshDb } from '../../../scripts/lib/test-db.ts';
+import { GradeCard, StackAnatomy } from '../app/site/[domain]/case-file.tsx';
 import { detectionsOf, ReportView } from '../app/site/[domain]/report.tsx';
+import { anatomy, caseLabel, gradeOf } from '../lib/case.ts';
 import { toCsv } from '../lib/export.ts';
 import { loadSite } from '../lib/scans.ts';
 
@@ -131,6 +133,24 @@ describe.skipIf(!adminUrl)('the 20 fixture-site reports render (real Postgres)',
     expect(html).toContain('Not collected in this scan.'); // H–M aren't in these reports
     expect(html).toContain('10 mx.example.net');
     expect(html).toMatch(/old-tech 1\.0: added .*, removed 20/); // unknown slugs show as-is
+
+    // The case-file look (GS-33): case number, grade card, stack anatomy, clues, verdict cards.
+    expect(caseLabel(site.caseNo ?? -1)).toMatch(/^Case #\d{6}$/);
+    const grade = gradeOf(site.report as Report);
+    expect(grade.letter).toMatch(/^[A-F]$/); // freshness from A and G; the rest weighted out
+    expect(grade.note).toMatch(/^Security, Performance, SEO, Privacy not measured/);
+    const look = render(
+      <>
+        <GradeCard grade={grade} />
+        <StackAnatomy layers={anatomy(site.report as Report)} />
+      </>,
+    );
+    expect(look).toContain(`class="letter letter-${grade.letter}">${grade.letter}<`);
+    for (const layer of ['Hosting', 'CDN', 'Server', 'Framework', 'Frontend', 'Payments'])
+      expect(look).toContain(`<span class="layer">${layer}</span>`);
+    expect(html).toContain('<summary>Clues</summary>');
+    expect(html).toContain('Verdict: Good.</strong> Valid certificate, 48 days left');
+    expect(html).toContain('DMARC p=reject: spoofed email gets stopped');
   });
 });
 

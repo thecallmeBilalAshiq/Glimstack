@@ -11,6 +11,13 @@ export const ENGINE_VERSION = '0.1.0';
 /** The pinned enthec/webappanalyzer commit the bundled fingerprints come from (see fingerprints/SOURCE.md). */
 export const FINGERPRINTS_VERSION: string = source.commit;
 
+export {
+  type Grade,
+  gradeReport,
+  olderThan,
+  type SubScore,
+  type SubScoreId,
+} from './analyzers/grade.ts';
 export * from './analyzers/security.ts';
 export { scoreVibe, type VibeClue, type VibeClueType, type VibeScore } from './analyzers/vibe.ts';
 export { loadDb, slugify } from './db.ts';

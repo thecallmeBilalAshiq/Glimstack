@@ -3,7 +3,9 @@
 import { type Detection, groupByCategory, type Report, type SectionId } from '@glimstack/engine';
 import { defaultDb } from '@glimstack/engine/fingerprints';
 import type { ReactNode } from 'react';
+import { gradeOf, verdict } from '../../../lib/case.ts';
 import type { HistoryRow } from '../../../lib/scans.ts';
+import { VerdictCard } from './case-file.tsx';
 import {
   ContactView,
   ErrorsView,
@@ -113,7 +115,7 @@ function Technologies({ detections }: { detections: Detection[] }) {
             {d.version && ` ${d.version}`}
             {d.confidence < 100 && <span className="muted"> ({d.confidence}% sure)</span>}
             <details>
-              <summary>Evidence</summary>
+              <summary>Clues</summary>
               <Value v={[...new Set(d.evidence)]} />
             </details>
           </li>
@@ -125,6 +127,12 @@ function Technologies({ detections }: { detections: Detection[] }) {
 
 // Section shapes come from apps/scanner (collectors/dns.ts, email.ts, tls.ts); read loosely, so a
 // changed shape shows "none" instead of crashing the page.
+/** Section E marks SPF/DMARC "unknown" when DNS didn't answer (GS-36); never show that as "none". */
+const unknownIn = (d: unknown, what: string) => {
+  const u = at(d, 'unknown');
+  return Array.isArray(u) && u.includes(what) ? 'unknown (DNS did not answer)' : undefined;
+};
+
 const RENDERERS: Partial<Record<SectionId, (data: unknown) => ReactNode>> = {
   A: (data) => <Technologies detections={Array.isArray(data) ? data : []} />,
   D: (d) => {
@@ -143,6 +151,7 @@ const RENDERERS: Partial<Record<SectionId, (data: unknown) => ReactNode>> = {
           ['TXT', at(d, 'txt')],
           ['CAA', at(d, 'caa')],
           ['DMARC', at(d, 'dmarc')],
+          ['No answer from DNS', at(d, 'unanswered')],
         ]}
       />
     );
@@ -151,9 +160,9 @@ const RENDERERS: Partial<Record<SectionId, (data: unknown) => ReactNode>> = {
     <Fields
       rows={[
         ['Provider', at(d, 'provider')],
-        ['SPF', at(at(d, 'spf'), 'record')],
+        ['SPF', unknownIn(d, 'SPF') ?? at(at(d, 'spf'), 'record')],
         ['Sending services', at(d, 'sendingServices')],
-        ['DMARC policy', at(at(d, 'dmarc'), 'policy')],
+        ['DMARC policy', unknownIn(d, 'DMARC') ?? at(at(d, 'dmarc'), 'policy')],
         ['DMARC record', at(at(d, 'dmarc'), 'record')],
       ]}
     />
@@ -214,12 +223,17 @@ function History({ rows }: { rows: HistoryRow[] }) {
 }
 
 export function ReportView({ report, history }: { report: Report; history: HistoryRow[] }) {
-  return SECTIONS.map(([id, title]) => (
-    <section key={id} aria-labelledby={`s-${id}`}>
-      <h2 id={`s-${id}`}>
-        {id}. {title}
-      </h2>
-      {id === 'P' ? <History rows={history} /> : <SectionBody id={id} report={report} />}
-    </section>
-  ));
+  const grade = gradeOf(report);
+  return SECTIONS.map(([id, title]) => {
+    const v = id === 'P' ? null : verdict(id, report, grade);
+    return (
+      <section key={id} aria-labelledby={`s-${id}`} className="exhibit">
+        <h2 id={`s-${id}`}>
+          {id}. {title}
+        </h2>
+        {id === 'P' ? <History rows={history} /> : <SectionBody id={id} report={report} />}
+        {v && <VerdictCard verdict={v} />}
+      </section>
+    );
+  });
 }

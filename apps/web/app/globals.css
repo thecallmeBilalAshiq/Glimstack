@@ -222,3 +222,166 @@ td {
   text-align: left;
   padding: 0.2rem 1rem 0.2rem 0;
 }
+
+/* Case file (GS-33): case number, grade card, stack anatomy, verdict cards. Words carry every
+   meaning (letter, "Verdict: Poor"); colour only repeats them. */
+:root {
+  --paper: #fbf8f1;
+  --good: #137333;
+  --warn: #9a6700;
+  --bad: #a50e0e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1b17;
+    --good: #81c995;
+    --warn: #fdd663;
+    --bad: #f28b82;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.case-no {
+  margin-bottom: 0;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case-no + h1 {
+  margin-top: 0;
+}
+
+.grade-card,
+.exhibit {
+  margin-block: 1.5rem;
+  padding: 0.25rem 1rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.grade-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.letter {
+  margin: 0;
+  min-width: 5rem;
+  padding: 0.25rem 1rem;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--bg);
+  background: var(--muted);
+  border-radius: 8px;
+}
+.letter-A,
+.letter-B {
+  background: var(--good);
+}
+.letter-C,
+.letter-D {
+  background: var(--warn);
+}
+.letter-E,
+.letter-F {
+  background: var(--bad);
+}
+
+.subscores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.subscores > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: center;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.sub-label {
+  flex: 0 0 10rem;
+  font-weight: 600;
+}
+.subscores meter {
+  flex: 1 1 8rem;
+}
+.subscores details {
+  flex-basis: 100%;
+}
+
+.anatomy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.anatomy > li {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 8rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.layer {
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.verdict {
+  margin-bottom: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--muted);
+  background: var(--bg);
+}
+.verdict-good {
+  border-color: var(--good);
+}
+.verdict-warn {
+  border-color: var(--warn);
+}
+.verdict-bad {
+  border-color: var(--bad);
+}
+
+/* Compare (GS-34) */
+.compare {
+  width: 100%;
+}
+.compare th,
+.compare td {
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.compare td {
+  overflow-wrap: anywhere;
+}
+mark {
+  padding: 0 0.15em;
+  color: inherit;
+  background: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+
+code {
+  overflow-wrap: anywhere;
+}
