@@ -11,7 +11,7 @@ import { robotsBlocks } from './robots.ts';
 import { type StorageConfig, storageFromEnv, uploadScreenshot } from './screenshot.ts';
 
 /** Names us and links to the page that explains the scanner (PLAN §9 "Be honest with sites"). */
-export const USER_AGENT = `GlimstackBot/1.0 (+${process.env.SITE_URL ?? 'https://glimstack.com'}/bot)`;
+export const USER_AGENT = `GlimstackBot/1.0 (+${process.env.SITE_URL ?? 'https://glimstack.vercel.app'}/bot)`;
 
 /** A bot-protection page (Cloudflare and similar). We report it and never try to get past it. */
 export function isBotChallenge(

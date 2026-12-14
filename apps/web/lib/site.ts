@@ -1,7 +1,7 @@
 import { normalizeTarget } from '@glimstack/url-safety';
 
-// shortcut: placeholder domain until H-1 registers the real one; this is the only place to change it.
-export const SITE_URL = 'https://glimstack.com';
+// The free Vercel address (D-078). If a custom domain is added later, this is the only place to change it.
+export const SITE_URL = 'https://glimstack.vercel.app';
 
 export const REPO_URL = 'https://github.com/thecallmeBilalAshiq/Glimstack';
 export const RELEASE_URL = `${REPO_URL}/releases/latest`;

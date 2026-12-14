@@ -80,7 +80,7 @@ or just: **"do the next card"**.
 
 | ID | Task | Needed before | Issue |
 |---|---|---|---|
-| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; register the domain | GS-20 | [#2](https://github.com/thecallmeBilalAshiq/Glimstack/issues/2) |
+| H-1 | Trademark search (USPTO, WIPO) for **Glimstack**; domain optional: the site runs free at https://glimstack.vercel.app (D-078) | GS-20 | [#2](https://github.com/thecallmeBilalAshiq/Glimstack/issues/2) |
 | H-3 | GitHub: protect `main` (require a PR, require green CI, squash merge only) | right after GS-02 | [#4](https://github.com/thecallmeBilalAshiq/Glimstack/issues/4) |
 | H-4 | Create a Supabase project and add the DB URL and service key as secrets | GS-21 | [#5](https://github.com/thecallmeBilalAshiq/Glimstack/issues/5) |
 | H-5 | Create a Vercel project linked to this repo | GS-20 | [#6](https://github.com/thecallmeBilalAshiq/Glimstack/issues/6) |
