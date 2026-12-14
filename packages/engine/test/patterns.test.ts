@@ -107,16 +107,31 @@ describe('requiredLiterals', () => {
     ['a[|]bcd', ['bcd']], // `|` inside a class is not an alternation
     ['ab\\|cd', ['ab|cd']],
     ['(?:<title>SQL Buddy</title>|onclick="side)', ['<title>sql buddy</title>', 'onclick="side']],
+    ['<[^>]{1,512}\\bwire:', ['wire:']], // the `{1,512}` count is not text (Livewire)
+    ['ab{12}', ['a']],
+    ['\\x41bc', ['bc']], // `\x41` is "A", not "41"
+    ['\\u0041bcd', ['bcd']],
+    ['(a)\\12bc', ['bc']],
   ])('%s → %j', (source, literals) => {
     expect(requiredLiterals(source)).toEqual(literals);
   });
 
-  test.each(['', 'a|', '(?:abc)?', '(?=abc)', '[abc]', '\\d+', '.*', 'abc|\\d'])(
+  test.each(['', 'a|', '(?:abc)?', '(?=abc)', '[abc]', '\\d+', '.*', 'abc|\\d', '[a-f0-9]{32}'])(
     '%s has no required literal',
     (source) => {
       expect(requiredLiterals(source)).toBeUndefined();
     },
   );
+
+  test.each([
+    ['<[^>]{1,512}\\bwire:', '<div wire:id="x">'],
+    ['^[a-fA-F0-9]{32}$', '0123456789abcdef0123456789abcdef'],
+    ['\\x41bc', 'Abc'],
+  ])('%s: the prefilter keeps a value the regex matches (%s)', (source, value) => {
+    const p = parsePattern(source, 't', []);
+    expect(p?.regex.test(value)).toBe(true);
+    expect(p?.literals?.some((l) => value.toLowerCase().includes(l)) ?? true).toBe(true);
+  });
 
   test('a case-insensitive match still passes the lowercase prefilter', () => {
     const p = parsePattern('Powered by EXAMPLE CMS', 't', []);

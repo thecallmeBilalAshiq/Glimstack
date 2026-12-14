@@ -36,6 +36,18 @@ describe('securityContacts', () => {
     expect(securityContacts('<html>Contact: us</html>')).toEqual([]);
   });
 
+  test('mailto: only for role mailboxes, never a person (CLAUDE.md, D-062)', () => {
+    const txt = [
+      'Contact: mailto:jane.doe@example.com',
+      'Contact: mailto:psirt+web@example.com',
+      'Contact: mailto:abuse@parent-company.example',
+    ].join('\n');
+    expect(securityContacts(txt)).toEqual([
+      'mailto:psirt+web@example.com',
+      'mailto:abuse@parent-company.example',
+    ]);
+  });
+
   const run = (fetcher: Fetcher) =>
     securityCheck(fetcher)(
       'https://example.com/',

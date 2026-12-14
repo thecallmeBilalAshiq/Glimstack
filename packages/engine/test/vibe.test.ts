@@ -171,3 +171,10 @@ test('clues add up, capped at 100', () => {
   expect(v.score).toBe(100);
   expectExplained(v);
 });
+
+test('html clues stay linear on a hostile page of unclosed tags (was tens of seconds)', () => {
+  const start = Date.now();
+  for (const tag of ['<link ', '<!--', '<body><noscript>', '<title'])
+    scoreVibe({ url: 'https://a.com/', html: tag.repeat(100_000) }, []);
+  expect(Date.now() - start).toBeLessThan(1000);
+});

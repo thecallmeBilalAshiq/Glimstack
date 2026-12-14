@@ -7,6 +7,7 @@ import { freshDb } from '../../../scripts/lib/test-db.ts';
 import { GET } from '../app/api/scans/[id]/route.ts';
 import { POST } from '../app/api/scans/route.ts';
 import { clientIp } from '../lib/scans.ts';
+import { hostOf } from '../lib/site.ts';
 import { SITEVERIFY } from '../lib/turnstile.ts';
 
 const adminUrl = process.env.DATABASE_URL;
@@ -30,6 +31,25 @@ test('clientIp takes the first x-forwarded-for entry, then x-real-ip', () => {
   ).toBe('1.2.3.4');
   expect(clientIp(new Headers({ 'x-real-ip': '9.9.9.9' }))).toBe('9.9.9.9');
   expect(clientIp(new Headers())).toBe('unknown');
+});
+
+test('clientIp: one daily-limit bucket per IPv6 /64, since one visitor can rotate through a whole /64', () => {
+  const ip = (v: string) => clientIp(new Headers({ 'x-forwarded-for': v }));
+  expect(ip('2001:db8:1:2:aaaa::1')).toBe('2001:db8:1:2::/64');
+  expect(ip('2001:0DB8:1:2:ffff:ffff:ffff:ffff')).toBe('2001:db8:1:2::/64');
+  expect(ip('2001:db8::7')).toBe('2001:db8:0:0::/64');
+  expect(ip('2001:db8:1:3::1')).not.toBe(ip('2001:db8:1:2::1')); // the next /64 is someone else
+  expect(ip('::ffff:198.51.100.4')).toBe('::ffff:198.51.100.4'); // IPv4-mapped: one address
+  expect(ip('198.51.100.4')).toBe('198.51.100.4');
+});
+
+test('hostOf: page segments arrive percent-encoded; ports, IDN, case and trailing dots normalize', () => {
+  expect(hostOf('example.com%3A443')).toBe('example.com'); // was a 404 on /site/example.com:443
+  expect(hostOf('b%C3%BCcher.de')).toBe('xn--bcher-kva.de');
+  expect(hostOf('EXAMPLE.com.')).toBe('example.com');
+  expect(hostOf('example.com%3A8080')).toBeNull(); // only 80 and 443 are scanned
+  expect(hostOf('%E0%A4%A')).toBeNull(); // malformed escape
+  expect(hostOf('localhost')).toBeNull();
 });
 
 describe.skipIf(!adminUrl)('scan API (real Postgres)', () => {

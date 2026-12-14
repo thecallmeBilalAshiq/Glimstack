@@ -137,7 +137,12 @@ export function requiredLiterals(source: string): string[] | undefined {
     if (c === '\\') {
       const n = source[++i];
       if (n !== undefined && !/[0-9a-z]/i.test(n)) lit = n;
+      // The text after \xHH, \uHHHH, \cX and \12 (octal or backreference) belongs to the escape.
+      else if (n !== undefined && /\d/.test(n)) while (/\d/.test(source[i + 1] ?? '')) i++;
+      else i += n === 'x' ? 2 : n === 'u' ? 4 : n === 'c' ? 1 : 0;
     } else if (c === '[') i = classEnd(source, i);
+    // `{2,5}` is a count, not text.
+    else if (c === '{') i = source.includes('}', i) ? source.indexOf('}', i) : source.length;
     else if (!'.^$*+?{}])'.includes(c)) lit = c;
     if (lit === undefined || lit.charCodeAt(0) > 127 || optional(source[i + 1])) {
       end();

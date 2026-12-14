@@ -14,7 +14,7 @@ No accounts, no sign-up, no paid plans.
 </div>
 
 > [!NOTE]
-> **Pre-alpha.** The detection engine works (7,720 technologies, with versions and evidence), and the SSRF guard and CI are built. The extension and website come next. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
+> **Built, not yet launched.** The extension, the website (scan API, A–Z report, compare mode), the scanner and every report feature are built and tested. Nothing is deployed or released yet: hosting accounts and the first release tag are the next steps. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
 
 ## Features
 
@@ -22,7 +22,7 @@ No accounts, no sign-up, no paid plans.
 |---|---|
 | **Chrome extension** | Click the icon on any site to see its stack: CMS, framework, analytics, CDN, payments and more. Each technology shows its version and the **evidence** for the detection. Detection runs entirely in your browser and sends nothing anywhere. |
 | **Website report** | Paste a URL for an A–Z report: technologies, hosting and CDN, DNS and email setup, SSL, security headers, SEO, trackers, domain age, a screenshot, and stack history. |
-| **Next round** | **Vibe score** (how strongly a site looks AI-built), a passive **security check**, **common errors** with fix tips, an overall **A–F grade**, and **compare mode**. |
+| **Also in every report** | **Vibe score** (how strongly a site looks AI-built), a passive **security check**, **common errors** with fix tips, an overall **A–F grade**, and **compare mode**. |
 
 ## Install the extension
 
@@ -82,14 +82,14 @@ apps/web (Next.js on Vercel) ──── Postgres (Supabase, also the job queue
 | Phase | Scope |
 |---|---|
 | 0 · Setup ✅ | Monorepo, CI, repo guardrails |
-| 1 · Detection engine 🔨 | Fingerprints, pattern parser, matchers, resolver (built); golden tests on 20 real sites (next) |
-| 2 · Extension | Page collectors, popup, `v0.1.0` zip release |
-| 3 · Website | Scanner worker, SSRF guard (built), scan API, A–Z report page |
-| 4 · Growth | Opt-in auto-detect mode, technology pages, extra report sections |
-| 5 · Vibe score | How strongly a site looks AI-built, with the clues shown |
-| 6 · Security check | Passive checks, vulnerable libraries, owner verification |
-| 7 · Common errors | Broken links, console errors, accessibility, fix tips |
-| 8 · Demo kit | Overall A–F grade, compare mode, share card |
+| 1 · Detection engine ✅ | Fingerprints, pattern parser, matchers, resolver, golden tests on 20 real sites |
+| 2 · Extension ✅ | Page collectors, popup, `v0.1.0` zip release (tag not pushed yet) |
+| 3 · Website ✅ | Scanner worker, SSRF guard, scan API, A–Z report page (not deployed yet) |
+| 4 · Growth ✅ | Opt-in auto-detect mode, technology pages, extra report sections |
+| 5 · Vibe score ✅ | How strongly a site looks AI-built, with the clues shown |
+| 6 · Security check ✅ | Passive checks, vulnerable libraries, owner verification |
+| 7 · Common errors ✅ | Broken links, console errors, accessibility, fix tips |
+| 8 · Demo kit ✅ | Overall A–F grade, compare mode, share card |
 
 **Future plans:** publishing to the Chrome Web Store (which adds automatic updates) and a Firefox build. See [PLAN.md §19](PLAN.md#19-future-plans-and-ideas-for-later).
 
@@ -117,7 +117,7 @@ pnpm install
 | `pnpm lint` | Biome lint and format check across the repo |
 | `pnpm format` | Biome: format files and apply safe lint fixes |
 | `pnpm test` | Runs every package's Vitest tests in one run |
-| `pnpm build` | Builds every package that has a `build` script (none yet) |
+| `pnpm build` | Builds every package that has a `build` script (extension, web) |
 | `pnpm fingerprints:update <sha>` | Re-pins the fingerprint data to an enthec/webappanalyzer commit (see `packages/engine/fingerprints/SOURCE.md`) |
 | `pnpm fixture:record <url> <name>` | Records a real page into `packages/engine/test/fixtures/<name>.signals.json` (needs `pnpm exec playwright install chromium` once) |
 | `pnpm db:up` | Starts the local Postgres from `compose.yaml` (needs Docker). Then `export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres` so `pnpm test` runs the schema tests (they skip without it) |
@@ -138,8 +138,8 @@ Layout:
 |---|---|
 | `packages/engine` | `@glimstack/engine`: the pure detection engine. `detect(signals, db)` → technologies with evidence. Data entry: `@glimstack/engine/fingerprints` |
 | `packages/url-safety` | `@glimstack/url-safety`: the SSRF guard. Every URL the server fetches goes through `safeFetch()` |
-| `scripts/` | `update-fingerprints.ts` and its tests |
-| `apps/*` | extension, web, scanner (not started) |
+| `scripts/` | `update-fingerprints`, `db-migrate`, `record-fixture`, `record-vibe-fixture`, `demo-prescan`, shared `lib/`, and their tests |
+| `apps/*` | `extension` (WXT + React), `web` (Next.js), `scanner` (Node + Playwright) |
 
 How each part works, and why, is explained in [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md).
 

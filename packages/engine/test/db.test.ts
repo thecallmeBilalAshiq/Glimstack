@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { loadDb, slugify } from '../src/db.ts';
 import { defaultDb, rawFingerprints } from '../src/fingerprints.ts';
+import { match } from '../src/match.ts';
 import type { RawTechnology } from '../src/types.ts';
 
 const categories = { '1': { name: 'CMS', priority: 1 }, '27': { name: 'Programming languages' } };
@@ -106,6 +107,15 @@ describe('loadDb', () => {
       technologies: [{ Drupal: { cats: [1], cookies: { 'SESS[a-f0-9]{32}': '' } } }],
     });
     expect(db.bySlug.get('drupal')?.cookies[0]?.keyRegex?.test(`sess${'a'.repeat(32)}`)).toBe(true);
+  });
+
+  test('a key with a leading (?i) still matches (WebSphere "(?i)ltpatoken")', () => {
+    const db = loadDb({
+      categories,
+      technologies: [{ WebSphere: { cats: [1], cookies: { '(?i)ltpatoken': '' } } }],
+    });
+    expect(db.warnings).toEqual([]);
+    expect(match({ url: '', cookies: { LtpaToken: 'x' } }, db)).toHaveLength(1);
   });
 
   test('technology names that clash with Object.prototype are safe', () => {

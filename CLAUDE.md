@@ -1,6 +1,6 @@
 # Glimstack: rules for AI agents
 
-Glimstack is two free products with no accounts: a Chrome extension that detects a website's tech stack, and a website that gives a full A–Z report for any URL. **Status: Phase 1.** The monorepo (GS-01), CI (GS-02), detection engine (GS-03 → GS-06) and SSRF guard (GS-13) are built. `REARCHITECT-PLAN.md` explains every part.
+Glimstack is two free products with no accounts: a Chrome extension that detects a website's tech stack, and a website that gives a full A–Z report for any URL. **Status: built, not yet launched.** Every phase (engine, extension, website, scanner, vibe score, security check, common errors, demo kit) is built; deploying and releasing wait on the human's accounts. `REARCHITECT-PLAN.md` explains every part.
 
 ## Read first, every task
 

@@ -1,5 +1,6 @@
 // Scan queries for the API (PLAN §11) and the report page (§8). Server-only, like lib/db.ts.
 import { createHash } from 'node:crypto';
+import { isIPv6 } from 'node:net';
 import { type Report, withholdCritical } from '@glimstack/engine';
 import type postgres from 'postgres';
 
@@ -15,9 +16,24 @@ export type ScanStatus = 'queued' | 'running' | 'done' | 'failed';
 export const fail = (status: number, code: string, message: string, headers?: HeadersInit) =>
   Response.json({ error: { code, message } }, { status, headers });
 
-/** Vercel sets both headers and overwrites any value the client sent. */
-export const clientIp = (h: Headers) =>
-  h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip')?.trim() || 'unknown';
+/**
+ * The address the daily limits count, from headers Vercel sets (it overwrites any value the client sent).
+ * IPv6 counts per /64: one subscriber usually holds a whole /64, so per-address limits are free to dodge.
+ */
+export const clientIp = (h: Headers) => {
+  const ip =
+    h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip')?.trim() || 'unknown';
+  if (!isIPv6(ip) || ip.includes('.')) return ip; // IPv4, IPv4-mapped IPv6, or 'unknown'
+  const [head = '', tail] = ip.split('::');
+  const h4 = head ? head.split(':') : [];
+  const t4 = tail ? tail.split(':') : [];
+  const groups =
+    tail === undefined ? h4 : [...h4, ...Array(8 - h4.length - t4.length).fill('0'), ...t4];
+  return `${groups
+    .slice(0, 4)
+    .map((g) => Number.parseInt(g, 16).toString(16))
+    .join(':')}::/64`;
+};
 
 export function hashIp(ip: string): string {
   const salt = process.env.IP_HASH_SALT;

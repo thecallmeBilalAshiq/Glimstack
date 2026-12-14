@@ -20,6 +20,8 @@ describe('isPublicAddress', () => {
     'fe80::1',
     '::ffff:10.0.0.1',
     '::ffff:127.0.0.1',
+    '::7f00:1', // IPv4-compatible IPv6 for 127.0.0.1
+    '::a00:1',
     'not-an-ip',
   ])('rejects %s', (ip) => {
     expect(isPublicAddress(ip)).toBe(false);

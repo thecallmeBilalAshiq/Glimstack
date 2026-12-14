@@ -47,7 +47,9 @@ function keyed(
   if (!obj) return [];
   const out: KeyedPatterns[] = [];
   for (const [rawKey, value] of Object.entries(obj)) {
-    const key = lowercase ? rawKey.trim().toLowerCase() : rawKey.trim();
+    // A leading `(?i)` (WebSphere's "(?i)ltpatoken") is a syntax error in JS; keys match case-insensitively anyway.
+    const trimmed = rawKey.trim().replace(/^\(\?i\)/, '');
+    const key = lowercase ? trimmed.toLowerCase() : trimmed;
     const patterns = parsePatterns(toArray(value), `${where} ${key}`, warnings);
     if (patterns.length === 0) continue;
     const entry: KeyedPatterns = { key, patterns };
@@ -104,7 +106,13 @@ function compile(name: string, slug: string, raw: RawTechnology, warnings: strin
     name,
     categories: toArray(raw.cats),
     url: list('url'),
-    html: list('html'),
+    // `[^>]` → `[^<>]`: on a page of unclosed tags (`<link <link …`) a `<link[^>]+x` pattern rescans to the end
+    // from every start, quadratic (68 s on 200 KB). Serialized HTML escapes < in attribute values, so no match is lost.
+    html: parsePatterns(
+      toArray(raw.html).map((r) => r.replace(/(?<!\\)\[\^>/g, '[^<>')),
+      `${w} html`,
+      warnings,
+    ),
     text: list('text'),
     css: list('css'),
     robots: list('robots'),

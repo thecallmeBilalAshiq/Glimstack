@@ -19,6 +19,19 @@ test.each([
   expect(() => JSON.parse(out)).not.toThrow();
 });
 
+test.each([
+  ['a token after a JSON escape', `AIza${'b'.repeat(35)}`],
+  [
+    'a private key',
+    ['-----BEGIN', 'RSA PRIVATE KEY-----\nMIIEow\n-----END RSA PRIVATE KEY-----'].join(' '),
+  ],
+])('masks %s inside JSON text', (_, secret) => {
+  const out = maskSecrets(JSON.stringify({ scripts: [`\n${secret}`], next: 1 }));
+  expect(JSON.parse(out).scripts[0]).not.toContain(secret.slice(7));
+  expect(out).toContain('…MASKED');
+  expect(JSON.parse(out).next).toBe(1);
+});
+
 test('leaves ordinary text alone', () => {
   const s = '<img src="/images/home/desk-magazine.png"> sk-mag pk.example AKIA';
   expect(maskSecrets(s)).toBe(s);

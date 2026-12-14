@@ -4,7 +4,7 @@
 import { type Browser, browser } from 'wxt/browser';
 import { defineBackground } from 'wxt/utils/define-background';
 import { headersKey, isAutoOn, type StoredHeaders, toHeaderRecord } from '../lib/auto.ts';
-import { isRestricted, scanTab } from '../lib/scan.ts';
+import { cacheKey, isRestricted, scanTab } from '../lib/scan.ts';
 
 function saveHeaders(d: Browser.webRequest.OnHeadersReceivedDetails): undefined {
   if (d.tabId < 0) return; // not from a tab (prerender, service worker)
@@ -25,7 +25,7 @@ function listen() {
 }
 
 function forgetTab(tabId: number) {
-  void browser.storage.session.remove(headersKey(tabId));
+  void browser.storage.session.remove([headersKey(tabId), cacheKey(tabId)]);
 }
 
 const badge = (tabId: number, text: string) =>

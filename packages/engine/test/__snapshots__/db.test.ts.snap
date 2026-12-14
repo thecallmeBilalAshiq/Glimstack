@@ -10,6 +10,5 @@ exports[`the pinned upstream fingerprints > every upstream pattern compiles, or 
   "duplicate slug "spin-js": kept "Spin.js", skipped "spin.js"",
   "duplicate slug "timeago": kept "Timeago", skipped "timeago"",
   "duplicate slug "websocket": kept "WebSocket", skipped "Websocket"",
-  "WebSphere: cookie: invalid key regex "(?i)ltpatoken", matched literally",
 ]
 `;

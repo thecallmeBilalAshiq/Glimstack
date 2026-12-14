@@ -23,14 +23,15 @@ vi.mock('wxt/browser', () => ({
     storage: {
       session: {
         get: async (k: string) => (store.has(k) ? { [k]: store.get(k) } : {}),
-        set: async (o: Record<string, unknown>) => {
+        set: vi.fn(async (o: Record<string, unknown>) => {
           for (const [k, v] of Object.entries(o)) store.set(k, v);
-        },
+        }),
       },
     },
   },
 }));
 
+const { browser } = await import('wxt/browser');
 const { cacheKey, isRestricted, scanTab } = await import('../src/lib/scan.ts');
 
 describe('isRestricted', () => {
@@ -68,7 +69,7 @@ describe('scanTab', () => {
     expect(r.detections.find((d) => d.slug === 'jquery')?.version).toBe('3.7.1');
     // The vibe score (GS-28) comes from the same signals and detections; this jsdom page has no clues.
     expect(r.vibe).toMatchObject({ score: expect.any(Number), clues: expect.any(Array) });
-    expect(store.get(cacheKey(7, 'https://a.example/'))).toEqual(r);
+    expect(store.get(cacheKey(7))).toEqual({ url: 'https://a.example/', result: r });
 
     // Same tab and URL: served from the cache, no new collection.
     expect(await scanTab(7, 'https://a.example/')).toEqual(r);
@@ -77,6 +78,18 @@ describe('scanTab', () => {
     await scanTab(8, 'https://a.example/');
     await scanTab(7, 'https://a.example/b');
     expect(executeScript).toHaveBeenCalledTimes(6);
+    // One entry per tab: a new URL replaces the old one, so auto-detect can't fill the 10 MB quota.
+    expect([...store.keys()].sort()).toEqual([cacheKey(7), cacheKey(8)]);
+    expect(store.get(cacheKey(7))).toMatchObject({ url: 'https://a.example/b' });
+  });
+
+  it('still returns the result when storage.session is full', async () => {
+    vi.mocked(browser.storage.session.set).mockRejectedValueOnce(
+      new Error('Session storage quota bytes exceeded. Values were not stored.'),
+    );
+    const r = await scanTab(7, 'https://a.example/');
+    expect(r.url).toBe(location.href);
+    expect(store.size).toBe(0);
   });
 
   it('auto-detect: uses the stored headers (no fetch) and adds HttpOnly cookie names', async () => {

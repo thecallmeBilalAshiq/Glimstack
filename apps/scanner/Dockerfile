@@ -12,6 +12,8 @@ COPY --from=build /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 # Root-owned and read-only to the app user: a compromised scan can't rewrite the scanner.
 COPY --from=build /app /app
+# The ASN data volume (compose.yaml) takes this mount point's owner; Docker would create it root-owned.
+RUN mkdir /data && chown pwuser:pwuser /data
 USER pwuser
 ENV NODE_ENV=production
 CMD ["node", "apps/scanner/src/main.ts"]

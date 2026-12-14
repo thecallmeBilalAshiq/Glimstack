@@ -185,6 +185,7 @@ export function sameSite(url: string, pageUrl: string): boolean {
 }
 
 const MAX_HTML = 2_000_000;
+// Tag regexes use [^<>], not [^>]: on `<img<img<img…` with no `>`, [^>]* rescans to the end from every start (quadratic).
 const MAX_LISTED = 10;
 const attr = (tag: string, name: string) =>
   new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')
@@ -199,7 +200,7 @@ export function mixedContent(pageUrl: string, html: string): string[] {
   const out = new Set<string>();
   for (const [tag, name] of html
     .slice(0, MAX_HTML)
-    .matchAll(/<(script|img|iframe|audio|video|source|embed|link)\b[^>]*>/gi)) {
+    .matchAll(/<(script|img|iframe|audio|video|source|embed|link)\b[^<>]*>/gi)) {
     if (name?.toLowerCase() === 'link' && !/stylesheet|icon|preload/i.test(attr(tag, 'rel') ?? ''))
       continue;
     const src = attr(tag, 'src') ?? attr(tag, 'href');
@@ -211,9 +212,12 @@ export function mixedContent(pageUrl: string, html: string): string[] {
 /** Third-party <script src> tags without an `integrity` attribute (SRI). */
 export function scriptsWithoutSri(pageUrl: string, html: string): string[] {
   const out = new Set<string>();
-  for (const [tag] of html.slice(0, MAX_HTML).matchAll(/<script\b[^>]*>/gi)) {
+  for (const [tag] of html.slice(0, MAX_HTML).matchAll(/<script\b[^<>]*>/gi)) {
     const src = attr(tag, 'src');
-    if (src && hostOf(src) && !sameSite(src, pageUrl) && !attr(tag, 'integrity')) out.add(src);
+    // A protocol-relative `//cdn…` src is third-party too; give it a scheme so hostOf can read it.
+    const abs = src?.startsWith('//') ? `https:${src}` : src;
+    if (src && abs && hostOf(abs) && !sameSite(abs, pageUrl) && !attr(tag, 'integrity'))
+      out.add(src);
   }
   return [...out];
 }

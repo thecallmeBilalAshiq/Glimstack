@@ -110,6 +110,11 @@ describe('page checks', () => {
     expect(scriptsWithoutSri('https://www.example.com/', html)).toEqual([
       'https://code.jquery.com/jquery-1.12.4.min.js',
     ]);
+    const relative =
+      '<script src="//cdn.other.net/a.js"></script><script src="//www.example.com/b.js">';
+    expect(scriptsWithoutSri('https://www.example.com/', relative)).toEqual([
+      '//cdn.other.net/a.js',
+    ]);
   });
 
   test('cookies: missing flags by name; Secure only matters on https', () => {
@@ -221,4 +226,11 @@ describe('withholdCritical', () => {
     const none = { sections: {} } as Report;
     expect(withholdCritical(none)).toBe(none);
   });
+});
+
+test('tag scans stay linear on a hostile page of unclosed tags (was tens of seconds)', () => {
+  const start = Date.now();
+  mixedContent('https://a.com/', '<img'.repeat(200_000));
+  scriptsWithoutSri('https://a.com/', '<script'.repeat(200_000));
+  expect(Date.now() - start).toBeLessThan(1000);
 });

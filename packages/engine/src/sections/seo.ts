@@ -32,6 +32,8 @@ const attr = (tag: string, name: string) =>
     ?.slice(1)
     .find((v) => v !== undefined) ?? null;
 const cap = (s: string) => s.slice(0, 300);
+// Page HTML is a stranger's: tags use [^<>] and bodies stop at the next opening tag, so a page of
+// unclosed `<h1>` or `<link` can't make a regex rescan to the end from every start (quadratic).
 
 export function buildSeo(input: {
   html: string;
@@ -41,7 +43,7 @@ export function buildSeo(input: {
 }): Seo {
   const { html, meta } = input;
   const first = (k: string) => meta[k]?.[0] ?? null;
-  const links = html.match(/<link\b[^>]*>/gi) ?? [];
+  const links = html.match(/<link\b[^<>]*>/gi) ?? [];
   const rel = (r: string) =>
     links.filter((l) => attr(l, 'rel')?.toLowerCase().split(/\s+/).includes(r));
   const prefixed = (p: string) =>
@@ -52,7 +54,7 @@ export function buildSeo(input: {
     );
   const types = new Set<string>();
   for (const m of html.matchAll(
-    /<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi,
+    /<script\b[^<>]*type\s*=\s*["']?application\/ld\+json["']?[^<>]*>((?:(?!<script\b)[\s\S])*?)<\/script>/gi,
   )) {
     try {
       const walk = (v: unknown): void => {
@@ -66,7 +68,7 @@ export function buildSeo(input: {
       walk(JSON.parse(m[1] ?? ''));
     } catch {} // broken JSON-LD is common; it just adds no types
   }
-  const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1];
+  const title = html.match(/<title\b[^<>]*>((?:(?!<title\b)[\s\S])*?)<\/title>/i)?.[1];
   return {
     title: title === undefined ? null : cap(decode(title)),
     description: first('description'),
@@ -74,7 +76,7 @@ export function buildSeo(input: {
       rel('canonical')
         .map((l) => attr(l, 'href'))
         .find(Boolean) ?? null,
-    h1: [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)]
+    h1: [...html.matchAll(/<h1\b[^<>]*>((?:(?!<h1\b)[\s\S])*?)<\/h1>/gi)]
       .map((m) => cap(decode(m[1] ?? '')))
       .slice(0, 10),
     hreflang: [

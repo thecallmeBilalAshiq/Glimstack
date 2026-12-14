@@ -185,15 +185,20 @@ function freshness(s: Sections): Scored {
     `Outdated: ${old.map((d) => (d.version ? `${d.name} ${d.version}` : d.name)).join(', ')}`,
   );
   const r = ok<Security>(s, 'R');
-  const vulnerable = new Set(
-    (Array.isArray(r?.findings) ? r.findings : [])
-      .filter((f) => f.check === 'vulnerable-library')
-      .map((f) => f.title.split(':')[0]),
+  const vulns = (Array.isArray(r?.findings) ? r.findings : []).filter(
+    (f) => f.check === 'vulnerable-library',
   );
-  t.take(
-    Math.min(60, 15 * vulnerable.size),
-    `Known vulnerabilities in ${[...vulnerable].join(', ')}`,
-  );
+  const library = (f: { title: string }) => f.title.split(':')[0];
+  const vulnerable = new Set(vulns.map(library));
+  // The stored grade is public but withholdCritical() hides critical findings, so name only libraries
+  // a public viewer can also see in section R; the rest are counted.
+  const named = [...new Set(vulns.filter((f) => f.severity !== 'critical').map(library))];
+  const unnamed = vulnerable.size - named.length;
+  if (unnamed)
+    named.push(
+      `${unnamed === 1 ? '1 library' : `${unnamed} libraries`} with a critical issue (details for verified owners)`,
+    );
+  t.take(Math.min(60, 15 * vulnerable.size), `Known vulnerabilities in ${named.join(', ')}`);
   if (r?.libraries?.status === 'unavailable')
     t.note('The vulnerable-library check was unavailable');
   const days = ok<{ daysLeft: number }>(s, 'G')?.daysLeft;

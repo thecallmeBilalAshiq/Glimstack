@@ -1,6 +1,9 @@
 # Only the scanner image is built from this repo (apps/scanner/Dockerfile).
 **/node_modules
 .git
+# Secrets (apps/scanner/deploy/.env) must never be baked into an image layer.
+**/.env
+**/.env.*
 **/.next
 **/.output
 **/.wxt

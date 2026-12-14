@@ -1,3 +1,5 @@
+import { normalizeTarget } from '@glimstack/url-safety';
+
 // shortcut: placeholder domain until H-1 registers the real one; this is the only place to change it.
 export const SITE_URL = 'https://glimstack.com';
 
@@ -5,3 +7,16 @@ export const REPO_URL = 'https://github.com/thecallmeBilalAshiq/Glimstack';
 export const RELEASE_URL = `${REPO_URL}/releases/latest`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const BOT_USER_AGENT = `GlimstackBot/1.0 (+${SITE_URL}/bot)`;
+
+/** A page's `[domain]` segment as a canonical hostname, or null. Next hands pages the segment still
+ * percent-encoded (`example.com:443` arrives as `example.com%3A443`), so decode before normalizing. */
+export function hostOf(segment: string): string | null {
+  let s = segment;
+  try {
+    s = decodeURIComponent(segment);
+  } catch {
+    // a malformed escape: normalize the raw segment, which then fails
+  }
+  const target = normalizeTarget(s);
+  return target.ok ? target.hostname : null;
+}

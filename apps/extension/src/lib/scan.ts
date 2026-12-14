@@ -53,14 +53,16 @@ export function isRestricted(url: string): boolean {
   );
 }
 
-export const cacheKey = (tabId: number, url: string): string => `scan:${tabId}:${url}`;
+/** One cache entry per tab (its latest URL), so auto-detect's scan of every page load stays bounded. */
+export const cacheKey = (tabId: number): string => `scan:${tabId}`;
+type Cached = { url: string; result: ScanResult };
 
-// shortcut: entries for closed tabs stay until the browser restarts (session storage, 10 MB);
-// add a background tabs.onRemoved cleanup if the quota ever fills.
+// shortcut: in on-click mode no worker runs, so a closed tab's entry stays until the browser
+// restarts (one per tab, 10 MB quota); add a tabs.onRemoved cleanup if that ever matters.
 export async function scanTab(tabId: number, url: string): Promise<ScanResult> {
-  const key = cacheKey(tabId, url);
-  const cached = (await browser.storage.session.get(key))[key] as ScanResult | undefined;
-  if (cached) return cached;
+  const key = cacheKey(tabId);
+  const cached = (await browser.storage.session.get(key))[key] as Cached | undefined;
+  if (cached?.url === url) return cached.result;
 
   // Auto-detect mode: the real headers of this document, when the service worker saw them.
   // A bfcache or in-page navigation has no new response, so a URL mismatch falls back to the fetch.
@@ -94,6 +96,7 @@ export async function scanTab(tabId: number, url: string): Promise<ScanResult> {
   const detections = detect(signals, db);
   const vibe = scoreVibe(signals, detections);
   const result = { url: signals.url, detections, headersOk: headers !== null, vibe };
-  await browser.storage.session.set({ [key]: result });
+  const entry: Cached = { url, result };
+  await browser.storage.session.set({ [key]: entry }).catch(() => {}); // a full quota only skips the cache
   return result;
 }
