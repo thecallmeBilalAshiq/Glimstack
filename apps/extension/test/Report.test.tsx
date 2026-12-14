@@ -93,7 +93,7 @@ describe('Report', () => {
   it('links the full report for the host and notes missing headers', () => {
     renderReport(false);
     const link = screen.getByRole('link', { name: 'Full report →' });
-    expect(link.getAttribute('href')).toBe('https://glimstack.com/site/blog.example');
+    expect(link.getAttribute('href')).toBe('https://glimstack.vercel.app/site/blog.example');
     expect(screen.getByRole('note').textContent).toMatch(/header-based detections are skipped/);
   });
 

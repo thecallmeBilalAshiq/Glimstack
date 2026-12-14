@@ -11,8 +11,8 @@ import { useId, useState } from 'react';
 
 type Group = { category: string; technologies: Detection[] };
 
-// shortcut: placeholder domain until H-1 (trademark + domain) is done; change this one constant then.
-export const REPORT_BASE = 'https://glimstack.com/site/';
+// The website's free Vercel address (D-078); change this one constant if a custom domain is added.
+export const REPORT_BASE = 'https://glimstack.vercel.app/site/';
 
 /** PLAN §24 Fairness: a prefilled GitHub issue to report a wrong vibe score (same as the website's). */
 export const wrongScoreUrl = (host: string) =>
