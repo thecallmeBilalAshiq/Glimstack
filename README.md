@@ -1,175 +1,324 @@
 <div align="center">
 
-# Glimstack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+  <img src="docs/assets/hero-light.svg" alt="Glimstack: see what any website is built with" width="100%">
+</picture>
 
-**See what any website is built with.**
+<br><br>
 
-A free Chrome extension and website that detect a site's technology stack and give a full A–Z report.<br>
-No accounts, no sign-up, no paid plans.
+[![CI](https://github.com/thecallmeBilalAshiq/Glimstack/actions/workflows/ci.yml/badge.svg)](https://github.com/thecallmeBilalAshiq/Glimstack/actions/workflows/ci.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3b82f6?style=flat-square)](LICENSE)
+[![Chrome: Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](#install-the-extension)
+[![TypeScript: strict](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.base.json)
+[![Node 26](https://img.shields.io/badge/Node-26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](.nvmrc)
+[![No accounts](https://img.shields.io/badge/accounts-none%20needed-0fa3a3?style=flat-square)](#privacy)
 
-[![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)](see-this-file-before-start-any-work.md)
-[![Chrome: Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](PLAN.md#7-chrome-extension-manifest-v3)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+**[Features](#features)** · **[The report](#the-report-a-to-z)** · **[Install](#install-the-extension)** · **[How it works](#how-it-works)** · **[Development](#development)**
 
 </div>
 
+<br>
+
+Glimstack shows what any website is built with, and how healthy it is. The **Chrome extension** detects a site's technology stack right on the page, with versions and the evidence behind every detection. The **website** scans any URL in a real browser and returns a full **A–Z report** with an overall **A–F grade**. Free, open source, and no sign-up.
+
 > [!NOTE]
-> **Built, not yet launched.** The extension, the website (scan API, A–Z report, compare mode), the scanner and every report feature are built and tested. Nothing is deployed or released yet: hosting accounts and the first release tag are the next steps. Progress is tracked on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
+> **Status: built and tested, launching soon.** Every part (engine, extension, website, scanner, security check, vibe score, grading) is built and covered by 590+ tests. Hosting and the first `v0.1.0` release are the remaining steps. Follow along on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
 
 ## Features
 
-| | What you get |
-|---|---|
-| **Chrome extension** | Click the icon on any site to see its stack: CMS, framework, analytics, CDN, payments and more. Each technology shows its version and the **evidence** for the detection. Detection runs entirely in your browser and sends nothing anywhere. |
-| **Website report** | Paste a URL for an A–Z report: technologies, hosting and CDN, DNS and email setup, SSL, security headers, SEO, trackers, domain age, a screenshot, and stack history. |
-| **Also in every report** | **Vibe score** (how strongly a site looks AI-built), a passive **security check**, **common errors** with fix tips, an overall **A–F grade**, and **compare mode**. |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Detect any stack
+7,720 technologies, from CMS and frameworks to analytics, CDNs and payments, each with its **version** and the **evidence** that proves it.
+
+</td>
+<td width="50%" valign="top">
+
+### Grade the whole site
+One **A–F grade** built from security, performance, SEO, privacy and freshness, with the reasons behind every point.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Check security, passively
+Leaked keys in page scripts, missing security headers, weak cookies, expired certificates and **known-vulnerable libraries** (via OSV.dev). Critical details go only to the verified owner.
+
+</td>
+<td width="50%" valign="top">
+
+### Spot AI-built sites
+A **vibe score** shows how strongly a site looks AI-built (Lovable, Bolt, v0 and others), and always lists the clues behind it.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Compare and share
+Put your site **side by side** with a competitor, and share a link that unfurls into a clean grade card.
+
+</td>
+<td width="50%" valign="top">
+
+### Private by design
+The extension runs entirely in your browser. The website needs no account, and never stores data about people.
+
+</td>
+</tr>
+</table>
+
+## See it in action
+
+<table>
+<tr>
+<td valign="top" align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/report-dark.png">
+  <img src="docs/assets/report-light.png" width="440" alt="A Glimstack report: case file for vercel.com with an overall B grade and five sub-scores">
+</picture>
+<br><b>The report</b><br>A case file per site, with the grade and its reasons
+</td>
+<td valign="top" align="center">
+<img src="docs/assets/compare-card.png" width="300" alt="Share card comparing vercel.com (B, 87) with netlify.com (C, 68)">
+<br><b>Compare mode</b><br>Two sites side by side, ready to share
+</td>
+<td valign="top" align="center">
+<img src="docs/assets/popup.png" width="180" alt="The Glimstack popup listing detected technologies grouped by category, with the vibe score and its clues">
+<br><b>The extension</b><br>One click, every technology
+</td>
+</tr>
+</table>
+
+## The report, A to Z
+
+Every scan fills these sections. Each one shows its data, or the exact reason it couldn't be collected.
+
+| | Section | What it tells you |
+|:-:|---|---|
+| **A** | Technologies | Every detected technology, grouped by category, with version and evidence |
+| **B** | Hosting & network | IP addresses, network owner (ASN) and country, IPv6 support |
+| **C** | CDN & firewall | Cloudflare, Fastly, CloudFront, Akamai and more, from headers, DNS and detections |
+| **D** | DNS | A, AAAA, CNAME, MX, NS, TXT and CAA records |
+| **E** | Email setup | Mail provider, SPF and its sending services, DMARC policy |
+| **F** | Verified services | SaaS tools proven by DNS verification tokens |
+| **G** | SSL / TLS | Issuer, validity, days left, protocol |
+| **H** | Security headers | HSTS, CSP, framing, MIME sniffing and more, graded A–F |
+| **I** | SEO | Title, description, canonical, headings, hreflang, Open Graph, JSON-LD, sitemap |
+| **J** | Performance | Load time, page weight, requests, third-party share, Core Web Vitals |
+| **K** | Privacy & trackers | Analytics and ad trackers, cookies set before consent, consent banner |
+| **L** | Third parties | Every outside host the page contacted, grouped by company |
+| **M** | Domain | Registrar, registration and expiry dates, age |
+| **N** | Social & contact | Social profiles and company contact points |
+| **O** | Screenshot | An above-the-fold thumbnail |
+| **P** | Stack history | Technologies added or removed over time |
+| **Q** | Vibe score | How strongly the site shows signs of AI-built code, with its clues |
+| **R** | Security check | Passive findings and vulnerable libraries, critical details for owners only |
+| **S** | Common errors | Broken links, script errors, accessibility issues, each with a fix tip |
 
 ## Install the extension
 
-Glimstack is not in the Chrome Web Store. Each release is a zip you load into Chrome yourself.
+Glimstack isn't in the Chrome Web Store yet. Each release is a zip you load into Chrome yourself, which takes about a minute.
 
 1. Download `glimstack-<version>.zip` from the [latest release](https://github.com/thecallmeBilalAshiq/Glimstack/releases/latest).
-2. Unzip it into a folder you'll keep (for example `Documents/glimstack`). Chrome loads the extension from that folder, and it can't install a `.zip` directly. The folder you pick must contain `manifest.json`.
+2. Unzip it into a folder you'll keep (for example `Documents/glimstack`). The folder must contain `manifest.json`.
 3. Open `chrome://extensions` and turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select that folder.
 5. Pin Glimstack from the puzzle-piece menu, then click its icon on any website.
 
-Chrome may show a reminder about developer-mode extensions. That's expected for any extension installed this way.
+Chrome may show a reminder about developer-mode extensions. That's expected for any extension installed this way. Edge, Brave and other Chromium browsers have the same **Load unpacked** option.
 
-**Update:** download the new zip, delete the old files in your Glimstack folder, unzip the new files into the same folder, then click **Reload** on the Glimstack card in `chrome://extensions`. Keep the same folder so Chrome keeps your settings. There are no automatic updates.<br>
+<details>
+<summary><b>Update, remove, and auto-detect</b></summary>
+<br>
+
+**Update:** download the new zip, delete the old files in your Glimstack folder, unzip the new files into the same folder, then click **Reload** on the Glimstack card in `chrome://extensions`. Keep the same folder so Chrome keeps your settings. There are no automatic updates yet.
+
 **Remove:** click **Remove** on the same card, then delete the folder.
 
-**Auto-detect (optional, off by default):** in the popup, turn on **Detect automatically on every site** to see a tech count on the icon for every page. Chrome asks for access to all sites. Turn it off to give that access back.
+**Auto-detect (optional, off by default):** in the popup, turn on **Detect automatically on every site** to see a technology count on the icon for every page. Chrome asks for access to all sites. Turn it off to give that access back.
 
-Edge, Brave and other Chromium browsers have the same **Load unpacked** option.
+</details>
 
-## Own a scanned site?
+### Own a scanned site?
 
-Critical security findings (such as a leaked secret key) are hidden from the public report. To see them, open `/site/<your-domain>/verify`, get a token, and add the TXT record `glimstack-verify=<token>` at that hostname. While the record exists, the details show in the browser that got the token. Remove the record to lock them again. Everyone else sees only that a critical issue exists, plus your `security.txt` contact if you publish one.
+Critical security findings, such as a leaked secret key, are hidden from the public report. To see them, open `/site/<your-domain>/verify`, get a token, and add the TXT record `glimstack-verify=<token>` at that hostname. While the record exists, the details show in the browser that got the token. Remove the record to lock them again. Everyone else sees only that a critical issue exists, plus your `security.txt` contact if you publish one.
 
 ## How it works
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/flow-dark.svg">
+  <img src="docs/assets/flow-light.svg" alt="A scan flows from any URL through the SSRF guard into a real browser, then the detection engine, then a graded A to Z report" width="100%">
+</picture>
+
+```mermaid
+flowchart LR
+    subgraph Browser["Your browser"]
+        EXT["Chrome extension<br/>WXT + React"]
+    end
+    subgraph Vercel["Website (Vercel)"]
+        WEB["Next.js pages + scan API"]
+    end
+    subgraph VPS["Scanner (VPS, firewalled)"]
+        SCAN["Node + Playwright worker"]
+    end
+    ENGINE[["Detection engine<br/>pure TypeScript"]]
+    DB[("Postgres on Supabase<br/>reports + job queue")]
+
+    EXT -- runs locally --> ENGINE
+    SCAN -- runs --> ENGINE
+    WEB -- queues scans --> DB
+    SCAN -- claims jobs, saves reports --> DB
 ```
-packages/engine  ── one pure detection engine, used in two places
-   ├─ apps/extension   runs in the user's browser, no server calls
-   └─ apps/scanner     Node + Playwright worker on a VPS
-                          ▲ claims jobs        │ saves reports
-apps/web (Next.js on Vercel) ──── Postgres (Supabase, also the job queue)
-```
 
-- **One engine.** The extension and the scanner share the same detection code, so a fix lands everywhere at once. It matches pages against the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer).
-- **Extension.** It reads the page you're on, runs the engine locally, and shows the result. Its only network request is the current page's own headers.
-- **Website.** A scan request goes into a Postgres queue. A worker opens the site in a real browser, collects DNS, TLS, domain and page data, and saves the report.
-- **Security first.** Every URL the server fetches passes an SSRF guard, and everything taken from scanned pages is rendered as plain text.
+- **One engine, two homes.** The extension and the scanner run the same pure detection engine, so every fix lands in both. It matches pages against the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer).
+- **The extension stays local.** It reads the page you're on, runs the engine in your browser, and shows the result. Its only network request is the current page's own headers.
+- **The website uses a real browser.** A scan request joins a Postgres queue. A worker opens the site in Chromium, collects page, DNS, TLS and domain data, and saves the report.
+- **Security comes first.** Every URL the server fetches passes an SSRF guard, the scanner sits behind an egress firewall, and everything taken from scanned pages is rendered as plain text.
 
-[REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) records what is built today and every design decision.
+[REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) explains every part and records every design decision.
 
-## Tech stack
+## Built with
+
+<p>
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-149ECA?style=flat-square&logo=react&logoColor=white">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white">
+  <img alt="Playwright" src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white">
+  <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white">
+  <img alt="Biome" src="https://img.shields.io/badge/Biome-60A5FA?style=flat-square&logo=biome&logoColor=white">
+  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white">
+</p>
 
 | Part | Choice |
 |---|---|
-| Language | TypeScript (strict) |
-| Monorepo | pnpm workspaces |
 | Extension | WXT + React, Manifest V3 |
-| Web and API | Next.js on Vercel |
-| Database and queue | Supabase Postgres |
+| Website and API | Next.js on Vercel, Cloudflare Turnstile |
 | Scanner | Node + Playwright in Docker on a VPS |
-| Tests and lint | Vitest, Biome |
-| Bot check and errors | Cloudflare Turnstile, Sentry |
+| Database and queue | Postgres on Supabase |
+| Quality | TypeScript strict, Vitest, Biome, CI on every pull request |
 
 ## Roadmap
 
-| Phase | Scope |
-|---|---|
-| 0 · Setup ✅ | Monorepo, CI, repo guardrails |
-| 1 · Detection engine ✅ | Fingerprints, pattern parser, matchers, resolver, golden tests on 20 real sites |
-| 2 · Extension ✅ | Page collectors, popup, `v0.1.0` zip release (tag not pushed yet) |
-| 3 · Website ✅ | Scanner worker, SSRF guard, scan API, A–Z report page (not deployed yet) |
-| 4 · Growth ✅ | Opt-in auto-detect mode, technology pages, extra report sections |
-| 5 · Vibe score ✅ | How strongly a site looks AI-built, with the clues shown |
-| 6 · Security check ✅ | Passive checks, vulnerable libraries, owner verification |
-| 7 · Common errors ✅ | Broken links, console errors, accessibility, fix tips |
-| 8 · Demo kit ✅ | Overall A–F grade, compare mode, share card |
-
-**Future plans:** publishing to the Chrome Web Store (which adds automatic updates) and a Firefox build. See [PLAN.md §19](PLAN.md#19-future-plans-and-ideas-for-later).
-
-## Documentation
-
-| File | Purpose |
-|---|---|
-| [PLAN.md](PLAN.md) | Full product spec. Written under the old name "Stacktective". |
-| [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) | Living architecture: what is built, decisions, changelog. Updated in every PR. |
-| [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | Work queue: all work as cards (`GS-01`, `GS-02`, …) with tasks and "done when" checks |
-| [CLAUDE.md](CLAUDE.md) · [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
+| Phase | Scope | |
+|---|---|:-:|
+| 0 · Setup | Monorepo, CI, repo guardrails | ✅ |
+| 1 · Detection engine | Fingerprints, matchers, resolver, golden tests on 20 real sites | ✅ |
+| 2 · Extension | Page collectors, popup, `v0.1.0` zip release | ✅ |
+| 3 · Website | Scanner worker, SSRF guard, scan API, A–Z report | ✅ |
+| 4 · Growth | Opt-in auto-detect, technology pages, extra report sections | ✅ |
+| 5 · Vibe score | How strongly a site looks AI-built, with its clues | ✅ |
+| 6 · Security check | Passive checks, vulnerable libraries, owner verification | ✅ |
+| 7 · Common errors | Broken links, script errors, accessibility, fix tips | ✅ |
+| 8 · Demo kit | Overall grade, compare mode, share card | ✅ |
+| **Next** | Launch: hosting, the `v0.1.0` release, then the Chrome Web Store and a Firefox build ([PLAN.md §19](PLAN.md#19-future-plans-and-ideas-for-later)) | 🔜 |
 
 ## Development
 
-You need **Node 26** (the version in `.nvmrc`) and **pnpm 12**. Node 25 and later no longer ship Corepack, so install pnpm with npm:
+You need **Node 26** (see `.nvmrc`) and **pnpm 12**. Node 25 and later no longer ship Corepack, so install pnpm with npm:
 
 ```sh
 npm install -g pnpm@12
 pnpm install
+pnpm typecheck && pnpm lint && pnpm test   # run this before every pull request
 ```
+
+For the database tests and the website, start the local Postgres first:
+
+```sh
+pnpm db:up && pnpm db:migrate
+export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres
+```
+
+<details>
+<summary><b>All commands</b></summary>
+<br>
 
 | Command | What it does |
 |---|---|
 | `pnpm typecheck` | Type-checks every workspace package (`tsc`) |
 | `pnpm lint` | Biome lint and format check across the repo |
 | `pnpm format` | Biome: format files and apply safe lint fixes |
-| `pnpm test` | Runs every package's Vitest tests in one run |
+| `pnpm test` | Runs every package's Vitest tests in one run (database tests skip without `DATABASE_URL`) |
 | `pnpm build` | Builds every package that has a `build` script (extension, web) |
+| `pnpm db:up` | Starts the local Postgres from `compose.yaml` (needs Docker) |
+| `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once; run again after pulling new migrations) |
+| `pnpm --filter @glimstack/extension build` | Builds the extension into `apps/extension/.output/chrome-mv3` for Load unpacked. `dev` runs it with live reload; `zip` makes the release zip |
+| `pnpm --filter @glimstack/web dev` | Runs the website locally. Needs `DATABASE_URL`, `IP_HASH_SALT=dev`, `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` (Cloudflare's always-pass test keys). Scans stay queued until the scanner runs |
+| `pnpm --filter @glimstack/scanner start` | Runs the scanner worker (needs `DATABASE_URL`; optional `SCAN_CONCURRENCY`, `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` for screenshots, `PAGESPEED_API_KEY` for Core Web Vitals) |
+| `docker build -f apps/scanner/Dockerfile -t glimstack-scanner .` | Builds the scanner image from the repo root (deploy guide: [`apps/scanner/deploy/README.md`](apps/scanner/deploy/README.md)) |
 | `pnpm fingerprints:update <sha>` | Re-pins the fingerprint data to an enthec/webappanalyzer commit (see `packages/engine/fingerprints/SOURCE.md`) |
 | `pnpm fixture:record <url> <name>` | Records a real page into `packages/engine/test/fixtures/<name>.signals.json` (needs `pnpm exec playwright install chromium` once) |
-| `pnpm db:up` | Starts the local Postgres from `compose.yaml` (needs Docker). Then `export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres` so `pnpm test` runs the schema tests (they skip without it) |
-| `pnpm --filter @glimstack/extension build` | Builds the extension into `apps/extension/.output/chrome-mv3` (load it with Load unpacked). `dev` runs it with live reload; `zip` makes the release zip |
-| `pnpm --filter @glimstack/web dev` | Runs the website locally. Needs `pnpm db:up && pnpm db:migrate` and `DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres IP_HASH_SALT=dev TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` (Cloudflare's always-pass test keys). Scans stay queued until the scanner runs |
-| `pnpm --filter @glimstack/scanner start` | Runs the scanner worker (needs `DATABASE_URL`; optional `SCAN_CONCURRENCY`, `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` for screenshots, `PAGESPEED_API_KEY` for Core Web Vitals) |
-| `docker build -f apps/scanner/Dockerfile -t glimstack-scanner .` | Builds the scanner image from the repo root |
-| `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once; run it again after pulling new migrations) |
-| `pnpm fixture:vibe [name…]` | Re-records the vibe scorer's labelled sites into `packages/engine/test/vibe-fixtures/` (trimmed, secrets masked, emails redacted) |
-| `pnpm demo:prescan [host…]` | Queues the demo sites and waits until a running scanner finishes them (see `docs/demo.md` for the 5-minute demo) |
 | `pnpm test:fixtures --update` | Rewrites the golden `*.expected.json` files. Review that diff by hand before committing |
+| `pnpm fixture:vibe [name…]` | Re-records the vibe scorer's labelled sites (trimmed, secrets masked, emails redacted) |
+| `pnpm demo:prescan [host…]` | Queues the demo sites and waits until a running scanner finishes them (see [`docs/demo.md`](docs/demo.md)) |
 
-Before you open a PR, run `pnpm typecheck && pnpm lint && pnpm test`.
+</details>
 
-Layout:
+<details>
+<summary><b>Repository layout</b></summary>
+<br>
 
 | Path | What |
 |---|---|
-| `packages/engine` | `@glimstack/engine`: the pure detection engine. `detect(signals, db)` → technologies with evidence. Data entry: `@glimstack/engine/fingerprints` |
+| `packages/engine` | `@glimstack/engine`: the pure detection engine, section builders, grade, vibe and security analyzers. `detect(signals, db)` returns technologies with evidence |
 | `packages/url-safety` | `@glimstack/url-safety`: the SSRF guard. Every URL the server fetches goes through `safeFetch()` |
-| `scripts/` | `update-fingerprints`, `db-migrate`, `record-fixture`, `record-vibe-fixture`, `demo-prescan`, shared `lib/`, and their tests |
-| `apps/*` | `extension` (WXT + React), `web` (Next.js), `scanner` (Node + Playwright) |
+| `apps/extension` | The Chrome extension (WXT + React) |
+| `apps/web` | The website and scan API (Next.js) |
+| `apps/scanner` | The scan worker (Node + Playwright), its Dockerfile and deploy kit |
+| `supabase/migrations` | Database schema, with row-level security on every table |
+| `scripts/` | Fingerprint updater, migrations, fixture recorders, demo pre-scan, and their tests |
 
-How each part works, and why, is explained in [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md).
+</details>
 
-The work is split into small cards (`GS-01`, `GS-02`, …), one pull request each, that an AI coding agent (Claude Code, Codex, Cursor) can build one at a time:
+<details>
+<summary><b>Working with AI coding agents</b></summary>
+<br>
+
+The work is split into small cards (`GS-01`, `GS-02`, …) in [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md), each with tasks and "done when" checks, that an agent such as Claude Code, Codex or Cursor can build one at a time:
 
 > Read CLAUDE.md, then do **GS-01** from see-this-file-before-start-any-work.md.
 
-After that, ask for **"the next card"**. Review and merge each PR before starting one that depends on it. Steps marked 👤 (accounts, DNS, decisions, release tags) are done by a person.
+Steps marked 👤 (accounts, DNS, decisions, release tags) are done by a person. Agent rules live in [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md).
+
+</details>
+
+## Documentation
+
+| File | Purpose |
+|---|---|
+| [PLAN.md](PLAN.md) | The full product spec (written under the project's old name, "Stacktective") |
+| [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) | Living architecture: what is built, every decision, the changelog |
+| [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | The work queue: every card with its tasks and checks |
+| [docs/demo.md](docs/demo.md) | The 5-minute demo script |
 
 ## Contributing
 
-- `main` always works. Every change goes on its own branch and merges through a PR with green CI.
-- One work-queue card per PR, or a batch of finished cards in one PR (D-021). The PR description says `Closes #<issue>` for each card.
-- Commit messages: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
-- Questions and ideas go in [Discussions](https://github.com/thecallmeBilalAshiq/Glimstack/discussions).
+- `main` always works. Every change goes on its own branch and merges through a pull request with green CI.
+- Each pull request says `Closes #<issue>` for every card it finishes.
+- Commit messages start with `feat:`, `fix:`, `test:`, `docs:` or `chore:`.
+- Questions and ideas are welcome in [Discussions](https://github.com/thecallmeBilalAshiq/Glimstack/discussions).
 
 ## Privacy
 
 - **Extension:** detection runs on your computer, and nothing is sent anywhere.
 - **Website:** no accounts and no cookies needed. IP addresses are stored only as salted hashes, and only to enforce the daily scan limit.
-- Glimstack collects company-level data only, never data about people.
+- **Company data only:** Glimstack never collects data about people.
 
 ## License
 
-All of Glimstack is open source under **[GPL-3.0](LICENSE)**: the engine, the extension, the website and the scanner. The engine and extension must be GPL-3.0 because they bundle the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer). The rest uses the same license to keep things simple.
-
-The fingerprint data's source, pinned commit and license are recorded in [`packages/engine/fingerprints/SOURCE.md`](packages/engine/fingerprints/SOURCE.md).
+Glimstack is open source under **[GPL-3.0](LICENSE)**: the engine, the extension, the website and the scanner. The engine and extension must be GPL-3.0 because they bundle the community fingerprints from [enthec/webappanalyzer](https://github.com/enthec/webappanalyzer); the rest uses the same license to keep things simple. The fingerprint data's source, pinned commit and license are recorded in [`packages/engine/fingerprints/SOURCE.md`](packages/engine/fingerprints/SOURCE.md).
 
 Glimstack is an independent project and is not affiliated with Wappalyzer.
-
 
 ## 👩‍💻 Developers
 
@@ -189,3 +338,5 @@ Glimstack is an independent project and is not affiliated with Wappalyzer.
 </table>
 
 <br>
+
+</div>
