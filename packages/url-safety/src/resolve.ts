@@ -13,7 +13,10 @@ export const systemResolver: Resolver = async (hostname) =>
 /** True only for public unicast. process() unwraps IPv4-mapped IPv6 (::ffff:10.0.0.1 → 10.0.0.1). */
 export function isPublicAddress(ip: string): boolean {
   try {
-    return ipaddr.process(ip).range() === 'unicast';
+    const addr = ipaddr.process(ip);
+    // ipaddr.js calls IPv4-compatible IPv6 (::/96, e.g. ::7f00:1 = 127.0.0.1) unicast; never route there.
+    if (addr.kind() === 'ipv6' && addr.match(ipaddr.parseCIDR('::/96'))) return false;
+    return addr.range() === 'unicast';
   } catch {
     return false;
   }

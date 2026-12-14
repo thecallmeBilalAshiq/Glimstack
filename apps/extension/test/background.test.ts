@@ -42,6 +42,7 @@ vi.mock('wxt/browser', () => ({
 }));
 const scanTab = vi.fn(async () => ({ url: '', detections: [{}, {}, {}], headersOk: true }));
 vi.mock('../src/lib/scan.ts', () => ({
+  cacheKey: (tabId: number) => `scan:${tabId}`,
   isRestricted: (u: string) => !u.startsWith('http'),
   scanTab,
 }));
@@ -105,10 +106,11 @@ describe('background, auto-detect on', () => {
 
   it('stores main-frame headers per tab, skips non-tab requests, forgets closed tabs', async () => {
     const b = await startWorker();
+    session.set('scan:5', {});
     await b.webRequest?.onHeadersReceived.fire(headersEvent(5, 'https://a.example/'));
     await b.webRequest?.onHeadersReceived.fire(headersEvent(-1, 'https://sw.example/'));
     await flush();
-    expect([...session.keys()]).toEqual(['headers:5']);
+    expect([...session.keys()]).toEqual(['scan:5', 'headers:5']);
     expect(session.get('headers:5')).toEqual({
       url: 'https://a.example/',
       headers: { 'x-powered-by': 'Express', vary: 'Accept, Origin' },
@@ -163,9 +165,9 @@ describe('background, auto-detect on', () => {
     const b = await startWorker();
     session.set('headers:1', {});
     session.set('headers:2', {});
-    session.set('scan:1:https://a.example/', {});
+    session.set('scan:1', {});
     await b.permissions.onRemoved.fire();
-    expect([...session.keys()]).toEqual(['scan:1:https://a.example/']);
+    expect([...session.keys()]).toEqual(['scan:1']);
     expect(b.action.setBadgeText.mock.calls).toEqual([
       [{ tabId: 1, text: '' }],
       [{ tabId: 2, text: '' }],

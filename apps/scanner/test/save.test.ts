@@ -101,4 +101,15 @@ describe.skipIf(!adminUrl)('saveScan: stack history (real Postgres)', () => {
     expect(rows).toEqual([]);
     expect((await sql`select status from scans where id = ${job.id}`)[0]?.status).toBe('queued');
   });
+
+  test('a stalled attempt that finishes after its retry was claimed writes nothing', async () => {
+    await sql`insert into scans (domain_id, ip_hash) values (${domainId}, 'h')`;
+    const stale = await claim(sql);
+    await sql`update scans set status = 'queued'`; // the reaper took it back...
+    const retry = await claim(sql); // ...and another slot is running it now
+    if (!stale || !retry) throw new Error('nothing claimed');
+    await saveScan(sql, stale, report({ status: 'ok', data: [tech('php')] }));
+    expect(await sql`select technology from domain_technologies`).toEqual([]);
+    expect((await sql`select status from scans`)[0]?.status).toBe('running');
+  });
 });

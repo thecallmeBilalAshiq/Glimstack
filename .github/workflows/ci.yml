@@ -42,6 +42,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
+      # A broken extension build would otherwise first show up when a release tag is pushed.
+      - run: pnpm --filter @glimstack/extension zip
       - run: pnpm audit --audit-level high
 
   doc-gate:

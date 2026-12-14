@@ -3,8 +3,9 @@ import postgres from 'postgres';
 import { type AsnDb, loadAsnFile, refreshAsnFile } from './collectors/asn.ts';
 import { defaultCollectors } from './collectors/index.ts';
 import { closeBrowser } from './page/collector.ts';
+import { removeScreenshots, storageFromEnv } from './page/screenshot.ts';
 import { reap } from './queue.ts';
-import { pruneScans } from './retention.ts';
+import { KEEP_SCANS, pruneScans } from './retention.ts';
 import { startWorker } from './worker.ts';
 
 const url = process.env.DATABASE_URL;
@@ -19,17 +20,18 @@ if (!Number.isInteger(concurrency) || concurrency < 1) {
 }
 
 // IP ownership data: loaded in the background at start, refreshed weekly (section B is unavailable until then).
+// Checked hourly: a failed download retries within the hour, and a 7-day timer would always find the
+// copy a few seconds short of 7 days old and skip it.
 const asnPath = process.env.ASN_DATA_PATH ?? '/tmp/glimstack/ip2asn-combined.tsv.gz';
 let asnDb: AsnDb | null = null;
 const loadAsn = () =>
   refreshAsnFile(asnPath)
-    .then(() => loadAsnFile(asnPath))
-    .then((db) => {
-      asnDb = db;
+    .then(async (fresh) => {
+      if (fresh || !asnDb) asnDb = await loadAsnFile(asnPath);
     })
     .catch((error) => console.error('ASN data load failed', error));
 void loadAsn();
-const asnTimer = setInterval(loadAsn, 7 * 86_400_000);
+const asnTimer = setInterval(loadAsn, 3_600_000);
 const collectors = defaultCollectors(() => asnDb);
 
 const sql = postgres(url, { max: concurrency + 1, onnotice: () => {} });
@@ -37,8 +39,9 @@ const worker = startWorker(sql, { concurrency, collectors });
 const reaper = setInterval(() => {
   reap(sql).catch((error) => console.error('reaper failed', error));
 }, 60_000);
+const storage = storageFromEnv();
 const retention = setInterval(() => {
-  pruneScans(sql)
+  pruneScans(sql, KEEP_SCANS, storage ? removeScreenshots(storage) : undefined)
     .then((n) => n > 0 && console.log(`retention: deleted ${n} old scans`))
     .catch((error) => console.error('retention failed', error));
 }, 3_600_000);

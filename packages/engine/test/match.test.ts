@@ -226,3 +226,12 @@ describe('getProbes', () => {
     });
   });
 });
+
+test('html tag scans stay linear on a page of unclosed tags (was 68 s on 200 KB)', () => {
+  const html = { html: '<link[^>]+href="[^"]+\\.foo\\.css' };
+  const start = Date.now();
+  // The literal up front gets past the prefilter, so the regex really runs.
+  expect(run(html, { html: `.foo.css${'<link '.repeat(100_000)}` })).toEqual([]);
+  expect(Date.now() - start).toBeLessThan(1000);
+  expect(run(html, { html: '<link rel="stylesheet" href="/a.foo.css">' })).toHaveLength(1);
+});

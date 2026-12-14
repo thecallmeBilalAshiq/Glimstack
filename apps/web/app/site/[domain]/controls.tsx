@@ -72,6 +72,7 @@ export function ScanControls(props: {
     if (!scanId) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let gone = false;
+    let errors = 0; // consecutive failed polls: a down API must not be polled forever
     const tick = async () => {
       const res = await fetch(`/api/scans/${scanId}`, { cache: 'no-store' }).catch(() => null);
       const data = (await res?.json().catch(() => null)) as {
@@ -86,7 +87,11 @@ export function ScanControls(props: {
       } else if (data?.status === 'failed' || res?.status === 404) {
         setMessage('The scan failed. Please try again later.');
         setScanId(null);
+      } else if (!res?.ok && ++errors >= 20) {
+        setMessage("We can't reach the scanner right now. Refresh the page to check again.");
+        setScanId(null);
       } else {
+        if (res?.ok) errors = 0;
         setMessage(
           data?.status === 'queued' ? `You're #${data.queuePosition} in line.` : 'Scanning…',
         );

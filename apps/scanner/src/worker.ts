@@ -109,7 +109,9 @@ export async function runScan(
   } catch (error) {
     // runCollectors never throws, so this is a database or bug-level failure: record it, keep going.
     await sql`update scans set status = 'failed', error = ${String(error)}, finished_at = now()
-               where id = ${job.id} and status = 'running'`.catch(() => {});
+               where id = ${job.id} and status = 'running' and attempts = ${job.attempts}`.catch(
+      () => {},
+    );
   }
 }
 

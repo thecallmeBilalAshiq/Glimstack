@@ -44,7 +44,7 @@ function field(s: Signals, slugs: string[], name: string): string[] {
     case 'host':
       return [/^[a-z][a-z0-9+.-]*:\/\/([^/?#:]+)/i.exec(s.url)?.[1]?.toLowerCase() ?? ''];
     case 'title':
-      return [/<title[^>]*>([^<]*)<\/title>/i.exec(s.html ?? '')?.[1] ?? ''];
+      return [/<title[^<>]*>([^<]*)<\/title>/i.exec(s.html ?? '')?.[1] ?? ''];
     case 'html':
     case 'text':
     case 'css':

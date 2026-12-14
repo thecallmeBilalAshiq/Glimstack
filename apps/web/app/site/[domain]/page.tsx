@@ -1,5 +1,4 @@
 // /site/[domain]: the A–Z report people share (PLAN §8), server-rendered from the latest finished scan.
-import { normalizeTarget } from '@glimstack/url-safety';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
@@ -8,6 +7,7 @@ import { anatomy, caseLabel, gradeOf } from '../../../lib/case.ts';
 import { db } from '../../../lib/db.ts';
 import { COOKIE, ownerState } from '../../../lib/owner.ts';
 import { loadSite } from '../../../lib/scans.ts';
+import { hostOf } from '../../../lib/site.ts';
 import { GradeCard, StackAnatomy } from './case-file.tsx';
 import { ExportButtons, ScanControls } from './controls.tsx';
 import { OwnerNote } from './owner.tsx';
@@ -23,14 +23,14 @@ const load = cache((hostname: string, owner = false) => loadSite(db(), hostname,
 
 /** The canonical hostname, or null when the path isn't a public domain. */
 async function hostnameOf(params: Props['params']) {
-  const target = normalizeTarget((await params).domain);
-  return target.ok ? target.hostname : null;
+  return hostOf((await params).domain);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hostname = await hostnameOf(params);
   if (!hostname) return {};
-  const names = detectionsOf((await load(hostname)).report).map((d) => d.name);
+  // (hostname, false) exactly as the page calls it: React's cache keys on the argument list.
+  const names = detectionsOf((await load(hostname, false)).report).map((d) => d.name);
   const title = `${hostname} tech stack`;
   const description = names.length
     ? `${hostname} uses ${names.slice(0, 8).join(', ')}${names.length > 8 ? ' and more' : ''}. Free A–Z report by Glimstack.`

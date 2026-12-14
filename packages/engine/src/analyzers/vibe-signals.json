@@ -76,7 +76,7 @@
         { "in": "meta:og:image", "re": "//media\\.base44\\.com/" },
         {
           "in": "html",
-          "re": "<link[^>]+href=\"https://media\\.base44\\.com/[^\"]+\"[^>]*rel=\"icon\""
+          "re": "<link[^<>]+href=\"https://media\\.base44\\.com/[^\"]+\"[^<>]*rel=\"icon\""
         }
       ]
     },
@@ -117,7 +117,7 @@
       "type": "leftover",
       "what": "default Vite favicon (/vite.svg)",
       "weight": 35,
-      "tests": [{ "in": "html", "re": "<link[^>]+href=\"/vite\\.svg\"" }]
+      "tests": [{ "in": "html", "re": "<link[^<>]+href=\"/vite\\.svg\"" }]
     },
     {
       "type": "leftover",
@@ -154,7 +154,7 @@
       "tests": [
         {
           "in": "html",
-          "re": "<body[^>]*>\\s*(?:<noscript>[\\s\\S]*?</noscript>\\s*)?<div id=\"root\""
+          "re": "<body[^<>]*>\\s*(?:<noscript>(?:(?!<noscript)[\\s\\S])*?</noscript>\\s*)?<div id=\"root\""
         }
       ]
     },
@@ -162,7 +162,7 @@
       "type": "dev",
       "what": "TODO or placeholder comment left in the page",
       "weight": 5,
-      "tests": [{ "in": "html", "re": "<!--[^>]*(?:TODO|Add your (?:logic|code|content) here)" }]
+      "tests": [{ "in": "html", "re": "<!--[^<>]*(?:TODO|Add your (?:logic|code|content) here)" }]
     },
     {
       "type": "dev",

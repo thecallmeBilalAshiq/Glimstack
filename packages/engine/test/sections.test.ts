@@ -107,6 +107,14 @@ describe('I: SEO', () => {
     const wp = fixture('wordpress');
     expect(buildSeo({ html: wp.html ?? '', meta: wp.meta ?? {} }).title).toBeTruthy();
   });
+
+  test('a hostile page of unclosed tags stays linear (was tens of seconds)', () => {
+    const start = Date.now();
+    for (const tag of ['<link', '<h1>', '<title>', '<script type="application/ld+json">'])
+      buildSeo({ html: tag.repeat(100_000), meta: {} });
+    expect(Date.now() - start).toBeLessThan(1000);
+    expect(buildSeo({ html: '<h1>A</h1><h1>B <b>c</b></h1>', meta: {} }).h1).toEqual(['A', 'B c']);
+  });
 });
 
 describe('J: performance', () => {

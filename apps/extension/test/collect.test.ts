@@ -75,6 +75,24 @@ describe('collectIsolated', () => {
     expect(r.html?.length).toBe(50);
   });
 
+  it('reads a sandboxed page, where document.cookie throws', async () => {
+    // CSP `sandbox` without allow-same-origin (raw.githubusercontent.com, user-content hosts).
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('opaque origin')));
+    Object.defineProperty(document, 'cookie', {
+      configurable: true,
+      get() {
+        throw new DOMException('The document is sandboxed', 'SecurityError');
+      },
+    });
+    try {
+      const r = await collectIsolated({ domSelectors: [], dom: {} }, LIM);
+      expect(r.cookie).toBe('');
+      expect(r.url).toBe(location.href);
+    } finally {
+      delete (document as unknown as Record<string, unknown>).cookie; // back to Document.prototype's
+    }
+  });
+
   it('returns headers: null when the fetch fails', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('blocked')));
     const r = await collectIsolated({ domSelectors: [], dom: {} }, LIM);
@@ -110,6 +128,18 @@ describe('collectMain', () => {
     });
     expect(r.domProps).toEqual({ '#root': { _reactRootContainer: ['[object '] } });
     for (const k of ['jQuery', 'bare', 'trap']) delete w[k];
+  });
+
+  it("returns an object the page's Object.prototype.then can't turn into a never-settling thenable", () => {
+    // Chrome resolves a MAIN-world result like a promise, so an inherited `then` decides the result.
+    const proto = Object.prototype as Record<string, unknown>;
+    // biome-ignore lint/suspicious/noThenProperty: reproduces a page that defines it
+    proto.then = () => {};
+    try {
+      expect('then' in collectMain([], {}, LIM)).toBe(false);
+    } finally {
+      delete proto.then;
+    }
   });
 });
 

@@ -14,6 +14,11 @@ for net in $PRIVATE_V4; do
 done
 iptables -A DOCKER-USER -j RETURN
 
+# Containers must not reach the host itself (bridge gateway, or the VPS's public IP via hairpin):
+# that traffic goes through INPUT, not DOCKER-USER. Replies to the host's own connections still pass.
+iptables -C INPUT -i br+ -m conntrack --ctstate NEW -j DROP 2>/dev/null || iptables -I INPUT -i br+ -m conntrack --ctstate NEW -j DROP
+iptables -C INPUT -i docker0 -m conntrack --ctstate NEW -j DROP 2>/dev/null || iptables -I INPUT -i docker0 -m conntrack --ctstate NEW -j DROP
+
 # The cloud metadata address must be unreachable from the host as well.
 iptables -C OUTPUT -d 169.254.169.254 -j DROP 2>/dev/null || iptables -I OUTPUT -d 169.254.169.254 -j DROP
 

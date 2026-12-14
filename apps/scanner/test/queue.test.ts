@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { freshDb } from '../../../scripts/lib/test-db.ts';
 import { claim, reap } from '../src/queue.ts';
 import type { Collector } from '../src/runner.ts';
-import { startWorker } from '../src/worker.ts';
+import { runScan, startWorker } from '../src/worker.ts';
 
 const adminUrl = process.env.DATABASE_URL;
 
@@ -71,6 +71,23 @@ describe.skipIf(!adminUrl)('queue and worker (real Postgres)', () => {
       { ip_hash: 'fresh', status: 'running', error: null },
       { ip_hash: 'retry', status: 'queued', error: null },
     ]);
+  });
+
+  test("a stalled attempt's failure does not fail the retry that is running now", async () => {
+    await enqueue(1);
+    const stale = await claim(sql);
+    await sql`update scans set status = 'queued'`; // the reaper took it back
+    const retry = await claim(sql);
+    if (!stale || !retry) throw new Error('nothing claimed');
+    // Section A with no detections list makes the post-detection builders throw: a bug-level failure.
+    const broken: Collector = {
+      sections: ['A'],
+      timeoutMs: 1_000,
+      run: async () => ({ sections: { A: { status: 'ok', data: null } } }),
+    };
+    await runScan(sql, stale, [broken]);
+    const [row] = await sql`select status, error from scans`;
+    expect(row).toEqual({ status: 'running', error: null });
   });
 
   test('the worker saves a partial report when a collector throws or hangs, and stop() waits for it', async () => {

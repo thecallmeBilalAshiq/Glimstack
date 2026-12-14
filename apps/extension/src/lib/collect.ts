@@ -80,6 +80,10 @@ export async function collectIsolated(
       headers = Object.fromEntries(r.headers);
       r.body?.cancel().catch(() => {});
     } catch {}
+  let cookie = '';
+  try {
+    cookie = document.cookie;
+  } catch {} // a sandboxed page (CSP `sandbox`) throws SecurityError
   const scripts = [...document.scripts];
   return {
     url: location.href,
@@ -101,7 +105,7 @@ export async function collectIsolated(
     meta,
     dom,
     xhr: [...hosts].sort().slice(0, lim.listCount),
-    cookie: document.cookie,
+    cookie,
     headers,
   };
 }
@@ -153,7 +157,9 @@ export function collectMain(
       if (vals.length > 0) props[selector] = { ...props[selector], [p]: vals.map(str) };
     }
   }
-  return { js, domProps: props };
+  // No prototype: Chrome resolves the result like a promise, and a page's Object.prototype.then
+  // would otherwise hang the scan or drop this result.
+  return { __proto__: null, js, domProps: props } as MainResult;
 }
 
 /** `a=1; b=2` → { a: '1', b: '2' }. HttpOnly cookies never appear in document.cookie. */

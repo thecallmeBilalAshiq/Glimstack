@@ -52,9 +52,24 @@ export async function fetchSitemap(url: string, robots: string): Promise<Sitemap
 }
 
 let browser: Promise<Browser> | undefined;
-/** One Chromium process for the whole worker; each scan gets its own context (PLAN §9). */
-const getBrowser = () => {
-  browser ??= chromium.launch();
+/**
+ * One Chromium process for the whole worker; each scan gets its own context (PLAN §9). A crashed or
+ * failed launch is forgotten, so the next scan starts a new one. Playwright's own signal handlers
+ * are off: they would kill Chromium on SIGTERM before main.ts lets running scans finish.
+ */
+export const getBrowser = () => {
+  browser ??= chromium.launch({ handleSIGINT: false, handleSIGTERM: false }).then(
+    (b) => {
+      b.once('disconnected', () => {
+        browser = undefined;
+      });
+      return b;
+    },
+    (error: unknown) => {
+      browser = undefined;
+      throw error;
+    },
+  );
   return browser;
 };
 export async function closeBrowser() {
@@ -92,6 +107,7 @@ export function pageCollector(storage: StorageConfig | null = storageFromEnv()):
       });
       signal.addEventListener('abort', () => void context.close(), { once: true });
       try {
+        signal.throwIfAborted(); // timed out before the context existed: the listener above never fires
         // Layer on top of the firewall (GS-23): requests to hosts that resolve privately are dropped.
         const verdicts = new Map<string, Promise<boolean>>();
         await context.route('**/*', async (route) => {

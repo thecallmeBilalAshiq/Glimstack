@@ -1,11 +1,11 @@
 // /site/[domain]/verify: owner verification by DNS TXT (PLAN §25, GS-31). No account: get a token, add
 // `glimstack-verify=<token>` as a TXT record at the domain, and this browser sees critical details while it stays.
-import { normalizeTarget } from '@glimstack/url-safety';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { db } from '../../../../lib/db.ts';
 import { COOKIE, ownerState, PREFIX } from '../../../../lib/owner.ts';
+import { hostOf } from '../../../../lib/site.ts';
 import { GetToken } from './get-token.tsx';
 
 type Props = { params: Promise<{ domain: string }> };
@@ -14,9 +14,8 @@ export const metadata: Metadata = { title: 'Verify site ownership', robots: { in
 
 export default async function VerifyPage({ params }: Props) {
   const { domain } = await params;
-  const target = normalizeTarget(domain);
-  if (!target.ok) notFound();
-  const hostname = target.hostname;
+  const hostname = hostOf(domain);
+  if (!hostname) notFound();
   if (hostname !== domain) redirect(`/site/${hostname}/verify`);
 
   const token = (await cookies()).get(COOKIE)?.value;

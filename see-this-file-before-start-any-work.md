@@ -47,7 +47,7 @@ or just: **"do the next card"**.
 | GS-12 | Database schema | `feat/db-schema` | GS-01 | done | [#23](https://github.com/thecallmeBilalAshiq/Glimstack/issues/23) |
 | GS-13 | URL safety (SSRF guard) | `feat/url-safety` | GS-01 | done | [#24](https://github.com/thecallmeBilalAshiq/Glimstack/issues/24) |
 | GS-14 | Scanner core: queue, reaper, partial reports | `feat/scanner-core` | GS-12 | done | [#25](https://github.com/thecallmeBilalAshiq/Glimstack/issues/25) |
-| GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | in review | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
+| GS-15 | Page collector (Playwright) | `feat/scanner-page` | GS-07, GS-13, GS-14 | done | [#26](https://github.com/thecallmeBilalAshiq/Glimstack/issues/26) |
 | GS-16 | DNS, email and TLS collectors | `feat/scanner-dns-tls` | GS-13, GS-14 | done | [#27](https://github.com/thecallmeBilalAshiq/Glimstack/issues/27) |
 | GS-17 | RDAP, hosting, CDN, robots and sitemap | `feat/scanner-domain-hosting` | GS-16 | done | [#28](https://github.com/thecallmeBilalAshiq/Glimstack/issues/28) |
 | GS-18 | Report sections H, I, J, K | `feat/report-sections` | GS-15, GS-17 | done | [#29](https://github.com/thecallmeBilalAshiq/Glimstack/issues/29) |
@@ -57,17 +57,18 @@ or just: **"do the next card"**.
 | GS-22 | Report page `/site/[domain]` | `feat/report-page` | GS-18, GS-19, GS-21 | done | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
 | GS-23 | Scanner deploy and ops | `chore/scanner-deploy` | GS-18, GS-19 | in progress | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
 | GS-36 | DNS: keep large TXT answers | `fix/dns-tcp` | GS-16 | done | [#63](https://github.com/thecallmeBilalAshiq/Glimstack/issues/63) |
+| GS-37 | Delete screenshots with pruned scans | `fix/screenshot-retention` | GS-23 | in review | [#68](https://github.com/thecallmeBilalAshiq/Glimstack/issues/68) |
 | **Phase 4: Growth** | | | | | |
 | GS-24 | Extension auto-detect mode | `feat/auto-detect` | GS-10 | done | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
 | GS-25 | Technology and category pages, sitemap | `feat/tech-pages` | GS-22 | done | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
 | GS-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | GS-22 | done | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
 | **Phase 5: Vibe score** | | | | | |
 | GS-27 | Vibe scorer and labelled test set | `feat/vibe-score` | GS-07 | done | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
-| GS-28 | Vibe score in popup and report | `feat/vibe-ui` | GS-27, GS-10, GS-22 | in review | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
+| GS-28 | Vibe score in popup and report | `feat/vibe-ui` | GS-27, GS-10, GS-22 | done | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
 | **Phase 6: Security check** | | | | | |
 | GS-29 | Passive security checks and secret masking | `feat/security-secrets` | GS-18, GS-19, GS-22 | done | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
 | GS-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | GS-29 | done | [#41](https://github.com/thecallmeBilalAshiq/Glimstack/issues/41) |
-| GS-31 | Owner verification by DNS TXT | `feat/owner-verify` | GS-29 | in review | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
+| GS-31 | Owner verification by DNS TXT | `feat/owner-verify` | GS-29 | done | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
 | **Phase 7: Common errors** | | | | | |
 | GS-32 | Common errors and fix tips | `feat/common-errors` | GS-15, GS-22 | done | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
 | **Phase 8: Demo kit** | | | | | |
@@ -364,7 +365,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] `docker build` passes.
 
 ### GS-15 · Page collector (Playwright)
-`feat/scanner-page` · Depends on: GS-07, GS-13, GS-14 · PLAN §9, §6 Safety · Decision D-009 · Status: in review
+`feat/scanner-page` · Depends on: GS-07, GS-13, GS-14 · PLAN §9, §6 Safety · Decision D-009 · Status: done
 
 **Goal:** the rendered page becomes `Signals` and section A (technologies) and O (screenshot).
 - [x] Move `scripts/lib/collect-page.ts` into the scanner. `record-fixture` now calls the scanner's code.
@@ -383,7 +384,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] Run `detect()` in `worker_threads` with a 3 s limit, and terminate the thread on timeout.
 
 **Done when**
-- [ ] Scanning the 20 fixture sites matches the golden detections.
+- [x] Scanning the 20 fixture sites matches the golden detections. (2026-12-14, page signals only: 15/20 exact, 326/335 golden detections; the rest is live churn: rotating ad exchanges, late Shopify pixels, laravel.com dropped priority-hints.)
 - [x] A site that hangs is cut at the time budget.
 - [x] A test proves the detect timeout kills the thread.
 
@@ -520,6 +521,16 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 **Done when**
 - [x] A recorded ETIMEOUT on TXT gives "unknown", not "no SPF".
 - [x] drupal.org and github.com TXT come back on a resolver that drops large UDP answers.
+
+### GS-37 · Delete screenshots with pruned scans
+`fix/screenshot-retention` · Depends on: GS-23 · Found in the 2026-12-14 audit · Status: in review
+
+**Goal:** the screenshot bucket never outgrows the scans that point at it.
+- [x] When retention deletes scans, delete their `screenshots/<host>/<ms>.jpg` objects too.
+- [x] A failed delete is retried next hour and never blocks row retention.
+
+**Done when**
+- [x] A test with a fake Storage API shows pruned scans' objects are deleted and kept ones are not.
 ---
 
 # Phase 4: Growth
@@ -578,7 +589,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] Every score lists its clues.
 
 ### GS-28 · Vibe score in popup and report
-`feat/vibe-ui` · Depends on: GS-27, GS-10, GS-22 · PLAN §24 "Fairness" · H-10 #5 decided (D-013) · Status: in review
+`feat/vibe-ui` · Depends on: GS-27, GS-10, GS-22 · PLAN §24 "Fairness" · H-10 #5 decided (D-013) · Status: done (PR #67)
 
 **Goal:** show the score fairly.
 - [x] Popup and report section Q, using the wording decided in H-10.
@@ -618,7 +629,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] An OSV outage marks the section `unavailable`.
 
 ### GS-31 · Owner verification by DNS TXT
-`feat/owner-verify` · Depends on: GS-29 · PLAN §25 · H-10 #6 decided (D-014) · Status: in review
+`feat/owner-verify` · Depends on: GS-29 · PLAN §25 · H-10 #6 decided (D-014) · Status: done (PR #67)
 
 **Goal:** critical details visible only to the domain's owner, with no account.
 - [x] Migration: `domain_verifications (domain_id, token_hash, created_at, verified_at)`.

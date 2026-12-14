@@ -25,3 +25,16 @@ export async function uploadScreenshot(
   if (!res.ok) throw new Error(`screenshot upload failed: HTTP ${res.status}`);
   return path;
 }
+
+/** Bulk-deletes objects from the bucket (Storage API `DELETE /object/<bucket>` with `prefixes`). */
+export function removeScreenshots(cfg: StorageConfig) {
+  return async (paths: string[]): Promise<void> => {
+    const res = await fetch(`${cfg.url}/storage/v1/object/${cfg.bucket}`, {
+      method: 'DELETE',
+      headers: { authorization: `Bearer ${cfg.serviceKey}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ prefixes: paths }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) throw new Error(`screenshot delete failed: HTTP ${res.status}`);
+  };
+}

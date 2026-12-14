@@ -32,12 +32,16 @@ const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
  * `Contact:` values from a security.txt (RFC 9116), shown next to withheld critical issues (GS-31).
  * Only mailto and http(s): `tel:` is a phone number, which we never store. At most 3, 256 chars each.
  */
+/** Role mailboxes only (CLAUDE.md: no data about people, as D-062 does for section N); any domain. */
+const ROLE_MAILTO =
+  /^mailto:(security|abuse|psirt|cert|csirt|soc|infosec|secops|vuln[a-z-]*|disclosure|responsible-?disclosure|bug-?bounty|bugs|hackerone|contact|info|support|help|webmaster)(\+[^@]*)?@/i;
+
 export const securityContacts = (txt: string) =>
   [
     ...new Set(
       [...txt.matchAll(/^contact:[ \t]*(\S+)[ \t]*$/gim)]
         .map((m) => m[1] ?? '')
-        .filter((c) => /^(mailto:|https?:\/\/)/i.test(c) && c.length <= 256),
+        .filter((c) => c.length <= 256 && (/^https?:\/\//i.test(c) || ROLE_MAILTO.test(c))),
     ),
   ].slice(0, 3);
 const okData = <T>(s: Section | undefined) => (s?.status === 'ok' ? (s.data as T) : null);

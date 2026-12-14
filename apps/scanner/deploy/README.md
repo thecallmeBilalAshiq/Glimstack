@@ -14,4 +14,4 @@ The scanner runs on its own VPS (👤 H-8) with nothing else on its network (PLA
 5. Logs: `docker compose -f apps/scanner/deploy/compose.yaml logs -f scanner`.
 
 Limits are in `compose.yaml`: 3 GB memory, 2 CPUs, read-only root, no Linux capabilities, a 60 s stop
-grace so running scans finish. Old scans are pruned hourly (latest 5 per domain, never under 24 h).
+grace so running scans finish. Old scans are pruned hourly (latest 5 reports and 5 failures per domain, never under 24 h), screenshots first.

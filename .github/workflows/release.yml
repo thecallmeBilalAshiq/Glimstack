@@ -16,13 +16,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # history for the main-branch check below
+          persist-credentials: false # install and build scripts never see the write token
       - uses: pnpm/action-setup@v6 # reads the pnpm version from package.json "packageManager"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - name: Check the tag matches the extension version
+      - name: Check the tag is on main and matches the extension version
         run: |
+          # Tests aren't re-run here (D-048), so only a commit CI already checked on main may ship.
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points at a commit that is not on main. Tag a commit of main."
+            exit 1
+          fi
           version=$(node -p "require('./apps/extension/package.json').version")
           if [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match apps/extension/package.json version $version. Push v$version, or bump the version first."

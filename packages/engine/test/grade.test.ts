@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { gradeReport, olderThan } from '../src/analyzers/grade.ts';
 import config from '../src/analyzers/grade-config.json' with { type: 'json' };
+import { withholdCritical } from '../src/analyzers/security.ts';
 import type { Report } from '../src/report.ts';
 
 const report = (sections: Report['sections']): Report => ({
@@ -222,6 +223,24 @@ describe('sub-scores', () => {
       reasons: ['The vulnerable-library check was unavailable', 'Certificate expired (−40)'],
     });
     expect(sub(report({ G: ok({ daysLeft: 1 }) }), 'freshness')?.score).toBeNull(); // needs A
+  });
+
+  test('a critical vulnerable library is counted, never named: the stored grade is public', () => {
+    const full = report({
+      A: ok([]),
+      R: ok({
+        findings: [
+          { check: 'vulnerable-library', severity: 'critical', title: 'Lodash 4.17.0: RCE' },
+          { check: 'vulnerable-library', severity: 'medium', title: 'jQuery 1.12.4: XSS' },
+        ],
+        libraries: { status: 'ok', checked: 2 },
+      }),
+    });
+    full.grade = gradeReport(full); // as the scanner stores it
+    expect(sub(full, 'freshness')?.reasons).toContain(
+      'Known vulnerabilities in jQuery 1.12.4, 1 library with a critical issue (details for verified owners) (−30)',
+    );
+    expect(JSON.stringify(withholdCritical(full))).not.toMatch(/lodash/i);
   });
 });
 

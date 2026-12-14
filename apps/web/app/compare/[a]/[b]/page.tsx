@@ -1,13 +1,13 @@
 // /compare/<a>/<b>: two sites side by side, differences highlighted (PLAN §23 Compare mode, GS-34).
 // Every name here came from scanned pages: React text only.
 import type { Grade, Report } from '@glimstack/engine';
-import { normalizeTarget } from '@glimstack/url-safety';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { cache, type ReactNode } from 'react';
 import { anatomy, gradeOf, type Layer } from '../../../../lib/case.ts';
 import { db } from '../../../../lib/db.ts';
 import { loadSite } from '../../../../lib/scans.ts';
+import { hostOf } from '../../../../lib/site.ts';
 import { detectionsOf } from '../../../site/[domain]/report.tsx';
 
 type Props = { params: Promise<{ a: string; b: string }> };
@@ -16,10 +16,8 @@ const load = cache((hostname: string) => loadSite(db(), hostname));
 
 async function hostnames(params: Props['params']) {
   const p = await params;
-  const [a, b] = [normalizeTarget(p.a), normalizeTarget(p.b)];
-  return a.ok && b.ok
-    ? { a: a.hostname, b: b.hostname, canonical: a.hostname === p.a && b.hostname === p.b }
-    : null;
+  const [a, b] = [hostOf(p.a), hostOf(p.b)];
+  return a && b ? { a, b, canonical: a === p.a && b === p.b } : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

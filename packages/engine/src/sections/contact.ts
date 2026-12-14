@@ -2,6 +2,7 @@
 // Company data only (CLAUDE.md): personal profiles (LinkedIn /in/) never count, an email counts only
 // when it is a role mailbox (info@, sales@…) on the site's own domain, and phones come only from
 // `tel:` links on the scanned page.
+import { hostOf } from '../analyzers/security.ts';
 import DATA from './contact.json' with { type: 'json' };
 import { siteOf } from './third-parties.ts';
 
@@ -29,28 +30,32 @@ const decode = (s: string) => {
 };
 
 export function buildContact(pageUrl: string, links: readonly string[]): Contact {
-  const own = siteOf(new URL(pageUrl).hostname);
+  const own = siteOf(hostOf(pageUrl) ?? '');
   const social = new Map<string, string>(); // url → network
   const emails = new Set<string>();
   const phones = new Set<string>();
   for (const link of links) {
-    const url = URL.parse(link);
-    if (!url) continue;
-    if (url.protocol === 'mailto:') {
-      for (const addr of decode(url.pathname).toLowerCase().split(',')) {
+    // `URL` isn't in the engine's lib (no browser or Node APIs), so links are split by hand: scheme, then path.
+    const [, scheme = '', rest = ''] = /^([a-z][a-z\d+.-]*):([^?#]*)/i.exec(link.trim()) ?? [];
+    const protocol = scheme.toLowerCase();
+    if (protocol === 'mailto') {
+      for (const addr of decode(rest).toLowerCase().split(',')) {
         const m = addr.trim().match(EMAIL);
         // Plus-addressing (sales+web@) is still the role mailbox.
         if (m && ROLES.has(m[1]?.split('+')[0] ?? '') && siteOf(m[2] ?? '') === own)
           emails.add(m[0]);
       }
-    } else if (url.protocol === 'tel:') {
-      const raw = decode(url.pathname);
+    } else if (protocol === 'tel') {
+      const raw = decode(rest);
       const digits = raw.replace(/\D/g, '');
       if (digits.length >= 7 && digits.length <= 15)
         phones.add(`${raw.trim().startsWith('+') ? '+' : ''}${digits}`);
-    } else if (url.protocol === 'https:' || url.protocol === 'http:') {
-      const host = url.hostname.toLowerCase().replace(/^(www|m|mobile)\./, '');
-      const path = url.pathname.replace(/\/+$/, '');
+    } else if (protocol === 'https' || protocol === 'http') {
+      const [, authority = '', pathname = ''] = /^\/\/([^/]*)(.*)$/.exec(rest) ?? [];
+      const host = (/^(?:.*@)?([^:]*)/.exec(authority)?.[1] ?? '')
+        .toLowerCase()
+        .replace(/^(www|m|mobile)\./, '');
+      const path = pathname.replace(/\/+$/, '');
       const net = NETWORKS.find((n) => n.hosts.includes(host));
       if (!net || !path || NOT_PROFILE.test(path) || (net.path && !net.path.test(path))) continue;
       // Without a path rule the first segment is the account (github.com/org/repo → github.com/org).

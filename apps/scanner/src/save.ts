@@ -18,9 +18,9 @@ export async function saveScan(sql: postgres.Sql, job: Claimed, report: Report):
       update scans set status = 'done', report = ${tx.json(report as unknown as postgres.JSONValue)},
              engine_version = ${ENGINE_VERSION}, fingerprints_version = ${FINGERPRINTS_VERSION},
              finished_at = now(), error = null
-       where id = ${job.id} and status = 'running'
+       where id = ${job.id} and status = 'running' and attempts = ${job.attempts}
       returning domain_id`;
-    // Not ours any more (the reaper requeued it after a stall): the newer attempt will save.
+    // Not ours any more (the reaper requeued it after a stall, maybe already re-claimed): the newer attempt saves.
     if (done.length === 0) return;
     const a = report.sections.A;
     if (a?.status !== 'ok') return;

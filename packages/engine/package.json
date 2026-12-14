@@ -10,6 +10,6 @@
     "./sections": "./src/sections/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc"
+    "typecheck": "tsc && tsc -p test"
   }
 }

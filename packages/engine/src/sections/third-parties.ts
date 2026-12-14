@@ -1,4 +1,5 @@
 // Section L: every outside host the page contacted, grouped by the company behind it (PLAN §8 row L).
+import { hostOf } from '../analyzers/security.ts';
 import OWNERS from './owners.json' with { type: 'json' };
 
 export type ThirdParties = { owners: { owner: string; hosts: string[] }[]; hosts: number };
@@ -33,7 +34,7 @@ const ownerOf = (host: string): string => {
 };
 
 export function buildThirdParties(pageUrl: string, hosts: readonly string[]): ThirdParties {
-  const own = siteOf(new URL(pageUrl).hostname);
+  const own = siteOf(hostOf(pageUrl) ?? '');
   const groups = new Map<string, string[]>();
   const outside = [...new Set(hosts.map((h) => h.toLowerCase()))].filter(
     (h) => h.includes('.') && siteOf(h) !== own, // "" is a data: or blob: request
