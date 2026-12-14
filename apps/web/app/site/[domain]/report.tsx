@@ -5,6 +5,7 @@ import { defaultDb } from '@glimstack/engine/fingerprints';
 import type { ReactNode } from 'react';
 import { gradeOf, verdict } from '../../../lib/case.ts';
 import type { HistoryRow } from '../../../lib/scans.ts';
+import { iconPath } from '../../../lib/tech.ts';
 import { VerdictCard } from './case-file.tsx';
 import {
   ContactView,
@@ -102,26 +103,41 @@ const at = (v: unknown, key: string) => obj(v)[key];
 
 function Technologies({ detections }: { detections: Detection[] }) {
   if (detections.length === 0) return <p className="muted">No technologies detected.</p>;
+  const known = defaultDb().bySlug;
   return groupByCategory(detections, defaultDb()).map((g) => (
-    <div key={g.category}>
+    <div key={g.category} className="tech-group">
       <h3>{g.category}</h3>
-      <ul className="techs">
-        {g.technologies.map((d) => (
-          <li key={d.slug}>
-            {/* Known technologies link to their own page (GS-25); that page links the website. */}
-            {defaultDb().bySlug.has(d.slug) ? (
-              <a href={`/technology/${d.slug}`}>{d.name}</a>
-            ) : (
-              <SafeLink href={d.website}>{d.name}</SafeLink>
-            )}
-            {d.version && ` ${d.version}`}
-            {d.confidence < 100 && <span className="muted"> ({d.confidence}% sure)</span>}
-            <details>
-              <summary>Clues</summary>
-              <Value v={[...new Set(d.evidence)]} />
-            </details>
-          </li>
-        ))}
+      <ul className="techs tech-grid">
+        {g.technologies.map((d) => {
+          // Icons only for fingerprinted technologies: the file name comes from our pinned data, not the page.
+          const icon = iconPath(known.get(d.slug)?.icon);
+          return (
+            <li key={d.slug} className="tech">
+              <span className="tech-name">
+                {icon ? (
+                  // biome-ignore lint/performance/noImgElement: tiny fixed-size icons; next/image refuses SVG by default
+                  <img src={icon} alt="" width={20} height={20} loading="lazy" />
+                ) : (
+                  <span className="tech-fallback" aria-hidden="true">
+                    {String(d.name).slice(0, 1)}
+                  </span>
+                )}
+                {/* Known technologies link to their own page (GS-25); that page links the website. */}
+                {known.has(d.slug) ? (
+                  <a href={`/technology/${d.slug}`}>{d.name}</a>
+                ) : (
+                  <SafeLink href={d.website}>{d.name}</SafeLink>
+                )}
+                {d.version && <span className="tech-version">{d.version}</span>}
+              </span>
+              {d.confidence < 100 && <span className="muted tech-sure">{d.confidence}% sure</span>}
+              <details>
+                <summary>Clues</summary>
+                <Value v={[...new Set(d.evidence)]} />
+              </details>
+            </li>
+          );
+        })}
       </ul>
     </div>
   ));
@@ -199,7 +215,7 @@ function SectionBody({ id, report }: { id: SectionId; report: Report }) {
   if (!s) return <p className="muted">Not collected in this scan.</p>;
   if (s.status !== 'ok') {
     return (
-      <p className="muted">
+      <p className={`state state-${s.status}`}>
         {s.status === 'blocked' ? 'Blocked' : 'Unavailable'}: {s.reason}
       </p>
     );
@@ -213,7 +229,7 @@ function History({ rows }: { rows: HistoryRow[] }) {
   }
   const names = defaultDb().bySlug;
   return (
-    <ul>
+    <ul className="history">
       {rows.map((h) => (
         <li key={h.technology}>
           {names.get(h.technology)?.name ?? h.technology}
@@ -230,9 +246,9 @@ export function ReportView({ report, history }: { report: Report; history: Histo
   return SECTIONS.map(([id, title]) => {
     const v = id === 'P' ? null : verdict(id, report, grade);
     return (
-      <section key={id} aria-labelledby={`s-${id}`} className="exhibit">
+      <section key={id} aria-labelledby={`s-${id}`} className="card exhibit">
         <h2 id={`s-${id}`}>
-          {id}. {title}
+          <span className="sec-id">{id}</span> {title}
         </h2>
         {id === 'P' ? <History rows={history} /> : <SectionBody id={id} report={report} />}
         {v && <VerdictCard verdict={v} />}

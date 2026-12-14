@@ -49,11 +49,13 @@ export function GetToken({ domain, label }: { domain: string; label: string }) {
 
   return (
     <div className="controls">
-      <div ref={box} />
-      <button type="button" onClick={get} disabled={!token || busy}>
+      <div ref={box} className="turnstile" />
+      <button type="button" className="btn btn-primary" onClick={get} disabled={!token || busy}>
         {label}
       </button>
-      <p role="status">{message}</p>
+      <p role="status" className={message ? 'alert' : 'status-empty'}>
+        {message}
+      </p>
     </div>
   );
 }

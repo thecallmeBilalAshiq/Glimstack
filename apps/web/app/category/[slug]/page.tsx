@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { db } from '../../../lib/db.ts';
 import { categories, iconPath, siteCounts, techsIn } from '../../../lib/tech.ts';
+import { PageHead } from '../../ui.tsx';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,13 +37,13 @@ export default async function CategoryPage({ params }: Props) {
   const c = await load((await params).slug);
   if (!c) notFound();
   return (
-    <>
-      <h1>{c.category.name}</h1>
-      <p className="muted">
-        {c.techs.length} {c.techs.length === 1 ? 'technology' : 'technologies'}, with the number of
-        scanned sites using each.
-      </p>
-      <ul className="techs">
+    <div className="wrap page">
+      <PageHead
+        eyebrow="Category"
+        title={c.category.name}
+        lead={`${c.techs.length} ${c.techs.length === 1 ? 'technology' : 'technologies'}, with the number of scanned sites using each.`}
+      />
+      <ul className="techs cat-grid">
         {c.techs.map((t) => {
           const icon = iconPath(t.icon);
           return (
@@ -57,6 +58,6 @@ export default async function CategoryPage({ params }: Props) {
           );
         })}
       </ul>
-    </>
+    </div>
   );
 }

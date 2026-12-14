@@ -4,6 +4,7 @@ import type { Report } from '@glimstack/engine';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { toCsv } from '../../../lib/export.ts';
+import { Icon } from '../../ui.tsx';
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -34,6 +35,8 @@ export function ScanControls(props: {
   label: string;
   pendingId: string | null;
   autoStart: boolean;
+  /** Rescan in the report header: the bot check shows only if Cloudflare needs an interaction. */
+  quiet?: boolean;
 }) {
   const router = useRouter();
   const [scanId, setScanId] = useState(props.pendingId);
@@ -55,6 +58,7 @@ export function ScanControls(props: {
           sitekey: SITE_KEY,
           callback: setToken,
           'expired-callback': () => setToken(''),
+          ...(props.quiet && { appearance: 'interaction-only' }),
         });
       },
       () => setMessage('The bot check could not load. Check your connection and reload.'),
@@ -65,7 +69,7 @@ export function ScanControls(props: {
       widget.current = '';
       setToken('');
     };
-  }, [scanId]);
+  }, [scanId, props.quiet]);
 
   // Poll every 1.5 s (PLAN §11) until the scan finishes, then re-render the page with the new report.
   useEffect(() => {
@@ -135,16 +139,26 @@ export function ScanControls(props: {
   }, [props.autoStart, token]);
 
   return (
-    <div className="controls">
+    <div className={`controls${props.quiet ? ' controls-quiet' : ''}`}>
       {!scanId && (
         <>
-          <div ref={box} />
-          <button type="button" onClick={scan} disabled={!token || busy}>
-            {props.label}
+          <div ref={box} className="turnstile" />
+          <button
+            type="button"
+            className={`btn btn-primary${props.quiet ? '' : ' btn-lg'}`}
+            onClick={scan}
+            disabled={!token || busy}
+          >
+            <Icon name={props.quiet ? 'refresh' : 'search'} size={18} />
+            {busy ? 'Starting…' : props.label}
           </button>
         </>
       )}
-      <p role="status">{message}</p>
+      {scanId && <span className="progress" aria-hidden="true" />}
+      {/* While a scan runs the line reports progress; otherwise any message is an error. */}
+      <p role="status" className={scanId ? 'progress-text' : message ? 'alert' : 'status-empty'}>
+        {scanId ? message || 'Starting the scan…' : message}
+      </p>
     </div>
   );
 }
@@ -161,11 +175,18 @@ export function ExportButtons({ report, domain }: { report: Report; domain: stri
     <p className="actions">
       <button
         type="button"
+        className="btn btn-secondary"
         onClick={() => save(JSON.stringify(report, null, 2), 'application/json', 'json')}
       >
+        <Icon name="download" size={18} />
         Export JSON
       </button>
-      <button type="button" onClick={() => save(toCsv(report), 'text/csv', 'csv')}>
+      <button
+        type="button"
+        className="btn btn-secondary"
+        onClick={() => save(toCsv(report), 'text/csv', 'csv')}
+      >
+        <Icon name="download" size={18} />
         Export CSV
       </button>
     </p>

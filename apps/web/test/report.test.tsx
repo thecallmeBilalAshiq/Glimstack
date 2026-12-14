@@ -120,14 +120,14 @@ describe.skipIf(!adminUrl)('the 20 fixture-site reports render (real Postgres)',
 
     expect(detections.length).toBeGreaterThan(0);
     for (const t of detections) expect(html).toContain(esc(t.name));
-    for (const h of [
-      'A. Technologies',
-      'D. DNS',
-      'G. SSL/TLS',
-      'O. Screenshot',
-      'P. Stack history',
-    ])
-      expect(html).toContain(esc(h));
+    for (const [id, title] of [
+      ['A', 'Technologies'],
+      ['D', 'DNS'],
+      ['G', 'SSL/TLS'],
+      ['O', 'Screenshot'],
+      ['P', 'Stack history'],
+    ] as const)
+      expect(html).toContain(`<span class="sec-id">${id}</span> ${esc(title)}`);
     expect(html).toContain('Unavailable: timed out after 5000 ms');
     expect(html).toContain('Blocked: bot challenge');
     expect(html).toContain('Not collected in this scan.'); // H–M aren't in these reports

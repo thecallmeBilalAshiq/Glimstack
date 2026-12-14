@@ -33,14 +33,17 @@ export default async function TechnologyPage({ params }: Props) {
   const { total, sites } = await load(tech.slug);
   const icon = iconPath(tech.icon);
   return (
-    <>
-      <h1 className="tech-title">
-        {/* biome-ignore lint/performance/noImgElement: tiny fixed-size icons; next/image refuses SVG by default */}
-        {icon && <img src={icon} alt="" width={32} height={32} />}
-        {tech.name}
-      </h1>
-      {tech.description && <p>{tech.description}</p>}
-      <dl className="fields">
+    <div className="wrap page">
+      <header className="page-head">
+        <p className="eyebrow">Technology</p>
+        <h1 className="tech-title">
+          {/* biome-ignore lint/performance/noImgElement: tiny fixed-size icons; next/image refuses SVG by default */}
+          {icon && <img src={icon} alt="" width={32} height={32} />}
+          {tech.name}
+        </h1>
+        {tech.description && <p className="lead">{tech.description}</p>}
+      </header>
+      <dl className="card fields info-card">
         <div>
           <dt>Categories</dt>
           <dd>
@@ -71,7 +74,7 @@ export default async function TechnologyPage({ params }: Props) {
             {total} {total === 1 ? 'site' : 'sites'}
             {total > SITES_PER_PAGE && `, showing the ${SITES_PER_PAGE} most recently seen`}.
           </p>
-          <ul>
+          <ul className="site-grid">
             {sites.map((s) => (
               <li key={s.hostname}>
                 <Link href={`/site/${encodeURIComponent(s.hostname)}`}>{s.hostname}</Link>{' '}
@@ -81,6 +84,6 @@ export default async function TechnologyPage({ params }: Props) {
           </ul>
         </>
       )}
-    </>
+    </div>
   );
 }

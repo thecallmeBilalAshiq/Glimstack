@@ -42,13 +42,13 @@ export function SecurityView({ data }: { data: unknown }) {
   ).filter(([, n]) => n > 0);
   return (
     <>
-      <p>
+      <p className="sev-summary">
         {counts.length
           ? counts.map(([sev, n]) => `${n} ${sev}`).join(', ')
           : 'No issues found by the passive checks.'}
       </p>
       {withheld > 0 && (
-        <p role="note">
+        <p role="note" className="note">
           <span className="sev sev-critical">critical</span> {plural(withheld, 'critical issue')}{' '}
           found. Details are shown only to the site's verified owner.
         </p>

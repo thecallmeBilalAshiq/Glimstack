@@ -13,7 +13,7 @@ export function VibeView({ data, url }: { data: unknown; url: string }) {
   const clues = Array.isArray(v.clues) ? v.clues : [];
   return (
     <>
-      <p>
+      <p className="vibe-line">
         <strong>Vibe score {v.score}%</strong>: {VIBE_LINE}.
       </p>
       <p>
@@ -22,7 +22,7 @@ export function VibeView({ data, url }: { data: unknown; url: string }) {
       </p>
       <h3>Clues</h3>
       {clues.length ? (
-        <ul>
+        <ul className="clues">
           {clues.map((c) => (
             <li key={String(c?.what)}>{String(c?.what)}</li>
           ))}
