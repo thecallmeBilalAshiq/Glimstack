@@ -14,6 +14,7 @@ import {
   VerifiedView,
 } from './extras.tsx';
 import { SecurityView } from './security.tsx';
+import { VibeView } from './vibe.tsx';
 
 export const SECTIONS: [SectionId | 'P', string][] = [
   ['A', 'Technologies'],
@@ -32,6 +33,7 @@ export const SECTIONS: [SectionId | 'P', string][] = [
   ['N', 'Social & contact'],
   ['O', 'Screenshot'],
   ['P', 'Stack history'],
+  ['Q', 'Vibe score'],
   ['R', 'Security check'],
   ['S', 'Common errors'],
 ];
@@ -133,7 +135,7 @@ const unknownIn = (d: unknown, what: string) => {
   return Array.isArray(u) && u.includes(what) ? 'unknown (DNS did not answer)' : undefined;
 };
 
-const RENDERERS: Partial<Record<SectionId, (data: unknown) => ReactNode>> = {
+const RENDERERS: Partial<Record<SectionId, (data: unknown, report: Report) => ReactNode>> = {
   A: (data) => <Technologies detections={Array.isArray(data) ? data : []} />,
   D: (d) => {
     const mx = at(d, 'mx');
@@ -189,6 +191,7 @@ const RENDERERS: Partial<Record<SectionId, (data: unknown) => ReactNode>> = {
   L: (d) => <ThirdPartiesView data={d} />,
   N: (d) => <ContactView data={d} />,
   S: (d) => <ErrorsView data={d} />,
+  Q: (d, r) => <VibeView data={d} url={r.url} />,
 };
 
 function SectionBody({ id, report }: { id: SectionId; report: Report }) {
@@ -201,7 +204,7 @@ function SectionBody({ id, report }: { id: SectionId; report: Report }) {
       </p>
     );
   }
-  return RENDERERS[id]?.(s.data) ?? <Value v={s.data} />;
+  return RENDERERS[id]?.(s.data, report) ?? <Value v={s.data} />;
 }
 
 function History({ rows }: { rows: HistoryRow[] }) {

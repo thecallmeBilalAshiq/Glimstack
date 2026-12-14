@@ -8,6 +8,7 @@ import {
   type Report,
   type Security,
   type Signals,
+  scoreVibe,
 } from '@glimstack/engine';
 import { defaultDb } from '@glimstack/engine/fingerprints';
 import { buildSecurityHeaders } from '@glimstack/engine/sections';
@@ -211,6 +212,12 @@ describe.skipIf(!adminUrl)('no raw secret reaches the database (real Postgres)',
     const { grade, ...rest } = JSON.parse(row?.report ?? '{}') as Report;
     expect(grade?.subScores.find((s) => s.id === 'security')?.reasons[0]).toMatch(/critical/);
     expect(grade).toEqual(gradeReport(rest));
+    // The vibe score (GS-28) is stored as section Q, scored from the same signals and detections.
+    const a = rest.sections.A;
+    expect(rest.sections.Q).toEqual({
+      status: 'ok',
+      data: scoreVibe(signals, a?.status === 'ok' ? (a.data as Detection[]) : []),
+    });
     // Nothing else in the database holds them either.
     const dump = await sql`select (select json_agg(t)::text from scans t) as s,
                                   (select json_agg(t)::text from domain_technologies t) as t`;

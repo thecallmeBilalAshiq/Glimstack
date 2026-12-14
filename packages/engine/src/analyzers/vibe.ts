@@ -11,12 +11,15 @@ export type VibeClue = { type: VibeClueType; what: string; weight: number };
 export type VibeScore = {
   /** 0–100. */
   score: number;
-  /** Neutral wording from vibe-signals.json (PLAN §24 Fairness; final copy is H-10 #5). */
+  /** Neutral wording from vibe-signals.json (PLAN §24 Fairness, D-013). */
   label: string;
   /** Set when a builder fingerprint was found, e.g. "Lovable". */
   builder?: string;
   clues: VibeClue[];
 };
+
+/** The line every UI shows after "Vibe score N%:" (D-013, its exact words), so the popup and the report say the same. */
+export const VIBE_LINE: string = data.line;
 
 type Test = { in: string; re: string };
 type Clue = { type: string; what: string; weight: number; builder?: string; tests: Test[] };

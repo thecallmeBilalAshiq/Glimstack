@@ -43,6 +43,10 @@ Chrome may show a reminder about developer-mode extensions. That's expected for 
 
 Edge, Brave and other Chromium browsers have the same **Load unpacked** option.
 
+## Own a scanned site?
+
+Critical security findings (such as a leaked secret key) are hidden from the public report. To see them, open `/site/<your-domain>/verify`, get a token, and add the TXT record `glimstack-verify=<token>` at that hostname. While the record exists, the details show in the browser that got the token. Remove the record to lock them again. Everyone else sees only that a critical issue exists, plus your `security.txt` contact if you publish one.
+
 ## How it works
 
 ```
@@ -121,7 +125,7 @@ pnpm install
 | `pnpm --filter @glimstack/web dev` | Runs the website locally. Needs `pnpm db:up && pnpm db:migrate` and `DATABASE_URL=postgres://postgres:postgres@127.0.0.1:54329/postgres IP_HASH_SALT=dev TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` (Cloudflare's always-pass test keys). Scans stay queued until the scanner runs |
 | `pnpm --filter @glimstack/scanner start` | Runs the scanner worker (needs `DATABASE_URL`; optional `SCAN_CONCURRENCY`, `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` for screenshots, `PAGESPEED_API_KEY` for Core Web Vitals) |
 | `docker build -f apps/scanner/Dockerfile -t glimstack-scanner .` | Builds the scanner image from the repo root |
-| `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once) |
+| `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once; run it again after pulling new migrations) |
 | `pnpm fixture:vibe [name…]` | Re-records the vibe scorer's labelled sites into `packages/engine/test/vibe-fixtures/` (trimmed, secrets masked, emails redacted) |
 | `pnpm demo:prescan [host…]` | Queues the demo sites and waits until a running scanner finishes them (see `docs/demo.md` for the 5-minute demo) |
 | `pnpm test:fixtures --update` | Rewrites the golden `*.expected.json` files. Review that diff by hand before committing |

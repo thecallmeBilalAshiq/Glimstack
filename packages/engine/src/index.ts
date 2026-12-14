@@ -19,7 +19,13 @@ export {
   type SubScoreId,
 } from './analyzers/grade.ts';
 export * from './analyzers/security.ts';
-export { scoreVibe, type VibeClue, type VibeClueType, type VibeScore } from './analyzers/vibe.ts';
+export {
+  scoreVibe,
+  VIBE_LINE,
+  type VibeClue,
+  type VibeClueType,
+  type VibeScore,
+} from './analyzers/vibe.ts';
 export { loadDb, slugify } from './db.ts';
 export { CAPS, getProbes, type Hit, match } from './match.ts';
 export { parsePattern, resolveVersion, splitTags } from './patterns.ts';

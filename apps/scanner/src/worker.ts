@@ -9,6 +9,7 @@ import {
   type Report,
   type Section,
   type Signals,
+  scoreVibe,
 } from '@glimstack/engine';
 import {
   buildCdn,
@@ -44,7 +45,7 @@ export function pageSections(
 ): Sections {
   if (!a) return {};
   if (a.status !== 'ok')
-    return Object.fromEntries((['C', 'H', 'I', 'J', 'K'] as const).map((id) => [id, a]));
+    return Object.fromEntries((['C', 'H', 'I', 'J', 'K', 'Q'] as const).map((id) => [id, a]));
   const detections = a.data as Detection[];
   const ok = <T>(data: T): Section => ({ status: 'ok', data });
   const out: Sections = {
@@ -59,6 +60,7 @@ export function pageSections(
       }),
     ),
     K: ok(buildPrivacy(detections, Object.keys(signals.cookies ?? {}))),
+    Q: ok(scoreVibe(signals as Signals, detections)), // same signals the popup scores (GS-28)
   };
   out.J = facts.timings
     ? ok(buildPerformance(facts.timings, facts.vitals))

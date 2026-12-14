@@ -70,6 +70,7 @@ function Result() {
       detections={result.detections}
       groups={groupByCategory(result.detections, defaultDb())}
       headersOk={result.headersOk}
+      vibe={result.vibe}
     />
   );
 }

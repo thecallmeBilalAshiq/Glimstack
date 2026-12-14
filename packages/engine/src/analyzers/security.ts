@@ -26,11 +26,13 @@ export type Security = {
   libraries: { status: 'ok'; checked: number } | { status: 'unavailable'; reason: string };
   /** Set by withholdCritical(): critical findings hidden from this viewer. */
   withheldCritical?: number;
+  /** `Contact:` values from the site's security.txt (mailto/http(s) only): who to tell. Page-derived. */
+  contacts?: string[];
 };
 
 /**
- * Who sees critical details (H-10 #6, D-014). `owners` = public pages show only a count until
- * owner verification (GS-31) exists. Flip to `everyone` to show them publicly.
+ * Who sees critical details (H-10 #6, D-014). `owners` = public pages show only a count; the
+ * DNS-verified owner (GS-31, apps/web/lib/owner.ts) sees them. Flip to `everyone` to show them publicly.
  */
 export const CRITICAL_DETAILS: 'owners' | 'everyone' = 'owners';
 

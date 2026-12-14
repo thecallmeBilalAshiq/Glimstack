@@ -32,6 +32,7 @@ export function SecurityView({ data }: { data: unknown }) {
   const s = data as Partial<Security>;
   const findings = Array.isArray(s.findings) ? s.findings : [];
   const withheld = typeof s.withheldCritical === 'number' ? s.withheldCritical : 0;
+  const contacts = Array.isArray(s.contacts) ? s.contacts.filter((c) => typeof c === 'string') : [];
   const counts = SEVERITIES.map(
     (sev) =>
       [
@@ -50,6 +51,17 @@ export function SecurityView({ data }: { data: unknown }) {
         <p role="note">
           <span className="sev sev-critical">critical</span> {plural(withheld, 'critical issue')}{' '}
           found. Details are shown only to the site's verified owner.
+        </p>
+      )}
+      {withheld > 0 && contacts.length > 0 && (
+        <p>
+          To tell the owner, use the contact from the site's security.txt:{' '}
+          {contacts.map((c, i) => (
+            <span key={c}>
+              {i > 0 && ', '}
+              <SafeLink href={c}>{c}</SafeLink>
+            </span>
+          ))}
         </p>
       )}
       {s.libraries?.status === 'unavailable' && (
