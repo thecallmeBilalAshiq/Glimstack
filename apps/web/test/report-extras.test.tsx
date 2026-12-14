@@ -104,3 +104,28 @@ describe('report sections F, J, L, N, S', () => {
     expect(partial).toContain('No common errors found.');
   });
 });
+
+test('unanswered DNS questions show as unknown, never as a missing SPF or DMARC (GS-36)', () => {
+  const html = render(
+    <ReportView
+      history={[]}
+      report={report({
+        D: ok({
+          a: ['93.184.215.14'],
+          txt: [],
+          unanswered: ['TXT example.com', 'TXT _dmarc.example.com'],
+        }),
+        E: ok({ provider: null, spf: null, dmarc: null, unknown: ['SPF', 'DMARC'] }),
+      })}
+    />,
+  );
+  expect(html).toContain('<dt>No answer from DNS</dt>');
+  expect(html).toContain('TXT _dmarc.example.com');
+  expect(html).toContain('<dt>SPF</dt><dd>unknown (DNS did not answer)</dd>');
+  expect(html).toContain('<dt>DMARC policy</dt><dd>unknown (DNS did not answer)</dd>');
+  expect(html).not.toContain('can be spoofed'); // no verdict on an unanswered question
+  const answered = render(
+    <ReportView history={[]} report={report({ E: ok({ spf: null, dmarc: null, unknown: [] }) })} />,
+  );
+  expect(answered).toContain('<dt>SPF</dt><dd><span class="muted">none</span></dd>');
+});

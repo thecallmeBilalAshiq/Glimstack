@@ -18,7 +18,8 @@
     "fixture:record": "node scripts/record-fixture.ts",
     "db:up": "docker compose up -d --wait",
     "db:migrate": "node scripts/db-migrate.ts",
-    "fixture:vibe": "node scripts/record-vibe-fixture.ts"
+    "fixture:vibe": "node scripts/record-vibe-fixture.ts",
+    "demo:prescan": "node scripts/demo-prescan.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

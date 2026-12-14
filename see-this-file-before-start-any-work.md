@@ -56,7 +56,7 @@ or just: **"do the next card"**.
 | GS-21 | Scan API | `feat/scan-api` | GS-12, GS-13, GS-20 | done | [#32](https://github.com/thecallmeBilalAshiq/Glimstack/issues/32) |
 | GS-22 | Report page `/site/[domain]` | `feat/report-page` | GS-18, GS-19, GS-21 | done | [#33](https://github.com/thecallmeBilalAshiq/Glimstack/issues/33) |
 | GS-23 | Scanner deploy and ops | `chore/scanner-deploy` | GS-18, GS-19 | in progress | [#34](https://github.com/thecallmeBilalAshiq/Glimstack/issues/34) |
-| GS-36 | DNS: keep large TXT answers | `fix/dns-tcp` | GS-16 | in review | [#63](https://github.com/thecallmeBilalAshiq/Glimstack/issues/63) |
+| GS-36 | DNS: keep large TXT answers | `fix/dns-tcp` | GS-16 | done | [#63](https://github.com/thecallmeBilalAshiq/Glimstack/issues/63) |
 | **Phase 4: Growth** | | | | | |
 | GS-24 | Extension auto-detect mode | `feat/auto-detect` | GS-10 | done | [#35](https://github.com/thecallmeBilalAshiq/Glimstack/issues/35) |
 | GS-25 | Technology and category pages, sitemap | `feat/tech-pages` | GS-22 | done | [#36](https://github.com/thecallmeBilalAshiq/Glimstack/issues/36) |
@@ -71,9 +71,9 @@ or just: **"do the next card"**.
 | **Phase 7: Common errors** | | | | | |
 | GS-32 | Common errors and fix tips | `feat/common-errors` | GS-15, GS-22 | done | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
 | **Phase 8: Demo kit** | | | | | |
-| GS-33 | Overall grade and case-file look | `feat/demo-grade` | GS-22, GS-29 | todo | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
-| GS-34 | Compare mode and share card | `feat/demo-compare` | GS-33 | todo | [#45](https://github.com/thecallmeBilalAshiq/Glimstack/issues/45) |
-| GS-35 | Demo prep | `chore/demo` | GS-34 | todo | [#46](https://github.com/thecallmeBilalAshiq/Glimstack/issues/46) |
+| GS-33 | Overall grade and case-file look | `feat/demo-grade` | GS-22, GS-29 | in review | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
+| GS-34 | Compare mode and share card | `feat/demo-compare` | GS-33 | in review | [#45](https://github.com/thecallmeBilalAshiq/Glimstack/issues/45) |
+| GS-35 | Demo prep | `chore/demo` | GS-34 | in review | [#46](https://github.com/thecallmeBilalAshiq/Glimstack/issues/46) |
 
 ## 👤 Human tasks
 
@@ -511,7 +511,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 
 
 ### GS-36 · DNS: keep large TXT answers
-`fix/dns-tcp` · Depends on: GS-16 · Found in GS-29 · Status: in review
+`fix/dns-tcp` · Depends on: GS-16 · Found in GS-29 · Status: done (PR #65)
 
 **Goal:** large TXT answers (SPF, verification tokens) are never silently lost.
 - [x] Retry a timed-out or truncated question over TCP (or a public resolver), within the collector's time limit.
@@ -652,34 +652,34 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 8: Demo kit
 
 ### GS-33 · Overall grade and case-file look
-`feat/demo-grade` · Depends on: GS-22, GS-29 · PLAN §23
+`feat/demo-grade` · Depends on: GS-22, GS-29 · PLAN §23 · Status: in review
 
 **Goal:** one letter a CEO reads, plus the detective style.
-- [ ] Overall A–F grade from 5 sub-scores. The weights live in config (Security 30, Performance 20, SEO 20, Privacy 15, Freshness 15).
-- [ ] Case-file styling: "Case #000123", evidence shown as clues, a verdict card per section.
-- [ ] Stack anatomy diagram: Hosting → CDN → Server → Framework → Frontend → Analytics → Payments.
+- [x] Overall A–F grade from 5 sub-scores. The weights live in config (Security 30, Performance 20, SEO 20, Privacy 15, Freshness 15).
+- [x] Case-file styling: "Case #000123", evidence shown as clues, a verdict card per section.
+- [x] Stack anatomy diagram: Hosting → CDN → Server → Framework → Frontend → Analytics → Payments.
 
 **Done when**
-- [ ] The grade has unit tests.
-- [ ] The report renders the new look on all fixture sites.
+- [x] The grade has unit tests.
+- [x] The report renders the new look on all fixture sites.
 
 ### GS-34 · Compare mode and share card
-`feat/demo-compare` · Depends on: GS-33 · PLAN §23
+`feat/demo-compare` · Depends on: GS-33 · PLAN §23 · Status: in review
 
 **Goal:** your site vs a competitor, and a link preview worth sharing.
-- [ ] `/compare/[a]/[b]`: side by side, with differences highlighted.
-- [ ] An Open Graph image route that renders the grade card.
+- [x] `/compare/[a]/[b]`: side by side, with differences highlighted.
+- [x] An Open Graph image route that renders the grade card.
 
 **Done when**
-- [ ] The compare page works for any two scanned domains.
+- [x] The compare page works for any two scanned domains.
 - [ ] A shared link shows the card (checked with a link-preview debugger).
 
 ### GS-35 · Demo prep
-`chore/demo` · Depends on: GS-34 · PLAN §23 "5-minute demo script", "Demo-day safety"
+`chore/demo` · Depends on: GS-34 · PLAN §23 "5-minute demo script", "Demo-day safety" · Status: in review
 
 **Goal:** a demo that can't fail on the day.
-- [ ] A script that pre-scans the demo sites.
-- [ ] `docs/demo.md` with the 5-minute script.
+- [x] A script that pre-scans the demo sites.
+- [x] `docs/demo.md` with the 5-minute script.
 - [ ] 👤 Record a backup screen recording.
 
 **Done when**

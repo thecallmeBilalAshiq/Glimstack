@@ -93,8 +93,8 @@ export type HistoryRow = {
 /** What the report page needs: the latest finished report, the newest scan of any status, stack history. */
 export async function loadSite(sql: postgres.Sql, hostname: string) {
   const [[done], [last], history] = await Promise.all([
-    sql<{ report: Report; finished_at: Date }[]>`
-      select s.report, s.finished_at from scans s join domains d on d.id = s.domain_id
+    sql<{ report: Report; finished_at: Date; case_no: number }[]>`
+      select s.report, s.finished_at, d.id::int as case_no from scans s join domains d on d.id = s.domain_id
        where d.hostname = ${hostname} and s.status = 'done'
        order by s.finished_at desc limit 1`,
     sql<{ id: string; status: ScanStatus; created_at: Date }[]>`
@@ -109,6 +109,8 @@ export async function loadSite(sql: postgres.Sql, hostname: string) {
   return {
     report: shown(done?.report ?? null),
     finishedAt: done?.finished_at ?? null,
+    /** The domain's row id: its case number in the case-file view (GS-33). */
+    caseNo: done?.case_no ?? null,
     pendingId: last && (last.status === 'queued' || last.status === 'running') ? last.id : null,
     lastFailed: last?.status === 'failed',
     history: [...history],

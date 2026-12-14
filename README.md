@@ -123,6 +123,7 @@ pnpm install
 | `docker build -f apps/scanner/Dockerfile -t glimstack-scanner .` | Builds the scanner image from the repo root |
 | `pnpm db:migrate` | Applies `supabase/migrations/*.sql` to `DATABASE_URL` (each file once) |
 | `pnpm fixture:vibe [name…]` | Re-records the vibe scorer's labelled sites into `packages/engine/test/vibe-fixtures/` (trimmed, secrets masked, emails redacted) |
+| `pnpm demo:prescan [host…]` | Queues the demo sites and waits until a running scanner finishes them (see `docs/demo.md` for the 5-minute demo) |
 | `pnpm test:fixtures --update` | Rewrites the golden `*.expected.json` files. Review that diff by hand before committing |
 
 Before you open a PR, run `pnpm typecheck && pnpm lint && pnpm test`.

@@ -4,6 +4,7 @@ import {
   type Detection,
   ENGINE_VERSION,
   FINGERPRINTS_VERSION,
+  gradeReport,
   REPORT_VERSION,
   type Report,
   type Section,
@@ -101,6 +102,7 @@ export async function runScan(
       sections,
       finishedAt: new Date().toISOString(),
     };
+    report.grade = gradeReport(report); // stored, so the grade stays what it was at scan time
     await saveScan(sql, job, report);
   } catch (error) {
     // runCollectors never throws, so this is a database or bug-level failure: record it, keep going.
