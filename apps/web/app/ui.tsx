@@ -6,8 +6,16 @@ export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg className="logo" viewBox="0 0 54 54" width={size} height={size} aria-hidden="true">
       <rect className="logo-bg" width="54" height="54" rx="14" />
-      <circle cx="24" cy="24" r="12" fill="none" stroke="#fff" strokeWidth="4.5" />
-      <line x1="33" y1="33" x2="43" y2="43" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="24" cy="24" r="12" fill="none" stroke="#0a0a09" strokeWidth="4.5" />
+      <line
+        x1="33"
+        y1="33"
+        x2="43"
+        y2="43"
+        stroke="#0a0a09"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
