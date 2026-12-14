@@ -26,7 +26,7 @@ test('shows "Vibe score N%", the D-013 line, the label, the builder and every cl
   const html = render(
     <ReportView report={report({ Q: { status: 'ok', data: vibe } })} history={[]} />,
   );
-  expect(html).toContain('Q. Vibe score');
+  expect(html).toContain('<span class="sec-id">Q</span> Vibe score');
   expect(html).toContain(
     `<strong>Vibe score ${vibe.score}%</strong>: how strongly this site shows signs of AI-built code.`,
   );
@@ -50,7 +50,9 @@ test('a score with no clues says so', () => {
 
 test('older reports without Q, and odd stored shapes, say it was not measured', () => {
   const old = render(<ReportView report={report({})} history={[]} />);
-  expect(old).toMatch(/Q\. Vibe score<\/h2><p class="muted">Not collected in this scan\.<\/p>/);
+  expect(old).toMatch(
+    /Q<\/span> Vibe score<\/h2><p class="muted">Not collected in this scan\.<\/p>/,
+  );
   const odd = render(
     <ReportView report={report({ Q: { status: 'ok', data: null } })} history={[]} />,
   );

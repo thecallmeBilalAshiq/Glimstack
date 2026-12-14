@@ -20,3 +20,19 @@ export function hostOf(segment: string): string | null {
   const target = normalizeTarget(s);
   return target.ok ? target.hostname : null;
 }
+
+/** The two developers, credited in the footer and on the home page. Photos live in public/team/. */
+export const TEAM = [
+  {
+    name: 'Muhammad Bilal Ashiq',
+    github: 'https://github.com/thecallmeBilalAshiq',
+    handle: 'thecallmeBilalAshiq',
+    photo: '/team/bilal.jpg',
+  },
+  {
+    name: 'Tayyaba Imtiaz',
+    github: 'https://github.com/T-A-Y-Y-A-B-A',
+    handle: 'T-A-Y-Y-A-B-A',
+    photo: '/team/tayyaba.jpg',
+  },
+] as const;

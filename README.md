@@ -7,6 +7,8 @@
 
 <br><br>
 
+[![Live site](https://img.shields.io/badge/live-glimstack.vercel.app-4361ee?style=flat-square&logo=vercel&logoColor=white)](https://glimstack.vercel.app)
+[![Release](https://img.shields.io/github/v/release/thecallmeBilalAshiq/Glimstack?style=flat-square&label=extension&color=0fa3a3)](https://github.com/thecallmeBilalAshiq/Glimstack/releases/latest)
 [![CI](https://github.com/thecallmeBilalAshiq/Glimstack/actions/workflows/ci.yml/badge.svg)](https://github.com/thecallmeBilalAshiq/Glimstack/actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3b82f6?style=flat-square)](LICENSE)
 [![Chrome: Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](#install-the-extension)
@@ -14,7 +16,7 @@
 [![Node 26](https://img.shields.io/badge/Node-26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](.nvmrc)
 [![No accounts](https://img.shields.io/badge/accounts-none%20needed-0fa3a3?style=flat-square)](#privacy)
 
-**[Features](#features)** · **[The report](#the-report-a-to-z)** · **[Install](#install-the-extension)** · **[How it works](#how-it-works)** · **[Development](#development)**
+**[Try it live](https://glimstack.vercel.app)** · **[Features](#features)** · **[The report](#the-report-a-to-z)** · **[Install](#install-the-extension)** · **[How it works](#how-it-works)** · **[Deploy it free](docs/deploy-guide.md)**
 
 </div>
 
@@ -23,7 +25,7 @@
 Glimstack shows what any website is built with, and how healthy it is. The **Chrome extension** detects a site's technology stack right on the page, with versions and the evidence behind every detection. The **website** scans any URL in a real browser and returns a full **A–Z report** with an overall **A–F grade**. Free, open source, and no sign-up.
 
 > [!NOTE]
-> **Status: built and tested, launching soon.** Every part (engine, extension, website, scanner, security check, vibe score, grading) is built and covered by 590+ tests. Hosting and the first `v0.1.0` release are the remaining steps. Follow along on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
+> **Live now.** The website runs at **[glimstack.vercel.app](https://glimstack.vercel.app)** and the extension is out as **[v0.1.0](https://github.com/thecallmeBilalAshiq/Glimstack/releases/latest)**. Everything runs on free plans: see the [free deploy guide](docs/deploy-guide.md). Every part is covered by 590+ tests. Follow along on the [project board](https://github.com/users/thecallmeBilalAshiq/projects/7).
 
 ## Features
 
@@ -220,7 +222,7 @@ flowchart LR
 | 6 · Security check | Passive checks, vulnerable libraries, owner verification | ✅ |
 | 7 · Common errors | Broken links, script errors, accessibility, fix tips | ✅ |
 | 8 · Demo kit | Overall grade, compare mode, share card | ✅ |
-| **Next** | Launch: hosting, the `v0.1.0` release, then the Chrome Web Store and a Firefox build ([PLAN.md §19](PLAN.md#19-future-plans-and-ideas-for-later)) | 🔜 |
+| **Next** | The Chrome Web Store, a Firefox build, and an always-on scanner server ([PLAN.md §19](PLAN.md#19-future-plans-and-ideas-for-later)) | 🔜 |
 
 ## Development
 
@@ -299,6 +301,7 @@ Steps marked 👤 (accounts, DNS, decisions, release tags) are done by a person.
 | [PLAN.md](PLAN.md) | The full product spec (written under the project's old name, "Stacktective") |
 | [REARCHITECT-PLAN.md](REARCHITECT-PLAN.md) | Living architecture: what is built, every decision, the changelog |
 | [see-this-file-before-start-any-work.md](see-this-file-before-start-any-work.md) | The work queue: every card with its tasks and checks |
+| [docs/deploy-guide.md](docs/deploy-guide.md) | **Put Glimstack online for free**, step by step: Supabase, Vercel, Cloudflare Turnstile, the scanner, and why each one |
 | [docs/demo.md](docs/demo.md) | The 5-minute demo script |
 
 ## Contributing

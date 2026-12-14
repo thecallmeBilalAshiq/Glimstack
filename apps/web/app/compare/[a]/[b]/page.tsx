@@ -3,7 +3,7 @@
 import type { Grade, Report } from '@glimstack/engine';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
-import { cache, type ReactNode } from 'react';
+import { cache, Fragment, type ReactNode } from 'react';
 import { anatomy, gradeOf, type Layer } from '../../../../lib/case.ts';
 import { db } from '../../../../lib/db.ts';
 import { loadSite } from '../../../../lib/scans.ts';
@@ -89,12 +89,16 @@ export default async function ComparePage({ params }: Props) {
   ];
 
   return (
-    <>
-      <h1>
-        {h.a} <span className="muted">vs</span> {h.b}
-      </h1>
+    <div className="wrap page">
+      <header className="page-head">
+        <p className="eyebrow">Compare</p>
+        <h1 className="host">
+          {h.a} <span className="muted">vs</span> {h.b}
+        </h1>
+        <p className="lead">Grades, sub-scores and stacks side by side.</p>
+      </header>
       {sides.some((s) => !s.report) ? (
-        <ul>
+        <ul className="pending-list">
           {sides.map((s) =>
             s.report ? (
               <li key={s.host}>
@@ -111,7 +115,7 @@ export default async function ComparePage({ params }: Props) {
       ) : (
         sa.report && sb.report && <Comparison a={h.a} b={h.b} ra={sa.report} rb={sb.report} />
       )}
-    </>
+    </div>
   );
 }
 
@@ -123,49 +127,75 @@ function Comparison(props: { a: string; b: string; ra: Report; rb: Report }) {
   ) as [string[], string[]];
   const layer = (l: Layer[], name: string) => l.find((x) => x.layer === name)?.items ?? [];
 
+  const sides: [string, Grade][] = [
+    [props.a, ga],
+    [props.b, gb],
+  ];
   return (
     <>
-      <table className="compare">
-        <caption className="muted">
-          Highlighted: the better score, and technologies only one of the two sites uses.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Clue</th>
-            <th scope="col">
-              <a href={`/site/${props.a}`}>{props.a}</a>
-            </th>
-            <th scope="col">
-              <a href={`/site/${props.b}`}>{props.b}</a>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Overall grade</th>
-            <Scores x={ga.score} y={gb.score} texts={[letterOf(ga), letterOf(gb)]} />
-          </tr>
-          {ga.subScores.map((s, i) => (
-            <tr key={s.id}>
-              <th scope="row">{s.label}</th>
-              <Scores x={s.score} y={gb.subScores[i]?.score ?? null} />
+      <div className="versus">
+        {sides.map(([host, g], i) => (
+          <Fragment key={host}>
+            {i > 0 && (
+              <span className="vs" aria-hidden="true">
+                VS
+              </span>
+            )}
+            <div className="card versus-side">
+              <p className={`letter letter-${g.letter ?? 'none'}`} aria-hidden="true">
+                {g.letter ?? '?'}
+              </p>
+              <div>
+                <a href={`/site/${host}`}>{host}</a>
+                <p className="muted">{letterOf(g)}</p>
+              </div>
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      <div className="card compare-card">
+        <table className="compare">
+          <caption className="muted">
+            Highlighted: the better score, and technologies only one of the two sites uses.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Clue</th>
+              <th scope="col">
+                <a href={`/site/${props.a}`}>{props.a}</a>
+              </th>
+              <th scope="col">
+                <a href={`/site/${props.b}`}>{props.b}</a>
+              </th>
             </tr>
-          ))}
-          {la.map(({ layer: name }) => (
-            <tr key={name}>
-              <th scope="row">{name}</th>
-              <td>
-                <Items items={layer(la, name)} other={layer(lb, name)} />
-              </td>
-              <td>
-                <Items items={layer(lb, name)} other={layer(la, name)} />
-              </td>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Overall grade</th>
+              <Scores x={ga.score} y={gb.score} texts={[letterOf(ga), letterOf(gb)]} />
             </tr>
-          ))}
-        </tbody>
-      </table>
+            {ga.subScores.map((s, i) => (
+              <tr key={s.id}>
+                <th scope="row">{s.label}</th>
+                <Scores x={s.score} y={gb.subScores[i]?.score ?? null} />
+              </tr>
+            ))}
+            {la.map(({ layer: name }) => (
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                <td>
+                  <Items items={layer(la, name)} other={layer(lb, name)} />
+                </td>
+                <td>
+                  <Items items={layer(lb, name)} other={layer(la, name)} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <h2>Technologies</h2>
-      <dl className="fields">
+      <dl className="fields diff">
         <div>
           <dt>Only {props.a}</dt>
           <dd>{ta.filter((t) => !tb.includes(t)).join(', ') || 'none'}</dd>

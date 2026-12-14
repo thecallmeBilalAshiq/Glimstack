@@ -7,8 +7,7 @@ const TONE_WORD = { good: 'Good', warn: 'Needs work', bad: 'Poor' } as const;
 
 export function GradeCard({ grade }: { grade: Grade }) {
   return (
-    <section className="grade-card" aria-labelledby="grade-title">
-      <h2 id="grade-title">Overall grade</h2>
+    <section className="card grade-card" aria-labelledby="grade-title">
       <div className="grade-top">
         <p className={`letter letter-${grade.letter ?? 'none'}`}>
           {grade.letter ?? '?'}
@@ -16,10 +15,13 @@ export function GradeCard({ grade }: { grade: Grade }) {
             {grade.score === null ? ': not graded' : `, ${grade.score} out of 100`}
           </span>
         </p>
-        <p>
-          {grade.score === null ? 'Not graded' : <strong>{grade.score}/100</strong>}
-          {grade.note && <span className="muted"> · {grade.note}</span>}
-        </p>
+        <div>
+          <h2 id="grade-title">Overall grade</h2>
+          <p className="grade-score">
+            {grade.score === null ? 'Not graded' : <strong>{grade.score}/100</strong>}
+          </p>
+          {grade.note && <p className="muted grade-note">{grade.note}</p>}
+        </div>
       </div>
       <ul className="subscores">
         {grade.subScores.map((s) => (
@@ -31,6 +33,7 @@ export function GradeCard({ grade }: { grade: Grade }) {
               <span className="muted">not measured</span>
             ) : (
               <>
+                <span className="sub-value">{s.score}/100</span>
                 <meter
                   aria-label={`${s.label} score`}
                   min={0}
@@ -40,7 +43,6 @@ export function GradeCard({ grade }: { grade: Grade }) {
                   optimum={100}
                   value={s.score}
                 />
-                <span>{s.score}/100</span>
               </>
             )}
             <details>
@@ -60,13 +62,23 @@ export function GradeCard({ grade }: { grade: Grade }) {
 
 export function StackAnatomy({ layers }: { layers: Layer[] }) {
   return (
-    <section aria-labelledby="anatomy-title">
+    <section className="card anatomy-card" aria-labelledby="anatomy-title">
       <h2 id="anatomy-title">Stack anatomy</h2>
       <ol className="anatomy">
         {layers.map((l) => (
           <li key={l.layer}>
             <span className="layer">{l.layer}</span>
-            {l.items.length ? l.items.join(', ') : <span className="muted">none found</span>}
+            {l.items.length ? (
+              <span className="layer-items">
+                {l.items.map((item) => (
+                  <span key={item} className="chip chip-sm">
+                    {item}
+                  </span>
+                ))}
+              </span>
+            ) : (
+              <span className="muted">none found</span>
+            )}
           </li>
         ))}
       </ol>
