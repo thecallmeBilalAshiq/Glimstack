@@ -5,6 +5,7 @@ import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 import { REPO_URL, SITE_URL } from '../lib/site.ts';
 import { SiteFooter } from './footer.tsx';
+import { Glow } from './glow.tsx';
 import { GitHubMark, Logo } from './ui.tsx';
 import './globals.css';
 
@@ -24,6 +25,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
+        {/* The animated aurora and grid behind every page. Decorative. */}
+        <div className="bg-fx" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <Glow />
         <a className="skip" href="#main">
           Skip to content
         </a>

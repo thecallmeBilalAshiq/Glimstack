@@ -26,12 +26,16 @@ export const TEAM = [
   {
     name: 'Muhammad Bilal Ashiq',
     github: 'https://github.com/thecallmeBilalAshiq',
+    linkedin: 'https://www.linkedin.com/in/bilal-ashiq/',
+    portfolio: 'https://bilalashiq.vercel.app/',
     handle: 'thecallmeBilalAshiq',
     photo: '/team/bilal.jpg',
   },
   {
     name: 'Tayyaba Imtiaz',
     github: 'https://github.com/T-A-Y-Y-A-B-A',
+    linkedin: 'https://www.linkedin.com/in/tayyaba-imtiaz-8b0b07256/',
+    portfolio: 'https://tayyaba-imtiaz.vercel.app/',
     handle: 'T-A-Y-Y-A-B-A',
     photo: '/team/tayyaba.jpg',
   },
