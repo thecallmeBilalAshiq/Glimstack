@@ -1,5 +1,12 @@
 // Popup side of a scan (PLAN §7): run both collectors in the tab, detect, cache per tab + URL.
-import { CAPS, type Detection, detect, getProbes } from '@glimstack/engine';
+import {
+  CAPS,
+  type Detection,
+  detect,
+  getProbes,
+  scoreVibe,
+  type VibeScore,
+} from '@glimstack/engine';
 import { defaultDb } from '@glimstack/engine/fingerprints';
 import { browser } from 'wxt/browser';
 import { documentUrl, headersKey, type StoredHeaders } from './auto.ts';
@@ -16,6 +23,8 @@ export type ScanResult = {
   detections: Detection[];
   /** False when the header fetch failed, so header-based detections are missing. */
   headersOk: boolean;
+  /** Vibe score (GS-28). Missing on results cached by an older version. */
+  vibe?: VibeScore;
 };
 
 const LIMITS: Limits = {
@@ -82,7 +91,9 @@ export async function scanTab(tabId: number, url: string): Promise<ScanResult> {
   // HttpOnly cookies document.cookie hides; names only, their values are often session secrets.
   for (const c of (await browser.cookies?.getAll({ url })) ?? [])
     if (c.httpOnly && signals.cookies) signals.cookies[c.name] ??= '';
-  const result = { url: signals.url, detections: detect(signals, db), headersOk: headers !== null };
+  const detections = detect(signals, db);
+  const vibe = scoreVibe(signals, detections);
+  const result = { url: signals.url, detections, headersOk: headers !== null, vibe };
   await browser.storage.session.set({ [key]: result });
   return result;
 }

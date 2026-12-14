@@ -1,13 +1,16 @@
 // /site/[domain]: the A–Z report people share (PLAN §8), server-rendered from the latest finished scan.
 import { normalizeTarget } from '@glimstack/url-safety';
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { anatomy, caseLabel, gradeOf } from '../../../lib/case.ts';
 import { db } from '../../../lib/db.ts';
+import { COOKIE, ownerState } from '../../../lib/owner.ts';
 import { loadSite } from '../../../lib/scans.ts';
 import { GradeCard, StackAnatomy } from './case-file.tsx';
 import { ExportButtons, ScanControls } from './controls.tsx';
+import { OwnerNote } from './owner.tsx';
 import { date, detectionsOf, ReportView } from './report.tsx';
 
 type Props = {
@@ -16,7 +19,7 @@ type Props = {
 };
 
 // generateMetadata and the page share one load per request.
-const load = cache((hostname: string) => loadSite(db(), hostname));
+const load = cache((hostname: string, owner = false) => loadSite(db(), hostname, owner));
 
 /** The canonical hostname, or null when the path isn't a public domain. */
 async function hostnameOf(params: Props['params']) {
@@ -49,7 +52,10 @@ export default async function SitePage({ params, searchParams }: Props) {
   if (!hostname) notFound();
   if (hostname !== (await params).domain) redirect(`/site/${hostname}`);
 
-  const site = await load(hostname);
+  // Critical security details only for the DNS-verified owner (GS-31); everyone else gets a count.
+  const owner =
+    (await ownerState(db(), hostname, (await cookies()).get(COOKIE)?.value)) === 'verified';
+  const site = await load(hostname, owner);
   const fresh = site.finishedAt && Date.now() - site.finishedAt.getTime() < 86_400_000;
   return (
     <>
@@ -85,6 +91,7 @@ export default async function SitePage({ params, searchParams }: Props) {
             <input id="compare-with" name="with" placeholder="competitor.com" required />
             <button type="submit">Compare</button>
           </form>
+          <OwnerNote hostname={hostname} owner={owner} report={site.report} />
           <ExportButtons report={site.report} domain={hostname} />
           <ReportView report={site.report} history={site.history} />
         </>

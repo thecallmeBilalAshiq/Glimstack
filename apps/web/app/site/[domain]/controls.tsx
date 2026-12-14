@@ -16,10 +16,10 @@ declare global {
   }
 }
 
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
+export const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 let loading: Promise<Turnstile> | undefined;
 /** Loads Cloudflare's widget script once. Trusted by the CSP's 'strict-dynamic', since our nonce'd code adds it. */
-const loadTurnstile = () =>
+export const loadTurnstile = () =>
   (loading ??= new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';

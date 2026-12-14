@@ -27,6 +27,19 @@ const MAX_MAPS = 3;
 const MAP_PROBE_BYTES = 64 * 1024;
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
+
+/**
+ * `Contact:` values from a security.txt (RFC 9116), shown next to withheld critical issues (GS-31).
+ * Only mailto and http(s): `tel:` is a phone number, which we never store. At most 3, 256 chars each.
+ */
+export const securityContacts = (txt: string) =>
+  [
+    ...new Set(
+      [...txt.matchAll(/^contact:[ \t]*(\S+)[ \t]*$/gim)]
+        .map((m) => m[1] ?? '')
+        .filter((c) => /^(mailto:|https?:\/\/)/i.test(c) && c.length <= 256),
+    ),
+  ].slice(0, 3);
 const okData = <T>(s: Section | undefined) => (s?.status === 'ok' ? (s.data as T) : null);
 const text = (b: Uint8Array) => new TextDecoder().decode(b);
 
@@ -57,7 +70,7 @@ export function securityCheck(fetcher: Fetcher = safeFetch): SecurityCheck {
     const jsUrls = [...new Set(signals.scriptSrc ?? [])]
       .filter((u) => sameSite(u, page))
       .slice(0, MAX_JS_FILES);
-    const [files, httpsRedirect, libraries] = await Promise.all([
+    const [files, httpsRedirect, libraries, contacts] = await Promise.all([
       Promise.all(
         jsUrls.map((u) =>
           get(u, MAX_JS_BYTES).then(
@@ -74,6 +87,11 @@ export function securityCheck(fetcher: Fetcher = safeFetch): SecurityCheck {
       vulnerableLibraries(a.data as Detection[], fetcher).then(
         (v) => ({ status: 'ok' as const, ...v }),
         (e: Error) => ({ status: 'unavailable' as const, reason: `OSV.dev: ${e.message}` }),
+      ),
+      // The disclosure contact the site publishes for exactly this (RFC 9116).
+      get(new URL('/.well-known/security.txt', page).href, 32 * 1024).then(
+        (r) => (r.status === 200 ? securityContacts(text(r.body)) : []),
+        () => [],
       ),
     ]);
 
@@ -120,6 +138,7 @@ export function securityCheck(fetcher: Fetcher = safeFetch): SecurityCheck {
         libraries.status === 'ok'
           ? { status: 'ok', checked: libraries.checked }
           : { status: 'unavailable', reason: libraries.reason },
+      ...(contacts.length > 0 && { contacts }),
     };
     return { status: 'ok', data };
   };

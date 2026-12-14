@@ -1,12 +1,22 @@
 // The popup's results view (PLAN §7 "Popup UI"). Everything shown comes from the page or the
 // fingerprints, so it is rendered as React text only; never as HTML.
-import { type Detection, ENGINE_VERSION, FINGERPRINTS_VERSION } from '@glimstack/engine';
+import {
+  type Detection,
+  ENGINE_VERSION,
+  FINGERPRINTS_VERSION,
+  VIBE_LINE,
+  type VibeScore,
+} from '@glimstack/engine';
 import { useId, useState } from 'react';
 
 type Group = { category: string; technologies: Detection[] };
 
 // shortcut: placeholder domain until H-1 (trademark + domain) is done; change this one constant then.
 export const REPORT_BASE = 'https://glimstack.com/site/';
+
+/** PLAN §24 Fairness: a prefilled GitHub issue to report a wrong vibe score (same as the website's). */
+export const wrongScoreUrl = (host: string) =>
+  `https://github.com/thecallmeBilalAshiq/Glimstack/issues/new?title=${encodeURIComponent(`Wrong vibe score: ${host}`)}`;
 
 /** Only web and inline-image favicons; anything else (javascript:, chrome:) is dropped. */
 export const safeImageUrl = (url: string | undefined): string | undefined =>
@@ -31,6 +41,7 @@ export function Report(props: {
   groups: Group[];
   detections: Detection[];
   headersOk: boolean;
+  vibe?: VibeScore;
 }) {
   const host = new URL(props.url).hostname;
   const favicon = safeImageUrl(props.favIconUrl);
@@ -46,6 +57,7 @@ export function Report(props: {
       engineVersion: ENGINE_VERSION,
       fingerprintsVersion: FINGERPRINTS_VERSION,
       detections: props.detections,
+      vibe: props.vibe,
     };
     const a = document.createElement('a');
     a.href = URL.createObjectURL(
@@ -84,6 +96,7 @@ export function Report(props: {
           </section>
         ))
       )}
+      {props.vibe && <Vibe v={props.vibe} host={host} />}
       <footer className="actions">
         <button type="button" onClick={copy}>
           {copied ? 'Copied' : 'Copy as text'}
@@ -93,6 +106,33 @@ export function Report(props: {
         </button>
       </footer>
     </>
+  );
+}
+
+/** D-013 wording; the clues are always shown, never behind a toggle (PLAN §24 Fairness). */
+function Vibe({ v, host }: { v: VibeScore; host: string }) {
+  return (
+    <section aria-label="Vibe score" className="vibe">
+      <p>
+        <strong>Vibe score {v.score}%</strong>: {VIBE_LINE}.
+      </p>
+      <p>
+        {v.label}
+        {v.builder && `. Builder: ${v.builder}`}
+      </p>
+      {v.clues.length ? (
+        <ul aria-label="Clues">
+          {v.clues.map((c) => (
+            <li key={c.what}>{c.what}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="note">No clues found.</p>
+      )}
+      <a href={wrongScoreUrl(host)} target="_blank" rel="noreferrer">
+        Report a wrong score
+      </a>
+    </section>
   );
 }
 

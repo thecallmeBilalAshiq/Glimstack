@@ -63,15 +63,15 @@ or just: **"do the next card"**.
 | GS-26 | Report sections F, L, N and Core Web Vitals | `feat/report-extras` | GS-22 | done | [#37](https://github.com/thecallmeBilalAshiq/Glimstack/issues/37) |
 | **Phase 5: Vibe score** | | | | | |
 | GS-27 | Vibe scorer and labelled test set | `feat/vibe-score` | GS-07 | done | [#38](https://github.com/thecallmeBilalAshiq/Glimstack/issues/38) |
-| GS-28 | Vibe score in popup and report | `feat/vibe-ui` | GS-27, GS-10, GS-22 | todo | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
+| GS-28 | Vibe score in popup and report | `feat/vibe-ui` | GS-27, GS-10, GS-22 | in review | [#39](https://github.com/thecallmeBilalAshiq/Glimstack/issues/39) |
 | **Phase 6: Security check** | | | | | |
 | GS-29 | Passive security checks and secret masking | `feat/security-secrets` | GS-18, GS-19, GS-22 | done | [#40](https://github.com/thecallmeBilalAshiq/Glimstack/issues/40) |
 | GS-30 | Vulnerable libraries via OSV.dev | `feat/security-vulns` | GS-29 | done | [#41](https://github.com/thecallmeBilalAshiq/Glimstack/issues/41) |
-| GS-31 | Owner verification by DNS TXT | `feat/owner-verify` | GS-29 | todo | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
+| GS-31 | Owner verification by DNS TXT | `feat/owner-verify` | GS-29 | in review | [#42](https://github.com/thecallmeBilalAshiq/Glimstack/issues/42) |
 | **Phase 7: Common errors** | | | | | |
 | GS-32 | Common errors and fix tips | `feat/common-errors` | GS-15, GS-22 | done | [#43](https://github.com/thecallmeBilalAshiq/Glimstack/issues/43) |
 | **Phase 8: Demo kit** | | | | | |
-| GS-33 | Overall grade and case-file look | `feat/demo-grade` | GS-22, GS-29 | in review | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
+| GS-33 | Overall grade and case-file look | `feat/demo-grade` | GS-22, GS-29 | done | [#44](https://github.com/thecallmeBilalAshiq/Glimstack/issues/44) |
 | GS-34 | Compare mode and share card | `feat/demo-compare` | GS-33 | in review | [#45](https://github.com/thecallmeBilalAshiq/Glimstack/issues/45) |
 | GS-35 | Demo prep | `chore/demo` | GS-34 | in review | [#46](https://github.com/thecallmeBilalAshiq/Glimstack/issues/46) |
 
@@ -86,7 +86,7 @@ or just: **"do the next card"**.
 | H-6 | Create Cloudflare Turnstile site and secret keys | GS-21 | [#7](https://github.com/thecallmeBilalAshiq/Glimstack/issues/7) |
 | H-8 | Rent a 4 GB VPS | GS-23 | [#9](https://github.com/thecallmeBilalAshiq/Glimstack/issues/9) |
 | H-9 | Create a Sentry project (free tier) | GS-23 | [#10](https://github.com/thecallmeBilalAshiq/Glimstack/issues/10) |
-| H-10 | Decide PLAN §22 items. ~~#2 open source and #3 repo visibility~~: decided 2026-12-12, all public under GPL-3.0 (D-010, D-011). #4 extension mode: before GS-08. #5 vibe wording: before GS-28. #6 who sees critical details: before GS-31. | see each item | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
+| H-10 | Decide PLAN §22 items. All decided: #2, #3 on 2026-12-12 (D-010, D-011); #4 on-click, #5 soft "Vibe score 82%", #6 verified owners only on 2026-12-14 (D-012 → D-014). | done | [#11](https://github.com/thecallmeBilalAshiq/Glimstack/issues/11) |
 
 H-2 (store name search) and H-7 (store developer account) were dropped: the extension ships as a zip, not through the Chrome Web Store (D-015).
 
@@ -238,7 +238,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 2: Extension
 
 ### GS-08 · Extension scaffold
-`feat/extension-scaffold` · Depends on: GS-01 · PLAN §7 · needs H-10 #4 · Status: in review
+`feat/extension-scaffold` · Depends on: GS-01 · PLAN §7 · H-10 #4 decided (D-012) · Status: in review
 
 **Goal:** an installable MV3 extension with the minimum permissions.
 - [x] WXT + React in `apps/extension`, named Glimstack, with placeholder icons.
@@ -578,15 +578,15 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] Every score lists its clues.
 
 ### GS-28 · Vibe score in popup and report
-`feat/vibe-ui` · Depends on: GS-27, GS-10, GS-22 · PLAN §24 "Fairness" · needs H-10 #5
+`feat/vibe-ui` · Depends on: GS-27, GS-10, GS-22 · PLAN §24 "Fairness" · H-10 #5 decided (D-013) · Status: in review
 
 **Goal:** show the score fairly.
-- [ ] Popup and report section Q, using the wording decided in H-10.
-- [ ] Clues always visible. Neutral tone.
-- [ ] A "report a wrong score" link.
+- [x] Popup and report section Q, using the wording decided in H-10.
+- [x] Clues always visible. Neutral tone.
+- [x] A "report a wrong score" link.
 
 **Done when**
-- [ ] The score shows in both places, and its clues match the engine output.
+- [x] The score shows in both places, and its clues match the engine output.
 
 ---
 
@@ -618,18 +618,18 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 - [x] An OSV outage marks the section `unavailable`.
 
 ### GS-31 · Owner verification by DNS TXT
-`feat/owner-verify` · Depends on: GS-29 · PLAN §25 · needs H-10 #6
+`feat/owner-verify` · Depends on: GS-29 · PLAN §25 · H-10 #6 decided (D-014) · Status: in review
 
 **Goal:** critical details visible only to the domain's owner, with no account.
-- [ ] Migration: `domain_verifications (domain_id, token_hash, created_at, verified_at)`.
-- [ ] Issue a token: show it once and store only its hash.
-- [ ] Check DNS for `glimstack-verify=<token>`.
-- [ ] Unlock details for whoever holds the token, while the record exists.
-- [ ] Show the site's `security.txt` contact to everyone else.
+- [x] Migration: `domain_verifications (domain_id, token_hash, created_at, verified_at)`.
+- [x] Issue a token: show it once and store only its hash.
+- [x] Check DNS for `glimstack-verify=<token>`.
+- [x] Unlock details for whoever holds the token, while the record exists.
+- [x] Show the site's `security.txt` contact to everyone else.
 
 **Done when**
-- [ ] A test proves critical details never appear in public HTML or API output without a valid token.
-- [ ] Removing the TXT record locks the details again.
+- [x] A test proves critical details never appear in public HTML or API output without a valid token.
+- [x] Removing the TXT record locks the details again.
 
 ---
 
@@ -652,7 +652,7 @@ H-2 (store name search) and H-7 (store developer account) were dropped: the exte
 # Phase 8: Demo kit
 
 ### GS-33 · Overall grade and case-file look
-`feat/demo-grade` · Depends on: GS-22, GS-29 · PLAN §23 · Status: in review
+`feat/demo-grade` · Depends on: GS-22, GS-29 · PLAN §23 · Status: done (PR #66)
 
 **Goal:** one letter a CEO reads, plus the detective style.
 - [x] Overall A–F grade from 5 sub-scores. The weights live in config (Security 30, Performance 20, SEO 20, Privacy 15, Freshness 15).

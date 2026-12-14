@@ -1,10 +1,11 @@
 {
   "$comment": "Vibe score data (PLAN §24, GS-27). Edit weights and lists here, not in vibe.ts. Regexes are case-insensitive. A test reads one field: host, title, html, text, css, scriptSrc, xhr, detect (a detection slug), meta:<name> or header:<name>. Every builder clue is checked against the real sites in vibe-sources.md.",
+  "line": "how strongly this site shows signs of AI-built code",
   "labels": [
-    { "min": 80, "text": "Strong signs of AI tools" },
-    { "min": 50, "text": "Some signs of AI tools" },
-    { "min": 20, "text": "Few signs of AI tools" },
-    { "min": 0, "text": "No clear signs of AI tools" }
+    { "min": 80, "text": "Strong signs of AI-built code" },
+    { "min": 50, "text": "Some signs of AI-built code" },
+    { "min": 20, "text": "Few signs of AI-built code" },
+    { "min": 0, "text": "No clear signs of AI-built code" }
   ],
   "builderFloor": 80,
   "clues": [

@@ -21,6 +21,7 @@ export const SECTION_IDS = [
   'M',
   'N',
   'O',
+  'Q', // vibe score (GS-28); older reports lack it
   'R',
   'S',
 ] as const;

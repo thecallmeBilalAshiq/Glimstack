@@ -25,7 +25,7 @@ describe.skipIf(!url)('database schema (GS-12)', () => {
   });
 
   test('migrations apply to a clean database, and a second run applies nothing', async () => {
-    expect(await migrate(testUrl.href)).toEqual(['0001_init.sql']);
+    expect(await migrate(testUrl.href)).toEqual(['0001_init.sql', '0002_owner_verification.sql']);
     expect(await migrate(testUrl.href)).toEqual([]);
   });
 
@@ -34,7 +34,12 @@ describe.skipIf(!url)('database schema (GS-12)', () => {
       select c.relname as name, c.relrowsecurity as rls
       from pg_class c join pg_namespace n on n.oid = c.relnamespace
       where n.nspname = 'public' and c.relkind = 'r' order by 1`;
-    expect(tables.map((t) => t.name)).toEqual(['domain_technologies', 'domains', 'scans']);
+    expect(tables.map((t) => t.name)).toEqual([
+      'domain_technologies',
+      'domain_verifications',
+      'domains',
+      'scans',
+    ]);
     for (const t of tables) expect(t.rls, t.name).toBe(true);
     expect((await sql`select count(*)::int as n from pg_policies`)[0]?.n).toBe(0);
   });
@@ -44,6 +49,7 @@ describe.skipIf(!url)('database schema (GS-12)', () => {
     expect(rows.map((r) => r.indexname)).toEqual(
       expect.arrayContaining([
         'domain_technologies_live_idx',
+        'domain_verifications_ip_hash_idx',
         'scans_domain_finished_idx',
         'scans_ip_hash_idx',
         'scans_queued_idx',

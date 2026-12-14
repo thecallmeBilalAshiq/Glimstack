@@ -1,3 +1,4 @@
+import { scoreVibe } from '@glimstack/engine';
 import { describe, expect, test } from 'vitest';
 import { detectInWorker } from '../src/detect.ts';
 import { isBotChallenge } from '../src/page/collector.ts';
@@ -72,10 +73,10 @@ describe('detectInWorker', () => {
 });
 
 describe('pageSections', () => {
-  test('a blocked page passes its status to C and H–K; no page means no sections', () => {
+  test('a blocked page passes its status to C, H–K and Q; no page means no sections', () => {
     const blocked = { status: 'blocked', reason: 'bot challenge' } as const;
     const out = pageSections(blocked, {}, {});
-    expect(Object.keys(out).sort()).toEqual(['C', 'H', 'I', 'J', 'K']);
+    expect(Object.keys(out).sort()).toEqual(['C', 'H', 'I', 'J', 'K', 'Q']);
     expect(out.H).toEqual(blocked);
     expect(pageSections(undefined, {}, {})).toEqual({});
   });
@@ -96,5 +97,17 @@ describe('pageSections', () => {
     expect(out.C?.status === 'ok' && out.C.data).toMatchObject({ cdn: ['Amazon CloudFront'] });
     expect(out.J).toEqual({ status: 'unavailable', reason: 'no page timings' });
     expect(out.K?.status).toBe('ok');
+    // The vibe score (GS-28) is the engine's own output for the same signals and detections.
+    expect(out.Q).toEqual({
+      status: 'ok',
+      data: { score: 0, label: 'No clear signs of AI-built code', clues: [] },
+    });
+  });
+
+  test('Q carries the vibe score with its builder and clues', () => {
+    const signals = { url: 'https://demo.lovable.app/', html: '<title>Vite + React + TS</title>' };
+    const out = pageSections({ status: 'ok', data: [] }, signals, {});
+    expect(out.Q).toEqual({ status: 'ok', data: scoreVibe(signals, []) });
+    expect(out.Q?.status === 'ok' && out.Q.data).toMatchObject({ builder: 'Lovable' });
   });
 });

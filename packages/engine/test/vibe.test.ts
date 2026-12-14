@@ -62,7 +62,7 @@ const types = (v: VibeScore) => v.clues.map((c) => c.type);
 
 test('an empty page has no clues and the lowest label', () => {
   const v = scoreVibe(page({ html: '<html><body><p>Hi</p></body></html>', text: 'Hi' }), []);
-  expect(v).toEqual({ score: 0, label: 'No clear signs of AI tools', clues: [] });
+  expect(v).toEqual({ score: 0, label: 'No clear signs of AI-built code', clues: [] });
 });
 
 test.each<[string, Partial<Signals>, string, Detection[]?]>([
@@ -88,7 +88,7 @@ test.each<[string, Partial<Signals>, string, Detection[]?]>([
   const v = scoreVibe(page(s), detections);
   expect(v.builder).toBe(builder);
   expect(v.score).toBeGreaterThanOrEqual(80);
-  expect(v.label).toBe('Strong signs of AI tools');
+  expect(v.label).toBe('Strong signs of AI-built code');
   expect(types(v)).toContain('builder');
   expectExplained(v);
 });

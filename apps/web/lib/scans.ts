@@ -90,8 +90,11 @@ export type HistoryRow = {
   removed_at: Date | null;
 };
 
-/** What the report page needs: the latest finished report, the newest scan of any status, stack history. */
-export async function loadSite(sql: postgres.Sql, hostname: string) {
+/**
+ * What the report page needs: the latest finished report, the newest scan of any status, stack history.
+ * `owner`: the viewer is the DNS-verified owner (lib/owner.ts ownerState), so critical details stay in.
+ */
+export async function loadSite(sql: postgres.Sql, hostname: string, owner = false) {
   const [[done], [last], history] = await Promise.all([
     sql<{ report: Report; finished_at: Date; case_no: number }[]>`
       select s.report, s.finished_at, d.id::int as case_no from scans s join domains d on d.id = s.domain_id
@@ -107,7 +110,7 @@ export async function loadSite(sql: postgres.Sql, hostname: string) {
        order by t.removed_at desc nulls first, t.first_seen desc, t.technology`,
   ]);
   return {
-    report: shown(done?.report ?? null),
+    report: owner ? (done?.report ?? null) : shown(done?.report ?? null),
     finishedAt: done?.finished_at ?? null,
     /** The domain's row id: its case number in the case-file view (GS-33). */
     caseNo: done?.case_no ?? null,

@@ -66,6 +66,8 @@ describe('scanTab', () => {
     expect(executeScript.mock.calls.map(([c]) => c.world).sort()).toEqual(['ISOLATED', 'MAIN']);
     expect(r.headersOk).toBe(false);
     expect(r.detections.find((d) => d.slug === 'jquery')?.version).toBe('3.7.1');
+    // The vibe score (GS-28) comes from the same signals and detections; this jsdom page has no clues.
+    expect(r.vibe).toMatchObject({ score: expect.any(Number), clues: expect.any(Array) });
     expect(store.get(cacheKey(7, 'https://a.example/'))).toEqual(r);
 
     // Same tab and URL: served from the cache, no new collection.

@@ -1,8 +1,8 @@
-import { type Detection, groupByCategory } from '@glimstack/engine';
+import { type Detection, groupByCategory, scoreVibe, type VibeScore } from '@glimstack/engine';
 import { defaultDb } from '@glimstack/engine/fingerprints';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Report, safeImageUrl, toText } from '../src/entrypoints/popup/Report.tsx';
+import { Report, safeImageUrl, toText, wrongScoreUrl } from '../src/entrypoints/popup/Report.tsx';
 
 afterEach(cleanup);
 
@@ -33,7 +33,7 @@ const detections: Detection[] = [
   },
 ];
 
-function renderReport(headersOk = true) {
+function renderReport(headersOk = true, vibe?: VibeScore) {
   const groups = groupByCategory(detections, defaultDb());
   return render(
     <Report
@@ -42,6 +42,7 @@ function renderReport(headersOk = true) {
       groups={groups}
       detections={detections}
       headersOk={headersOk}
+      vibe={vibe}
     />,
   );
 }
@@ -100,6 +101,43 @@ describe('Report', () => {
     const { container } = renderReport();
     expect(container.querySelector('img.icon')?.getAttribute('src')).toBe('/icons/WordPress.svg');
     expect([...container.querySelectorAll('.letter')].map((e) => e.textContent)).toContain('G');
+  });
+});
+
+describe('vibe score (GS-28)', () => {
+  const lovable = scoreVibe(
+    { url: 'https://demo.lovable.app/', html: '<title>Vite + React + TS</title>' },
+    [],
+  );
+
+  it('shows the D-013 wording, the builder and every clue the engine gave, always visible', () => {
+    renderReport(true, lovable);
+    const region = screen.getByRole('region', { name: 'Vibe score' });
+    expect(region.textContent).toContain(
+      `Vibe score ${lovable.score}%: how strongly this site shows signs of AI-built code.`,
+    );
+    expect(region.textContent).toContain(`${lovable.label}. Builder: Lovable`);
+    const clues = within(region).getByRole('list', { name: 'Clues' });
+    expect(
+      within(clues)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(lovable.clues.map((c) => c.what));
+    const link = within(region).getByRole('link', { name: 'Report a wrong score' });
+    expect(link.getAttribute('href')).toBe(wrongScoreUrl('blog.example'));
+    expect(wrongScoreUrl('blog.example')).toMatch(
+      /\/issues\/new\?title=Wrong%20vibe%20score%3A%20blog\.example$/,
+    );
+  });
+
+  it('says when there are no clues, and is absent for results cached before it existed', () => {
+    renderReport(true, scoreVibe({ url: 'https://blog.example/' }, []));
+    expect(screen.getByRole('region', { name: 'Vibe score' }).textContent).toContain(
+      'No clues found.',
+    );
+    cleanup();
+    renderReport();
+    expect(screen.queryByRole('region', { name: 'Vibe score' })).toBeNull();
   });
 });
 

@@ -138,3 +138,16 @@ ul {
   grid-column: 2;
   font-size: 11px;
 }
+.vibe {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.vibe p {
+  margin: 0 0 4px;
+}
+.vibe ul {
+  margin-bottom: 4px;
+  padding-left: 18px;
+  list-style: disc;
+}
