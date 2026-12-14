@@ -1,17 +1,23 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Doto, Geist, Geist_Mono } from 'next/font/google';
 import Link from 'next/link';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 import { REPO_URL, SITE_URL } from '../lib/site.ts';
 import { SiteFooter } from './footer.tsx';
-import { Glow } from './glow.tsx';
 import { GitHubMark, Logo } from './ui.tsx';
 import './globals.css';
 
 // next/font self-hosts the files under /_next/static, so the CSP's font-src 'self' still holds.
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
+// Dot-matrix display type for readouts, numbers and grades: the "robot screen" voice.
+const dot = Doto({
+  subsets: ['latin'],
+  variable: '--font-dot',
+  weight: ['700', '900'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,15 +29,12 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   await connection(); // the CSP nonce in proxy.ts only reaches pages rendered per request
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${dot.variable}`}>
       <body>
-        {/* The animated aurora and grid behind every page. Decorative. */}
+        {/* The dot grid and a slow scan line behind every page. Decorative. */}
         <div className="bg-fx" aria-hidden="true">
           <span />
-          <span />
-          <span />
         </div>
-        <Glow />
         <a className="skip" href="#main">
           Skip to content
         </a>
