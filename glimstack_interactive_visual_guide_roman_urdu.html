@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glimstack — Website Ka Medical Checkup & X-Ray</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and subtle glow effects */
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .step-active {
+      border-color: #22d3ee !important;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.22);
+      background: rgba(14, 116, 144, 0.18) !important;
+    }
+    .blur-secret {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.4s ease;
+    }
+    .unblurred {
+      filter: blur(0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen grid-bg font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center text-slate-950 font-extrabold shadow-lg shadow-cyan-500/20">
+          G
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-white">Glimstack</span>
+          <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-medium">Visual Guide</span>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-slate-300">
+        <a href="#modes" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-cyan-300 transition">2 Modes</a>
+        <a href="#pipeline" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-cyan-300 transition">Data Ka Safar</a>
+        <a href="#explorer" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-cyan-300 transition">A–S Report</a>
+        <a href="#owner-lock" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-800/80 hover:text-cyan-300 transition">Owner Lock</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- 1. HERO SECTION & MODE COMPARISON -->
+    <section id="modes" class="space-y-8">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          Open-Source Web Stack & Health Analyzer
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Glimstack: Website Ka <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">Medical Checkup &amp; X-Ray</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Bahar se har website sirf buttons aur design dikhati hai. Glimstack andar jhaank kar batata hai ke site kis technology se bani hai, kitni fast aur safe hai, aur isay overall <strong class="text-cyan-300">A se F</strong> tak kya grade milta hai.
+        </p>
+      </div>
+
+      <!-- Mode Switcher Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">1. Do Tarah Ke Inspector (Mode Switch Karein)</h2>
+            <p class="text-sm text-slate-400">Dekhein dono tools kaise alag-alag andaz mein website check karte hain:</p>
+          </div>
+
+          <!-- Interactive Toggle Switch -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-slate-900 border border-slate-700/80 w-full sm:w-auto">
+            <button id="btn-mode-ext" onclick="setMode('extension')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyan-500 text-slate-950 shadow-md">
+              🔍 Chrome Extension
+            </button>
+            <button id="btn-mode-web" onclick="setMode('scanner')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+              🏥 Web Scanner
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Dynamic Content -->
+        <div id="mode-display" class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE DATA KA SAFAR (PIPELINE SIMULATOR) -->
+    <section id="pipeline" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Step-by-Step Architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">2. Data Ka Safar (Pipeline Simulator)</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-1">
+            Jab aap koi URL scan karte hain to parde ke peeche 5 marhalay (stages) chaltay hain. Kisi step par click karein ya simulation chalayein!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-300">
+            <span class="text-slate-500 mr-1.5">URL:</span>
+            <input id="sim-url-input" type="text" value="example.com" class="bg-transparent focus:outline-none text-cyan-300 w-32 sm:w-40" aria-label="Sample URL" />
+          </div>
+          <button id="btn-simulate" onclick="runSimulation()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition active:scale-95">
+            ▶ Simulate Scan
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Pipeline Nodes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="pipeline-steps">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Active Step Explanation & Live Preview Box -->
+      <div id="pipeline-detail" class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-500/25 transition-all">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE A-S REPORT EXPLORER (4 ZONES) -->
+    <section id="explorer" class="space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">19 Complete Report Sections</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">3. A–S Report Explorer (4 Asaan Zones)</h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Glimstack ki poori report <strong class="text-slate-200">A se S</strong> tak 19 sections mein banti hoti hai. Kisi bhi Zone se filter karein aur kisi card par click kar ke uski real-life misaal dekhein:
+        </p>
+      </div>
+
+      <!-- Zone Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="zone-filters">
+        <button onclick="filterZone('all')" data-zone="all" class="zone-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition">
+          Sab Sections (19)
+        </button>
+        <button onclick="filterZone('zone1')" data-zone="zone1" class="zone-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-cyan-500/50 transition">
+          🧬 Zone 1: Identity &amp; Stack
+        </button>
+        <button onclick="filterZone('zone2')" data-zone="zone2" class="zone-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-emerald-500/50 transition">
+          🔐 Zone 2: Address, Lock &amp; Roots
+        </button>
+        <button onclick="filterZone('zone3')" data-zone="zone3" class="zone-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-amber-500/50 transition">
+          ⚡ Zone 3: Speed, SEO &amp; Visitors
+        </button>
+        <button onclick="filterZone('zone4')" data-zone="zone4" class="zone-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-rose-500/50 transition">
+          🛡️ Zone 4: Safety &amp; Bugs
+        </button>
+      </div>
+
+      <!-- Explorer Grid + Detail Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cards Grid -->
+        <div id="sections-grid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Selected Section Sample Output Card -->
+        <div id="section-preview" class="lg:col-span-5 glass-card rounded-3xl p-6 border border-slate-700/80 sticky top-20">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE OWNER LOCK DEMO -->
+    <section id="owner-lock" class="space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Privacy &amp; Responsible Disclosure</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">4. Owner Lock (Secret Findings Ki Hifazat)</h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-3xl">
+          Agar scan ke dauran kisi website par koi khatarnak cheez (jaise <span class="text-amber-300 font-medium">leaked API secret key</span>) mil jaye, to Glimstack usay aam visitors ko nahi dikhata taake hackers faida na utha sakein. Sirf asli site owner DNS verification se usay unlock kar sakta hai.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/25 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Left: Simulated Security Report Card -->
+        <div class="lg:col-span-7 bg-slate-950/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold">
+                Section R • Critical Finding
+              </span>
+              <span class="text-xs font-mono text-slate-400">example.com</span>
+            </div>
+            <span id="lock-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              🔒 Public View (Locked)
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-sm font-semibold text-white">Exposed Stripe Live Secret Key Detected in Bundle</p>
+            <p class="text-xs text-slate-400">
+              Public report sirf warning dikhati hai; exact file path aur leaked key chhupi rehti hai:
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs space-y-1.5">
+            <div class="text-slate-400">File: <span id="secret-file" class="text-cyan-300 blur-secret">/assets/checkout-8f92a.js (Line 412)</span></div>
+            <div class="text-slate-400">Leaked Value: <span id="secret-key" class="text-rose-400 blur-secret">sk_live_51N9xExampleSecretKey99281x</span></div>
+            <div class="text-emerald-400 pt-1">Fix Tip: Key ko foran dashboard se rotate karein aur server environment mein rakhein.</div>
+          </div>
+        </div>
+
+        <!-- Right: Verification Action Panel -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+            <p class="text-xs uppercase tracking-wider font-bold text-slate-400">Step: Domain DNS TXT Record</p>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Site ka malik apni domain settings mein yeh TXT record add karta hai:
+            </p>
+            <div class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300 break-all">
+              glimstack-verify=9f8e7d6c5b4a3210
+            </div>
+          </div>
+
+          <button id="btn-verify-owner" onclick="toggleOwnerLock()" class="w-full py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition active:scale-98">
+            🔑 Simulate DNS TXT Verification (glimstack-verify=token)
+          </button>
+          <p id="lock-status-note" class="text-xs text-slate-400 text-center">
+            Abhi aap ek aam visitor ke taur par dekh rahe hain — secret key dhundli (blurred) hai.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 mt-12 text-center text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 space-y-1">
+      <p class="text-slate-300 font-medium">Glimstack Interactive Explainer — Beginner Guide in Roman Urdu</p>
+      <p>Built on the open-source architecture of <span class="text-cyan-400 font-mono">thecallmeBilalAshiq/Glimstack</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. HERO MODE SWITCHER DATA & LOGIC
+    // ==========================================
+    const modeData = {
+      extension: {
+        badge: 'Mode A • Pocket Magnifying Glass',
+        title: 'Chrome Extension (Browser Ke Andar Fori X-Ray)',
+        analogy: 'Bilkul aise jaise aapki jeb mein ek magnifying glass ho! Jis website par aap khud browse kar rahe hain, extension wahin khade-khade uske clues parh leti hai.',
+        bullets: [
+          'Aapke apne Chrome browser (Manifest V3) mein locally chalti hai.',
+          'Page ke DOM, scripts aur headers parh kar foran tech stack aur AI Vibe Score dikhati hai.',
+          'Aapki browsing history ya data kisi external server par nahi bheja jata (100% private).'
+        ],
+        cardTitle: 'Live Extension Popup Preview',
+        stats: [
+          { label: 'Speed', value: 'Instant (< 0.2s)', color: 'text-emerald-400' },
+          { label: 'Privacy', value: '100% Local Browser', color: 'text-cyan-400' },
+          { label: 'Best For', value: 'Rozana browsing mein tech dekhna', color: 'text-amber-300' }
+        ]
+      },
+      scanner: {
+        badge: 'Mode B • Full Hospital Lab Checkup',
+        title: 'Web Scanner (Complete A–Z Report & A–F Grade)',
+        analogy: 'Bilkul aise jaise kisi patient ka poora medical lab test! Aap kisi bhi website ka URL dalte hain, aur cloud mein ek asli browser usay khol kar har angle se check karta hai.',
+        bullets: [
+          'Asli Chromium browser (Playwright) website ko open kar ke screenshot aur speed napta hai.',
+          'DNS, SSL Certificate, Email (SPF/DMARC), SEO, Security Headers aur Vulnerabilities check hoti hain.',
+          'Aakhir mein A se S tak 19 sections ki report aur overall A–F Grade milta hai jise share bhi kar sakte hain.'
+        ],
+        cardTitle: 'Full Lab Report Summary',
+        stats: [
+          { label: 'Depth', value: '19 Sections (A to S)', color: 'text-emerald-400' },
+          { label: 'Output', value: 'Shareable A–F Grade Card', color: 'text-cyan-400' },
+          { label: 'Best For', value: 'Deep audit, security & comparison', color: 'text-amber-300' }
+        ]
+      }
+    };
+
+    function setMode(mode) {
+      const btnExt = document.getElementById('btn-mode-ext');
+      const btnWeb = document.getElementById('btn-mode-web');
+      const display = document.getElementById('mode-display');
+
+      if (mode === 'extension') {
+        btnExt.className = 'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyan-500 text-slate-950 shadow-md';
+        btnWeb.className = 'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white';
+      } else {
+        btnWeb.className = 'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow-md';
+        btnExt.className = 'flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white';
+      }
+
+      const d = modeData[mode];
+      display.innerHTML = `
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-cyan-300 border border-slate-700">
+            ${d.badge}
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">${d.title}</h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed bg-slate-900/70 p-4 rounded-2xl border border-slate-800">
+            💡 <strong class="text-white">Asaan Misaal:</strong> ${d.analogy}
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            ${d.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold mt-0.5">✓</span><span>${b}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="lg:col-span-5 bg-slate-950/90 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-inner">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${d.cardTitle}</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="space-y-3">
+            ${d.stats.map(s => `
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/90 flex items-center justify-between">
+                <span class="text-xs text-slate-400">${s.label}</span>
+                <span class="text-xs sm:text-sm font-bold ${s.color}">${s.value}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 2. DATA KA SAFAR (PIPELINE SIMULATOR)
+    // ==========================================
+    const pipelineSteps = [
+      {
+        num: '01',
+        shortTitle: 'Gatekeeper Check',
+        tech: 'Cloudflare Turnstile + SSRF Guard',
+        icon: '🛡️',
+        plainUrdu: 'Sab se pehle gatekeeper check karta hai ke scan mangne wala asli insaan hai (bot nahi), aur diya gaya URL safe hai—kahin koi internal/private server IP to nahi dala gaya.',
+        visualLog: (url) => `[Gatekeeper] Human verified via Turnstile ✓\n[SSRF Guard] Resolving "${url}" -> Public IP 93.184.216.34 (Safe ✓)`
+      },
+      {
+        num: '02',
+        shortTitle: 'Queue Ticket',
+        tech: 'Supabase Postgres Job Queue',
+        icon: '🎟️',
+        plainUrdu: 'Request ko ek line (job queue) mein token number milta hai. Is se agar ek waqt mein hazaron log scan mang lein tab bhi system crash nahi hota.',
+        visualLog: (url) => `[Postgres Queue] Job #8492 created for "${url}"\n[Status] PENDING -> Picked up by Worker-01`
+      },
+      {
+        num: '03',
+        shortTitle: 'Real Browser Inspection',
+        tech: 'Docker + Playwright Chromium',
+        icon: '🌐',
+        plainUrdu: 'Ek mehfooz Docker container ke andar asli Chromium browser website ko kholta hai. Yeh page load hone ka wait karta hai, screenshot leta hai, aur DNS/SSL/Network requests record karta hai.',
+        visualLog: (url) => `[Chromium] Navigating to https://${url}...\n[Collector] Captured DOM, 38 HTTP headers, DNS records, TLS cert & screenshot ✓`
+      },
+      {
+        num: '04',
+        shortTitle: 'Detection Engine',
+        tech: '7,720 Tech Fingerprints Matcher',
+        icon: '🧠',
+        plainUrdu: 'Jama kiye gaye clues (HTML tags, cookies, scripts, headers) ko 7,720 technologies ke fingerprints se milaya jata hai—bilkul jasusi saboot jorne jaisa kaam!',
+        visualLog: (url) => `[Engine] Matching clues against 7,720 patterns...\n[Detected] Next.js 15.1, Tailwind CSS, Cloudflare CDN, Stripe (Confidence: 100%)`
+      },
+      {
+        num: '05',
+        shortTitle: 'Report Card Ready',
+        tech: 'A–Z Sections & A–F Grade',
+        icon: '📊',
+        plainUrdu: 'Tamam 19 sections (A se S tak) aur security/speed numbers ko jor kar ek overall Grade (A se F) tayar hota hai aur database mein save ho kar screen par aa jata hai.',
+        visualLog: (url) => `[Scorer] Security: A | Performance: A- | SEO: B+ | Overall Grade: A\n[Ready] Report live at glimstack.vercel.app/site/${url}`
+      }
+    ];
+
+    let activeStepIndex = 0;
+    let isSimulating = false;
+
+    function renderPipeline(highlightIdx) {
+      activeStepIndex = highlightIdx;
+      const url = (document.getElementById('sim-url-input').value || 'example.com').trim();
+      const stepsContainer = document.getElementById('pipeline-steps');
+      const detailContainer = document.getElementById('pipeline-detail');
+
+      stepsContainer.innerHTML = pipelineSteps.map((step, idx) => {
+        const isActive = idx === highlightIdx;
+        return `
+          <button onclick="renderPipeline(${idx})" class="text-left p-4 rounded-2xl glass-card border transition-all ${isActive ? 'step-active' : 'border-slate-800 hover:border-slate-600'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold ${isActive ? 'text-cyan-300' : 'text-slate-500'}">STEP ${step.num}</span>
+              <span class="text-xl">${step.icon}</span>
+            </div>
+            <div class="font-bold text-sm text-white">${step.shortTitle}</div>
+            <div class="text-[11px] font-mono text-slate-400 mt-1 truncate">${step.tech}</div>
+          </button>
+        `;
+      }).join('');
+
+      const current = pipelineSteps[highlightIdx];
+      detailContainer.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-xs font-bold">
+                Step ${current.num} of 05
+              </span>
+              <span class="text-xs font-mono text-slate-400">${current.tech}</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">${current.icon} ${current.shortTitle}</h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${current.plainUrdu}</p>
+          </div>
+          <div class="lg:col-span-5 bg-slate-950 border border-slate-800 rounded-2xl p-4 font-mono text-xs text-emerald-300 space-y-2">
+            <div class="flex items-center justify-between text-slate-500 border-b border-slate-800/80 pb-2">
+              <span>worker-live-terminal</span>
+              <span class="text-cyan-400">● active</span>
+            </div>
+            <pre class="whitespace-pre-wrap leading-relaxed text-emerald-300 pt-1">${current.visualLog(url)}</pre>
+          </div>
+        </div>
+      `;
+    }
+
+    function runSimulation() {
+      if (isSimulating) return;
+      isSimulating = true;
+      const btn = document.getElementById('btn-simulate');
+      btn.textContent = '⏳ Scanning...';
+      btn.classList.add('opacity-75');
+
+      let step = 0;
+      renderPipeline(step);
+      const timer = setInterval(() => {
+        step++;
+        if (step < pipelineSteps.length) {
+          renderPipeline(step);
+        } else {
+          clearInterval(timer);
+          isSimulating = false;
+          btn.textContent = '▶ Simulate Scan';
+          btn.classList.remove('opacity-75');
+        }
+      }, 950);
+    }
+
+    // ==========================================
+    // 3. A-S REPORT EXPLORER (19 SECTIONS)
+    // ==========================================
+    const reportSections = [
+      // Zone 1: Identity & Stack
+      { code: 'A', zone: 'zone1', zoneName: 'Identity & Stack', title: 'Technologies', summary: 'Website mein kaunsa CMS, JS framework, analytics ya payment system laga hai (version aur proof ke sath).', example: 'React 19.0 • Next.js 15 • Tailwind CSS • Stripe (Detected via script & headers)' },
+      { code: 'C', zone: 'zone1', zoneName: 'Identity & Stack', title: 'CDN & Firewall', summary: 'Kya website Cloudflare, Fastly, CloudFront ya Akamai jaise shield/CDN ke peeche chal rahi hai.', example: 'Cloudflare CDN + WAF Active (Header: cf-ray: 8f12a9c-KHI)' },
+      { code: 'P', zone: 'zone1', zoneName: 'Identity & Stack', title: 'Stack History', summary: 'Waqt ke sath is website mein kaunsi nayi technologies add huin aur kaunsi hatayi gayin.', example: '+ Added PostHog Analytics (2 weeks ago) | - Removed jQuery 3.6' },
+      { code: 'Q', zone: 'zone1', zoneName: 'Identity & Stack', title: 'AI Vibe Score', summary: 'Yeh andaza lagata hai ke site kitni had tak AI tools (Lovable, Bolt, v0) se bani lagti hai aur clues dikhata hai.', example: 'AI Vibe Score: 18% (Low — Custom handcrafted architecture detected)' },
+
+      // Zone 2: Address, Lock & Roots
+      { code: 'B', zone: 'zone2', zoneName: 'Address, Lock & Roots', title: 'Hosting & Network', summary: 'Website ka asli IP address, server kis company (ASN) aur kis mulk mein host hai, aur IPv6 support.', example: 'IP: 76.76.21.21 • Host: Vercel Inc. (AS16509) • IPv6: Supported ✓' },
+      { code: 'D', zone: 'zone2', zoneName: 'Address, Lock & Roots', title: 'DNS Records', summary: 'Domain ki buniyadi routing entries: A, AAAA, CNAME, MX, NS, TXT aur CAA records.', example: 'NS: ns1.vercel-dns.com • MX: aspmx.l.google.com • CAA: letsencrypt.org' },
+      { code: 'E', zone: 'zone2', zoneName: 'Address, Lock & Roots', title: 'Email Setup', summary: 'Company email ke liye kaunsa provider use karti hai aur fake/spoof emails rokne ke liye SPF & DMARC set hain ya nahi.', example: 'Provider: Google Workspace • SPF: Pass • DMARC Policy: p=reject (Strong)' },
+      { code: 'F', zone: 'zone2', zoneName: 'Address, Lock & Roots', title: 'Verified Services', summary: 'DNS TXT records mein chupe verification tokens se pata chalta hai ke owner kaunse SaaS tools use karta hai.', example: 'Verified: Google Search Console, Atlassian, Postmark, Notion' },
+      { code: 'G', zone: 'zone2', zoneName: 'Address, Lock & Roots', title: 'SSL / TLS Lock', summary: 'HTTPS lock kis company ne issue kiya, protocol kaunsa hai, aur expire hone mein kitne din baqi hain.', example: 'Issuer: Let\'s Encrypt • Protocol: TLS 1.3 • Expires in 74 days ✓' },
+      { code: 'M', zone: 'zone2', zoneName: 'Address, Lock & Roots', title: 'Domain Info', summary: 'Domain kis registrar se kharidi gayi, kab register hui (age) aur kab expire hogi.', example: 'Registrar: Namecheap • Age: 6 Years, 4 Months • Expires: 2028-08-14' },
+
+      // Zone 3: Speed, SEO & Visitors
+      { code: 'I', zone: 'zone3', zoneName: 'Speed, SEO & Visitors', title: 'SEO Health', summary: 'Google search ke liye Title, Meta Description, Headings, Canonical, Open Graph aur Sitemap durust hain ya nahi.', example: 'Title: 54 chars ✓ • Description: 142 chars ✓ • JSON-LD & Sitemap Found' },
+      { code: 'J', zone: 'zone3', zoneName: 'Speed, SEO & Visitors', title: 'Performance', summary: 'Page kitni der mein khula, total file weight kitna hai, kitni requests gayin aur Core Web Vitals score.', example: 'Load Time: 0.9s • Weight: 640 KB • Requests: 24 • LCP: 1.1s (Fast)' },
+      { code: 'K', zone: 'zone3', zoneName: 'Speed, SEO & Visitors', title: 'Privacy & Trackers', summary: 'Kya user ki ijazat (consent) se pehle tracking cookies set ho rahi hain aur cookie banner laga hai ya nahi.', example: 'Trackers: 1 (Plausible) • Pre-consent Cookies: 0 • GDPR Banner: Yes' },
+      { code: 'L', zone: 'zone3', zoneName: 'Speed, SEO & Visitors', title: 'Third Parties', summary: 'Aapka browser is page ko kholte waqt kin-kin bahari companies ke servers se rabta karta hai.', example: '3 External Hosts: Google Fonts, Stripe API, Cloudflare Insights' },
+      { code: 'N', zone: 'zone3', zoneName: 'Speed, SEO & Visitors', title: 'Social & Contact', summary: 'Website par maujood official social media profiles, support emails aur contact links.', example: 'GitHub, X (Twitter), LinkedIn • Support: hello@example.com' },
+      { code: 'O', zone: 'zone3', zoneName: 'Speed, SEO & Visitors', title: 'Screenshot', summary: 'Scan ke waqt browser ko page ka upari hissa (above-the-fold) kaisa nazar aaya uski tasveer.', example: '1280×800 Desktop Viewport Snapshot Captured & Stored ✓' },
+
+      // Zone 4: Safety & Bugs
+      { code: 'H', zone: 'zone4', zoneName: 'Safety & Bugs', title: 'Security Headers', summary: 'Browser ko attacks se bachane wale headers (HSTS, CSP, X-Frame-Options) lage hain ya missing hain.', example: 'Headers Grade: A • HSTS: Enabled • CSP: Strict • X-Frame: DENY' },
+      { code: 'R', zone: 'zone4', zoneName: 'Safety & Bugs', title: 'Security Check', summary: 'Koi leaked secret key, kamzor cookie ya purani vulnerable JS library (OSV.dev database se) to nahi mili.', example: '0 Vulnerable Libraries • 0 Exposed Secrets • Secure Cookies ✓' },
+      { code: 'S', zone: 'zone4', zoneName: 'Safety & Bugs', title: 'Common Errors', summary: 'Toote hue links (404), console JS errors aur accessibility (alt tags, contrast) masail aur unka hal.', example: '0 Console Errors • 1 Image missing alt text (Fix tip included)' }
+    ];
+
+    let currentFilter = 'all';
+    let selectedCode = 'A';
+
+    function filterZone(zone) {
+      currentFilter = zone;
+      document.querySelectorAll('.zone-btn').forEach(btn => {
+        if (btn.dataset.zone === zone) {
+          btn.className = 'zone-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition';
+        } else {
+          btn.className = 'zone-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-700/80 hover:border-slate-500 transition';
+        }
+      });
+      renderSections();
+    }
+
+    function selectSection(code) {
+      selectedCode = code;
+      renderSections();
+    }
+
+    function renderSections() {
+      const grid = document.getElementById('sections-grid');
+      const preview = document.getElementById('section-preview');
+
+      const filtered = currentFilter === 'all'
+        ? reportSections
+        : reportSections.filter(s => s.zone === currentFilter);
+
+      if (!filtered.some(s => s.code === selectedCode) && filtered.length > 0) {
+        selectedCode = filtered[0].code;
+      }
+
+      const zoneColors = {
+        zone1: 'text-cyan-400 border-cyan-500/40 bg-cyan-500/10',
+        zone2: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10',
+        zone3: 'text-amber-300 border-amber-500/40 bg-amber-500/10',
+        zone4: 'text-rose-400 border-rose-500/40 bg-rose-500/10'
+      };
+
+      grid.innerHTML = filtered.map(sec => {
+        const isSelected = sec.code === selectedCode;
+        return `
+          <button onclick="selectSection('${sec.code}')" class="text-left p-3.5 rounded-2xl border transition-all ${isSelected ? 'bg-slate-800/95 border-cyan-400 shadow-lg shadow-cyan-500/10' : 'glass-card border-slate-800 hover:border-slate-600'}">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-extrabold text-xs border ${zoneColors[sec.zone]}">
+                ${sec.code}
+              </span>
+              ${isSelected ? '<span class="text-[10px] font-bold text-cyan-300">VIEWING</span>' : ''}
+            </div>
+            <div class="font-bold text-xs sm:text-sm text-white truncate">${sec.title}</div>
+            <div class="text-[11px] text-slate-400 truncate mt-0.5">${sec.zoneName}</div>
+          </button>
+        `;
+      }).join('');
+
+      const active = reportSections.find(s => s.code === selectedCode) || filtered[0];
+      preview.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-bold border ${zoneColors[active.zone]}">
+              Section ${active.code} • ${active.zoneName}
+            </span>
+            <span class="text-xs font-mono text-slate-500">19-Point Checkup</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-white">${active.code} — ${active.title}</h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            ${active.summary}
+          </p>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1.5">
+            <div class="text-[11px] uppercase tracking-wider font-bold text-slate-500">Sample Report Output</div>
+            <div class="font-mono text-xs sm:text-sm text-cyan-300 leading-relaxed">
+              ${active.example}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 4. OWNER LOCK INTERACTIVE DEMO
+    // ==========================================
+    let isOwnerVerified = false;
+
+    function toggleOwnerLock() {
+      isOwnerVerified = !isOwnerVerified;
+      const secretFile = document.getElementById('secret-file');
+      const secretKey = document.getElementById('secret-key');
+      const badge = document.getElementById('lock-badge');
+      const btn = document.getElementById('btn-verify-owner');
+      const note = document.getElementById('lock-status-note');
+
+      if (isOwnerVerified) {
+        secretFile.classList.add('unblurred');
+        secretKey.classList.add('unblurred');
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        badge.innerHTML = '🔓 Verified Owner (Unlocked)';
+        btn.className = 'w-full py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold text-sm transition';
+        btn.innerHTML = '🔒 Remove DNS Record (Lock Again)';
+        note.textContent = 'DNS TXT record verify ho gaya! Ab sirf aapke browser mein mukammal details nazar aa rahi hain.';
+        note.className = 'text-xs text-emerald-400 text-center';
+      } else {
+        secretFile.classList.remove('unblurred');
+        secretKey.classList.remove('unblurred');
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        badge.innerHTML = '🔒 Public View (Locked)';
+        btn.className = 'w-full py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition';
+        btn.innerHTML = '🔑 Simulate DNS TXT Verification (glimstack-verify=token)';
+        note.textContent = 'Abhi aap ek aam visitor ke taur par dekh rahe hain — secret key dhundli (blurred) hai.';
+        note.className = 'text-xs text-slate-400 text-center';
+      }
+    }
+
+    // Initialize views on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setMode('extension');
+      renderPipeline(0);
+      renderSections();
+    });
+  </script>
+</body>
+</html>
