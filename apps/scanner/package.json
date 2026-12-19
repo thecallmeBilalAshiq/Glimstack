@@ -13,7 +13,7 @@
     "@glimstack/url-safety": "workspace:*",
     "axe-core": "4.14.1",
     "playwright": "^1.66.0",
-    "postgres": "3.4.10"
+    "postgres": "4.3.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12"

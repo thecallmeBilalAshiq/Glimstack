@@ -16,7 +16,7 @@
     "react-dom": "19.3.1",
     "@glimstack/engine": "workspace:*",
     "@glimstack/url-safety": "workspace:*",
-    "postgres": "3.4.10"
+    "postgres": "4.3.0"
   },
   "devDependencies": {
     "@types/react": "19.3.3",
