@@ -22,7 +22,7 @@
     "demo:prescan": "node scripts/demo-prescan.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@glimstack/engine": "workspace:*",
     "@types/node": "^26.6.12",
     "playwright": "^1.66.0",
