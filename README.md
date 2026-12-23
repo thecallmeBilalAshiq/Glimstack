@@ -334,7 +334,7 @@ Glimstack is an independent project and is not affiliated with Wappalyzer.
 <sub>@thecallmeBilalAshiq</sub>
 </td>
 <td align="center" width="220">
-<a href="https://github.com/T-A-Y-Y-A-B-A"><img src="https://github.com/T-A-Y-Y-A-B-A.png?size=200" width="100" alt="Tayyaba Imtiaz"><br><b>Tayyaba Imtiaz</b></a><br>
+<a href="https://github.com/T-A-Y-Y-A-B-A"><img src="https://github.com/metayyabaimtiaz.png?size=200" width="100" alt="Tayyaba Imtiaz"><br><b>Tayyaba Imtiaz</b></a><br>
 <sub>@T-A-Y-Y-A-B-A</sub>
 </td>
 </tr>
